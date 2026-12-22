@@ -14,9 +14,17 @@ The root stays this README, the two licence files, `.gitmodules` and `external/`
 
 Licences: MIT for code (`LICENSE`), CERN-OHL-P for hardware files (`LICENSE-HARDWARE`), the same as the core repository, so it stays open.
 
-| folder | what it is | state |
-|---|---|---|
-| [`gps-chain/`](gps-chain/) | Cleaning a GPS track with hardware: a front end in front of the Hex-N detector bank classes each fix, an S-Core job filters it | version 2 ran on the Kintex-7 card; version 3 (time codes) also ran on the card |
-| `external/imago-unicell` | the core repository as a pinned submodule (branch `S-Core_go`) | |
+## Status
+
+Dates are 2026. "Started" is the first ledger entry of that item, "Updated" the last. Stage: **Python** = model only; **bench** = Verilog bench or reference interpreter; **sim** = whole chip in simulation; **built** = Vivado build with timing met; **card** = run on the Kintex-7 card.
+
+| design / build | started | updated | stage | versions | result |
+|---|---|---|---|---|---|
+| [`gps-chain/model`](gps-chain/model/LEDGER.md) | 22 Dec | 22 Dec | Python | models v1 to v9 | real bicycle data: output rms 1 to 3 m with up to 20 % bad fixes; time-gap weakness found and fixed in v9 |
+| [`gps-chain/builds/stage1_bench_only`](gps-chain/builds/stage1_bench_only/LEDGER.md) | 22 Dec | 22 Dec | bench | front end v1, job v1 | 300 and 1,500 fixes equal to the model; 1,800 jobs equal on the interpreter |
+| [`gps-chain/builds/wfgps`](gps-chain/builds/wfgps/LEDGER.md) | 22 Dec | 22 Dec | **card** | front end v2, job v2, top v10, card test v20 | 16.30 % of the card, timing met; 120 of 120 answers equal to the model |
+| [`gps-chain/builds/wfgps3`](gps-chain/builds/wfgps3/LEDGER.md) | 22 Dec | 22 Dec | **card** | front end v3 (time codes), job v3, top v11, card test v21 | 16.31 % of the card, timing met; 120 of 120 answers equal to the model; 4.0 m rms away from gaps |
+
+Design page: [`gps-chain/`](gps-chain/). The core repository is pinned as a submodule in `external/imago-unicell` (branch `S-Core_go`). Not yet done: recorded real fixes through the card, tracks longer than the 14-bit range.
 
 Files are copied as completed and are never edited in place: a new version is a new file, as in the core repository.
