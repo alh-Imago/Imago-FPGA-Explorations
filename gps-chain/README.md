@@ -15,7 +15,7 @@ Status and numbers are those of the core ledger entries #2203 to #2215 (copied i
 
 - Models (`model/`) on synthetic tracks and on real recorded bicycle GPS data (github ChrisvdHoorn/NMEA_message_GPS_data, MIT): output within a few metres of the recorded track with up to one fix in five bit-flipped; weaknesses: time gaps and the 14-bit range.
 - Version 2 (no time codes) built (16.3 % of the card, timing met) and run on the card: 120 of 120 answers equal to the model.
-- Version 3 (time codes): front end bench, S-Core job on the reference interpreter and a full simulated chip all pass; build and card run pending.
+- Version 3 (time codes): bench, reference interpreter and a full simulated chip pass; built (16.31 % of the card, timing met) and run on the card, 120 of 120 answers equal to the model (#2218).
 
 ## Builds
 
@@ -25,7 +25,7 @@ Each folder in `builds/` holds the exact files that one build used, as copies, s
 |---|---|---|---|---|
 | `builds/stage1_bench_only` | v1 | v1 | none | bench and reference interpreter only (#2209, #2210) |
 | `builds/wfgps` | v2 | v2 | `wfk7_fused_top_v10`, `run_vivado_wfk7_fused_v10.tcl` | built (16.30 % of the card, timing met) and run on the card, 120 of 120 equal to the model (#2211, #2214) |
-| `builds/wfgps3` | v3 (time codes) | v3 | `wfk7_fused_top_v11`, `run_vivado_wfk7_fused_v11.tcl` | simulated; building on the card machine, card run pending (#2215) |
+| `builds/wfgps3` | v3 (time codes) | v3 | `wfk7_fused_top_v11`, `run_vivado_wfk7_fused_v11.tcl` | built (16.31 % of the card, timing met) and run on the card, 120 of 120 equal to the model (#2215, #2218) |
 
 Inside a build: `rtl/` front end, `jobs/` S-Core program, `build/` image builder, top level and Vivado script, `card/` card test, `tests/` benches and checks. Besides the builds: `model/` (the Python models and the real-data runs, shared by all builds) and `docs/`.
 

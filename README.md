@@ -16,7 +16,7 @@ Licences: MIT for code (`LICENSE`), CERN-OHL-P for hardware files (`LICENSE-HARD
 
 | folder | what it is | state |
 |---|---|---|
-| [`gps-chain/`](gps-chain/) | Cleaning a GPS track with hardware: a front end in front of the Hex-N detector bank classes each fix, an S-Core job filters it | version 2 ran on the Kintex-7 card; version 3 (time codes) checked in simulation, card run pending |
+| [`gps-chain/`](gps-chain/) | Cleaning a GPS track with hardware: a front end in front of the Hex-N detector bank classes each fix, an S-Core job filters it | version 2 ran on the Kintex-7 card; version 3 (time codes) also ran on the card |
 | `external/imago-unicell` | the core repository as a pinned submodule (branch `S-Core_go`) | |
 
 Files are copied as completed and are never edited in place: a new version is a new file, as in the core repository.
