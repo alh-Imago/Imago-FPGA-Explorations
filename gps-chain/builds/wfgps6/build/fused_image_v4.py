@@ -1,3 +1,4 @@
+# NOTE (build wfgps6, new repository): the ONLY change against the copy of the core file is the program path below, which also looks in ../jobs/ (this build folder's layout). The image is checked equal to the core-layout one in the ledger entry wfgps6-2.
 # fused_image_v4.py (ledger #2215): fused_image_v3.py (left as it ran on the card, #2214) with the job gps_filter_v3.s (gap flag); layout otherwise identical.
 """fused_image_v4.py (ledger #2215): far-RAM image for the fused wirefab + S-Core build with the GPS FILTER job (programs/gps_filter_v3.s).  Like fused_image_v2 but:
  * the job window holds 22 input words (word 0 = the fix, words 1..21 = the filter state) and 22 output words (word 0 = the answer, words 1..21 = the new state); the header says 1 input word and 1 output word, which is what the stream adapter (wf_sc_adapter_v3) uses: it writes the fix to input word 0, starts the batch after ONE word and reads ONE answer word;
@@ -7,7 +8,7 @@ import sys, os, progs, jobio as J, batch as B
 SCRIPT, IMAGES, RESULTS = 0x100, 0x200, 0x1000
 HERE = os.path.dirname(os.path.abspath(__file__))
 def build():
-    progs.register('gpsf3', os.path.join(HERE, 'programs', 'gps_filter_v3.s'), expect='iss', out=22, base_dir=HERE, imem=1024, dsh=256, replace=True, check=False)
+    progs.register('gpsf3', (os.path.join(HERE, 'programs', 'gps_filter_v3.s') if os.path.exists(os.path.join(HERE, 'programs', 'gps_filter_v3.s')) else os.path.join(HERE, '..', 'jobs', 'gps_filter_v3.s')), expect='iss', out=22, base_dir=HERE, imem=1024, dsh=256, replace=True, check=False)
     job = J.Job(0, 'gpsf3', [0] * 22, 22, hdr_out_len=1)
     link = J.build_link([job], shared_words=256, code_words=1024); lay = B.Layout(IMAGES); sc = B.Script()
     if link.lib[1]: sc.library(*link.lib)

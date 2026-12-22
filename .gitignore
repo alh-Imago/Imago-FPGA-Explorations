@@ -1,0 +1,5 @@
+vivado_out_*/
+*.log
+*.jou
+__pycache__/
+*_results.txt

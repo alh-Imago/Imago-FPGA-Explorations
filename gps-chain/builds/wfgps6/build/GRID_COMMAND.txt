@@ -1,0 +1,7 @@
+Grid of build wfgps6 (made 22 Dec 2026 with tang/gen_grid_v53.py of the core repository, S-Core_go, run from s-core/wirefab/tang):
+
+python3 gen_grid_v53.py --w 16 --h 8 --out wfgps6_16x8_20261222_1 --name wfgps6 --ports 113,16 --ports2 10,9 --loop 0 --loopclk --rmem 0x10 --scret --ram10 --rsel 4 --hold --routes --stream --sharedbuf --tol --anysink --idcell --watch 40 --auto --sel --kinds KINDS
+
+KINDS (128 letters, cell 0 first): S at cells 0, 2, 9, 16; K at cells 10, 100, 101, 102, 103, 104, 105, 113, 127; W everywhere else.
+(wfgps/wfgps3 had K at 10, 100 to 103, 113, 127: the only difference is the two extra sink cells 104 and 105.)
+The folder must also hold board_uart_rx.v, board_uart_tx.v, wf_ports.vh, wf_ports12_v1.vh, wf_ports_v2.vh (copied from an earlier grid folder).

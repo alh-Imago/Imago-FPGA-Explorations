@@ -1,0 +1,15 @@
+expected: 0:0->127 1:2->102 2:0->127 3:0->127 4:2->103 5:N->104 6:1->100 7:0->127 8:1->101 9:N->105 10:0->127 11:0->127
+record: ['AR', '0', '1', '0', '3', '3219308539', '12']
+fix 0: detector class 0 -> sink 127 (host rule); delivered 0ffdbffe want 0ffdbffe; arrived at sink 127, via S-Core 1, 41076 clocks, FIRST (searched)  ok
+fix 1: detector class 2 -> sink 102 (host rule); delivered 2054fffd want 2054fffd; arrived at sink 102, via S-Core 0, 1885 clocks, FIRST (searched)  ok
+fix 2: detector class 0 -> sink 127 (host rule); delivered 0ffb7ffd want 0ffb7ffd; arrived at sink 127, via S-Core 1, 47982 clocks, repeat (replayed)  ok
+fix 3: detector class 0 -> sink 127 (host rule); delivered 0ff8bffb want 0ff8bffb; arrived at sink 127, via S-Core 1, 47982 clocks, repeat (replayed)  ok
+fix 4: detector class 2 -> sink 103 (host rule); delivered 204dfff9 want 204dfff9; arrived at sink 103, via S-Core 0, 1885 clocks, FIRST (searched)  ok
+fix 5: detector class NONE -> sink 104 (host rule); delivered 304b7ff8 want 304b7ff8; arrived at sink 104, via S-Core 0, 1885 clocks, FIRST (searched)  ok
+fix 6: detector class 1 -> sink 100 (host rule); delivered 1048fff7 want 1048fff7; arrived at sink 100, via S-Core 0, 1885 clocks, FIRST (searched)  ok
+fix 7: detector class 0 -> sink 127 (host rule); delivered 0ff1fff9 want 0ff1fff9; arrived at sink 127, via S-Core 1, 47985 clocks, repeat (replayed)  ok
+fix 8: detector class 1 -> sink 101 (host rule); delivered 1ff77ff8 want 1ff77ff8; arrived at sink 101, via S-Core 0, 1885 clocks, FIRST (searched)  ok
+fix 9: detector class NONE -> sink 105 (host rule); delivered 30413ffa want 30413ffa; arrived at sink 105, via S-Core 0, 1885 clocks, FIRST (searched)  ok
+fix 10: detector class 0 -> sink 127 (host rule); delivered 0fea3ff9 want 0fea3ff9; arrived at sink 127, via S-Core 1, 47984 clocks, repeat (replayed)  ok
+fix 11: detector class 0 -> sink 127 (host rule); delivered 8fe67ff9 want 8fe67ff9; arrived at sink 127, via S-Core 1, 50798 clocks, repeat (replayed)  ok
+STEP 6+7 SIM: PASS (12 fixes)
