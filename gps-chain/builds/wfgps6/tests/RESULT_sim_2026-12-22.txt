@@ -1,0 +1,40 @@
+expected: 0:0->113 1:1->101 2:0->113 3:2->102 4:0->113 5:0->113 6:N->103 7:0->113
+t
+EV 200232 run_done fs 31
+EV 256723 res_ready 1
+EV 256723 in_words 0
+EV 257332 OUT tail bit taken
+EV 257333 res_ready 0
+EV 257377 run_done fs 61
+AR 0 1 0 3 3219947511 8
+ARS 0
+ARJ 0
+Y 000000000ffdbffe
+Y 000000001008bffd
+Y 000000000ffb7ffd
+Y 0000000020503ffa
+Y 000000000ff77ffb
+Y 000000000ff6fff9
+Y 000000003fef3ff7
+Y 000000008ff5bff8
+Y 00000000c0a0717f
+Y 0000000080075d65
+Y 0000000040bb6e7f
+Y 0000000080075d66
+Y 0000000040bb6f7f
+Y 0000000040bb6e7f
+Y 0000000080075d67
+Y 0000000040e69f7f
+DONE errs=0
+/home/claude/imago-unicell/s-core/wirefab/tang/tb_wfgps6_v1.v:102: $finish called at 2925975000 (1ps)
+
+record: ['AR', '0', '1', '0', '3', '3219947511', '8']
+fix 0: detector class 0 -> sink 127 (host rule); delivered 0ffdbffe want 0ffdbffe; arrived at sink 127, via S-Core 1, 41073 clocks, FIRST (searched)  ok
+fix 1: detector class 1 -> sink 101 (host rule); delivered 1008bffd want 1008bffd; arrived at sink 101, via S-Core 0, 1885 clocks, FIRST (searched)  ok
+fix 2: detector class 0 -> sink 127 (host rule); delivered 0ffb7ffd want 0ffb7ffd; arrived at sink 127, via S-Core 1, 47982 clocks, repeat (replayed)  ok
+fix 3: detector class 2 -> sink 102 (host rule); delivered 20503ffa want 20503ffa; arrived at sink 102, via S-Core 0, 1885 clocks, FIRST (searched)  ok
+fix 4: detector class 0 -> sink 127 (host rule); delivered 0ff77ffb want 0ff77ffb; arrived at sink 127, via S-Core 1, 47983 clocks, repeat (replayed)  ok
+fix 5: detector class 0 -> sink 127 (host rule); delivered 0ff6fff9 want 0ff6fff9; arrived at sink 127, via S-Core 1, 47982 clocks, repeat (replayed)  ok
+fix 6: detector class NONE -> sink 103 (host rule); delivered 3fef3ff7 want 3fef3ff7; arrived at sink 103, via S-Core 0, 1885 clocks, FIRST (searched)  ok
+fix 7: detector class 0 -> sink 127 (host rule); delivered 8ff5bff8 want 8ff5bff8; arrived at sink 127, via S-Core 1, 59039 clocks, repeat (replayed)  ok
+STEP 6 SIM: PASS (8 fixes)
