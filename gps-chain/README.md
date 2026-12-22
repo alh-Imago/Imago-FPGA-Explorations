@@ -27,7 +27,7 @@ Each folder in `builds/` holds the exact files that one build used, as copies, s
 | `builds/wfgps` | v2 | v2 | `wfk7_fused_top_v10`, `run_vivado_wfk7_fused_v10.tcl` | built (16.30 % of the card, timing met) and run on the card, 120 of 120 equal to the model (#2211, #2214) |
 | `builds/wfgps3` | v3 (time codes) | v3 | `wfk7_fused_top_v11`, `run_vivado_wfk7_fused_v11.tcl` | built (16.31 % of the card, timing met) and run on the card, 120 of 120 equal to the model (#2215, #2218) |
 | `builds/wfgps6` | v3, keyed by the real class | v3 | none yet | step 6, sink-defined rules: whole chip in simulation, 8 of 8 fixes at the right sink (see its ledger) |
-| `builds/wfgrp7` | none (unchanged grid) | none | none | step 7, sink groups: first experiment in simulation (wfgrp7-1) |
+| `builds/wfgrp7` | none (unchanged grid) | none | none | step 7, sink groups: two experiments in simulation and a scope (wfgrp7-1 to 3) |
 
 Each build also has its own `LEDGER.md` (its history). Inside a build: `rtl/` front end, `jobs/` S-Core program, `build/` image builder, top level and Vivado script, `card/` card test, `tests/` benches and checks. Besides the builds: `model/` (the Python models and the real-data runs, shared by all builds, with its own `LEDGER.md`) and `docs/`.
 

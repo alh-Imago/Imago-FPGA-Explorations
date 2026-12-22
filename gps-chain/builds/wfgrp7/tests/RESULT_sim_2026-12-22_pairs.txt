@@ -1,0 +1,10 @@
+record: ['AR', '0', '1', '0', '3', '127664128', '8']
+word 0 (class 0, ID 0x10, pair [15, 17]): delivered 0568000f (sent 0568000f) at sink 15, 1868 clocks, FIRST (searched)  ok
+word 1 (class 1, ID 0x11, pair [31, 32]): delivered 01fc00f0 (sent 01fc00f0) at sink 31, 1871 clocks, FIRST (searched)  ok
+word 2 (class 2, ID 0x12, pair [47, 48]): delivered 0c4c0f00 (sent 0c4c0f00) at sink 47, 1874 clocks, FIRST (searched)  ok
+word 3 (class NONE, ID 0x1f, pair [100, 101]): delivered 0ec80000 (sent 0ec80000) at sink 100, 1868 clocks, FIRST (searched)  ok
+word 4 (class 0, ID 0x10, pair [15, 17]): delivered 0608000f (sent 0608000f) at sink 15, 1871 clocks, repeat (replayed)  ok
+word 5 (class 1, ID 0x11, pair [31, 32]): delivered 089000f0 (sent 089000f0) at sink 31, 1874 clocks, repeat (replayed)  ok
+word 6 (class 2, ID 0x12, pair [47, 48]): delivered 08040f00 (sent 08040f00) at sink 47, 1877 clocks, repeat (replayed)  ok
+word 7 (class NONE, ID 0x1f, pair [100, 101]): delivered 079c0000 (sent 079c0000) at sink 100, 1871 clocks, repeat (replayed)  ok
+SAME-ID PAIRS SIM: PASS (8 words, pairs {0: [15, 17], 1: [31, 32], 2: [47, 48], 15: [100, 101]})
