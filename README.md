@@ -24,6 +24,7 @@ Dates are 2026. "Started" is the first ledger entry of that item, "Updated" the 
 | [`gps-chain/builds/stage1_bench_only`](gps-chain/builds/stage1_bench_only/LEDGER.md) | 22 Dec | 22 Dec | bench | front end v1, job v1 | 300 and 1,500 fixes equal to the model; 1,800 jobs equal on the interpreter |
 | [`gps-chain/builds/wfgps`](gps-chain/builds/wfgps/LEDGER.md) | 22 Dec | 22 Dec | **card** | front end v2, job v2, top v10, card test v20 | 16.30 % of the card, timing met; 120 of 120 answers equal to the model |
 | [`gps-chain/builds/wfgps3`](gps-chain/builds/wfgps3/LEDGER.md) | 22 Dec | 22 Dec | **card** | front end v3 (time codes), job v3, top v11, card test v21 | 16.31 % of the card, timing met; 120 of 120 answers equal to the model; 4.0 m rms away from gaps |
+| [`gps-chain/builds/wfgps6`](gps-chain/builds/wfgps6/LEDGER.md) | 22 Dec | 22 Dec | sim | front end v3 (keyed by the real class), job v3, step 6 rules | 8 of 8 fixes at the sink their class was given to by host-written rules, S-Core answers equal to the model; not built, not on the card |
 
 Design page: [`gps-chain/`](gps-chain/). The core repository is pinned as a submodule in `external/imago-unicell` (branch `S-Core_go`). Not yet done: recorded real fixes through the card, tracks longer than the 14-bit range.
 
