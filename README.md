@@ -9,9 +9,10 @@ and the Vivado and card routines. This repository holds the applications built o
 
 ## Layout
 
-One folder per design. Inside each design: `rtl/` (Verilog), `jobs/` (S-Core programs), `model/` (Python models),
-`build/` (top level, Vivado script, image builder), `card/` (card test scripts), `tests/`, `docs/`.
-The root stays this README, `.gitmodules` and `external/`.
+One folder per design. Inside each design: `builds/` (one folder per build, holding the exact files that build used: `rtl/` Verilog, `jobs/` S-Core programs, `build/` top level and Vivado script, `card/` card tests, `tests/`), `model/` and `docs/`.
+The root stays this README, the two licence files, `.gitmodules` and `external/`.
+
+Licences: MIT for code (`LICENSE`), CERN-OHL-P for hardware files (`LICENSE-HARDWARE`), the same as the core repository, so it stays open.
 
 | folder | what it is | state |
 |---|---|---|

@@ -1,6 +1,7 @@
 # GPS chain
 
 Cleaning a stream of GPS fixes with hardware only, on the Kintex-7 card (YPCB-00338).
+Licences: code MIT, hardware files CERN-OHL-P (`LICENSE`, `LICENSE-HARDWARE` at the root, copied from the core repository).
 Status and numbers are those of the core ledger entries #2203 to #2215 (copied in [`docs/LEDGER_EXTRACT.md`](docs/LEDGER_EXTRACT.md)); read them for the honest limits.
 
 ## How it works
@@ -16,22 +17,19 @@ Status and numbers are those of the core ledger entries #2203 to #2215 (copied i
 - Version 2 (no time codes) built (16.3 % of the card, timing met) and run on the card: 120 of 120 answers equal to the model.
 - Version 3 (time codes): front end bench, S-Core job on the reference interpreter and a full simulated chip all pass; build and card run pending.
 
-## Files and where they run
+## Builds
 
-These are copies. The scripts expect the directory layout of the core repository, so run them there, from the paths in the last column.
+Each folder in `builds/` holds the exact files that one build used, as copies, so it stays the version of record for that build even when the core repository moves on. A new build gets a new folder.
 
-| folder here | files | in the core repository (`S-Core_go`) |
-|---|---|---|
-| `rtl/` | `wf_hexn_gps_v1.v`, `_v2.v`, `_v3.v` | `s-core/wirefab/rtl/` |
-| `jobs/` | `gps_filter_v1.s`, `_v2.s`, `_v3.s` | `s-core/programs/` |
-| `model/` | `gps_chain_model_v1..v9.py`, `gps_vectors_v*.py`, `gps_real_v*.py` | `s-core/wirefab/tang/` |
-| `build/` | `fused_image_v3.py`, `_v4.py` | `s-core/` |
-| `build/` | `wfk7_fused_top_v10.v`, `_v11.v`, `run_vivado_wfk7_fused_v10.tcl`, `_v11.tcl` | `s-core/wirefab/k7/` |
-| `card/` | `wffused_card_v20.py`, `_v21.py` | `s-core/wirefab/tang/` |
-| `tests/` | `tb_wf_hexn_gps_v*.v`, `tb_wfgps_v*.v`, `wfgps_sim_v*.py` | `s-core/wirefab/tang/` |
-| `tests/` | `test_gps_filter_v*.py` | `s-core/` |
+| build | front end | S-Core job | top level / Vivado | state |
+|---|---|---|---|---|
+| `builds/stage1_bench_only` | v1 | v1 | none | bench and reference interpreter only (#2209, #2210) |
+| `builds/wfgps` | v2 | v2 | `wfk7_fused_top_v10`, `run_vivado_wfk7_fused_v10.tcl` | built (16.30 % of the card, timing met) and run on the card, 120 of 120 equal to the model (#2211, #2214) |
+| `builds/wfgps3` | v3 (time codes) | v3 | `wfk7_fused_top_v11`, `run_vivado_wfk7_fused_v11.tcl` | simulated; building on the card machine, card run pending (#2215) |
 
-Needed from the core repository and not copied: the grid generator `s-core/wirefab/tang/gen_grid_v53.py`, the Hex-N layer clones in `s-core/wirefab/rtl/hexn_l1/`, the S-Core adapter, the S-Core simulator and the card host code.
+Inside a build: `rtl/` front end, `jobs/` S-Core program, `build/` image builder, top level and Vivado script, `card/` card test, `tests/` benches and checks. Besides the builds: `model/` (the Python models and the real-data runs, shared by all builds) and `docs/`.
+
+The files are copies and the scripts expect the directory layout of the core repository. In the core repository they sit at: rtl in `s-core/wirefab/rtl/`, jobs in `s-core/programs/`, `fused_image_*` and `test_gps_filter_*` in `s-core/`, tops and Vivado scripts in `s-core/wirefab/k7/`, everything else in `s-core/wirefab/tang/`. Needed from there and not copied: the grid generator `gen_grid_v53.py`, the Hex-N layer clones in `s-core/wirefab/rtl/hexn_l1/`, the S-Core adapter, simulator and card host code.
 
 ## Run it (from the core repository, branch `S-Core_go`)
 
