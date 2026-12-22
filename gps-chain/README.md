@@ -2,7 +2,7 @@
 
 Cleaning a stream of GPS fixes with hardware only, on the Kintex-7 card (YPCB-00338).
 Licences: code MIT, hardware files CERN-OHL-P (`LICENSE`, `LICENSE-HARDWARE` at the root, copied from the core repository).
-Status and numbers are those of the core ledger entries #2203 to #2215 (copied in [`docs/LEDGER_EXTRACT.md`](docs/LEDGER_EXTRACT.md)); read them for the honest limits.
+Status and numbers are those of the ledgers (one per build, one for the models; index in [`docs/README.md`](docs/README.md)); read them for the honest limits.
 
 ## How it works
 
@@ -27,7 +27,7 @@ Each folder in `builds/` holds the exact files that one build used, as copies, s
 | `builds/wfgps` | v2 | v2 | `wfk7_fused_top_v10`, `run_vivado_wfk7_fused_v10.tcl` | built (16.30 % of the card, timing met) and run on the card, 120 of 120 equal to the model (#2211, #2214) |
 | `builds/wfgps3` | v3 (time codes) | v3 | `wfk7_fused_top_v11`, `run_vivado_wfk7_fused_v11.tcl` | built (16.31 % of the card, timing met) and run on the card, 120 of 120 equal to the model (#2215, #2218) |
 
-Inside a build: `rtl/` front end, `jobs/` S-Core program, `build/` image builder, top level and Vivado script, `card/` card test, `tests/` benches and checks. Besides the builds: `model/` (the Python models and the real-data runs, shared by all builds) and `docs/`.
+Each build also has its own `LEDGER.md` (its history). Inside a build: `rtl/` front end, `jobs/` S-Core program, `build/` image builder, top level and Vivado script, `card/` card test, `tests/` benches and checks. Besides the builds: `model/` (the Python models and the real-data runs, shared by all builds, with its own `LEDGER.md`) and `docs/`.
 
 The files are copies and the scripts expect the directory layout of the core repository. In the core repository they sit at: rtl in `s-core/wirefab/rtl/`, jobs in `s-core/programs/`, `fused_image_*` and `test_gps_filter_*` in `s-core/`, tops and Vivado scripts in `s-core/wirefab/k7/`, everything else in `s-core/wirefab/tang/`. Needed from there and not copied: the grid generator `gen_grid_v53.py`, the Hex-N layer clones in `s-core/wirefab/rtl/hexn_l1/`, the S-Core adapter, simulator and card host code.
 
