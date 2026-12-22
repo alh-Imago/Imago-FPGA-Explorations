@@ -1,0 +1,13 @@
+# Ledger: build wfgrp7 (step 7, sink groups)
+
+Own numbering for this build: entries are `wfgrp7-N`. Core pointer entries: see the core ledger (Imago-Unicell, `S-Core_go`).
+
+### wfgrp7-1 (22 Dec): first step 7 experiment, several sinks with the SAME ID, simulation: the scout finds one of them and the route memory then keeps using it
+
+Step 7 of the plan (`s-core/wirefab/WIREFAB_DETECTOR_FRONT_PLAN_v1.md`, Alan's idea of 20:53 on 21 Dec): a group of physical sinks as one logical destination, so a word can go to whichever member is free. The plan's own first small experiment: two sinks with the same ID in simulation, to see what the scout does, nothing assumed. No hardware changed: the grid is the one of the Hex-N detector simulation (gen_grid_v53 with route memory), the only change is in what the host writes: the sink table words of two cells carry the same ID, 0x10, the ID of class 0.
+
+Test (`tests/wfgrp_sim_v1.py`, the Hex-N detector script of #2200 with the table words changed): 6 words of class 0 (window 0x00F plus random bits), plain sinks only, no S-Core path. Three runs with different pairs sharing the ID: cells 100 and 101 (e1), 101 and 102 (e2), 102 and 103 (e3). Results are in `tests/RESULT_sim_2026-12-22_e*.txt`. Each run: record done, not bad, count 6, testbench errs 0, every word delivered intact (**PASS**, which only says the delivery works).
+
+What happened: in every run ALL six words went to ONE sink, and it was the lower-numbered cell of the pair: 100 in e1, 101 in e2, 102 in e3. The first word was a search (1,868 clocks), the next five were replays of the stored route (1,871 clocks each) to the same sink. The other member of the pair received nothing in any run.
+
+What this means for sink groups, and what it does not show. The scout found a sink for the ID, delivery to a sink with a duplicated ID is not broken (the plan's open question), and no word was lost or duplicated in these runs. But the route memory stores the first path found, so the group does NOT spread the words: the second sink is never used. Whichever-is-free would need a choice per word, which this grid does not make, so it would be new hardware (a per-word search or a rotation over the group, plus a busy signal per sink). Not shown: WHY the lower cell is found (the cells of each pair differ in position as well as number, so nearest-to-source and lowest-number are not separated by these runs; not analysed); what the scout does with the route memory off or with the stored sink busy; three or more sinks with one ID; the card; word order, collection of results, and the effect on the S-Core path (all words here went to plain sinks). One run per pair, a single class, 6 words.

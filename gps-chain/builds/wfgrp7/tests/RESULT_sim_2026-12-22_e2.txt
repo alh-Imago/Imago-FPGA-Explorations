@@ -1,0 +1,9 @@
+record: ['AR', '0', '1', '0', '3', '143654927', '6']
+word 0 (class 0, ID 0x10, sinks with that ID: [101, 102]): delivered 0568000f (sent 0568000f) at sink 101, 1868 clocks, FIRST (searched)  ok
+word 1 (class 0, ID 0x10, sinks with that ID: [101, 102]): delivered 01fc000f (sent 01fc000f) at sink 101, 1871 clocks, repeat (replayed)  ok
+word 2 (class 0, ID 0x10, sinks with that ID: [101, 102]): delivered 0c4c000f (sent 0c4c000f) at sink 101, 1871 clocks, repeat (replayed)  ok
+word 3 (class 0, ID 0x10, sinks with that ID: [101, 102]): delivered 0ec8000f (sent 0ec8000f) at sink 101, 1871 clocks, repeat (replayed)  ok
+word 4 (class 0, ID 0x10, sinks with that ID: [101, 102]): delivered 0608000f (sent 0608000f) at sink 101, 1871 clocks, repeat (replayed)  ok
+word 5 (class 0, ID 0x10, sinks with that ID: [101, 102]): delivered 0890000f (sent 0890000f) at sink 101, 1871 clocks, repeat (replayed)  ok
+sinks reached: [101]
+SAME-ID SIM: PASS (6 words, sinks with the ID: [101, 102])
