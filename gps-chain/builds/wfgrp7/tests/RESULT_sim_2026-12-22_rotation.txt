@@ -1,0 +1,19 @@
+record: ['AR', '0', '1', '0', '3', '71303408', '16']
+word 0 (class 0, member 0, key slot 0): delivered 0568000f (sent 0568000f) at sink 100 (want 100), 1868 clocks, FIRST (searched)  ok
+word 1 (class 1, member 0, key slot 4): delivered 01fc00f0 (sent 01fc00f0) at sink 104 (want 104), 1868 clocks, FIRST (searched)  ok
+word 2 (class 0, member 1, key slot 1): delivered 0c4c000f (sent 0c4c000f) at sink 101 (want 101), 1868 clocks, FIRST (searched)  ok
+word 3 (class 1, member 1, key slot 5): delivered 0ec800f0 (sent 0ec800f0) at sink 105 (want 105), 1868 clocks, FIRST (searched)  ok
+word 4 (class 0, member 2, key slot 2): delivered 0608000f (sent 0608000f) at sink 102 (want 102), 1868 clocks, FIRST (searched)  ok
+word 5 (class 1, member 2, key slot 6): delivered 089000f0 (sent 089000f0) at sink 106 (want 106), 1871 clocks, FIRST (searched)  ok
+word 6 (class 0, member 3, key slot 3): delivered 0804000f (sent 0804000f) at sink 103 (want 103), 1868 clocks, FIRST (searched)  ok
+word 7 (class 1, member 3, key slot 7): delivered 079c00f0 (sent 079c00f0) at sink 107 (want 107), 1874 clocks, FIRST (searched)  ok
+word 8 (class 0, member 0, key slot 0): delivered 0ca8000f (sent 0ca8000f) at sink 100 (want 100), 1871 clocks, repeat (replayed)  ok
+word 9 (class 1, member 0, key slot 4): delivered 03c800f0 (sent 03c800f0) at sink 104 (want 104), 1871 clocks, repeat (replayed)  ok
+word 10 (class 0, member 1, key slot 1): delivered 03a8000f (sent 03a8000f) at sink 101 (want 101), 1871 clocks, repeat (replayed)  ok
+word 11 (class 1, member 1, key slot 5): delivered 015000f0 (sent 015000f0) at sink 105 (want 105), 1871 clocks, repeat (replayed)  ok
+word 12 (class 0, member 2, key slot 2): delivered 0548000f (sent 0548000f) at sink 102 (want 102), 1871 clocks, repeat (replayed)  ok
+word 13 (class 1, member 2, key slot 6): delivered 06fc00f0 (sent 06fc00f0) at sink 106 (want 106), 1874 clocks, repeat (replayed)  ok
+word 14 (class 0, member 3, key slot 3): delivered 01f8000f (sent 01f8000f) at sink 103 (want 103), 1871 clocks, repeat (replayed)  ok
+word 15 (class 1, member 3, key slot 7): delivered 044000f0 (sent 044000f0) at sink 107 (want 107), 1877 clocks, repeat (replayed)  ok
+sinks used: [100, 101, 102, 103, 104, 105, 106, 107]
+GROUP BY KEY ROTATION SIM: PASS (16 words)
