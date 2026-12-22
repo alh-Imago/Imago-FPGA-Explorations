@@ -1,0 +1,4 @@
+[submodule "external/imago-unicell"]
+	path = external/imago-unicell
+	url = https://github.com/alh-Imago/Imago-Unicell.git
+	branch = S-Core_go
