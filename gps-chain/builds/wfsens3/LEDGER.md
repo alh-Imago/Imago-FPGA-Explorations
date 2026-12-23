@@ -21,3 +21,9 @@ Alan (23 Dec 09:11): yes, start the job-per-id stage (scope: `../wfsens1/SCOPE_J
 **What this shows:** one S-Core, one route, four different jobs chosen by the id, each with its own state. **What it does not:** it is not built, not on the card, no size or timing known; the table (which ids are job ids, which job each id uses) is fixed when the chip is built, not loaded by the host; one job at a time (the loop waits for each answer); two simulation runs of 4 and 5 words, not a long run; id 3 in the scenario is a constant (a switch), so its filter only shows a constant; the jobs are test filters, not tuned.
 
 Next: package for Alan (grid folder, build, load, card test), then the host-loadable id table (target kind, job or sink, protocol bits).
+
+### wfsens3-2 (23 Dec): built, timing met; not yet on the card
+
+Alan ran the Vivado script (`run_vivado_wfk7_fused_v15.tcl`, 16:54): LUT as logic **51,310** (17.18 % of 298,600), slice registers 27,634 (4.63 %); WNS +2.440 ns, WHS +0.055 ns, 0 failing endpoints of 73,291, unrouted nets 0, so the script's own rule wrote the bitstream (SRAM load only). Against wfsens2 (50,527 LUTs, 27,605 registers): +783 LUTs and +29 registers for the id-to-job table in adapter v4, the job mask in the front end and the S-Core top's extra address muxes. Those three changes were not built separately, so the +783 is not split between them. Under the 80 % limit.
+
+Not yet shown: the card test (`wffsens_card_v3.py --n 120`). Until Alan pastes it, nothing about the card is claimed.
