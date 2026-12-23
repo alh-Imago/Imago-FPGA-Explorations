@@ -1,0 +1,44 @@
+words: 24 (8 from sensorpack workshop_v1, ids [0, 1, 2, 3, 4, 5]; 16 synthetic, one per id)
+ 000000008007543f
+Y 0000000080074e52
+Y 0000000080074b5a
+Y 0000000080074856
+Y 0000000000074539
+Y 0000000000074b3b
+Y 0000000080074858
+Y 0000000080075450
+Y 0000000000074e33
+Y 0000000000075431
+Y 000000008007575e
+Y 0000000080074e3d
+Y 0000000000074835
+Y 0000000080074854
+DONE errs=0
+
+record: ['AR', '0', '1', '0', '3', '2751480485', '24']
+fix  0 id  0 -> sink 49: delivered 04000027 want 04000027, arrived at 49, first-arrival 1, via S-Core 0, 1873 clocks  ok
+fix  1 id  1 -> sink 51: delivered 120007dc want 120007dc, arrived at 51, first-arrival 1, via S-Core 0, 1867 clocks  ok
+fix  2 id  2 -> sink 53: delivered 220003f5 want 220003f5, arrived at 53, first-arrival 1, via S-Core 0, 1861 clocks  ok
+fix  3 id  3 -> sink 55: delivered 36000000 want 36000000, arrived at 55, first-arrival 1, via S-Core 0, 1858 clocks  ok
+fix  4 id  4 -> sink 57: delivered 4650cb98 want 4650cb98, arrived at 57, first-arrival 1, via S-Core 0, 1858 clocks  ok
+fix  5 id  5 -> sink 59: delivered 56fe3ec3 want 56fe3ec3, arrived at 59, first-arrival 1, via S-Core 0, 1864 clocks  ok
+fix  6 id  0 -> sink 49: delivered 040005bf want 040005bf, arrived at 49, first-arrival 0, via S-Core 0, 1876 clocks  ok
+fix  7 id  0 -> sink 49: delivered 04000aa1 want 04000aa1, arrived at 49, first-arrival 0, via S-Core 0, 1876 clocks  ok
+fix  8 id  3 -> sink 55: delivered 32fff200 want 32fff200, arrived at 55, first-arrival 0, via S-Core 0, 1861 clocks  ok
+fix  9 id 14 -> sink 92: delivered e6ffbcad want e6ffbcad, arrived at 92, first-arrival 1, via S-Core 0, 1873 clocks  ok
+fix 10 id  7 -> sink 63: delivered 74ff29c0 want 74ff29c0, arrived at 63, first-arrival 1, via S-Core 0, 1876 clocks  ok
+fix 11 id  9 -> sink 82: delivered 92ff6186 want 92ff6186, arrived at 82, first-arrival 1, via S-Core 0, 1870 clocks  ok
+fix 12 id 13 -> sink 90: delivered d4fe9bc4 want d4fe9bc4, arrived at 90, first-arrival 1, via S-Core 0, 1867 clocks  ok
+fix 13 id 11 -> sink 86: delivered b6003030 want b6003030, arrived at 86, first-arrival 1, via S-Core 0, 1864 clocks  ok
+fix 14 id  4 -> sink 57: delivered 44ffeb97 want 44ffeb97, arrived at 57, first-arrival 0, via S-Core 0, 1861 clocks  ok
+fix 15 id  5 -> sink 59: delivered 56ff5b30 want 56ff5b30, arrived at 59, first-arrival 0, via S-Core 0, 1867 clocks  ok
+fix 16 id 12 -> sink 88: delivered c20119af want c20119af, arrived at 88, first-arrival 1, via S-Core 0, 1864 clocks  ok
+fix 17 id  8 -> sink 80: delivered 86002c70 want 86002c70, arrived at 80, first-arrival 1, via S-Core 0, 1876 clocks  ok
+fix 18 id  1 -> sink 51: delivered 14ffd158 want 14ffd158, arrived at 51, first-arrival 0, via S-Core 0, 1870 clocks  ok
+fix 19 id  0 -> sink 49: delivered 02001d63 want 02001d63, arrived at 49, first-arrival 0, via S-Core 0, 1876 clocks  ok
+fix 20 id 15 -> sink 94: delivered f2fef090 want f2fef090, arrived at 94, first-arrival 1, via S-Core 0, 1879 clocks  ok
+fix 21 id  6 -> sink 61: delivered 62003fc4 want 62003fc4, arrived at 61, first-arrival 1, via S-Core 0, 1870 clocks  ok
+fix 22 id  2 -> sink 53: delivered 26001ab5 want 26001ab5, arrived at 53, first-arrival 0, via S-Core 0, 1864 clocks  ok
+fix 23 id 10 -> sink 84: delivered a40042a5 want a40042a5, arrived at 84, first-arrival 1, via S-Core 0, 1864 clocks  ok
+first arrivals (searched): 16 of 24 words, ids seen 16
+ID-KEYED SIM: PASS (24 words)

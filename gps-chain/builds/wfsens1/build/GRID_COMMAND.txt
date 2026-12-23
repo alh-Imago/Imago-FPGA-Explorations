@@ -1,0 +1,6 @@
+Grid of build wfsens1 (made 23 Dec 2026 with tang/gen_grid_v53.py of the core repository, S-Core_go, run from s-core/wirefab/tang):
+
+python3 gen_grid_v53.py --w 16 --h 8 --out wfsens1_16x8_20261223_1 --name wfsens1 --ports 113,16 --ports2 10,9 --loop 0 --loopclk --rmem 0x10 --scret --ram10 --rsel 4 --hold --routes --stream --sharedbuf --tol --anysink --idcell --watch 40 --auto --sel --kinds KINDS
+
+KINDS (128 letters, cell 0 first): S at cells 0, 2, 9, 16; K at cells 10, 113, 127 and the 16 id sinks 49, 51, 53, 55, 57, 59, 61, 63, 80, 82, 84, 86, 88, 90, 92, 94 (id i -> the i-th of these); W everywhere else. The same options as wfgps6; only the sink cells differ.
+The folder must also hold board_uart_rx.v, board_uart_tx.v, wf_ports.vh, wf_ports12_v1.vh, wf_ports_v2.vh (copied from an earlier grid folder). The package sent to Alan: wfsens1_16x8_20261223_1.tar.gz.

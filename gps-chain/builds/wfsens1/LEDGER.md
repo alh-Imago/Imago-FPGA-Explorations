@@ -1,0 +1,15 @@
+# wfsens1 ledger
+
+### wfsens1-1 (23 Dec): id-keyed front end wf_id_front_v1 made, whole-chip simulation of sensorpack words PASS (24 of 24), card build prepared; NOT built, NOT on the card
+
+Alan (23 Dec 06:56): start on the id sorting, the next real build part (after sensorpack-1 said the front ends so far key by GPS class).
+
+Made (all new, in this folder): `rtl/wf_id_front_v1.v` (same frame interface as the detector adapters; the key is {16'd0, 8'd0, 4'd0, id} with id = word bits 31:28, the data frame is the word unchanged; no detector bank, no configuration frames; the result is ready the clock after the tail like the 'none' path of the GPS front end); `build/wfk7_fused_top_v13.v` (top v12 of wfgps6, left as it ran, with only the front end swapped; the S-Core and its GPS job image stay in place, idle); `build/run_vivado_wfk7_fused_v13.tcl` (v12 with the new files; the Hex-N bank files are no longer read; same safety rule: no .bit unless WNS and WHS are at least 0 and no unrouted nets; NOT run, no Vivado here); `build/fused_image_v4.py` and `jobs/gps_filter_v3.s` (copies, unchanged); `build/GRID_COMMAND.txt`; `tests/tb_wfsens1_v1.v`, `tests/wfsens1_sim_v1.py`; `card/wffsens_card_v1.py`.
+
+The rules (host writes only these, page 1 table words, ID = 0x10 + id): id i to sink cell SINK[i] = 49, 51, 53, 55, 57, 59, 61, 63, 80, 82, 84, 86, 88, 90, 92, 94 (rows 3 and 5, every second column, so no wall of sinks across the grid; 16 ids = the 16 key slots of --rsel 4). Nothing sends a word through the S-Core.
+
+Whole-chip simulation (real S-Core, grid 16 x 8, `tests/RESULT_sim_2026-12-23.txt`): 24 words, the first 8 accepted words of the sensorpack scenario workshop_v1 (ids 0 to 5: Modbus, CAN and NMEA words) then one synthetic word per id 0 to 15 in scrambled order; record done, not bad, count 24, testbench errs 0, **PASS**: every word delivered unchanged at the sink of its id (24 of 24), none via the S-Core, the first arrival of each of the 16 ids searched (16) and the 8 repeats replayed (first-arrival bit 0), 1,858 to 1,879 clocks per word (the GPS builds: 1,885 to a plain sink).
+
+Card script `card/wffsens_card_v1.py --selftest` (against a model card, so it checks the script and the routing model agree, not the card): PASS 120 of 120. On the card it will send 104 sensorpack words (ids 0 to 5 only, because the scenario's first words come from those) and 16 synthetic words (one per id), and check each as above.
+
+Limits and honest points: simulation of 24 words, one scenario; only ids 0 to 5 are tested with real sensorpack words, ids 6 to 15 with synthetic ones; no rotation over several sinks per id (the key has no free bit: that needs a wider route memory, a grid change, not made); the S-Core takes no part (a job for it is a later step); no size or timing figure yet (expected smaller than wfgps6 since the Hex-N bank is gone: a guess, not a measurement); the Vivado script is untested; the stated order of sink cells assumes nothing about their placement beyond the simulation result.
