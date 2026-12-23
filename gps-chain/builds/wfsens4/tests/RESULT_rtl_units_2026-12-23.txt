@@ -1,0 +1,12 @@
+RESULT 2026-12-23 front end v4 (tests/tb_front_v4_v1.v)
+A: v4 + table equals v3 at every clock: diffs=0 (118838 clocks)
+B: v4 + table (mb 2) equals v2 MB 2 at every clock for ids 0..7: diffs=0
+C: catch-all and protocol counters: errors=0
+FRONT V4 diffsA=0 diffsB=0 errsC=0
+mutation (member shift wrong): diffsA=1074 diffsB=10768
+
+RESULT adapter v5 (tests/tb_adapter_v5_v1.v)
+A (table = wfsens3 values): v5 + table equals v4 at every clock: diffs=0
+ADAPTER V5 diffsA(first 24 words, same table)=0 errsB(both tables, windows and scripts)=0
+mutation (job field taken from the wrong bits): see line above for the count
+ADAPTER V5 diffsA(first 24 words, same table)=5227 errsB(both tables, windows and scripts)=82
