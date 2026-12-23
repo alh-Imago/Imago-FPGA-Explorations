@@ -33,3 +33,12 @@ My view: small and fixed shape, with the fields and the kinds reserved from the 
 
 ## Tests planned (before any build)
 Front end and adapter against their wfsens3 versions with the table loaded as wfsens3's build-time values (equal at every clock); table not loaded (every word dropped and counted); reload between words; a protocol mismatch; whole-chip simulation with a different table than wfsens3's (e.g. id 4 as a job, id 0 as a sink) to show a change without a rebuild.
+
+## How the host reaches the card today (read 23 Dec, from the core repository; not yet tried)
+- Grid: JTAG user register 2 (BSCANE2 chain 2) -> `jtag_link_v2` byte link -> `wfk7_bridge_v2` -> the grid's serial port. The bridge passes every byte on unchanged, so there is no free escape byte to carve a table command out of (the commands carry binary data).
+- S-Core: JTAG user register 1 (IR 0x02) with its own byte link inside `sc_top_k7_fused_v5`, used for far-RAM writes. That top is a generated file; a table port there would mean changing it.
+- `jtagport.py` sends `irscan <tap> 0x02` (USER1); the IR code is a constant there, so a third register needs a small host-side change as well.
+
+## Way in for the table (proposal)
+A THIRD JTAG user register (BSCANE2 chain 3, IR 0x22) with its own copy of `jtag_link_v2` in the top, feeding a new module `wf_idtable_v1` (write: entry number and word; read ports for the front end by id and for the adapter by job). The grid and the S-Core are untouched, no byte of the existing links changes meaning, and the table can be loaded or read back at any time without disturbing either link. Cost: one more link (small), one small RAM, and a host helper that scans IR 0x22 instead of 0x02. Alternatives rejected: an escape byte in the grid link (ambiguous with binary data), a table in the S-Core's far RAM (the front end would need a far-RAM port in the generated top).
+Not checked yet: that the open toolchain used for the loads (openFPGALoader, openocd with the ft232 cable) reaches chain 3 on this card (chains 1 and 2 are proven); to be tried with a one-register test before relying on it.
