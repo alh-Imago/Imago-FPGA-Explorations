@@ -1,0 +1,6 @@
+Grid of build wfsens2 (made 23 Dec 2026 with build/gen_grid_v54.py of this folder, run from this build folder; it takes wfgrid_prog_v1.py from the core repository):
+
+python3 gen_grid_v54.py --w 16 --h 8 --out wfsens2_16x8_20261223_1 --name wfsens2 --ports 113,16 --ports2 10,9 --loop 0 --loopclk --rmem 0x10 --scret --ram10 --rsel 5 --hold --routes --stream --sharedbuf --tol --anysink --idcell --watch 40 --auto --sel --kinds KINDS
+
+KINDS (128 letters, cell 0 first): S at cells 0, 2, 9, 16; K at cells 10, 113, 127 and the 32 sinks 49, 51, 53, 55, 57, 59, 61, 63, 80, 82, 84, 86, 88, 90, 92, 94 (key slots 0..15, member 0), 65, 67, 69, 71, 73, 75, 77, 79, 96, 98, 100, 102, 104, 106, 108, 110 (key slots 16..31, member 1); W everywhere else. Only differences from wfsens1: --rsel 5 (32 stored routes) and the 16 extra sink cells.
+The folder must also hold board_uart_rx.v, board_uart_tx.v, wf_ports.vh, wf_ports12_v1.vh, wf_ports_v2.vh (copied from an earlier grid folder). The package sent to Alan: wfsens2_16x8_20261223_1.tar.gz.

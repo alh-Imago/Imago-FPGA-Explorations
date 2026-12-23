@@ -1,0 +1,60 @@
+MB 1: 40 words (8 from sensorpack workshop_v1, ids [0, 1, 2, 3, 4, 5]; 32 synthetic); key slots used 32 of 32
+0000000000075441
+Y 000000008007515c
+Y 0000000080074e6a
+Y 0000000080075460
+Y 0000000080074547
+Y 000000008007546c
+Y 0000000000074e33
+Y 0000000000075431
+Y 0000000080074b66
+Y 0000000000074537
+Y 0000000000074835
+Y 000000008007514d
+Y 0000000000074b3b
+Y 000000008007574f
+DONE errs=0
+
+record: ['AR', '0', '1', '0', '3', '1962875176', '40']
+word  0 id  0 member 0 (slot  0) -> sink  49: delivered 04000027 want 04000027, arrived at 49, first-arrival 1, via S-Core 0, 1873 clocks  ok
+word  1 id  1 member 0 (slot  1) -> sink  51: delivered 120007dc want 120007dc, arrived at 51, first-arrival 1, via S-Core 0, 1867 clocks  ok
+word  2 id  2 member 0 (slot  2) -> sink  53: delivered 220003f5 want 220003f5, arrived at 53, first-arrival 1, via S-Core 0, 1861 clocks  ok
+word  3 id  3 member 0 (slot  3) -> sink  55: delivered 36000000 want 36000000, arrived at 55, first-arrival 1, via S-Core 0, 1858 clocks  ok
+word  4 id  4 member 0 (slot  4) -> sink  57: delivered 4650cb98 want 4650cb98, arrived at 57, first-arrival 1, via S-Core 0, 1858 clocks  ok
+word  5 id  5 member 0 (slot  5) -> sink  59: delivered 56fe3ec3 want 56fe3ec3, arrived at 59, first-arrival 1, via S-Core 0, 1864 clocks  ok
+word  6 id  0 member 1 (slot 16) -> sink  65: delivered 040005bf want 040005bf, arrived at 65, first-arrival 1, via S-Core 0, 1873 clocks  ok
+word  7 id  0 member 0 (slot  0) -> sink  49: delivered 04000aa1 want 04000aa1, arrived at 49, first-arrival 0, via S-Core 0, 1876 clocks  ok
+word  8 id  2 member 1 (slot 18) -> sink  69: delivered 26002da2 want 26002da2, arrived at 69, first-arrival 1, via S-Core 0, 1861 clocks  ok
+word  9 id 11 member 0 (slot 11) -> sink  86: delivered b6fee054 want b6fee054, arrived at 86, first-arrival 1, via S-Core 0, 1864 clocks  ok
+word 10 id  9 member 0 (slot  9) -> sink  82: delivered 92006fc2 want 92006fc2, arrived at 82, first-arrival 1, via S-Core 0, 1870 clocks  ok
+word 11 id  4 member 1 (slot 20) -> sink  73: delivered 44ffb668 want 44ffb668, arrived at 73, first-arrival 1, via S-Core 0, 1861 clocks  ok
+word 12 id 12 member 0 (slot 12) -> sink  88: delivered c2feba8b want c2feba8b, arrived at 88, first-arrival 1, via S-Core 0, 1864 clocks  ok
+word 13 id  9 member 1 (slot 25) -> sink  98: delivered 9200d098 want 9200d098, arrived at 98, first-arrival 1, via S-Core 0, 1870 clocks  ok
+word 14 id  5 member 1 (slot 21) -> sink  75: delivered 56ff5cb6 want 56ff5cb6, arrived at 75, first-arrival 1, via S-Core 0, 1867 clocks  ok
+word 15 id 15 member 0 (slot 15) -> sink  94: delivered f2ff97a0 want f2ff97a0, arrived at 94, first-arrival 1, via S-Core 0, 1879 clocks  ok
+word 16 id  6 member 0 (slot  6) -> sink  61: delivered 62003b10 want 62003b10, arrived at 61, first-arrival 1, via S-Core 0, 1870 clocks  ok
+word 17 id 12 member 1 (slot 28) -> sink 104: delivered c2011beb want c2011beb, arrived at 104, first-arrival 1, via S-Core 0, 1867 clocks  ok
+word 18 id 10 member 0 (slot 10) -> sink  84: delivered a4ffb1cc want a4ffb1cc, arrived at 84, first-arrival 1, via S-Core 0, 1864 clocks  ok
+word 19 id  1 member 1 (slot 17) -> sink  67: delivered 14ffcf4a want 14ffcf4a, arrived at 67, first-arrival 1, via S-Core 0, 1867 clocks  ok
+word 20 id  4 member 0 (slot  4) -> sink  57: delivered 44003737 want 44003737, arrived at 57, first-arrival 0, via S-Core 0, 1861 clocks  ok
+word 21 id 13 member 0 (slot 13) -> sink  90: delivered d4fe7e82 want d4fe7e82, arrived at 90, first-arrival 1, via S-Core 0, 1867 clocks  ok
+word 22 id 10 member 1 (slot 26) -> sink 100: delivered a4ff9678 want a4ff9678, arrived at 100, first-arrival 1, via S-Core 0, 1867 clocks  ok
+word 23 id  8 member 0 (slot  8) -> sink  80: delivered 86ff6dc0 want 86ff6dc0, arrived at 80, first-arrival 1, via S-Core 0, 1876 clocks  ok
+word 24 id  7 member 0 (slot  7) -> sink  63: delivered 740067f0 want 740067f0, arrived at 63, first-arrival 1, via S-Core 0, 1876 clocks  ok
+word 25 id 15 member 1 (slot 31) -> sink 110: delivered f2fe6410 want f2fe6410, arrived at 110, first-arrival 1, via S-Core 0, 1882 clocks  ok
+word 26 id  0 member 1 (slot 16) -> sink  65: delivered 02000098 want 02000098, arrived at 65, first-arrival 0, via S-Core 0, 1876 clocks  ok
+word 27 id 14 member 0 (slot 14) -> sink  92: delivered e6018e7f want e6018e7f, arrived at 92, first-arrival 1, via S-Core 0, 1873 clocks  ok
+word 28 id 13 member 1 (slot 29) -> sink 106: delivered d40090a6 want d40090a6, arrived at 106, first-arrival 1, via S-Core 0, 1870 clocks  ok
+word 29 id  8 member 1 (slot 24) -> sink  96: delivered 8600106b want 8600106b, arrived at 96, first-arrival 1, via S-Core 0, 1876 clocks  ok
+word 30 id  3 member 1 (slot 19) -> sink  71: delivered 320069c0 want 320069c0, arrived at 71, first-arrival 1, via S-Core 0, 1861 clocks  ok
+word 31 id 14 member 1 (slot 30) -> sink 108: delivered e6fef2d2 want e6fef2d2, arrived at 108, first-arrival 1, via S-Core 0, 1876 clocks  ok
+word 32 id  1 member 0 (slot  1) -> sink  51: delivered 14000bee want 14000bee, arrived at 51, first-arrival 0, via S-Core 0, 1870 clocks  ok
+word 33 id  0 member 0 (slot  0) -> sink  49: delivered 0200147c want 0200147c, arrived at 49, first-arrival 0, via S-Core 0, 1876 clocks  ok
+word 34 id 11 member 1 (slot 27) -> sink 102: delivered b6fef620 want b6fef620, arrived at 102, first-arrival 1, via S-Core 0, 1867 clocks  ok
+word 35 id  3 member 0 (slot  3) -> sink  55: delivered 32001e50 want 32001e50, arrived at 55, first-arrival 0, via S-Core 0, 1861 clocks  ok
+word 36 id  2 member 0 (slot  2) -> sink  53: delivered 26ffae9a want 26ffae9a, arrived at 53, first-arrival 0, via S-Core 0, 1864 clocks  ok
+word 37 id  6 member 1 (slot 22) -> sink  77: delivered 62001706 want 62001706, arrived at 77, first-arrival 1, via S-Core 0, 1873 clocks  ok
+word 38 id  5 member 0 (slot  5) -> sink  59: delivered 5600afc8 want 5600afc8, arrived at 59, first-arrival 0, via S-Core 0, 1867 clocks  ok
+word 39 id  7 member 1 (slot 23) -> sink  79: delivered 74ff1928 want 74ff1928, arrived at 79, first-arrival 1, via S-Core 0, 1879 clocks  ok
+first arrivals (searched): 32 of 40 words, key slots used 32
+SINK GROUP SIM MB 1: PASS (40 words)

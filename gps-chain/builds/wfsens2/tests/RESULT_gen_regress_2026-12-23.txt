@@ -1,0 +1,6 @@
+--rsel 2: v53 and v54 grid files IDENTICAL (687241 bytes)
+--rsel 3: v53 and v54 grid files IDENTICAL (687482 bytes)
+--rsel 4: v53 and v54 grid files IDENTICAL (687482 bytes)
+--rsel 5 grid differs from --rsel 4: True; DSELW 5 in the file: True
+--rsel 6 refused, as intended
+GEN V54 REGRESSION: PASS
