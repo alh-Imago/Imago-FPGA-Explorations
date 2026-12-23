@@ -28,6 +28,7 @@ class ModelSerial:
                 self.out += bytes([0x52, self.buf[1]]) + self.m[self.buf[1]].to_bytes(4, 'little'); del self.buf[:2]
             else: self.bad += 1; del self.buf[:1]
     def flush(self): pass
+    def reset_input_buffer(self): pass
     def read(self, n): r = bytes(self.out[:n]); del self.out[:n]; return r
     def close(self): pass
 
@@ -44,13 +45,21 @@ class Table:
         while len(got) < n and time.time() - t0 < t:
             got += self.s.read(n - len(got))
         return got
+    def drain(self):
+        """throw away replies left in the card's outbox by an earlier run (found on the card, wfsens4-2: a run that stopped early left a reply behind and every later reply came one behind)"""
+        for _ in range(3): self.s.reset_input_buffer()
     def w(self, i, v):
-        self.s.write(bytes([0x57, i]) + (v & 0xFFFFFFFF).to_bytes(4, 'little')); self.s.flush(); r = self.rd_n(2)
-        if r != bytes([0x41, i]): raise RuntimeError('write %d: reply %r' % (i, r))
+        self.s.write(bytes([0x57, i]) + (v & 0xFFFFFFFF).to_bytes(4, 'little')); self.s.flush()
+        for _ in range(4):                                  # a reply for another index is a stale one: drop it and wait for the right one
+            r = self.rd_n(2)
+            if r == bytes([0x41, i]): return
+        raise RuntimeError('write %d: reply %r' % (i, r))
     def r(self, i):
-        self.s.write(bytes([0x52, i])); self.s.flush(); r = self.rd_n(6)
-        if len(r) != 6 or r[0] != 0x52 or r[1] != i: raise RuntimeError('read %d: reply %r' % (i, r))
-        return int.from_bytes(r[2:], 'little')
+        self.s.write(bytes([0x52, i])); self.s.flush()
+        for _ in range(4):
+            r = self.rd_n(6)
+            if len(r) == 6 and r[0] == 0x52 and r[1] == i: return int.from_bytes(r[2:], 'little')
+        raise RuntimeError('read %d: reply %r' % (i, r))
 
 def raw():
     """diagnostic (--raw): log every scan of the link while reading table words 0, 1, 2 one after the other"""
@@ -70,6 +79,7 @@ def raw():
 def main():
     if '--raw' in sys.argv: return raw()
     selftest = '--selftest' in sys.argv; s = ModelSerial() if selftest else open_link(); T = Table(s); bad = 0
+    if not selftest: T.drain()
     say('== id table over JTAG user register 3, %s, %s ==' % ('SELFTEST (model)' if selftest else 'card', time.strftime('%Y-%m-%d %H:%M')))
     # (1) the state after loading
     first = [T.r(i) for i in range(64)]
