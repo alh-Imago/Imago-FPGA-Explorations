@@ -1,0 +1,4 @@
+RESULT 2026-12-23 tests/tb_idtable_link_v1.v
+IDTABLE LINK writes=65 bad=3 errors=0
+mutation (write data bytes mixed up): 96 errors
+host script selftest: ID TABLE LINK TEST PASS
