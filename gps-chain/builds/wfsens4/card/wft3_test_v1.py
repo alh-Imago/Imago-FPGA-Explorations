@@ -28,21 +28,21 @@ class ModelSerial:
                 self.out += bytes([0x52, self.buf[1]]) + self.m[self.buf[1]].to_bytes(4, 'little'); del self.buf[:2]
             else: self.bad += 1; del self.buf[:1]
     def flush(self): pass
-    def read(self, n, timeout=None): r = bytes(self.out[:n]); del self.out[:n]; return r
+    def read(self, n): r = bytes(self.out[:n]); del self.out[:n]; return r
     def close(self): pass
 
 def open_link():
     import jtagport_v3 as jp
     sc = jp.FastOpenOcdScanner('jtag')
     sc.cmd('irscan %s 0x%02x' % (sc.tap, IR_USER3))               # USER3 instead of USER1: the only difference to the S-Core's host link
-    return jp.JtagSerial('jtag', timeout=2, scanner=sc)
+    return jp.JtagSerial('jtag', timeout=1, scanner=sc)
 
 class Table:
     def __init__(self, s): self.s = s
     def rd_n(self, n, t=3.0):
         got = b''; t0 = time.time()
         while len(got) < n and time.time() - t0 < t:
-            got += self.s.read(n - len(got), 0.2)
+            got += self.s.read(n - len(got))
         return got
     def w(self, i, v):
         self.s.write(bytes([0x57, i]) + (v & 0xFFFFFFFF).to_bytes(4, 'little')); self.s.flush(); r = self.rd_n(2)
