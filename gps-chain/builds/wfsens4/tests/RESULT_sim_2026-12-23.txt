@@ -1,0 +1,22 @@
+RESULT 2026-12-23 whole-chip simulation, host-loaded id table (wfsens4_sim_v1.py, real S-Core, grid 16x8, table bytes through wf_idtable_link_v1)
+== TABLE A (wfsens3 behaviour) ==
+TBLSTAT drop 0 prot 0 badbytes 0 writes 28
+record: ['AR', '0', '1', '0', '3', '1459502787', '5']
+word 0 id 1 job: delivered 120007dc want 120007dc (input 120007dc), arrived at 127 (want 127), via S-Core 1, first 1, 11419 clocks  ok
+word 1 id 1 job: delivered 12000843 want 12000843 (input 12000977), arrived at 127 (want 127), via S-Core 1, first 0, 11829 clocks  ok
+word 2 id 0 job: delivered 04000027 want 04000027 (input 04000027), arrived at 127 (want 127), via S-Core 1, first 0, 10686 clocks  ok
+word 3 id 0 job: delivered 04002a9e want 04002a9e (input 04002a9e), arrived at 127 (want 127), via S-Core 1, first 0, 11222 clocks  ok
+word 4 id 5 sink: delivered 56fe3ec3 want 56fe3ec3 (input 56fe3ec3), arrived at 59 (want 59), via S-Core 0, first 1, 1864 clocks  ok
+WFSENS4 SIM table A/a: PASS (5 words)
+
+== TABLE B (id 4 job 0, id 0 plain slot 1, id 5 catch-all slot 9) ==
+TBLSTAT drop 1 prot 0 badbytes 0 writes 28
+record: ['AR', '0', '1', '0', '3', '301991900', '6']
+word 0 id 4 job: delivered 4650cb98 want 4650cb98 (input 4650cb98), arrived at 127 (want 127), via S-Core 1, first 1, 10683 clocks  ok
+word 1 id 4 job: delivered 4650cb73 want 4650cb73 (input 4650cb73), arrived at 127 (want 127), via S-Core 1, first 0, 11229 clocks  ok
+word 2 id 0 sink: delivered 04000027 want 04000027 (input 04000027), arrived at 51 (want 51), via S-Core 0, first 1, 1867 clocks  ok
+word 3 id 0 sink: delivered 04002a9e want 04002a9e (input 04002a9e), arrived at 67 (want 67), via S-Core 0, first 1, 1867 clocks  ok
+word 4 id 5 sink: delivered 56fe3ec3 want 56fe3ec3 (input 56fe3ec3), arrived at 82 (want 82), via S-Core 0, first 1, 1870 clocks  ok
+word 5 id 1 job: delivered 120007dc want 120007dc (input 120007dc), arrived at 127 (want 127), via S-Core 1, first 0, 11428 clocks  ok
+WFSENS4 SIM table B/b: PASS (6 words)
+TBLSTAT drop 1 prot 0 badbytes 0 writes 28
