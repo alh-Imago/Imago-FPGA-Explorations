@@ -1,0 +1,16 @@
+RESULT 2026-12-23 whole-chip simulation, run a: SEQ=1,1,0,0,5 (real S-Core, adapter v4, front end v3)
+record: ['AR', '0', '1', '0', '3', '1459502787', '5']
+word 0 id 1 job: delivered 120007dc want 120007dc (input 120007dc), arrived at 127 (want 127), via S-Core 1, first 1, 11425 clocks  ok
+word 1 id 1 job: delivered 12000843 want 12000843 (input 12000977), arrived at 127 (want 127), via S-Core 1, first 0, 11829 clocks  ok
+word 2 id 0 job: delivered 04000027 want 04000027 (input 04000027), arrived at 127 (want 127), via S-Core 1, first 0, 10686 clocks  ok
+word 3 id 0 job: delivered 04002a9e want 04002a9e (input 04002a9e), arrived at 127 (want 127), via S-Core 1, first 0, 11222 clocks  ok
+word 4 id 5 sink: delivered 56fe3ec3 want 56fe3ec3 (input 56fe3ec3), arrived at 59 (want 59), via S-Core 0, first 1, 1864 clocks  ok
+WFSENS3 SIM a: PASS (5 words)
+
+run b: SEQ=2,3,2,4
+record: ['AR', '0', '1', '0', '3', '1179700120', '4']
+word 0 id 2 job: delivered 220003f5 want 220003f5 (input 220003f5), arrived at 127 (want 127), via S-Core 1, first 1, 11425 clocks  ok
+word 1 id 3 job: delivered 36000000 want 36000000 (input 36000000), arrived at 127 (want 127), via S-Core 1, first 0, 11429 clocks  ok
+word 2 id 2 job: delivered 220003fa want 220003fa (input 2200041a), arrived at 127 (want 127), via S-Core 1, first 0, 11822 clocks  ok
+word 3 id 4 sink: delivered 4650cb98 want 4650cb98 (input 4650cb98), arrived at 57 (want 57), via S-Core 0, first 1, 1858 clocks  ok
+WFSENS3 SIM b: PASS (4 words)

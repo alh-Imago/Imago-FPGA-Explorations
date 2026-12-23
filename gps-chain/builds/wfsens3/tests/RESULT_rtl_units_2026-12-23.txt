@@ -1,0 +1,6 @@
+RESULT 2026-12-23 front end v3 (tests/tb_front_v3_v1.v)
+FRONT V3 words=300 jobwords=73 plainwords=227 diffs(a)=0 errs(b)=0 clocks=49803
+
+RESULT adapter v4 (tests/tb_adapter_v4_v1.v)
+ADAPTER V4 words=24 clocks=5739 diffsA(v3 vs v4 one-job)=0 errsB(four-job table)=0 starts=24 err_codes 0 0 0
+mutation: the four-job table changed so that id 1 maps to job 2 (instead of job 1): part B reports 12 errors, part A still 0 (so part B can fail).

@@ -1,0 +1,7 @@
+RESULT 2026-12-23 jobs ISS vs model (tests/test_jobs_iss_v1.py)
+peak on id 0 (motor)                     120 words, 0 differences
+ema on id 1 (temperature), shift 2       116 words, 0 differences
+ema on id 2 (pressure), shift 3          120 words, 0 differences
+ema on edge values, shift 1               24 words, 0 differences
+peak on edge values                       24 words, 0 differences
+JOBS ISS vs MODEL: PASS
