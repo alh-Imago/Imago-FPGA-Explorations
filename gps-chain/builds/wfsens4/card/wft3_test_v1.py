@@ -52,7 +52,23 @@ class Table:
         if len(r) != 6 or r[0] != 0x52 or r[1] != i: raise RuntimeError('read %d: reply %r' % (i, r))
         return int.from_bytes(r[2:], 'little')
 
+def raw():
+    """diagnostic (--raw): log every scan of the link while reading table words 0, 1, 2 one after the other"""
+    import jtagport_v3 as jp
+    sc = jp.FastOpenOcdScanner('jtag'); sc.cmd('irscan %s 0x%02x' % (sc.tap, IR_USER3)); orig = sc.scan; n = [0]
+    def logscan(width, value):
+        v = orig(width, value); n[0] += 1; K = (width - 16) // 8
+        tx = [(value >> (16 + 8 * i)) & 255 for i in range(value & 255)] if (value & 255) <= K else []
+        rx = [(v >> (16 + 8 * i)) & 255 for i in range(v & 255)] if (v & 255) <= K else []
+        print('scan %3d: sent n=%d ack=%d %s | got marker %x n=%d ready=%d %s' % (n[0], value & 255, (value >> 8) & 1, bytes(tx).hex(), (v >> 12) & 15, v & 255, (v >> 8) & 1, bytes(rx).hex())); return v
+    sc.scan = logscan
+    s = jp.JtagSerial('jtag', timeout=1, scanner=sc)
+    for i in (0, 1, 2):
+        print('--- send R %d' % i); s.write(bytes([0x52, i])); s.flush(); r = s.read(6); print('read(6) ->', r.hex(), '  rxq left:', bytes(s.rxq).hex())
+    s.close()
+
 def main():
+    if '--raw' in sys.argv: return raw()
     selftest = '--selftest' in sys.argv; s = ModelSerial() if selftest else open_link(); T = Table(s); bad = 0
     say('== id table over JTAG user register 3, %s, %s ==' % ('SELFTEST (model)' if selftest else 'card', time.strftime('%Y-%m-%d %H:%M')))
     # (1) the state after loading
