@@ -1,0 +1,7 @@
+RESULT 2026-12-23 17:18 card test wft3_test_v1.py (Kintex card, wfsens4t3.bit loaded, SRAM only)
+== id table over JTAG user register 3, card, 2026-12-23 17:18 ==
+1. after loading: id entries all 0xC0000000 (drop), job words all 0
+2. 64 random words written and read back: 0 differences, 0.10 s
+3. the wfsens3 table (ids 0..3 = jobs 0..3, addresses [1132, 1146, 1160, 1174] / [1125, 1139, 1153, 1167] / [256, 384, 512, 640]) written and read back: 0 differences
+4. two bad bytes and a bad index sent, then word 0 read: still answers and equals what was written
+ID TABLE LINK TEST PASS
