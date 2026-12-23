@@ -1,0 +1,9 @@
+scenario workshop_v1, 60000 ms, seed 1
+sensor proto    frames dropped corrupted rejected  missed   bytes
+motor  modbus      285      15         6        6       0    2565
+temp   can          60       0         4        4       0     660
+press  can         120       0         2        2       0    1320
+door   nmea        120       0         2        2       0    1680
+gps    nmea         60       0         0        0       0    3000
+words accepted: 691 (corrupted frames caught by the protocol check, none got through: missed = 0)
+words written: 256 of 691 (first in time order) to /tmp/words_workshop.txt
