@@ -13,3 +13,5 @@ A program on the PC that plays several simulated sensors at once, puts each valu
 Word: `[31:28]` channel id, `[27:25]` protocol code, `[23:0]` counts (24-bit signed). Sensors are coupled (temperature and pressure follow the motor speed) and take commands back (feedback hook: `Pack.run(ms, controller)`).
 
 Not done yet, stated plainly: nothing here has run on the card; the existing GPS front ends key by the GPS class, not by the id field, so a small id-keyed front end is needed before the card can route these words (key low nibble = id, sink id = 0x10 + id: the 16 ids fill the 16 key slots exactly); the CAN frame is a logical frame (real fields and CRC-15, no bit stuffing or bus timing).
+
+Part of [Imago-FPGA-Explorations](../README.md); related repositories (the core Imago-Unicell, Onion, Aether) are listed there.

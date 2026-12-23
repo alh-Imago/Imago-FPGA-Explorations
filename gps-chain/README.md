@@ -45,3 +45,5 @@ cd s-core/wirefab/tang && python3 wffused_card_v21.py --selftest --n 120
 ```
 
 The build and card routine (Vivado, loading SRAM only, never a bitstream that failed timing) is in the core repository's session notes and the ledger entries #2214 and #2215.
+
+Part of [Imago-FPGA-Explorations](../README.md); related repositories are listed there.

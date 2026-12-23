@@ -32,3 +32,11 @@ Dates are 2026. "Started" is the first ledger entry of that item, "Updated" the 
 Design page: [`gps-chain/`](gps-chain/). The core repository is pinned as a submodule in `external/imago-unicell` (branch `S-Core_go`). Not yet done: recorded real fixes through the card, tracks longer than the 14-bit range.
 
 Files are copied as completed and are never edited in place: a new version is a new file, as in the core repository.
+
+## Related repositories
+
+| repository | what it is | how it relates |
+|---|---|---|
+| [Imago-Unicell](https://github.com/alh-Imago/Imago-Unicell) (branch `S-Core_go`) | the cell families, the S-Core, the wirefab and the Kintex-7 and Tang Nano 20K work | the core: every build here uses its RTL, grid generator and card scripts; pinned in `external/imago-unicell`; one-line pointers to each entry here are in its ledger |
+| [Onion](https://github.com/alh-Imago/Onion) | the archive and compression tool | prior art is checked there before a new construction |
+| [Aether](https://github.com/alh-Imago/Aether) | event-driven cells influenced by the path history of data | a related line of cells, not used by the builds here |
