@@ -1,0 +1,5 @@
+RESULT 2026-12-24 wfk7_fused_top_v16 (wfsens4 step 2) on the Kintex card, wffsens_card_v4.py, 120 words each (pasted by Alan)
+Vivado: WNS +2.587, WHS +0.013, unrouted nets 0; LUT as logic 53,688 (17.98 %); slice registers 31,040 (5.20 %); 83,311 endpoints, 0 failing.
+Run 1, table A (00:33): table written over JTAG user register 3, read back 0 differences of 64; 120 of 120 equal (86 job words); first arrivals 13 = key slots used 13; job clocks 10690-11822; plain 1858-1882; 0.5 ms/word. PASS bad=0.
+Run 2, table B straight after run 1, no reload (00:33): table read back 0 differences; 112 of 120 equal; the 8 lines "NOT OK" had got = want at the expected sink, only the first-arrival flag was 0 where 1 was expected (cells already used by run 1: grid route memory is not cleared by the script's reset); first arrivals 3 vs slots used 11. FAIL bad=8 (script assumption).
+Run 3, table B after reloading the bitstream (00:35): 120 of 120 equal (51 job words); first arrivals 11 = key slots used 11; job clocks 10686-11827; plain first 1867-1879, repeat 1870-1882; cells 51:22, 67:22, 82:11 (catch-all slot 9), 127:51. PASS bad=0.
