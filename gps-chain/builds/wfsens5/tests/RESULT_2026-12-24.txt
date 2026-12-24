@@ -1,0 +1,24 @@
+RESULT 2026-12-24 wfsens5 step 1 (Modbus RTU parser), iverilog, nothing on the card yet
+== tests/test_modbus_rx_v1.py (parser alone vs Python model) ==
+items 16190, events expected 1389 (bad1 196, bad2 197, bad3 209, bad4 155, ok 632), events from RTL 1389, event differences 0
+counters model {'ok': 632, 'crc': 196, 'fmt': 197, 'addr': 209, 'trunc': 155, 'sat': 151, 'gap': 757}
+counters RTL   {'ok': 632, 'crc': 196, 'fmt': 197, 'addr': 209, 'trunc': 155, 'sat': 151, 'gap': 757}
+RESULT PASS
+mutation (CRC bytes swapped): RESULT FAIL (1262)
+
+== tests/test_modbus_port_v1.py (parser + event queue, byte stream to the link, vs model; link busy 3 clocks after every byte) ==
+items 16190, events expected 1389 (bad1 196, bad2 197, bad3 209, bad4 155, ok 632), events from RTL 1389, event differences 0
+counters model {'ok': 632, 'crc': 196, 'fmt': 197, 'addr': 209, 'trunc': 155, 'sat': 151, 'gap': 757}
+counters RTL   {'ok': 632, 'crc': 196, 'fmt': 197, 'addr': 209, 'trunc': 155, 'sat': 151, 'gap': 757, 'lost': 0}
+RESULT PASS
+mutation (event tag byte changed): RESULT FAIL (3865)
+
+== tests/test_model_vs_sensorpack_v1.py ==
+model vs sensorpack word(): frames 2000, differences 0
+RESULT PASS
+
+== card/wfmb_card_v1.py --selftest (script against a model of the card; checks the script, not the card) ==
+5. sensorpack workshop scenario: 100 Modbus words sent as frames, 0 wrong (each answer compared with sensorpack's own word)
+6. nothing extra left in the card's outbox: yes
+MODBUS PARSER CARD TEST PASS
+top: build/wfk7_t4_top_v1.v compiles (iverilog with a BSCANE2 stub); Vivado not run
