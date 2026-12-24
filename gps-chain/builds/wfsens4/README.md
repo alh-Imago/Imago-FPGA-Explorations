@@ -9,4 +9,4 @@ Scope: [`../wfsens3/SCOPE_IDTABLE_v1.md`](../wfsens3/SCOPE_IDTABLE_v1.md). This 
 
 Status and results: [`LEDGER.md`](LEDGER.md).
 
-Step 2 (23 Dec, simulated, not yet built in Vivado): `rtl/wf_idtable_v2.v`, `rtl/wf_id_front_v4.v`, `rtl/wf_sc_adapter_v5.v`, `build/sc_top_k7_fused_v6.v`, `build/wfk7_fused_top_v16.v` + `build/run_vivado_wfk7_fused_v16.tcl`, `card/wffsens_card_v4.py` (`--table A` = the wfsens3 table, `--table B` = a different one, no rebuild). Tests in `tests/`. Entry layout, drop rule and limits: [`LEDGER.md`](LEDGER.md) (wfsens4-3).
+Step 2 (23 Dec, built and on the card, PASS (two tables)): `rtl/wf_idtable_v2.v`, `rtl/wf_id_front_v4.v`, `rtl/wf_sc_adapter_v5.v`, `build/sc_top_k7_fused_v6.v`, `build/wfk7_fused_top_v16.v` + `build/run_vivado_wfk7_fused_v16.tcl`, `card/wffsens_card_v4.py` (`--table A` = the wfsens3 table, `--table B` = a different one, no rebuild). Tests in `tests/`. Entry layout, drop rule and limits: [`LEDGER.md`](LEDGER.md) (wfsens4-3).
