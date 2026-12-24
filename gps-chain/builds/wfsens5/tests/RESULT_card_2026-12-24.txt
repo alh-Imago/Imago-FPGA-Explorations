@@ -1,0 +1,10 @@
+RESULT 2026-12-24 wfsens5 step 1 on the Kintex card (YPCB-00338), pasted by Alan 13:06. Build wfsens5t4 (wfk7_t4_top_v1), ephemeral SRAM load, JTAG user register 4.
+Vivado: LUT as logic 987 (0.33 %), slice registers 1400 (0.23 %), WNS +12.494, WHS +0.059, 4289 endpoints, no failing endpoints, "timing met, safe to load".
+== Modbus RTU parser over JTAG user register 4, card, 2026-12-24 13:06 ==
+1. 16 good frames (ids 0..15), one write each: 0 wrong
+2. bad and edge frames, one write each (bad CRC, function 6, byte count 3, address 0, address 17, truncated, function 4 with 2 bytes, saturating value): 0 wrong
+3. three good frames back to back in one write (27 bytes): 3 events in order, all correct
+4. bad CRC frame then a good one in the same write: as the model says (one X event only)
+5. sensorpack workshop scenario: 100 Modbus words sent as frames, 0 wrong
+6. nothing extra left in the card's outbox: yes
+MODBUS PARSER CARD TEST PASS

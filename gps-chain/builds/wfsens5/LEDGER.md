@@ -19,3 +19,15 @@ A fault the tests found and I fixed before this entry: the first queue pushed an
 Limits, plainly: the test chip is not built; JTAG user register 4 has not been used on this card before (registers 1, 2 and 3 are proven); a frame written to the link must fit in one scan (the host script keeps writes to 27 bytes, the link takes 32 per scan) or the quiet between scans would cut it; GAP is 5,000 clocks (100 us) in the test chip; there is no pin, no baud rate and no real bus timing here, so this is the parser only. The counters (n_sat, n_gap and so on) are not read back by the card test; the events carry the result of every frame.
 
 Next: Alan builds `wfk7_t4_top_v1` and runs `wfmb_card_v1.py`; then the real UART receiver on a pin with this parser behind it, then the parser's words into the id front end.
+
+### wfsens5-2 (24 Dec): step 1 on the card: PASS
+
+Alan built `wfk7_t4_top_v1` (name wfsens5t4) and ran `card/wfmb_card_v1.py` (pasted 13:06; saved as `tests/RESULT_card_2026-12-24.txt`).
+
+Vivado: 987 LUT as logic (0.33 %), 1,400 registers (0.23 %), WNS +12.494 ns, WHS +0.059 ns, 4,289 endpoints, none failing; the script wrote the .bit because timing was met, and it was loaded to SRAM only.
+
+Card: all six checks pass, 0 wrong: 16 good frames (one per id), 8 bad and edge frames (CRC, function, byte count, address 0 and 17, truncated, function 4 with 2 bytes, saturating value), 3 frames in one write, a bad frame followed by a good one (the good one is dropped by the hunt, as designed), 100 sensorpack workshop Modbus words (each equal to sensorpack's own word), nothing left over in the outbox. So JTAG user register 4 works on this card (registers 1 to 3 were already proven), and the parser behaves on hardware as in simulation.
+
+Scope, plainly: the bytes came from the host through the JTAG link with a long quiet after every write, so this proves the parser and the event path, not UART timing. Not shown: the gap timer on its own at real bus speeds (the host's quiet is far longer than 100 us), behaviour with the parser output feeding the grid, counters (not read back).
+
+Next, agreed with Alan: the Kintex card has no free header pins (JTAG and PCIe only), so no UART pin there. Plan: (a) real UART receiver (baud timing, framing, mid-bit sampling) simulated, behind this parser; (b) host bridge: bytes from a real serial source (an ESP32 acting as a fake Modbus sensor, or a USB-RS485 adapter) into user register 4; (c) the same receiver on a Tang Nano 20K pin if a hardware proof of the receiver is wanted.
