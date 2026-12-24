@@ -7,6 +7,8 @@ Scope: [`../wfsens1/SCOPE_JOBTABLE_v1.md`](../wfsens1/SCOPE_JOBTABLE_v1.md), sec
 - `build/wfk7_t4_top_v1.v`, `build/run_vivado_wfk7_t4_v1.tcl`: the smallest chip that runs it on the card with no wiring: JTAG user register 4 is the "Modbus wire".
 - `card/wfmb_card_v1.py`: the host test (`--selftest` runs it against a model of the card).
 - `model/`: the Python model of the parser, and sensorpack's protocol file (copy).
+- `esp32/`: the ESP32 Arduino sketch that plays a Modbus sensor, and a test that compiles it against a stand-in header.
+- `card/wfmb_bridge_v1.py`: reads a real serial line (the ESP32) into the parser on the card.
 - `tests/`: RTL against model, mutation checks, model against sensorpack's own word packing.
 
 Status and results: [`LEDGER.md`](LEDGER.md). Not a UART yet: no pin, no baud rate.

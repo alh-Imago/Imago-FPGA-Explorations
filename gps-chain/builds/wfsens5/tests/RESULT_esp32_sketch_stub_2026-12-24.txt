@@ -1,0 +1,1 @@
+sketch (compiled with a stub) vs Python frame rule: 40 frames, 0 differences

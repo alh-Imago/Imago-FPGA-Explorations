@@ -1,0 +1,6 @@
+== Modbus bytes from a real serial line (SELFTEST: pseudo port + model) into the card parser, 2026-12-24 13:14, 8 s ==
+frames read 125 (1063 bytes); good words 113; bad frames reported: CRC 12, format 0, address 0, truncated 0
+latest value per id: id 0 = -853, id 1 = 221, id 2 = 1332, id 3 = -1558
+selftest: ESP copy sent 125 frames, of which 12 have a damaged CRC
+card events against the model on the same bytes: 0 frames wrong
+SERIAL BRIDGE TEST PASS
