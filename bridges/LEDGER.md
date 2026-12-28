@@ -15,3 +15,7 @@ Build [`builds/brg1`](builds/brg1/LEDGER.md): Modbus in, Modbus out. Card test p
 ### bridges-4 (28 Dec): NMEA step on the card, CAN step simulated
 
 [`builds/brg2`](builds/brg2/LEDGER.md) card test PASS. [`builds/brg3`](builds/brg3/LEDGER.md): CAN out with the buffer for several outs, simulated, the depth it needs measured.
+
+### bridges-5 (28 Dec): CAN step on the card
+
+[`builds/brg3`](builds/brg3/LEDGER.md) card test PASS. All three bridges without the wirefab are proven on the card. Next: step 1 of [`docs/PLAN_JOIN_v1.md`](docs/PLAN_JOIN_v1.md), the live way in.

@@ -30,3 +30,7 @@ Size by yosys: CAN half about 190 LUTs; the buffer about 1,490 with 8 slots, 920
 Limits: simulation only. Frames as bytes: no bit stuffing, arbitration or acknowledge, and the pace of a bus is a fixed time for each byte. One buffer serves both buses here; behind the wirefab's fork each bus would have its own.
 
 Next: Alan's build and card test.
+
+### brg3-2 (28 Dec): on the card, PASS
+
+Alan's build: WNS +10.345 ns, WHS +0.029 ns, unrouted nets 0. Card test (`tests/RESULT_card_2026-12-28.txt`): all parts right, 3.0 s. The slots needed at 500 and 125 kbit/s are the same as in the simulation, for each number of outs. Frames as bytes over JTAG, not a CAN bus. Size from Vivado not in yet.

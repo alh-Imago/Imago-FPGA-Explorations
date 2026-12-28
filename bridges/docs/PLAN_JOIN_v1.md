@@ -6,7 +6,7 @@ Start from the chip of `explorable-memory/builds/xmem6`: wirefab, S-Core jobs, i
 
 | step | what | done when |
 |---|---|---|
-| 0 | log Alan's card run of `brg3` | in its ledger |
+| 0 | log Alan's card run of `brg3` | done: PASS (brg3-2) |
 | 1 | a live way in: a queue in front of the grid, so that a word starts its own run. Today the PC uploads a list and the grid works through it | whole chip in simulation: words from the queue arrive as uploaded ones do; a full queue is reported |
 | 2 | Modbus IN half on that queue | Modbus frames in, right readings at the sinks, in the memory and through the S-Core jobs; damaged frames stopped |
 | 3 | an OUT half with its buffer at the sinks | Modbus in, through the wirefab, CAN or NMEA out |
