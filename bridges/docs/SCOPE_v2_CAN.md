@@ -28,3 +28,19 @@ Two things to settle in the design:
 - One frame carries 8 bytes. sensorpack's frame has a 4-byte value and a 2-byte counter; the OUT half makes the counter, one for each identifier.
 - Identifier from the table, 11 bits, so a unit is not tied to 0x100 + channel.
 - First as frame bytes over JTAG, as the bridges so far. A real CAN bus needs bit stuffing, arbitration and a transceiver chip, and a card with pins.
+
+## Where the routing is decided (Alan's question, 28 Dec)
+
+Once, at the IN adapter. Nothing is added to the word after the fork.
+
+| place | decides | from |
+|---|---|---|
+| IN adapter | which route the word takes: the key sent ahead of it | table by channel (as in `wfsens4`) |
+| wirefab | nothing for each word; the route, with its fork, was set up beforehand by headers | sink IDs and stored routes |
+| OUT adapter | the address on its own bus: CAN identifier, Modbus unit | its own table, by channel |
+
+The fork gives an exact copy (core ledger #2038), so both ends get the same word. They differ only in what their OUT adapters add.
+
+What is missing for this: a stored route has one source and one sink today. A route to several outs needs a second sink for the same key, set up by a second header from the fork cell. The Tang fork names that second sink by cell number, not by ID; by ID would fit the rest better.
+
+The slower end of a fork sets the pace for both (#2038). The buffer at each OUT adapter is therefore also what keeps a slow bus from holding up the others.
