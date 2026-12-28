@@ -21,3 +21,11 @@ Build here (seed 1): 4,581 LUT4 (22 %), 1,468 flip-flops, 35 of 46 block RAMs (7
 Limits: not on a card. Write times of the real SD card are unknown (the test prints the slowest). At `stop`, readings not yet in a full block are not saved, up to 7 a sensor plus a part-filled block, and all that is in memory is lost at a power cut. Time in a run is 32 bits of milliseconds, 49 days. The end of the SD card is not checked; a write past it would fail and stop the logging. Only the card's own made-up sensors are logged by the `log` command.
 
 Next: Alan builds it, erases the SD card if nothing on it matters, and runs the test.
+
+### xmem3-2 (28 Dec): first run on the card: memory right, a fault in the PC program; fixed
+
+Alan's build gave the same figures as here (4,581 LUT4, 35 block RAMs, 95.38 MHz). On the card (20:00): the 13,568 replayed readings and the full-buffer test 0 wrong. Then `card`, `erase` and `test` all stopped with a Python error (`'tuple' object has no attribute 'to_bytes'`) before anything was read from or written to the SD card. The SD card itself had answered as ready.
+
+Cause, mine: `card/xmem_host_v2.py` used the name BASE twice, for the first disk sector and further down for the made-up sensors' values. The simulated runs did not show it because the program used a different first sector there (SIM_BASE), so the wrong value was never reached.
+
+Fixed in place (the file had not passed on the card): the first sector is now DISK_BASE and is the same in simulation and on the card; the simulated SD card wraps sector numbers instead. Checked: the old program now fails in simulation with the same error; the new one passes the full test, the commands and the 40-minute look-up. New `tests/test_files_on_card_v1.py`: an SD card with a partition table on it is shown as such, and nothing is written without ERASE. The bitstream is unchanged, no new build needed.

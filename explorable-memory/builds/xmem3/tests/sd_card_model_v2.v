@@ -1,4 +1,5 @@
 // sd_card_model_v2.v -- v1 (core repository) plus: memory cleared at the start, a busy time after a write (BUSY bytes), and
+// sector numbers wrap at BLOCKS, so that the PC program uses the same sector numbers as with a real card, and
 // writes that the card refuses (fail_n: how many of the next writes to refuse, set by the test bench).
 // SIMULATION ONLY: a behavioural SD card in SPI mode (mode 0) for testing sd_spi_v1. Not synthesisable.
 // Understands CMD0, CMD8, CMD55, ACMD41 (ready after READY_AFTER tries), CMD58 (CCS = SDHC), CMD17 (read block), CMD24 (write block). Storage: mem[block*512 + byte].
@@ -38,12 +39,12 @@ module sd_card_model_v2 #(parameter BUSY = 3, parameter SDHC = 1, parameter BLOC
                     end
                 58: begin push(8'h00); push(SDHC ? 8'hC0 : 8'h80); push(8'hFF); push(8'h80); push(8'h00); end
                 17: begin
-                        blk = SDHC ? arg : (arg >> 9);
+                        blk = (SDHC ? arg : (arg >> 9)) % BLOCKS;
                         push(8'h00); push(8'hFF); push(8'hFF); push(8'hFE);
                         for (i = 0; i < 512; i = i + 1) push(mem[blk*512 + i]);
                         push(8'hAA); push(8'hAA);
                     end
-                24: begin push(8'h00); wblock = SDHC ? arg : (arg >> 9); state = 1; end
+                24: begin push(8'h00); wblock = (SDHC ? arg : (arg >> 9)) % BLOCKS; state = 1; end
                 default: push(8'h04);
             endcase
         end

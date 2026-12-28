@@ -155,13 +155,12 @@ def compare(blocks, events, end, lost=0):
     return len(blocks) * 64, miss, left
 
 # ------------------------------------------------------------------ the SD card as a store of runs
-BASE = 65536                                      # first sector used (32 MB in). Holds the format mark, runs follow
-SIM_BASE = 16
+DISK_BASE = 65536                                      # first sector used (32 MB in). Holds the format mark, runs follow
 label = lambda n: (n - 1) % 8191 + 1               # the 13-bit number the card gives block n: 8191 is followed by 1, 0 means none
 class Store:
     """Finds things on the SD card by reading as few sectors as it can. Sector layout: rtl/xmem_sdlog_v1.v"""
     def __init__(s, card):
-        s.c = card; s.base = SIM_BASE if card.p.sim else BASE; s.cache = {}; q = card.read_sector(s.base)
+        s.c = card; s.base = DISK_BASE; s.cache = {}; q = card.read_sector(s.base)
         s.fmt = int.from_bytes(q[12:14], "little") if q[:12] == b"XMEM-FORMAT1" else None
     def need(s):
         if s.fmt is None: raise SystemExit("This SD card has not been made ready. Look at it with 'card', then use 'erase'.")

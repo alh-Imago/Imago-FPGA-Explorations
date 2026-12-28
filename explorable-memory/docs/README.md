@@ -7,6 +7,7 @@ Each build has its own ledger, and so does the model:
 | [`../model/LEDGER.md`](../model/LEDGER.md) | model-1: the simulator page |
 | [`../builds/xmem1/LEDGER.md`](../builds/xmem1/LEDGER.md) | xmem1-1: live rows, row freezing and block store, simulated |
 | [`../builds/xmem2/LEDGER.md`](../builds/xmem2/LEDGER.md) | xmem2-1 and 2: the same for the Tang Nano 20K with a PC link, simulated, built and passed on the card |
-| [`../builds/xmem3/LEDGER.md`](../builds/xmem3/LEDGER.md) | xmem3-1: the SD card as the disk, simulated and built |
+| [`../builds/xmem3/LEDGER.md`](../builds/xmem3/LEDGER.md) | xmem3-1 and 2: the SD card as the disk; first card run, memory right, PC program fixed |
+| [`../builds/xram1/LEDGER.md`](../builds/xram1/LEDGER.md) | xram1-1: depth test of 32-bit block RAM on the Tang, built |
 
 One-line pointers to these entries are in the core ledger (Imago-Unicell, branch `S-Core_go`).

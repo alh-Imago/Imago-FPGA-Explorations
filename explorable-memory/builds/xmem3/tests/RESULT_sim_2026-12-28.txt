@@ -69,3 +69,5 @@ $ at 2 1  ->  there are runs 1 to 1
 PASS
 
 Broken copies of rtl/xmem_sdlog_v1.v, each caught (FAIL): last word of a block left out; sector never written; wrong run number in the label; a refused write not tried again.
+
+After xmem3-2 (first disk sector the same as on the real card): test --sim PASS, test_commands_v1.py PASS, test_store_v1.py PASS, test_files_on_card_v1.py PASS.

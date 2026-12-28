@@ -1,0 +1,9 @@
+# 2026-12-28T20:07:53 xram1, simulated
+ok     64 words x 32  LUT RAM (control)                                  768 reads, 0 wrong
+ok     32 words x 32  block RAM, the depth used so far (control)         384 reads, 0 wrong
+ok     64 words x 32  block RAM                                          768 reads, 0 wrong
+ok    128 words x 32  block RAM                                         1536 reads, 0 wrong
+ok    256 words x 32  block RAM                                         3072 reads, 0 wrong
+ok    512 words x 32  block RAM, a whole one                            6144 reads, 0 wrong
+ok   the broken-on-purpose one is caught (208 wrong, address bit [3])
+RESULT: block RAM is right up to 512 words deep

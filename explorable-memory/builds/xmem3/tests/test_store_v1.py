@@ -15,9 +15,9 @@ for b in range(len(rows) // 8):
     blocks.append(w)
 class Card:
     class p: sim = True
-    reads = 0; S = {x.SIM_BASE: b"XMEM-FORMAT1" + FMT.to_bytes(2, "little") + b"\0" * 498}
+    reads = 0; S = {x.DISK_BASE: b"XMEM-FORMAT1" + FMT.to_bytes(2, "little") + b"\0" * 498}
     def read_sector(s, n): s.reads += 1; return s.S.get(n, b"\0" * 512)
-card = Card(); x.SIM_BASE = x.SIM_BASE; f = x.SIM_BASE + 1
+card = Card(); f = x.DISK_BASE + 1
 for i in range(0, len(blocks), 3):
     g = blocks[i:i+3]; n = f + i // 3; h = [0x584D << 16 | FMT, 1, n, f]; d = [v for b in g for v in b]
     h.append(len(g) << 30 | lab(i + 1) << 16 | sum((v >> 16) + (v & 0xffff) for v in h + d) & 0xffff)
