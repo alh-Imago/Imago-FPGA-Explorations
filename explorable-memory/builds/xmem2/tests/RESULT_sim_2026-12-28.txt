@@ -1,0 +1,14 @@
+python3 card/xmem_host_v1.py test --sim     (PC program against the whole chip in simulation, over the simulated serial line)
+card answers: XMEM2, built 20261228, 24 blocks
+1. simulator readings replayed: 1920 readings in 30 blocks, 0 wrong (27.3 s)
+2. buffer filled with nobody reading: 24 blocks kept, 104 rows dropped and counted, 0 wrong; a block can be read twice
+3. card's own sensors, read all the time: 5092 ms, 1728 readings, 0 blocks held at most after the pause, 0 rows lost, 0 wrong
+3. card's own sensors, PC away for 2 s: 6252 ms, 2112 readings, 12 blocks held at most after the pause, 0 rows lost, 0 wrong
+3. card's own sensors, PC away for 8 s: 12809 ms, 3072 readings, 24 blocks held at most after the pause, 169 rows lost, 0 wrong
+RESULT: PASS (294 s)
+
+python3 tests/test_serial_path_v1.py
+PASS: 1984 readings recorded through a serial port, all right, and listed again by show
+
+Broken copies of rtl/xmem_live_v2.v, each caught (FAIL): row gap 1 instead of 0; repeat after 254 ticks instead of 255;
+rows written although the buffer is full; write pointer moving while full; link made from the wrong row number.
