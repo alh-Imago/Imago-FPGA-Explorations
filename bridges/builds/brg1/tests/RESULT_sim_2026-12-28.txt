@@ -1,0 +1,29 @@
+brg1 simulation, 28 December 2026
+
+tests/test_brg_port_v1.py 300 (the bridge alone, Icarus Verilog)
+as it is: PASS
+  part 1: 1071 frames out, 0 frames refused {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}, 0 words refused, lost 0
+  part 2: 261 frames out, 540 frames refused {1: 32, 2: 23, 3: 141, 4: 70, 5: 66, 6: 208}, 0 words refused, lost 0
+  part 3: 194 frames out, 0 frames refused {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}, 106 words refused, lost 0
+too much at once: 84 frames sent in, 39 out, all whole, 222 counted as lost: PASS
+broken: CRC not checked                    caught (part 2: frames differ)
+broken: table not checked on the way in    caught (part 2: frames differ)
+broken: large value cut and passed         caught (part 2: frames differ)
+broken: CRC bytes swapped on the way out   caught (part 1: frames differ)
+broken: sign lost                          caught (part 1: frames differ)
+broken: value cut to two bytes             caught (part 3: frames differ)
+broken: closed channel sent                caught (part 3: frames differ)
+broken: burst played before it is all in   caught (part 1: frames differ)
+broken: no pause after a frame             caught (line timing: 0 bytes, 143 pauses too short)
+broken: one table for both halves          caught (part 3: frames differ)
+broken: function always 3                  caught (part 1: frames differ)
+BRIDGE SIMULATION PASS
+
+tests/chip_sim_v1.py (the whole test chip with the card script, Verilator)
+== brg1: Modbus in, 32-bit word, Modbus out, over JTAG user register 4, 2026-12-28 22:44 ==
+1. 96 frames, 16 channels, functions 3 and 4, two and four bytes, alone and seven in a row: out byte for byte as in: yes: right
+2. 100 frames of the sensorpack workshop: the same out, and read back by sensorpack with the right values: yes: right
+3. 48 frames, all damaged or not allowed but one: 47 reported, 1 out: right
+4. 60 frames, function or size changed by the table on the way out: 40 out, 20 reported (channel closed, or value too big for two bytes): right
+BRIDGE CARD TEST PASS (1.2 s)
+(61 million clocks simulated in 7 s, led 2 off)
