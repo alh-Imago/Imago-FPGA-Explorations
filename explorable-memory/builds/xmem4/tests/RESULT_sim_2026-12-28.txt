@@ -1,0 +1,19 @@
+python3 card/xmem_host_v3.py test --sim
+# 2026-12-28T20:16:55 simulated card
+card answers: XMEM4, built 20261228, 49 blocks
+1. simulator readings replayed: 1920 readings in 30 blocks, 0 wrong (14.2 s)
+2. buffer filled with nobody reading: 49 blocks kept, 104 rows dropped and counted, 0 wrong; a block can be read twice
+3. SD card ready, 0 sectors used so far
+4. logged with the PC away, old sectors read back meanwhile: 4073 ms, 1344 readings in 7 sectors, 0 rows lost, 0 wrong; slowest write 1.1 ms, 1 write(s) tried again
+5. 6 random moments looked up on the SD card: all 8 sensors right each time, 5.0 sector reads on average, 7 at most
+6. two more runs added behind it, and all found again from the card alone: 3 run(s) on it
+7. full pace: 6784 readings in 1.5 s (4523 a second), 380 rows lost, all read back, 0 wrong; at most 49 of 49 blocks waiting
+   36 writes, slowest 1.1 ms; 0 over 2 ms, 0 over 5 ms, 0 over 10 ms, 0 over 20 ms, 0 over 50 ms, 0 over 100 ms, 0 over 250 ms
+8. (simulation only) a card that keeps refusing writes: logging stops, says so, and the blocks stay in memory
+RESULT: PASS (219 s)
+
+python3 tests/test_true_speed_v1.py
+PASS: 960 readings in 150 ms, 6400 a second, 0 lost, at most 3 blocks waiting, 5 writes, slowest 1.1 ms; 0 over 2 ms, 0 over 5 ms, 0 over 10 ms, 0 over 20 ms, 0 over 50 ms, 0 over 100 ms, 0 over 250 ms
+
+test_commands_v2.py PASS, test_store_v2.py PASS, test_files_on_card_v2.py PASS
+Broken copies, each caught: one bank bit of the block store cut; the write timer never set back.
