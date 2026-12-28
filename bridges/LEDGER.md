@@ -11,3 +11,7 @@ Build [`builds/brg1`](builds/brg1/LEDGER.md): Modbus in, Modbus out. Card test p
 ### bridges-3 (28 Dec): step 1 on the card, step 2 simulated
 
 [`builds/brg1`](builds/brg1/LEDGER.md) card test PASS. [`builds/brg2`](builds/brg2/LEDGER.md): NMEA out and copies to several places, simulated. Alan's buffer idea for several outs written up in [`docs/SCOPE_v2_CAN.md`](docs/SCOPE_v2_CAN.md).
+
+### bridges-4 (28 Dec): NMEA step on the card, CAN step simulated
+
+[`builds/brg2`](builds/brg2/LEDGER.md) card test PASS. [`builds/brg3`](builds/brg3/LEDGER.md): CAN out with the buffer for several outs, simulated, the depth it needs measured.

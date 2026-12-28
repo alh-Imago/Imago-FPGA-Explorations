@@ -44,3 +44,7 @@ The fork gives an exact copy (core ledger #2038), so both ends get the same word
 What is missing for this: a stored route has one source and one sink today. A route to several outs needs a second sink for the same key, set up by a second header from the fork cell. The Tang fork names that second sink by cell number, not by ID; by ID would fit the rest better.
 
 The slower end of a fork sets the pace for both (#2038). The buffer at each OUT adapter is therefore also what keeps a slow bus from holding up the others.
+
+## Measured (brg3, 28 Dec)
+
+Built and simulated in [`builds/brg3`](../builds/brg3/LEDGER.md), with both proposals above in it. The depth rule: one slot is enough for any number of outs while the bus keeps up; when it does not, a slot for each out covers about three readings in a row. Table in that ledger.

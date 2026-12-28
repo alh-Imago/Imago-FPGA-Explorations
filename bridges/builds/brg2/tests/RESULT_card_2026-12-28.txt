@@ -1,0 +1,12 @@
+brg2 on the Kintex-7 card, Alan, 28 December 2026 23:06 (pasted)
+
+== brg2: Modbus in, copies, Modbus and two NMEA lines out, over JTAG user register 4, 2026-12-28 23:06 ==
+   NMEA line: $PSNS,0,39*24
+   NMEA line: $PSNS,0,1471*2D
+   NMEA line: $PSNS,0,2721*28
+1. 60 sensorpack frames, each to three lines, the text read back by sensorpack with the right values: yes: right
+   Modbus unit 4 says -4321. Line 1: $PSNS,3,-4321*04   line 2: $PSNS,3,-4321*04 and $PSNS,12,-4321*34   line 0: 08 03 04 ff ff ef 1f 6e ef
+2. one unit to four places: two lines of text, one of them under two numbers, and Modbus under another address: right
+3. 224 values at the edges, 16 channels, seven frames in a row: right
+4. mixed routes: 152 words, 277 sent out; 14 damaged frames, 91 copies to closed channels or too big, 10 words without a route, all reported: right
+BRIDGE 2 CARD TEST PASS (2.3 s)

@@ -15,3 +15,7 @@ Limits: simulation only. The NMEA sentence is sensorpack's own, not a standard o
 Alan's idea for the queue (28 Dec), for the CAN step: the number of outs is known, so keep the reading once in the buffer on the way out, linked to the outs it still has to go to (say 2 and 4), and set the depth by the number of outs: two for two, three for three. See `../../docs/SCOPE_v2_CAN.md`.
 
 Next: Alan's build and card test; then CAN.
+
+### brg2-2 (28 Dec): on the card, PASS
+
+Card test (`tests/RESULT_card_2026-12-28.txt`): all four parts right, the same counts as in the simulation, 2.3 s. The bitstream is only written when timing is met; the figures are not in yet. The bytes came and went over JTAG, not over serial lines.

@@ -1,0 +1,58 @@
+brg3 simulation, 28 December 2026
+
+tests/test_brg_port_v3.py 40 (the bridge alone, Verilator)
+  one bus, sensorpack's identifiers         160 readings,  160 frames due, sent 160 and 0, replaced 0, given up 0, refused for lack of room 0, slots used 1: right
+  up to four outs on two buses               75 readings,  194 frames due, sent 108 and 86, replaced 0, given up 0, refused for lack of room 0, slots used 1: right
+  slow buses, only the newest counts        120 readings,  335 frames due, sent 71 and 74, replaced 190, given up 0, refused for lack of room 0, slots used 4: right
+  bus 1 stopped                             120 readings,  240 frames due, sent 120 and 1, replaced 0, given up 119, refused for lack of room 0, slots used 3: right
+  bus 1 running again                        24 readings,   48 frames due, sent 24 and 24, replaced 0, given up 0, refused for lack of room 0, slots used 1: right
+  only two slots allowed, slow bus           18 readings,   72 frames due, sent 20 and 0, replaced 0, given up 0, refused for lack of room 13, slots used 2: right
+  overload, limits, stopped buses mixed     240 readings,  736 frames due, sent 392 and 223, replaced 36, given up 85, refused for lack of room 0, slots used 6: right
+  overload, limits, stopped buses mixed     240 readings,  583 frames due, sent 159 and 327, replaced 3, given up 94, refused for lack of room 0, slots used 2: right
+  overload, limits, stopped buses mixed     240 readings,  670 frames due, sent 127 and 192, replaced 106, given up 0, refused for lack of room 90, slots used 3: right
+as it is: PASS
+slots needed: readings in a row, each to N units on ONE bus
+  500 kbit/s, N = 1:   3 in a row:  1   7 in a row:  1  14 in a row:  1  28 in a row:  1
+  500 kbit/s, N = 2:   3 in a row:  1   7 in a row:  1  14 in a row:  1  28 in a row:  1
+  500 kbit/s, N = 3:   3 in a row:  1   7 in a row:  1  14 in a row:  1  28 in a row:  1
+  500 kbit/s, N = 4:   3 in a row:  1   7 in a row:  1  14 in a row:  1  28 in a row:  1
+  250 kbit/s, N = 1:   3 in a row:  1   7 in a row:  1  14 in a row:  1  28 in a row:  1
+  250 kbit/s, N = 2:   3 in a row:  1   7 in a row:  1  14 in a row:  1  28 in a row:  1
+  250 kbit/s, N = 3:   3 in a row:  2   7 in a row:  3  14 in a row:  5  28 in a row: >8
+  250 kbit/s, N = 4:   3 in a row:  2   7 in a row:  4  14 in a row:  8  28 in a row: >8
+  125 kbit/s, N = 1:   3 in a row:  1   7 in a row:  1  14 in a row:  1  28 in a row:  1
+  125 kbit/s, N = 2:   3 in a row:  2   7 in a row:  4  14 in a row:  7  28 in a row: >8
+  125 kbit/s, N = 3:   3 in a row:  2   7 in a row:  5  14 in a row: >8  28 in a row: >8
+  125 kbit/s, N = 4:   3 in a row:  3   7 in a row:  6  14 in a row: >8  28 in a row: >8
+broken: CRC without the start bit's zeros        caught (one bus, sensorpack's identifiers: bus 0: frame 010d06007fffff00003d40 is wrong or out of )
+broken: sign not extended                        caught (one bus, sensorpack's identifiers: bus 0: frame 010e0600ffff800000687b is wrong or out of )
+broken: identifier cut to 8 bits                 caught (one bus, sensorpack's identifiers: bus 0: frame 000d06007fffff0000400e is wrong or out of )
+broken: a mark is not taken off                  caught (up to four outs on two buses: bus 0: frame 0080060000000100006382 is wrong or out of order)
+broken: all marks taken off at once              caught (up to four outs on two buses: not sent {(2, 1): 2, (2, 3): 2, (11, 2): 1, (9, 3): 4, (10, )
+broken: newest slot first                        caught (slow buses, only the newest counts: bus 0: frame 00d10600007fff000c5871 is wrong or out of)
+broken: never gives up                           caught (bus 1 stopped: bus 0 was held up by bus 1)
+broken: given up without a report                caught (bus 1 stopped: not sent {(11, 1): 2, (4, 1): 3, (2, 1): 2, (8, 1): 1, (3, 1): 5, (12, 1): )
+broken: newest not kept to its channels          caught (overload, limits, stopped buses mixed: a reading replaced on a channel where every one cou)
+broken: limit not kept                           caught (only two slots allowed, slow bus: 8 slots used, 7 readings refused)
+broken: full: the reading is lost quietly        caught (only two slots allowed, slow bus: not sent {(6, 0): 2, (6, 1): 2, (6, 2): 2, (6, 3): 2, (0)
+broken: sequence number stands still when full   caught (only two slots allowed, slow bus: bus 0: frame 00a006007fffff000033b3 is wrong or out of o)
+broken: slots not closed up right                caught (slow buses, only the newest counts: bus 0: frame 018006007fffff00006fb0 is wrong or out of)
+broken: buses mixed up                           caught (one bus, sensorpack's identifiers: bus 1: frame 010d06007fffff000055a1 is wrong or out of )
+broken: a stopped bus goes on                    caught (bus 1 stopped: nothing given up, or the buffer was full: {'W': [], 'G': [], 'F': [], 'Q': )
+BRIDGE SIMULATION PASS
+
+tests/chip_sim_v1.py (the whole test chip with the card script, Verilator)
+== brg3: Modbus in, buffer, two CAN buses out, over JTAG user register 4, 2026-12-28 23:25 ==
+1. 60 sensorpack frames, Modbus in, CAN out: the bytes sensorpack makes, read back with the right values: right
+   bus 0: identifier 120, value -4321, number 0   (01 20 06 ff ff ef 1f 00 00 4a 02)
+   bus 0: identifier 121, value -4321, number 0   (01 21 06 ff ff ef 1f 00 00 61 9a)
+   bus 1: identifier 455, value -4321, number 0   (04 55 06 ff ff ef 1f 00 00 72 cb)
+   bus 1: identifier 7FF, value -4321, number 0   (07 ff 06 ff ff ef 1f 00 00 28 d6)
+2. Modbus unit 4 says -4321: to two units on each of two buses: right
+3. slots needed by seven readings in a row, all outs on one bus at 500 kbit/s: 1 outs: 1, 2 outs: 1, 3 outs: 1, 4 outs: 1
+3. slots needed by seven readings in a row, all outs on one bus at 125 kbit/s: 1 outs: 1, 2 outs: 4, 3 outs: 5, 4 outs: 6
+4. slow buses, only the newest counts: 56 readings, 84 frames sent, older ones replaced and reported, the last of each channel arrived: right
+5. bus 1 stopped: bus 0 sent 40 of 40, bus 1 gave up 39 and reported them: right
+   bus 1 running again: all sent on both: right
+BRIDGE 3 CARD TEST PASS (2.9 s)
+(144 million clocks simulated in 22 s, led 2 off)
