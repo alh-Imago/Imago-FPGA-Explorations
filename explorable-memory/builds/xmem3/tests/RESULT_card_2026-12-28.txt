@@ -1,0 +1,10 @@
+Tang Nano 20K on Alan's OptiPlex, his own build of xmem3, SD card 63.9 GB (had a type ee partition entry; erased with 'erase')
+# 2026-12-28T20:09:57 Tang Nano 20K
+card answers: XMEM3, built 20261228, 24 blocks
+1. simulator readings replayed: 13568 readings in 212 blocks, 0 wrong (11.8 s)
+2. buffer filled with nobody reading: 24 blocks kept, 104 rows dropped and counted, 0 wrong; a block can be read twice
+3. SD card ready, 0 sectors used so far
+4. logged with the PC away, old sectors read back meanwhile: 15790 ms, 5504 readings in 29 sectors, 0 rows lost, 0 wrong; slowest write 4.4 ms, 0 write(s) tried again
+5. 40 random moments looked up on the SD card: all 8 sensors right each time, 6.9 sector reads on average, 9 at most
+6. two more runs added behind it, and all found again from the card alone: 3 run(s) on it
+RESULT: PASS (49 s)

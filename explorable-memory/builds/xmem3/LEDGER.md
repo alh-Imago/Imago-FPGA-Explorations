@@ -29,3 +29,9 @@ Alan's build gave the same figures as here (4,581 LUT4, 35 block RAMs, 95.38 MHz
 Cause, mine: `card/xmem_host_v2.py` used the name BASE twice, for the first disk sector and further down for the made-up sensors' values. The simulated runs did not show it because the program used a different first sector there (SIM_BASE), so the wrong value was never reached.
 
 Fixed in place (the file had not passed on the card): the first sector is now DISK_BASE and is the same in simulation and on the card; the simulated SD card wraps sector numbers instead. Checked: the old program now fails in simulation with the same error; the new one passes the full test, the commands and the 40-minute look-up. New `tests/test_files_on_card_v1.py`: an SD card with a partition table on it is shown as such, and nothing is written without ERASE. The bitstream is unchanged, no new build needed.
+
+### xmem3-3 (28 Dec): on the card with the SD card, PASS
+
+Alan's run (20:09, `tests/RESULT_card_2026-12-28.txt`), a 63.9 GB SD card made ready with `erase`: 0 wrong in every part. 15.8 s logged with nobody reading the blocks, about four times what the 24 blocks alone can hold: 5,504 readings in 29 sectors, no row lost, sectors read back during the logging, no write tried again. 40 random moments looked up on the SD card, all 8 sensors right each time, 6.9 sector reads on average and 9 at most. Three runs found again from the SD card alone.
+
+Timing: the slowest of the 29 writes took 4.4 ms, transfer included. If every write were that slow the card would take about 227 sectors or 43,600 readings a second, against about 350 a second from the made-up sensors. That is worked out, not measured, and 29 writes are few: SD cards can pause much longer now and then, so a long run is needed before the buffer is cut to fit.
