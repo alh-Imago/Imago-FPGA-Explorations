@@ -1,0 +1,13 @@
+sim  : end_time=20000 words=8692 lost_rows=0 tick_err=0 peak_blocks=1
+PASS 13568 readings in 212 blocks, 37 repeats, biggest row gap 48, 20.5 bits per stored reading, 20.6 per real change, plain list 43
+random  : end_time=26312 words=6068 lost_rows=0 tick_err=0 peak_blocks=1
+PASS 9472 readings in 148 blocks, 563 repeats, biggest row gap 1011, 20.5 bits per stored reading, 21.8 per real change, plain list 43
+quiet  : end_time=40000 words=615 lost_rows=0 tick_err=0 peak_blocks=1
+PASS 960 readings in 15 blocks, 951 repeats, biggest row gap 2040, 20.5 bits per stored reading, 2186.7 per real change, plain list 43
+flood  : end_time=1499 words=7667 lost_rows=0 tick_err=0 peak_blocks=1
+PASS 11968 readings in 187 blocks, 0 repeats, biggest row gap 0, 20.5 bits per stored reading, 20.5 per real change, plain list 43
+flood +stall_from=200 +stall_to=500 : end_time=1499 words=7093 lost_rows=112 tick_err=0 peak_blocks=24
+PASS 11072 readings in 173 blocks, 0 repeats, biggest row gap 0, 20.5 bits per stored reading, 20.5 per real change, plain list 43
+random +stall_from=2000 +stall_to=12000 : end_time=26312 words=4756 lost_rows=260 tick_err=0 peak_blocks=24
+PASS 7424 readings in 116 blocks, 419 repeats, biggest row gap 1011, 20.5 bits per stored reading, 21.7 per real change, plain list 43
+ALL PASS

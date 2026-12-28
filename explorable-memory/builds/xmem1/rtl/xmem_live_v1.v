@@ -1,0 +1,161 @@
+// xmem_live_v1 - explorable memory: live table, row freezing, block store, drain port
+//
+// Each sensor owns a row of 8 cells. A cell is {gap[7:0], value[7:0]}, where gap is
+// the ticks since that sensor's previous reading. When a row fills it is copied as
+// one unit into the current block. Eight rows (64 readings) seal a block, which then
+// waits in block RAM until the drain port has taken it.
+//
+// Block layout, 41 words of 32 bits:
+//   word 0          finish time of the block's first row
+//   then per row    {link[15:0], 2'b00, row_gap[10:0], sensor[2:0]}
+//                   {cell1,cell0} {cell3,cell2} {cell5,cell4} {cell7,cell6}
+//   row_gap = ticks from the previous row's finish to this one's (0 in the first row)
+//   link    = {block number[12:0], row[2:0]} of that sensor's previous row, 0 = none
+//
+// A sensor that stays silent for 255 ticks has its value stored again, so a gap always
+// fits 8 bits, every row fills within 2040 ticks, and row_gap always fits 11 bits.
+// A repeated value therefore means "still here", because real changes never repeat.
+`default_nettype none
+module xmem_live_v1 #(
+    parameter NBLK = 24,            // blocks held; NBLK*41 must be <= 2**AW
+    parameter AW   = 10
+)(
+    input  wire        clk,
+    input  wire        rst,
+    input  wire        tick,        // one clock pulse per time unit, at least 80 clocks apart
+    input  wire        in_valid,
+    output wire        in_ready,
+    input  wire [2:0]  in_sensor,
+    input  wire [7:0]  in_value,
+    output reg         out_valid,   // sealed blocks, oldest first, 41 words each
+    input  wire        out_ready,
+    output wire [31:0] out_data,
+    output wire        out_last,
+    output reg  [31:0] now,
+    output reg  [15:0] lost_rows,   // rows dropped because every block was waiting
+    output reg         tick_err     // a tick came before the last one was dealt with
+);
+    localparam IDLE = 2'd0, SCAN = 2'd1, ROW = 2'd2;
+    localparam WORDS = 41;
+
+    reg [1:0] st;
+    reg       from_scan, tick_pend;
+    reg [2:0] scan_i, rs;
+
+    // per-sensor state, small enough for LUT RAM
+    reg [7:0]  age  [0:7];
+    reg [7:0]  cur  [0:7];
+    reg [2:0]  nx   [0:7];          // the last-slot list
+    reg [15:0] link [0:7];
+    reg [7:0]  seen, linked;
+
+    assign in_ready = (st == IDLE) && !tick_pend && !tick;
+
+    // one shared path stores either a new reading or a "still here" repeat
+    wire [2:0] ps      = (st == SCAN) ? scan_i : in_sensor;
+    wire [7:0] ps_age  = age[ps];
+    wire [7:0] ps_cur  = cur[ps];
+    wire       ps_seen = seen[ps];
+    wire [2:0] col     = ps_seen ? nx[ps] : 3'd0;
+    wire       beat    = (st == SCAN) && ps_seen && (ps_age == 8'd254);
+    wire       fresh   = in_valid && in_ready && (!ps_seen || in_value != ps_cur);
+    wire       put     = beat || fresh;
+    wire [7:0] pv      = beat ? ps_cur : in_value;
+    wire [7:0] pg      = beat ? 8'd255 : (ps_seen ? ps_age : 8'd0);
+
+    // live table: one small RAM per column, so a whole row reads out at once
+    wire [127:0] row;
+    genvar g;
+    generate for (g = 0; g < 8; g = g + 1) begin : cols
+        reg [15:0] m [0:7];
+        always @(posedge clk) if (put && col == g) m[ps] <= {pg, pv};
+        assign row[g*16 +: 16] = m[rs];
+    end endgenerate
+
+    always @(posedge clk) begin
+        if (put || st == SCAN) age[ps] <= put ? 8'd0 : ps_age + 8'd1;
+        if (put) begin cur[ps] <= pv; nx[ps] <= col + 3'd1; end
+    end
+
+    // block store
+    reg [31:0]   mem [0:(1<<AW)-1];
+    reg [31:0]   rdata, row_t;
+    reg [AW-1:0] wbase, wp, rbase;
+    reg [12:0]   blk;
+    reg [2:0]    r, w;
+    reg [7:0]    sealed;            // sealed blocks still waiting to be drained
+    wire         full  = (r == 0) && (sealed == NBLK);
+    wire [31:0]  since = now - row_t;
+    wire [10:0]  gap   = (r == 0) ? 11'd0 : since[10:0];
+    wire         we    = (st == ROW) && !full;
+    wire [31:0]  wdata = (w == 0) ? now :
+                         (w == 1) ? {linked[rs] ? link[rs] : 16'd0, 2'b00, gap, rs} :
+                         (w == 2) ? row[31:0]  : (w == 3) ? row[63:32] :
+                         (w == 4) ? row[95:64] : row[127:96];
+    wire row_done = we && (w == 3'd5);
+    wire seal     = row_done && (r == 3'd7);
+    wire [AW-1:0] last_base = (NBLK-1)*WORDS;
+
+    always @(posedge clk) if (we) mem[wp] <= wdata;
+    always @(posedge clk) if (row_done) link[rs] <= {blk, r};
+
+    // drain
+    reg [5:0] ow;
+    reg       fetch;
+    wire took = out_valid && out_ready;
+    wire freed = took && out_last;
+    assign out_data = rdata;
+    assign out_last = (ow == WORDS-1);
+    always @(posedge clk) rdata <= mem[rbase + ow];
+
+    always @(posedge clk) begin
+        if (rst) begin
+            st <= IDLE; from_scan <= 0; tick_pend <= 0; tick_err <= 0; scan_i <= 0; rs <= 0;
+            seen <= 0; linked <= 0; now <= 0; lost_rows <= 0; row_t <= 0;
+            wbase <= 0; wp <= 0; blk <= 13'd1; r <= 0; w <= 0; sealed <= 0;
+            rbase <= 0; ow <= 0; fetch <= 0; out_valid <= 0;
+        end else begin
+            if (tick) begin tick_pend <= 1; if (tick_pend || st == SCAN || (st == ROW && from_scan)) tick_err <= 1; end
+
+            case (st)
+            IDLE: if (tick_pend) begin
+                      now <= now + 1; tick_pend <= tick; scan_i <= 0; st <= SCAN;
+                  end
+            SCAN: begin scan_i <= scan_i + 1; if (scan_i == 3'd7) st <= IDLE; end
+            ROW:  begin
+                      if (!full) begin wp <= wp + 1; w <= w + 1; end
+                      if (full || w == 3'd5) begin
+                          st <= (from_scan && scan_i != 0) ? SCAN : IDLE;
+                          if (full) lost_rows <= lost_rows + 1;
+                          else begin r <= r + 1; row_t <= now; linked[rs] <= 1; end
+                      end
+                  end
+            default: st <= IDLE;
+            endcase
+
+            if (put) begin
+                seen[ps] <= 1;
+                if (col == 3'd7) begin       // row is full: freeze it
+                    st <= ROW; rs <= ps; from_scan <= beat;
+                    w <= (r == 0) ? 3'd0 : 3'd1;
+                end
+            end
+
+            if (seal) begin
+                blk   <= (blk == 13'h1fff) ? 13'd1 : blk + 13'd1;   // 0 is kept for "none"
+                wbase <= (wbase == last_base) ? 0 : wbase + WORDS;
+                wp    <= (wbase == last_base) ? 0 : wbase + WORDS;
+            end
+            sealed <= sealed + seal - freed;
+
+            fetch <= 0;
+            if (took) begin
+                out_valid <= 0;
+                ow <= out_last ? 6'd0 : ow + 6'd1;
+                if (out_last) rbase <= (rbase == last_base) ? 0 : rbase + WORDS;
+            end else if (!out_valid && !fetch && sealed != 0) fetch <= 1;
+            else if (fetch) out_valid <= 1;
+        end
+    end
+endmodule
+`default_nettype wire

@@ -1,0 +1,24 @@
+# Explorable memory
+
+A memory for sensor readings that is searched by sensor, value or time instead of by plain address (Alan, 28 Dec 2026).
+Licences: code MIT, hardware files CERN-OHL-P (`LICENSE`, `LICENSE-HARDWARE` at the root).
+
+## How it works
+
+1. Each sensor owns a **row** of 8 cells in fast memory. Only changes are stored. A cell holds the value and the time since that sensor's previous reading.
+2. A **full row** is copied to the next memory layer as one unit. A busy sensor can have several rows there while a slow one has none (Alan's idea, 28 Dec).
+3. Eight rows make a **block** of 64 readings: one full time, then each row's finish time as the difference from the row before it.
+4. Blocks wait in block RAM until the slower link has taken them, so the block RAM is also the buffer that covers a slow or paused PC.
+5. A sensor silent for 255 ticks has its value stored again. Gaps then always fit 8 bits, slow rows always fill, and a steady sensor can be told from a dead one.
+
+Cost: 20.5 bits per stored reading, against 43 for a plain list (32-bit time, 3-bit sensor, 8-bit value).
+
+The memory levels on a Tang Nano 20K: LUT RAM (rows), block RAM (blocks), then the USB link to the PC. The on-board SDRAM could go between the last two later.
+
+## Builds
+
+| build | what | state |
+|---|---|---|
+| [`builds/xmem1`](builds/xmem1/LEDGER.md) | live rows, row freezing, block store | simulation, 6 of 6 tests |
+
+`model/explorable_memory_table_v1.html` is the simulator page (open it in a browser). It shows the idea with searching and stepping, but it uses the earlier block format, not the one of the Verilog.
