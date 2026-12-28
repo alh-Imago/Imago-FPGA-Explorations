@@ -23,7 +23,7 @@ The memory levels on a Tang Nano 20K: LUT RAM (rows), block RAM (blocks), the mi
 | [`builds/xmem2`](builds/xmem2/README.md) | the same on the Tang Nano 20K with a serial link and a PC program | on the card, PASS (12 % of the logic, 81 MHz) |
 | [`builds/xmem3`](builds/xmem3/README.md) | xmem2 plus the microSD card as the disk: logging with the PC away, looking back from the card | on the card with a 64 GB SD card, PASS (22 % of the logic, 95 MHz) |
 | [`builds/xram1`](builds/xram1/README.md) | a test: how deep a 32-bit block RAM reads right on the Tang | on the card: right to the full 512 words |
-| [`builds/xmem4`](builds/xmem4/README.md) | xmem3 with full-depth block RAM (5 instead of 35), twice the buffer, SD write timing | simulated and built; card test pending |
+| [`builds/xmem4`](builds/xmem4/README.md) | xmem3 with full-depth block RAM (5 instead of 35), twice the buffer, SD write timing | on the card, PASS; 10 minutes at full pace, nothing lost |
 
 `model/explorable_memory_table_v1.html` is the simulator page (open it in a browser). It shows the idea with searching and stepping, but it uses the earlier block format, not the one of the Verilog.
 

@@ -1,0 +1,18 @@
+Alan's own build (same figures as here) and run, 28 Dec 2026, 63.9 GB SD card
+# 2026-12-28T20:29:06 Tang Nano 20K
+card answers: XMEM4, built 20261228, 49 blocks
+1. simulator readings replayed: 13568 readings in 212 blocks, 0 wrong (11.9 s)
+2. buffer filled with nobody reading: 49 blocks kept, 104 rows dropped and counted, 0 wrong; a block can be read twice
+3. SD card ready, 35 sectors used so far
+4. logged with the PC away, old sectors read back meanwhile: 28784 ms, 10112 readings in 53 sectors, 0 rows lost, 0 wrong; slowest write 2.3 ms, 0 write(s) tried again
+5. 40 random moments looked up on the SD card: all 8 sensors right each time, 7.0 sector reads on average, 9 at most
+6. two more runs added behind it, and all found again from the card alone: 6 run(s) on it
+7. full pace: 131840 readings in 20.0 s (6590 a second), 0 rows lost, all read back, 0 wrong; at most 3 of 49 blocks waiting
+   687 writes, slowest 3.6 ms; 24 over 2 ms, 0 over 5 ms, 0 over 10 ms, 0 over 20 ms, 0 over 50 ms, 0 over 100 ms, 0 over 250 ms
+RESULT: PASS (119 s)
+
+python3 card/xmem_host_v3.py speed 10     (some of the lines printed every 10 s)
+ 140 s  at most 3 blocks waiting, 0 rows lost;  4816 writes, slowest 3.9 ms; 168 over 2 ms, 0 over 5 ms, 0 over 10 ms, 0 over 20 ms
+ 150 s  at most 3 blocks waiting, 0 rows lost;  5160 writes, slowest 18.9 ms; 224 over 2 ms, 5 over 5 ms, 2 over 10 ms, 0 over 20 ms
+ 160 s  at most 3 blocks waiting, 0 rows lost;  5504 writes, slowest 30.6 ms; 364 over 2 ms, 48 over 5 ms, 6 over 10 ms, 2 over 20 ms
+RESULT: 600 s, 0 rows lost, at most 3 blocks waiting; 20607 writes, slowest 30.6 ms; 892 over 2 ms, 54 over 5 ms, 9 over 10 ms, 3 over 20 ms, 0 over 50 ms, 0 over 100 ms, 0 over 250 ms
