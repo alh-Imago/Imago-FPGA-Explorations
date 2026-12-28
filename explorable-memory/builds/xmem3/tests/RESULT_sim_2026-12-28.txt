@@ -1,0 +1,71 @@
+python3 card/xmem_host_v2.py test --sim
+# 2026-12-28T19:40:12 simulated card
+card answers: XMEM3, built 20261228, 24 blocks
+1. simulator readings replayed: 1920 readings in 30 blocks, 0 wrong (22.5 s)
+2. buffer filled with nobody reading: 24 blocks kept, 104 rows dropped and counted, 0 wrong; a block can be read twice
+3. SD card ready, 0 sectors used so far
+4. logged with the PC away, old sectors read back meanwhile: 4075 ms, 1344 readings in 7 sectors, 0 rows lost, 0 wrong; slowest write 1.1 ms, 1 write(s) tried again
+5. 6 random moments looked up on the SD card: all 8 sensors right each time, 5.0 sector reads on average, 7 at most
+6. two more runs added behind it, and all found again from the card alone: 3 run(s) on it
+7. (simulation only) a card that keeps refusing writes: logging stops, says so, and the blocks stay in memory
+RESULT: PASS (198 s)
+
+python3 tests/test_store_v1.py
+readings made 844401
+13193 blocks in 4398 sectors; the run found with 25 sector reads
+PASS: 1807 moments looked up, all 8 sensors right; 13.4 sector reads on average, 16 at most
+
+python3 tests/test_commands_v1.py
+$ card  ->  3
+   The SD card answers. It has not been made ready for logging.
+$ log  ->  This SD card has not been made ready. Look at it with 'card', then use 'erase'.
+
+$ erase  ->  Nothing was written.
+   The SD card answers. It has not been made ready for logging.
+   
+   Logging writes straight onto the card from 32 MB in. Files there would be destroyed, and earlier runs forgotten.
+$ card  ->  3
+   The SD card answers. It has not been made ready for logging.
+$ erase  ->  0
+   The SD card answers. It has not been made ready for logging.
+   
+   Logging writes straight onto the card from 32 MB in. Files there would be destroyed, and earlier runs forgotten.
+   Done. The card is ready for logging.
+$ card  ->  0
+   The SD card answers. It is ready for logging.
+$ log  ->  0
+   Logging from sector 17. Leave the Tang powered; the PC is not needed. End it with 'stop'.
+$ log  ->  It is logging now (next sector 22). Use 'stop' first.
+
+$ erase  ->  It is logging now (next sector 22). Use 'stop' first.
+
+$ stop  ->  0
+   stopped after 3.0 s; 0 rows lost. The last few readings of each sensor that had not filled a block are not on the card.
+$ runs  ->  0
+   run  started              sectors  readings  length
+     1  2026-12-28 19:53:16        5       960  2.8 s
+$ at 1 1.5  ->  0
+   sensor 0  134   since 1.496 s
+   sensor 1   13   since 1.488 s
+   sensor 2   33   since 1.488 s
+   sensor 3   74   since 1.472 s
+   sensor 4   48   since 1.280 s
+   sensor 5   20   since 1.408 s
+   sensor 6    0   since 1.280 s
+   sensor 7   nothing stored by then
+   (2 sectors read, 2.29 s)
+$ show 1 0  ->  0
+   sensor 0      0.008 to     0.064 s  125 130 124 119 120 130 134 141
+   sensor 0      0.072 to     0.136 s  117 119 134 116 124 120 136 130
+   sensor 0      0.144 to     0.208 s  119 127 131 121 124 138 114 115
+   sensor 0      0.216 to     0.272 s  141 136 141 134 132 129 135 129
+   sensor 0      0.280 to     0.344 s  133 135 131 130 121 129 119 122
+   sensor 0      0.352 to     0.408 s  111 122 117 131 117 141 128 125
+   sensor 0      0.416 to     0.472 s  127 110 138 139 125 138 141 136
+   sensor 0      0.480 to     0.536 s  122 136 138 123 119 121 125 112
+   sensor 0      0.544 to     0.600 s  123 141 131 141 112 127 113 116
+$ at 2 1  ->  there are runs 1 to 1
+
+PASS
+
+Broken copies of rtl/xmem_sdlog_v1.v, each caught (FAIL): last word of a block left out; sector never written; wrong run number in the label; a refused write not tried again.

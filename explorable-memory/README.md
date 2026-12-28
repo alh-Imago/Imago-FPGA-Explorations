@@ -13,7 +13,7 @@ Licences: code MIT, hardware files CERN-OHL-P (`LICENSE`, `LICENSE-HARDWARE` at 
 
 Cost: 20.5 bits per stored reading, against 43 for a plain list (32-bit time, 3-bit sensor, 8-bit value).
 
-The memory levels on a Tang Nano 20K: LUT RAM (rows), block RAM (blocks), then the USB link to the PC. The on-board SDRAM could go between the last two later.
+The memory levels on a Tang Nano 20K: LUT RAM (rows), block RAM (blocks), the microSD card (sectors of three blocks, xmem3), and the USB link to the PC. The on-board SDRAM could go between block RAM and the SD card later.
 
 ## Builds
 
@@ -21,6 +21,7 @@ The memory levels on a Tang Nano 20K: LUT RAM (rows), block RAM (blocks), then t
 |---|---|---|
 | [`builds/xmem1`](builds/xmem1/LEDGER.md) | live rows, row freezing, block store | simulation, 6 of 6 tests |
 | [`builds/xmem2`](builds/xmem2/README.md) | the same on the Tang Nano 20K with a serial link and a PC program | on the card, PASS (12 % of the logic, 81 MHz) |
+| [`builds/xmem3`](builds/xmem3/README.md) | xmem2 plus the microSD card as the disk: logging with the PC away, looking back from the card | simulated and built (22 % of the logic, 95 MHz); card test pending |
 
 `model/explorable_memory_table_v1.html` is the simulator page (open it in a browser). It shows the idea with searching and stepping, but it uses the earlier block format, not the one of the Verilog.
 

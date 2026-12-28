@@ -1,0 +1,8 @@
+== xmem3, nextpnr, GW2AR-18, seed 1, 2026-12-28 ==
+	                 IOB:      11/    384     2%
+	                LUT4:    4581/  20736    22%
+	                 ALU:     878/  15552     5%
+	                 DFF:    1468/  15552     9%
+	           RAM16SDP4:      49/    648     7%
+	               BSRAM:      35/     46    76%
+Max frequency for clock 'clk': 95.38 MHz (PASS at 27.00 MHz)
