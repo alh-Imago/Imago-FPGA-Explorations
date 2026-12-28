@@ -11,5 +11,6 @@ Each build has its own ledger, and so does the model:
 | [`../builds/xram1/LEDGER.md`](../builds/xram1/LEDGER.md) | xram1-1 and 2: depth test of 32-bit block RAM on the Tang, right to 512 words |
 | [`../builds/xmem4/LEDGER.md`](../builds/xmem4/LEDGER.md) | xmem4-1 and 2: full-depth block RAM and SD write timing, passed on the card |
 | [`../builds/xmem5/LEDGER.md`](../builds/xmem5/LEDGER.md) | xmem5-1: behind the wirefab's sinks, 24-bit values, simulated |
+| [`../builds/xmem6/LEDGER.md`](../builds/xmem6/LEDGER.md) | xmem6-1: in the Kintex wirefab chip, whole chip simulated |
 
 One-line pointers to these entries are in the core ledger (Imago-Unicell, branch `S-Core_go`).

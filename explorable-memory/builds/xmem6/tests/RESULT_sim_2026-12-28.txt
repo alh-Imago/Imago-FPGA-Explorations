@@ -1,0 +1,31 @@
+Whole chip wfk7_fused_top_v17 in simulation (Verilator), tests/chip_sim_v1.py, 28 December 2026
+
+== JOB PER ID card test with the host-loaded table A, 120 words, 2026-12-28 21:23 ==
+explorable memory: 34 blocks of 104 readings, on JTAG user register 4
+every word checked (job words: answer equal to the Python model of its id with the state carried, via the S-Core; plain words: unchanged at the sink of their id and member, not via the S-Core): 120 of 120 equal (86 job words); first arrivals 13 (searched) = key slots used 13; clocks: job words min 10689 max 11822, plain first arrival min 1858 max 1879, plain repeat min 1861 max 1882; loop 0.660 s = 5.5 ms per word (i
+JOB PER ID CARD RESULT table A PASS words=120 bad=0
+EXPLORABLE MEMORY: 120 words seen, 102 changes stored, 10 rows used, 210 still-here repeats, 3 blocks read; every value, row, link and order right
+row by the ID of the sink; sink ID and channel differed for 0 words; first to last word 2604 ms
+RESULT: PASS (wirefab and S-Core PASS, explorable memory PASS)
+(7155377 clocks simulated in 149 s, leds 010)
+
+== JOB PER ID card test with the host-loaded table B, 60 words, 2026-12-28 21:26 ==
+explorable memory: 34 blocks of 104 readings, on JTAG user register 4
+every word checked (job words: answer equal to the Python model of its id with the state carried, via the S-Core; plain words: unchanged at the sink of their id and member, not via the S-Core): 60 of 60 equal (23 job words); first arrivals 11 (searched) = key slots used 11; clocks: job words min 10686 max 11827, plain first arrival min 1867 max 1879, plain repeat min 1870 max 1882; loop 0.341 s = 5.7 ms per word (inc
+JOB PER ID CARD RESULT table B PASS words=60 bad=0
+EXPLORABLE MEMORY: 60 words seen, 52 changes stored, 10 rows used, 156 still-here repeats, 2 blocks read; every value, row, link and order right
+row by the channel in the word; sink ID and channel differed for 21 words; first to last word 838 ms
+RESULT: PASS (wirefab and S-Core PASS, explorable memory PASS)
+(6327695 clocks simulated in 141 s, leds 010)
+
+== JOB PER ID card test with the host-loaded table A, 60 words, 2026-12-28 21:26 ==
+explorable memory: 34 blocks of 104 readings, on JTAG user register 4
+every word checked (job words: answer equal to the Python model of its id with the state carried, via the S-Core; plain words: unchanged at the sink of their id and member, not via the S-Core): 60 of 60 equal (36 job words); first arrivals 13 (searched) = key slots used 13; clocks: job words min 10684 max 11822, plain first arrival min 1858 max 1879, plain repeat min 1861 max 1882; loop 0.341 s = 5.7 ms per word (inc
+JOB PER ID CARD RESULT table A PASS words=60 bad=0
+EXPLORABLE MEMORY: 60 words seen, 52 changes stored, 10 rows used, 156 still-here repeats, 2 blocks read; every value, row, link and order right
+row by the channel in the word; sink ID and channel differed for 0 words; first to last word 1120 ms
+RESULT: PASS (wirefab and S-Core PASS, explorable memory PASS)
+(6182756 clocks simulated in 141 s, leds 010)
+
+Memory unit alone, tests/broken_copies_v1.py: the unit as it is PASS; seven copies broken on purpose, all seven caught:
+slot answers kept; S-Core input kept; row always from the word; sink IDs one cell off; short word not cleared; bits reversed; one block address bit held.
