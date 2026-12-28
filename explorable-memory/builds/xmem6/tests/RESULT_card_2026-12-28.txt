@@ -1,0 +1,15 @@
+Card/xmem6_card_v1.py on the Kintex-7 card, Alan, 28 December 2026 22:16 (pasted)
+
+== JOB PER ID card test with the host-loaded table A, 120 words, 2026-12-28 22:16 ==
+S-Core: version 12, 8 slices
+S-Core: image of 412 words written and read back: 4 jobs (peak hold, low-pass shift 2, shift 3, shift 1), each 1 word in, 1 answer word out, state kept in its own window
+id table A written over JTAG user register 3 and read back: 0 differences of 64 words
+build on the card: wfsens3, built none, general grid, 16 x 8 = 128 cells
+explorable memory: 34 blocks of 104 readings, on JTAG user register 4
+120 words: 104 from the sensorpack scenario (of 691 it made), ids [0, 1, 2, 3, 4, 5], then 16 synthetic (ids 6..9); 86 job words
+words per cell: 57:5, 59:5, 61:2, 63:2, 73:4, 75:4, 77:2, 79:2, 80:2, 82:2, 96:2, 98:2, 127:86
+every word checked (job words: answer equal to the Python model of its id with the state carried, via the S-Core; plain words: unchanged at the sink of their id and member, not via the S-Core): 120 of 120 equal (86 job words); first arrivals 13 (searched) = key slots used 13; clocks: job words min 10689 max 11822, plain first arrival min 1858 max 1879, plain repeat min 1861 max 1882; loop 0.055 s = 0.5 ms per word (includes polling over the link)
+JOB PER ID CARD RESULT table A PASS words=120 bad=0
+EXPLORABLE MEMORY: 120 words seen, 102 changes stored, 10 rows used, 106 still-here repeats, 2 blocks read; every value, row, link and order right
+row by the ID of the sink; sink ID and channel differed for 0 words; first to last word 21 ms
+RESULT: PASS (wirefab and S-Core PASS, explorable memory PASS)

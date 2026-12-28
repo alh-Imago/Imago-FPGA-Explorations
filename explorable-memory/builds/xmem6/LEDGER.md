@@ -21,3 +21,11 @@ Next: Alan's build and card test.
 ### xmem6-2 (28 Dec): Vivado build, timing met; not loaded yet
 
 Alan's build: WNS +1.386 ns, WHS +0.049 ns, unrouted nets 0. wfsens4 without the memory had +2.587 and +0.013. The load failed: the README gave the plain `openFPGALoader`, and the system's version does not know the chip (IDCODE 0x23751093; core ledger #1190, #1535). My mistake in the README, corrected: the nix loader 1.1.1 is the one proven on this card. Size and card test to follow.
+
+### xmem6-3 (28 Dec): on the card, PASS
+
+Alan's run (`tests/RESULT_card_2026-12-28.txt`), table A, 120 words: the wirefab and S-Core as in wfsens4, 120 of 120, with the same clock counts (job words 10,689 to 11,822, plain 1,858 to 1,882), so listening did not slow the grid. The memory: 120 words seen, 102 changes stored in 10 rows, 2 blocks read over JTAG register 4 beside the other three; every value, row, link and order right.
+
+The 120 words arrived within 21 ms. At 1 ms a tick several words share a time, so their order across sensors within one tick is not recorded; a finer tick is worth considering here.
+
+Not shown: table B on the card, long runs, the buffer filling, sensor data that is not from the simulated sensorpack. The size from Vivado is not in yet. One load of one card.
