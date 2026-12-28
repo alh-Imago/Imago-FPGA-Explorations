@@ -1,0 +1,9 @@
+Tang Nano 20K on Alan's OptiPlex, his own build of xmem2 (seed 1 default), sh card/run_xmem_v1.sh
+# 2026-12-28T19:31:10 Tang Nano 20K
+card answers: XMEM2, built 20261228, 24 blocks
+1. simulator readings replayed: 13568 readings in 212 blocks, 0 wrong (11.8 s)
+2. buffer filled with nobody reading: 24 blocks kept, 104 rows dropped and counted, 0 wrong; a block can be read twice
+3. card's own sensors, read all the time: 21255 ms, 7424 readings, 0 blocks held at most after the pause, 0 rows lost, 0 wrong
+3. card's own sensors, PC away for 2 s: 5501 ms, 1856 readings, 11 blocks held at most after the pause, 0 rows lost, 0 wrong
+3. card's own sensors, PC away for 8 s: 11836 ms, 2752 readings, 24 blocks held at most after the pause, 163 rows lost, 0 wrong
+RESULT: PASS (52 s)

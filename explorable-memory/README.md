@@ -20,7 +20,7 @@ The memory levels on a Tang Nano 20K: LUT RAM (rows), block RAM (blocks), then t
 | build | what | state |
 |---|---|---|
 | [`builds/xmem1`](builds/xmem1/LEDGER.md) | live rows, row freezing, block store | simulation, 6 of 6 tests |
-| [`builds/xmem2`](builds/xmem2/README.md) | the same on the Tang Nano 20K with a serial link and a PC program | simulated and built (12 % of the logic, 81 MHz); card test pending |
+| [`builds/xmem2`](builds/xmem2/README.md) | the same on the Tang Nano 20K with a serial link and a PC program | on the card, PASS (12 % of the logic, 81 MHz) |
 
 `model/explorable_memory_table_v1.html` is the simulator page (open it in a browser). It shows the idea with searching and stepping, but it uses the earlier block format, not the one of the Verilog.
 

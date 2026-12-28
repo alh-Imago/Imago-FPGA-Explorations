@@ -20,3 +20,11 @@ A fault found by the build: the first version stopped on 120 hold violations at 
 Limits: not on a card. The simulated runs use a shortened millisecond, a faster serial line and only the first 2,000 of the 13,588 replay readings; the card test uses all of them. The serial line carries 11,520 bytes a second, about 67 blocks or 4,300 readings a second at best, less the time the PC takes to answer (not measured). The card's own sensors fill about 5 or 6 blocks a second, so the 24 blocks cover a PC pause of about 4 s. No searching on the card yet.
 
 Next: Alan builds and runs `card/run_xmem_v1.sh`.
+
+### xmem2-2 (28 Dec): on the card, PASS
+
+Alan built xmem2 on the OptiPlex, loaded it to SRAM and ran the card test (`tests/RESULT_card_2026-12-28.txt`): 0 wrong in all five parts. The full replay of the simulator readings (13,568 readings in 212 blocks) took 11.8 s over the serial line. Full buffer: 24 blocks kept, 104 rows dropped and counted. PC away for 2 s: nothing lost. PC away for 8 s: 163 rows lost, counted exactly, everything after them right.
+
+This also proves on this card the point left open in xmem2-1: a block RAM fed with its address and data on the falling clock edge (`rtl/xmem_store_v1.v`) reads and writes correctly.
+
+A first try to load failed; Alan put it down to a power-only USB cable and changed it. Not a fault of the design.
