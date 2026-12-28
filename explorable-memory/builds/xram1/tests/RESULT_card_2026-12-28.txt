@@ -1,0 +1,10 @@
+Alan's own build and run (same size and speed as here: 1,479 LUT4, 6 block RAMs, 94.17 MHz)
+# 2026-12-28T20:11:52 xram1, Tang Nano 20K
+ok     64 words x 32  LUT RAM (control)                              8388480 reads, 0 wrong
+ok     32 words x 32  block RAM, the depth used so far (control)     4194240 reads, 0 wrong
+ok     64 words x 32  block RAM                                      8388480 reads, 0 wrong
+ok    128 words x 32  block RAM                                      9999872 reads, 0 wrong
+ok    256 words x 32  block RAM                                      9999872 reads, 0 wrong
+ok    512 words x 32  block RAM, a whole one                         9999360 reads, 0 wrong
+ok   the broken-on-purpose one is caught (208 wrong, address bit [3])
+RESULT: block RAM is right up to 512 words deep
