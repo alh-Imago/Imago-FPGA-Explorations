@@ -7,6 +7,7 @@ Add-on halves around the wirefab: one strips an outside protocol down to the 32-
 - [`builds/brg2`](builds/brg2/README.md): Modbus in, NMEA text out, one reading to several places.
 - [`builds/brg3`](builds/brg3/README.md): Modbus in, CAN out on two buses, the buffer for several outs.
 - [`docs/SCOPE_v2_CAN.md`](docs/SCOPE_v2_CAN.md): plan for CAN and the buffer on the way out.
+- [`docs/PLAN_JOIN_v1.md`](docs/PLAN_JOIN_v1.md): order of work for joining the bridges to the wirefab.
 - [`LEDGER.md`](LEDGER.md)
 
 Part of [Imago-FPGA-Explorations](../README.md). Licences: code MIT, hardware files CERN-OHL-P.
