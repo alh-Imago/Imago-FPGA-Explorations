@@ -1,0 +1,37 @@
+brg2 simulation, 28 December 2026
+
+tests/test_brg_port_v2.py 200 (the bridge alone, Icarus Verilog)
+as it is: PASS
+  part 1: 472 words in, out on the three lines [472, 472, 472], 0 frames refused, words refused [0, 0, 0], without a route 0, lost 0
+  part 2: 186 words in, out on the three lines [120, 109, 197], 12 frames refused, words refused [17, 34, 39], without a route 12, lost 0
+  part 3: 203 words in, out on the three lines [170, 97, 101], 11 frames refused, words refused [22, 0, 62], without a route 29, lost 0
+  part 4: 186 words in, out on the three lines [174, 91, 129], 8 frames refused, words refused [9, 50, 57], without a route 10, lost 0
+  part 5: 188 words in, out on the three lines [90, 170, 95], 12 frames refused, words refused [10, 19, 44], without a route 13, lost 0
+broken: $ counted in the NMEA sum          caught (part 1: lines differ)
+broken: NMEA sum in small letters          caught (part 1: lines differ)
+broken: minus sign missing                 caught (part 1: lines differ)
+broken: leading zero kept                  caught (part 1: lines differ)
+broken: add 3 one too late                 caught (part 1: lines differ)
+broken: channel over 9 cut to one digit    caught (part 1: lines differ)
+broken: NMEA closed channel sent           caught (part 2: lines differ)
+broken: fourth copy missing                caught (part 2: lines differ)
+broken: fourth entry not counted as a route caught (part 2: words without a route differ)
+broken: copy keeps the old channel         caught (part 2: lines differ)
+broken: missing route not reported         caught (part 3: words without a route differ)
+broken: copies to the wrong line           caught (part 1: lines differ)
+broken: NMEA lines share one table         caught (part 2: lines differ)
+broken: lines mixed up in the reports      caught (part 1: lines differ)
+BRIDGE SIMULATION PASS
+
+tests/chip_sim_v1.py (the whole test chip with the card script, Verilator)
+== brg2: Modbus in, copies, Modbus and two NMEA lines out, over JTAG user register 4, 2026-12-28 22:55 ==
+   NMEA line: $PSNS,0,39*24
+   NMEA line: $PSNS,0,1471*2D
+   NMEA line: $PSNS,0,2721*28
+1. 60 sensorpack frames, each to three lines, the text read back by sensorpack with the right values: yes: right
+   Modbus unit 4 says -4321. Line 1: $PSNS,3,-4321*04   line 2: $PSNS,3,-4321*04 and $PSNS,12,-4321*34   line 0: 08 03 04 ff ff ef 1f 6e ef
+2. one unit to four places: two lines of text, one of them under two numbers, and Modbus under another address: right
+3. 224 values at the edges, 16 channels, seven frames in a row: right
+4. mixed routes: 152 words, 277 sent out; 14 damaged frames, 91 copies to closed channels or too big, 10 words without a route, all reported: right
+BRIDGE 2 CARD TEST PASS (2.1 s)
+(104 million clocks simulated in 15 s, led 2 off)

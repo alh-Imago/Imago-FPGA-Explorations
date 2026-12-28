@@ -17,3 +17,7 @@ Size by yosys: IN half about 150 LUTs, OUT half about 120.
 Limits: simulation only. Modbus responses only (function 3 and 4, one value of two or four bytes); not questions, not other functions. Bytes, not a serial line: no start and stop bits. n_lost counts lost bytes, words and reports together, not frames.
 
 Next: Alan's build and card test. Then a different protocol on the way out (CAN or NMEA).
+
+### brg1-2 (28 Dec): on the card, PASS
+
+Alan's build: WNS +12.410 ns, WHS +0.056 ns, unrouted nets 0. Card test (`tests/RESULT_card_2026-12-28.txt`): all four parts right, the same counts as in the simulation, 1.5 s. The bytes came from the PC over JTAG, so this shows the translation, not a serial line. Size from Vivado not in yet.

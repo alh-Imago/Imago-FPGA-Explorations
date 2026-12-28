@@ -1,0 +1,8 @@
+brg1 on the Kintex-7 card, Alan, 28 December 2026 22:51 (pasted). Vivado: WNS 12.410  WHS 0.056  unrouted nets 0; loaded to SRAM.
+
+== brg1: Modbus in, 32-bit word, Modbus out, over JTAG user register 4, 2026-12-28 22:51 ==
+1. 96 frames, 16 channels, functions 3 and 4, two and four bytes, alone and seven in a row: out byte for byte as in: yes: right
+2. 100 frames of the sensorpack workshop: the same out, and read back by sensorpack with the right values: yes: right
+3. 48 frames, all damaged or not allowed but one: 47 reported, 1 out: right
+4. 60 frames, function or size changed by the table on the way out: 40 out, 20 reported (channel closed, or value too big for two bytes): right
+BRIDGE CARD TEST PASS (1.5 s)

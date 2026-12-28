@@ -7,3 +7,7 @@ Alan's idea, from the question whether the join between the detector and the wir
 ### bridges-2 (28 Dec): step 1 simulated
 
 Build [`builds/brg1`](builds/brg1/LEDGER.md): Modbus in, Modbus out. Card test pending.
+
+### bridges-3 (28 Dec): step 1 on the card, step 2 simulated
+
+[`builds/brg1`](builds/brg1/LEDGER.md) card test PASS. [`builds/brg2`](builds/brg2/LEDGER.md): NMEA out and copies to several places, simulated. Alan's buffer idea for several outs written up in [`docs/SCOPE_v2_CAN.md`](docs/SCOPE_v2_CAN.md).
