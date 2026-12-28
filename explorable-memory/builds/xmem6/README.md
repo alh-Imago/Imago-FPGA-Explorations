@@ -20,9 +20,11 @@ Status: [`LEDGER.md`](LEDGER.md).
 
 The script writes a .bit only if timing is met. Load it to SRAM only, then test:
 
-    openFPGALoader -c ft232 build/vivado_out_xmem6/xmem6.bit
+    /nix/store/77r1cv86zjls4xix4kijr1sv9vn9a5yq-openfpgaloader-1.1.1/bin/openFPGALoader -c ft232 build/vivado_out_xmem6/xmem6.bit
     cd ~/Imago-Unicell-score/s-core/wirefab/tang
     nix shell nixpkgs#openocd -c python3 ~/Imago-FPGA-Explorations/explorable-memory/builds/xmem6/card/xmem6_card_v1.py
+
+The loader is the nix one: the system's own `openFPGALoader` is too old to know this chip and stops with "Unknown device with IDCODE: 0x23751093".
 
 Options: `--show` prints the readings from the memory; `--n 300` for more words; `--table B` for the other id table (load the bitstream again first).
 

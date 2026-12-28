@@ -17,3 +17,7 @@ Size of the memory unit by yosys: about 1,500 LUTs, 870 flip-flops, 4 block RAMs
 Not known yet: timing in Vivado, and anything on the card. The hold margin of wfsens4 was thin (+0.013 ns), so a run that misses timing and writes no bitstream is possible. The sensor data is the simulated sensorpack workshop. The time is that of the arrival at the memory.
 
 Next: Alan's build and card test.
+
+### xmem6-2 (28 Dec): Vivado build, timing met; not loaded yet
+
+Alan's build: WNS +1.386 ns, WHS +0.049 ns, unrouted nets 0. wfsens4 without the memory had +2.587 and +0.013. The load failed: the README gave the plain `openFPGALoader`, and the system's version does not know the chip (IDCODE 0x23751093; core ledger #1190, #1535). My mistake in the README, corrected: the nix loader 1.1.1 is the one proven on this card. Size and card test to follow.
