@@ -1,0 +1,16 @@
+workshop  : end_time=5980 lost_rows=0 tick_err=0 short=0 blocks=5 stall_clocks=0
+PASS 691 words sent, 520 readings in 5 blocks (23 still-here), 0 cut short and dropped, biggest row gap 260, 36.3 bits a reading
+workshop +noid=1 : end_time=5980 lost_rows=0 tick_err=0 short=0 blocks=5 stall_clocks=0
+PASS 691 words sent, 520 readings in 5 blocks (23 still-here), 0 cut short and dropped, biggest row gap 260, 36.3 bits a reading
+workshop +gaps=1 : end_time=5980 lost_rows=0 tick_err=0 short=0 blocks=5 stall_clocks=0
+PASS 691 words sent, 520 readings in 5 blocks (23 still-here), 0 cut short and dropped, biggest row gap 260, 36.3 bits a reading
+busy  : end_time=299 lost_rows=0 tick_err=0 short=82 blocks=62 stall_clocks=632
+PASS 6549 words sent, 6448 readings in 62 blocks (0 still-here), 82 cut short and dropped, biggest row gap 2, 36.3 bits a reading
+busy +gaps=1 : end_time=299 lost_rows=0 tick_err=0 short=82 blocks=62 stall_clocks=12
+PASS 6549 words sent, 6448 readings in 62 blocks (0 still-here), 82 cut short and dropped, biggest row gap 2, 36.3 bits a reading
+busy +hurry=1 : end_time=299 lost_rows=0 tick_err=0 short=82 blocks=62 stall_clocks=603
+PASS 6549 words sent, 6448 readings in 62 blocks (0 still-here), 82 cut short and dropped, biggest row gap 2, 36.3 bits a reading, 6448 stored one tick late
+ALL PASS
+
+After the counter of cut-short words was changed to count several in one clock: busy run again, PASS.
+Broken copies, each caught: in_ready always high (double buffer overrun); row taken from the wrong ID bits; cells written in the wrong order.
