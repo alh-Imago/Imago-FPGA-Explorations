@@ -29,3 +29,7 @@ Alan's run (`tests/RESULT_card_2026-12-28.txt`), table A, 120 words: the wirefab
 The 120 words arrived within 21 ms. At 1 ms a tick several words share a time, so their order across sensors within one tick is not recorded; a finer tick is worth considering here.
 
 Not shown: table B on the card, long runs, the buffer filling, sensor data that is not from the simulated sensorpack. The size from Vivado is not in yet. One load of one card.
+
+### xmem6-4 (28 Dec): size from Vivado
+
+Whole chip, routed: 57,281 slice LUTs (19.18 %), of which 55,940 as logic (18.73 %); 107.5 block RAM tiles of 955 (11.26 %). wfsens4 had 53,688 LUTs as logic, so the memory with its fourth JTAG link adds 2,252 (0.75 % of the chip). The yosys estimate of about 1,500 was for the memory unit alone, without the link.
