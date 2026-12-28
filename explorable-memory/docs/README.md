@@ -1,0 +1,11 @@
+# Ledgers of the explorable memory
+
+Each build has its own ledger, and so does the model:
+
+| ledger | covers |
+|---|---|
+| [`../model/LEDGER.md`](../model/LEDGER.md) | model-1: the simulator page |
+| [`../builds/xmem1/LEDGER.md`](../builds/xmem1/LEDGER.md) | xmem1-1: live rows, row freezing and block store, simulated |
+| [`../builds/xmem2/LEDGER.md`](../builds/xmem2/LEDGER.md) | xmem2-1: the same for the Tang Nano 20K with a PC link, simulated and built |
+
+One-line pointers to these entries are in the core ledger (Imago-Unicell, branch `S-Core_go`).
