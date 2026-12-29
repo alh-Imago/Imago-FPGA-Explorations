@@ -1,0 +1,17 @@
+Generated design tank_yard (gen_bridge_v2.py, all four protocols from descriptions) on the Kintex-7 card, Alan, 29 December 2026 12:37 (pasted). Vivado: WNS 10.505  WHS 0.056  unrouted nets 0; loaded to SRAM.
+
+== generated design 'tank_yard' on the card, 2026-12-29 12:37 ==
+   line in  0 gauges     protocol example_tank_level link uart       9600 bits a second
+   line in  1 pumps      protocol modbus_fn3_2byte link uart       19200 bits a second
+   line out 0 display    protocol psns_text       link uart       4800 bits a second
+   line out 1 controller protocol modbus_fn3_4byte link uart       115200 bits a second
+1. as it comes up, every unit                 4 readings,   5 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+2. edge values on each line                  28 readings,  42 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+3. all lines at the same time                24 readings,  29 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+4. damaged and odd traffic                    5 readings,   7 sent, 40 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+5. long bursts, only the newest counts       36 readings,  40 sent,  0 refused in,  0 too big, replaced 7, given up 0, no room 0, slots used 3: right
+6. lines out stopped, only the newest kept    5 readings,   4 sent,  0 refused in,  0 too big, replaced 6, given up 0, no room 0, slots used 1: right
+7. each line out stopped for a while         24 readings,  16 sent,  0 refused in,  0 too big, replaced 0, given up 12, no room 0, slots used 1: right
+8. one slot only                             36 readings,  34 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 7, slots used 1: right
+9. settings of the spec sent again           12 readings,  15 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+GENERATED DESIGN CARD TEST tank_yard PASS (19.1 s)

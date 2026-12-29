@@ -1,6 +1,6 @@
 # The interface picker: scope (v1, 29 Dec 2026)
 
-A plan. Steps 1 and 2 are done in simulation: [`../picker`](../picker/README.md).
+A plan. Steps 1 and 2 are done, also on the card. Step 3 is done in another form, and step 6 in simulation: the live view of [`../picker`](../picker/README.md).
 
 ## The idea (Alan, 29 Dec)
 
@@ -58,6 +58,7 @@ The bridges have had much room at 50 MHz: +12.4 ns (brg1) and +10.3 ns (brg3) of
 | 2 | combinations nobody made by hand, chosen at random | each passes its own generated test |
 | 3 | the visual simulation page | shows a run of step 1, frame for frame as in the test |
 | 4 | the picker page: choose protocol and link separately for each line, see checks and size, get the files | Alan makes a design with it and runs it on the card |
+| 6 | once the design is on the card, the designer reaches it: sends data and receives it, with details (Alan, 29 Dec) | Alan sends a value from the page through the card. Later: listening to real wires |
 | 5 | the wirefab link as a block (needs the live way in, `PLAN_JOIN_v1.md` step 1), then S-Core jobs and explorable memory | a picked design runs in the big chip |
 
 A web page cannot run Verilator or Vivado. The page makes the spec and shows results; the generator, simulation and build run on the PC (or in a session with Claude).

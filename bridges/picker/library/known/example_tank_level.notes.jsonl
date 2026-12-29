@@ -1,2 +1,4 @@
 {"when": "2026-12-29 11:56", "kind": "simulation", "result": "PASS", "detail": "the two blocks alone against the model, 3 x 300 messages, many damaged", "version": "67130101b4"}
 {"when": "2026-12-29 11:58", "kind": "simulation", "result": "PASS", "detail": "in the whole design 'tank_yard'", "version": "67130101b4"}
+{"when": "2026-12-29 12:37", "kind": "timing", "result": "MET", "detail": "in design 'tank_yard': WNS 10.505, WHS 0.056, unrouted nets 0", "version": "67130101b4"}
+{"when": "2026-12-29 12:37", "kind": "card", "result": "PASS", "detail": "in design 'tank_yard', 9 parts of the test (Alan's card)", "version": "67130101b4"}

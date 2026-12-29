@@ -62,3 +62,31 @@ Limits:
 - The questions are asked in a terminal; there is no page yet.
 
 Next: Alan's build of `tank_yard`. Then the page.
+
+### picker-5 (29 Dec): a design made of described protocols on the card, PASS
+
+`tank_yard`: WNS +10.505 ns, WHS +0.056 ns, unrouted nets 0; all nine parts right (`tests/RESULT_card_tank_yard_2026-12-29.txt`). All four of its protocols follow a description; one of them, the tank gauge, was made only by answering the questions. `in_frame_v1`, `out_frame_v1` and `brg_play_v2` have thus run on the card, with lines from 4,800 to 115,200 baud. The library took over the timing and card results by itself, as planned. This lifts the first limit of picker-4. The function 4 parts and all other descriptions remain simulated only.
+
+### picker-6 (29 Dec): the live view, simulated
+
+Alan (29 Dec): the step beyond is that the designer can reach the design once it is on the card, to send data and receive it, with details.
+
+`live_v1.py SPEC.json` opens a page in the browser: the lines in on the left, where the user plays the devices; the channels; the lines out with what the design really sent; and a log of every message with its bytes, their meaning, what became of it and when. Lines out can be stopped, messages sent damaged, cut short, repeated or as bytes of one's own. With `--card` it talks to the Kintex card, without it to the same whole chip in simulation. Everything goes through the test player that each generated chip already has, so nothing changed in the hardware and no new build is needed.
+
+It is also a check. For each message the model says what must happen, and the page counts every difference. Nothing on it is a guess, with one exception, stated in `live/session_v1.py`: when several readings of one channel wait and some are dropped, the reports name the channel and not the reading.
+
+Checks (`tests/RESULT_sim_live_2026-12-29.txt`):
+- all four designs with random wishes, and `workshop_gateway` as the first generator made it: 0 differences
+- ten planted faults: seven noticed. Three can not be seen here, for reasons given in the test; `test_design_v2.py` finds those
+- 22 checks of the local server. Other web sites are refused; it serves this computer only
+- the way to the card with a simulated chip in the place of OpenOCD
+
+Wrong at first, and corrected:
+- the test seldom made the chip drop readings, so a design with its reports cut off passed. Now lines are stopped for longer than the longest wait in every run
+- if the link went at the moment of a wish, the wish got no answer and the page hung for half a minute
+
+Seen with it, about the designs themselves:
+- **The decimal point is not passed on.** 12.50 from the gauge is 1250 inside and leaves as 1250. Right by the rules of today, but the receiver must know the scale. The page says so.
+- **With "newest only" the newest can still be given up.** If a line out stands still for longer than the longest wait, the last reading is dropped, and the other side then gets the older one that was already on its way.
+
+Limits: not yet tried on the real card. Times are taken by the PC. The PC plays the outside lines; the view does not listen to real wires yet. That needs a small listening block beside each line.

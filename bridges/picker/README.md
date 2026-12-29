@@ -23,6 +23,7 @@ The generator refuses what is not possible and says why, and warns when a line o
 | `gen_bridge_v2.py` | checks the choices, writes the joining (`NAME_bridge.v`), a test chip and the Vivado script |
 | `picker_model_v2.py` | what a design must do, a part for each protocol |
 | `test_frame_v1.py`, `test_design_v2.py`, `test_random_v2.py` | the test of a library part, of a design, of designs chosen at random |
+| `live_v1.py`, `live/`, `test_live_v1.py` | the live view, its parts and its test |
 | `card/design_card_v2.py` | the same test on the Kintex card; it notes the result in your library |
 | files with `v1` where there is a `v2` | the first generator; `like_brg3`, `like_brg4` and `workshop_gateway` in `designs/` were made with it |
 
@@ -38,6 +39,17 @@ The generator refuses what is not possible and says why, and warns when a line o
     python3 library_v1.py note NAME "text"    a remark of your own
 
 Your parts and notes are in `~/.imago-picker/library`, where `git pull` does not touch them. A part whose description is changed counts as untested again.
+
+## Live view: send and receive
+
+    python3 live_v1.py specs/tank_yard.json                the whole chip in simulation (Verilator 5)
+
+With the design loaded on the card:
+
+    cd ~/Imago-Unicell-score/s-core
+    nix shell nixpkgs#openocd -c python3 ~/Imago-FPGA-Explorations/bridges/picker/live_v1.py ~/Imago-FPGA-Explorations/bridges/picker/specs/tank_yard.json --card
+
+A page opens in the browser. Send values as the devices would, damage them, stop a line out, and see what the design sends, with every byte explained. It also counts every difference from what should have happened. Stop with Ctrl-C. `live/recording_tank_yard.html` is a recording that plays without the program.
 
 ## Build, load, test
 

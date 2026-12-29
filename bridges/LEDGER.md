@@ -35,3 +35,7 @@ Alan: the protocol (Modbus, NMEA) and the physical side (UART, I2C) are two thin
 ### bridges-9 (29 Dec): a generated bridge on the card; the library of protocols
 
 [`picker`](picker/LEDGER.md): `workshop_gateway`, made by the generator, passed on the card (picker-3). Protocols can now be described with standard questions and kept in a library with notes; simulated (picker-4).
+
+### bridges-10 (29 Dec): described protocols on the card; the live view
+
+[`picker`](picker/LEDGER.md): `tank_yard`, made of described protocols only, passed on the card (picker-5). The live view sends messages into a running design and shows what comes out; simulated, card pending (picker-6).

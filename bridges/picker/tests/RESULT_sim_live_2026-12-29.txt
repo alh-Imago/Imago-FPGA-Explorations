@@ -1,0 +1,23 @@
+The live view against whole simulated chips, 29 December 2026: python3 test_live_v1.py 60
+(the line 'the link was lost' belongs to the test: the chip is stopped on purpose)
+
+like_brg3          59 messages, 166 sent out, 20 refused, 10 dropped, 0 too big, 0 differences: right
+like_brg4          62 messages, 35 sent out, 16 refused, 18 dropped, 0 too big, 0 differences: right
+tank_yard          54 messages, 45 sent out, 22 refused, 9 dropped, 0 too big, 0 differences: right
+workshop_gateway   62 messages, 62 sent out, 21 refused, 21 dropped, 0 too big, 0 differences: right
+workshop_gateway as made by the first generator: 61 messages, 58 sent out: right
+fault: the settings are not written at power-up     not seen, as known: it sends all settings itself when it connects
+fault: a setting is missing                         not seen, as known: it sends all settings itself when it connects
+fault: reports of the buffer cut off                noticed: message 50: nothing arrived at line out 'display', and nothing was reported; message 52: nothing arrived at li
+fault: only the newest: never                       not seen, as known: an older reading that is sent, not replaced, is no error in its account
+fault: a value bit lost between the blocks          noticed: line out 'controller' sent a message that nobody asked for: 65 03 04 00 00 00 36 5f e3  e·····6_·; line out 'd
+fault: lines in mixed up at the merge               noticed: line out 'controller' sent a message that nobody asked for: 65 03 04 00 00 00 00 df f5  e········; line out 'd
+fault: table of the wrong line                      noticed: line in 'gauges': an unexpected report X 3; message 1: nothing arrived at line out 'display', and nothing was 
+fault: refusals of a line not connected             noticed: message 3: an expected report did not come; message 5: an expected report did not come; message 8: an expected
+fault: a line out has a wrong baud rate             noticed: message 1: nothing arrived at line out 'display', and nothing was reported; line out 'display' ended in the mi
+fault: lines out mixed up                           noticed: line out 'controller' sent a message that nobody asked for: 00 03 04 00 00 00 37 ab 25  ······7·%; line out 'd
+another design in the chip: this is not the design 'tank_yard' as the spec describes it 
+the link was lost. BrokenPipeError: [Errno 32] Broken pipe
+server: 22 of 22 checks right
+LIVE VIEW PASS
+exit 0
