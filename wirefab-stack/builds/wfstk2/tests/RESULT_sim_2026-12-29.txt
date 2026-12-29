@@ -1,0 +1,41 @@
+wfstk2, simulation of the whole chip, 29 December 2026: python3 tests/chip_sim_v2.py --n 6
+
+== wfstk2: lines in, 2 joined wirefabs, lines out, 2026-12-29 15:41 ==
+   line in  0 meters     protocol modbus_rtu         link uart       921600 bits a second
+   line in  1 gps        protocol nmea_psns          link uart       921600 bits a second
+   line in  2 vehicle    protocol sensorpack_can     link can_fields 1000000 bits a second
+   line out 0 panel      protocol nmea_psns          link uart       460800 bits a second   at group 3, a direct out
+   line out 1 plant      protocol modbus_fn3_4byte   link uart       921600 bits a second   at group 15, behind the joint
+   line out 2 logger     protocol sensorpack_can     link can_fields 500000 bits a second   at group 15, behind the joint
+   names (group.channel): 3.0 panel, 15.0 plant, 15.9 logger, 3.5 panel, 15.1 plant, 15.8 logger, 3.9 panel, 15.12 logger
+ 1. as it comes up, every unit                   8 readings,   8 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0: right
+ 2. edge values on each line                    42 readings,  56 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0: right
+ 3. all lines at the same time                  18 readings,  17 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0: right
+ 4. damaged and odd traffic                      7 readings,   9 sent, 45 refused in,  0 too big, replaced 0, given up 0, no room 0: right
+ 5. long bursts, only the newest counts         27 readings,  27 sent,  0 refused in,  0 too big, replaced 5, given up 0, no room 0: right
+ 6. lines out stopped, only the newest kept      5 readings,   2 sent,  0 refused in,  0 too big, replaced 3, given up 0, no room 0: right
+ 7. each line out stopped for a while           54 readings,  34 sent,  0 refused in,  0 too big, replaced 0, given up 18, no room 0: right
+ 8. one slot only                               27 readings,  22 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 1: right
+ 9. settings of the spec sent again              9 readings,  10 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0: right
+10. a. the newest kept however long it takes     8 readings,   8 sent,  0 refused in,  0 too big, replaced 2, given up 0, no room 0: right
+11. b. an old one makes room for a new one       6 readings,   3 sent,  0 refused in,  0 too big, replaced 5, given up 1, no room 0: right
+12. c. a young one does not                      6 readings,   2 sent,  0 refused in,  0 too big, replaced 1, given up 0, no room 3: right
+13. 36 words of the PC to 14 other outs, and 18 readings of the lines, at the same time: right; most waiting at a joint: 15
+LINES AND JOINED WIREFABS wfstk2 PASS (0.4 s)
+(20066462 clocks simulated in 420 s, led 2 off)
+exit 0
+
+tests/broken_copies_v2.py (three runs: the script was corrected between them, see the ledger)
+fault: group and channel changed over at the merge                noticed: FAIL: part 1 None
+fault: every buffer takes every entry of the out list             noticed: FAIL: part 1 None
+fault: reports name the wrong buffer                              noticed: FAIL: report 'G' 17 names a buffer and a channel that do not belong together None
+fault: a word of the PC is dropped when a line is first           noticed: FAIL: 35 of 36 words came out, then none for 0.05 s; status {'waiting': 0, 'lost_in': 0, 'flags': 0, 'peak': 15, 'held': 0} {'wait
+fault: a line hangs on the wrong outs                             noticed: FAIL: report 'Q' 0 names a buffer and a channel that do not belong together None
+
+bridges/picker/test_design_v3.py all 8, after its change
+like_brg3: PASS
+like_brg4: PASS
+tank_yard: PASS
+workshop_gateway: PASS
+GENERATED DESIGNS V3: PASS
+exit 0

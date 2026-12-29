@@ -1,0 +1,28 @@
+# Build wfstk2: log
+
+### wfstk2-1 (29 Dec 2026): protocol lines on both sides of joined wirefabs, simulated: PASS
+
+Alan (29 Dec): yes to a bridge in front of the joined wirefabs. This is steps 2 and 3 of `bridges/docs/PLAN_JOIN_v1.md`: IN halves at the entrance, OUT halves at the outs.
+
+Whole chip in simulation with the script meant for the card (`tests/RESULT_sim_2026-12-29.txt`):
+- The full traffic of the interface picker with its model, 12 parts: every unit, edge values, all lines at once, damaged messages, long bursts, stopped lines, one slot, the newest kept. Every message came out right at its line, or was reported.
+- Part 13: 36 words of the PC to 14 other outs and 18 readings of the lines at the same time, right. Up to 15 words waited at the joint, which has 16 places.
+- Eight names in two groups, with channel 0 and channel 9 in use in both groups.
+- Five chips with a planted fault: all noticed.
+
+Decided in the design: a buffer for each line out, after the wirefab. The split is the wirefab's.
+
+Wrong on the way, all in tests:
+- A part of `test_design_v3.py` took two readings of different lines and expected them to compete for one slot. That holds for the picker's shared buffer, not here. It now takes two of one line; the picker's designs pass as before.
+- One planted fault was none: it changed outs over within one line. Replaced.
+- One fault was only noticed by a crash of the script; it now says what is wrong.
+
+Limits:
+- Simulation only. All lines are played by the PC, no outside wire. The CAN link is still the stand-in.
+- 16 names at most in one specification, because the test model has 16. The chip itself has no such limit.
+- A name goes to one line out (there to four addresses). To send it to two lines needs the fork, step 4 of the plan.
+- The PC must load the tables of the wirefabs after every power-up. The lines have their settings from the start, the wirefabs do not.
+- The live page (`bridges/picker/live_v2.py`) does not know this chip yet.
+- No S-Core and no explorable memory.
+
+Next: card test. Then the fork, or the S-Core and memory: Alan's choice.

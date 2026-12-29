@@ -20,6 +20,8 @@ Known in advance:
 - The grid takes one word at a time: about 1,870 clocks for a plain word, up to about 11,800 through the S-Core. Modbus at 115,200 baud brings one every 43,000 at most, so one line fits.
 - The fork exists for the Tang's grid, with core cells the Kintex grid does not have. Step 4 is the largest unknown.
 
+Added 29 Dec, late: **steps 2 and 3 are made and simulated** in `wirefab-stack/builds/wfstk2`; step 1 passed on the card.
+
 Added 29 Dec, evening: **step 1 is made and simulated** in `wirefab-stack/builds/wfstk1`, with one entrance. For step 2 the bridges must write the group (bits 27:24) where they now write the protocol code.
 
 Added 29 Dec, later: the same block as step 1 would also join one wirefab to the next (core repository, `s-core/wirefab/WIREFAB_STACK_SCOPE_v1.md`).
