@@ -90,3 +90,18 @@ Seen with it, about the designs themselves:
 - **With "newest only" the newest can still be given up.** If a line out stands still for longer than the longest wait, the last reading is dropped, and the other side then gets the older one that was already on its way.
 
 Limits: not yet tried on the real card. Times are taken by the PC. The PC plays the outside lines; the view does not listen to real wires yet. That needs a small listening block beside each line.
+
+### picker-7 (29 Dec): scale and meaning for each channel, and the history: `live_v2.py`, simulated
+
+Alan (29 Dec): add the historical side, and it may become a two-part tool; yes to a scale for each channel, set by the user, once and kept; and, as a design note, a meaning for the value, which is the user's own to design.
+
+- **Scale.** Each channel has a name, a unit, what one step is worth, what 0 means, and a meaning in words. Real value = whole number x step + zero. Kept in `~/.imago-picker/data/DESIGN/channels.json`. Values are typed and shown as real ones; one that does not fall on a step is refused with the nearest. The start value of a step comes from the protocol (two digits after the point: 0.01).
+- **It changes no hardware.** Inside the design and on the wires the value stays the whole number, so no new build is needed and a scale may be changed at any time. The other side still receives 1250 and must know that it means 12.50. The exception is a line out whose text protocol has the same number of digits after the point as the line in.
+- **Meaning** is a text only. The program does nothing with it.
+- **History.** Every message and what became of it goes into one file (`history.sqlite`), with the scale of that time, so old readings do not change when a scale does. Search by channel, time, value and source (card or simulated), a chart, a list, every channel at one moment, and CSV. `--history` looks back without card or simulator.
+
+Checks (`tests/RESULT_sim_live2_2026-12-29.txt`): 4,000 values through random scales and back, exact; 150 searches through 3,000 readings against a plain search; the history equal to the session's log; after a kill the readings are there.
+
+Limits: not yet used with the real card. Times are the PC's. The history is the PC's own and is separate from the explorable memory in the chip (`explorable-memory`); the search by sensor, value and time and the look at one moment follow the same idea. `live_v1.py` is left as it was.
+
+Open from picker-6: whether "newest only" should keep the newest for as long as it takes.

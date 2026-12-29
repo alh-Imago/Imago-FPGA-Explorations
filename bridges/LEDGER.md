@@ -39,3 +39,7 @@ Alan: the protocol (Modbus, NMEA) and the physical side (UART, I2C) are two thin
 ### bridges-10 (29 Dec): described protocols on the card; the live view
 
 [`picker`](picker/LEDGER.md): `tank_yard`, made of described protocols only, passed on the card (picker-5). The live view sends messages into a running design and shows what comes out; simulated, card pending (picker-6).
+
+### bridges-11 (29 Dec): scales and history
+
+[`picker`](picker/LEDGER.md): each channel has a scale, unit and meaning, kept by the user's own program, and all that was sent can be searched later (picker-7). Simulated.

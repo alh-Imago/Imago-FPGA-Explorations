@@ -1,0 +1,19 @@
+live_v2: scales, history, server; 29 December 2026: python3 test_live_v2.py
+
+4000 values through random scales and back                         right
+150 searches through 3000 readings with 5 scales                   right
+the page starts                                                    right
+scale from the protocol: 1250 is 12.50                             right
+a real value goes in as its whole number                           right
+no differences from what was expected                              right
+old readings keep their scale                                      right
+the history holds what the session says                            right
+12 senseless wishes refused                                        right
+and the sheet is as it was                                         right
+other web sites are refused                                        right
+senseless searches                                                 right
+after a kill, looking back with no chip and no Verilator           right
+sending is refused there                                           right
+search by real value                                               right
+it stops cleanly                                                   right
+LIVE VIEW 2 PASS
