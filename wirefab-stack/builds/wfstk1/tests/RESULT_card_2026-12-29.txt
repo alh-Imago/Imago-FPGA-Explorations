@@ -1,0 +1,13 @@
+wfstk1 on the Kintex-7 card, Alan, 29 December 2026 15:34 (pasted; the timing figures of the build were not pasted)
+
+== joined wirefabs wfstk1: 2 of them, 15 direct outs and 16 behind joints, 2026-12-29 15:34 ==
+1. set up: 2 wirefabs answer, tables read back right
+2. all 256 names once: every word at its own out, unchanged; 31 outs used
+3. 200 words to direct outs: 2320 clocks a word, 21556 words a second at 50 MHz
+4. 200 words, all through one joint: 1885 clocks a word
+5. 200 words to all outs mixed: 1873 clocks a word
+6. one word alone: 2207 clocks to a direct out, 3284 through the joint (44 and 66 us)
+7. the second wirefab stopped: 16 words waited at the joint, 23 at the entrance; after that all 40 right, none lost
+8. an out that does not exist: its 2 words come back as not delivered, the other 10 are right
+9. the out put back: right again
+JOINED WIREFABS wfstk1 PASS (2.9 s)

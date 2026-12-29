@@ -20,16 +20,19 @@ class View:
         return s.sh.sc.scan(w, v)
     def close(s): pass
 class Chip:
+    LONG = 3                                                                     # seconds without a new word before it gives up
+    PAUSE = 0.02                                                                 # longest wait for a byte in one look at the link
     def __init__(s, cfg):
         import jtagport_v3 as jp
         s.c = cfg; sc = jp.FastOpenOcdScanner("jtag"); s.sc = sc; sh = Shared(sc); s.g, s.t, s.p = (jp.JtagSerial("jtag", timeout=2, scanner=View(sh, ir)) for ir in (0x03, 0x22, 0x23)); s.rec = []; s.st = None; s.v = None; s.buf = b""
         for x in (s.g, s.t, s.p): x.reset_input_buffer()
-        while s.p.read(64) and s.p.in_waiting: pass
+        s.p.timeout = s.PAUSE
+        while s.p.read(64): pass
         s.buf = b""; s.put(b"E\0V"); s.wait(lambda: s.v)
         if s.v[:8] != GS.mark(cfg): raise Fail("the card holds another chip than this configuration (mark %s, wanted %s)" % (s.v[:8].hex(), GS.mark(cfg).hex()))
     def put(s, b): s.p.write(b); s.p.flush()
     def poll(s):
-        s.p.timeout = 0.02; s.buf += s.p.read(1) + s.p.read(s.p.in_waiting)
+        s.p.timeout = s.PAUSE; s.buf += s.p.read(1) + s.p.read(s.p.in_waiting)
         while len(s.buf) >= 12:
             f, s.buf = s.buf[:12], s.buf[12:]
             if f[:1] == b"O": s.rec.append((f[1], f[2], f[3], int.from_bytes(f[4:8], "big"), int.from_bytes(f[8:], "big")))
@@ -43,12 +46,12 @@ class Chip:
             s.poll()
         return f()
     def words(s, n):
-        """until n words are out; gives up when none has come for 3 s"""
+        """until n words are out; gives up when none has come for LONG seconds"""
         t0 = time.time(); m = len(s.rec)
         while len(s.rec) < n:
             s.poll()
             if len(s.rec) != m: m = len(s.rec); t0 = time.time()
-            if time.time() - t0 > 3: raise Fail("%d of %d words came out, then none for 3 s; status %r" % (m, n, s.status()))
+            if time.time() - t0 > s.LONG: raise Fail("%d of %d words came out, then none for %s s; status %r" % (m, n, s.LONG, s.status()))
     def status(s): s.st = None; s.put(b"S"); return s.wait(lambda: s.st)
     def ask(s, x, b, n):
         x.timeout = 5; x.write(b); x.flush(); r = x.read(n)
@@ -73,12 +76,14 @@ class Chip:
 def where(c, word):
     """the model: stage and sink cell of a word"""
     ch, g = word >> 28, word >> 24 & 15; st = c["stages"][0]; cell = st["sinks"][g]; j = st["joints"].get(str(cell)); return (0, cell) if j is None else (j, c["stages"][j]["sinks"][ch])
-def run(k, words, bad=()):
-    """sends the words and checks every one: right wirefab, right out, unchanged, in order at its out; returns the records"""
+def run(k, words, bad=(), full=False):
+    """full: all words (500 at most) are loaded before the entrance opens, so that no pause of the PC is in the measured pace. Sends the words and checks every one: right wirefab, right out, unchanged, in order at its out; returns the records"""
     k.rec = []; want = {}; [want.setdefault(where(k.c, w), []).append(w) for w in words if w not in bad]
+    if full: assert len(words) <= 500; k.put(b"E\0")
     for i in range(0, len(words), 100):
-        if i >= 300: k.words(i - 300)
+        if i >= 300 and not full: k.words(i - 300)
         k.put(b"".join(b"D" + w.to_bytes(4, "big") for w in words[i:i + 100]))
+    if full: k.put(b"E" + bytes([k.on]))
     k.words(len(words)); got = {}; [got.setdefault((s, c), []).append(w) for s, c, f, w, t in k.rec if not f & 1]; lost = sorted(w for s, c, f, w, t in k.rec if f & 1)
     if lost != sorted(bad): raise Fail("reported as not delivered: %s, expected %s" % ([hex(x) for x in lost], [hex(x) for x in bad]))
     for p in sorted(set(want) | set(got)):
@@ -94,9 +99,9 @@ def main(argv):
     try:
         k = Chip(c); k.setup(); say("1. set up: %d wirefabs answer, tables read back right" % N)
         L = [W(ch, g) for g in range(16) for ch in range(16)]; r.shuffle(L); rec = run(k, L); say("2. all 256 names once: every word at its own out, unchanged; %d outs used" % len({x[:2] for x in rec}))
-        a = speed(run(k, [W(r.randrange(16), r.choice(D)) for _ in range(n)])); say("3. %d words to direct outs: %.0f clocks a word, %.0f words a second at 50 MHz" % (n, a, 5e7 / a))
-        b = speed(run(k, [W(r.randrange(16), J[0]) for _ in range(n)])); say("4. %d words, all through one joint: %.0f clocks a word" % (n, b))
-        x = speed(run(k, [W(r.randrange(16), r.randrange(16)) for _ in range(n)])); say("5. %d words to all outs mixed: %.0f clocks a word" % (n, x))
+        a = speed(run(k, [W(r.randrange(16), r.choice(D)) for _ in range(n)], full=True)); say("3. %d words to direct outs: %.0f clocks a word, %.0f words a second at 50 MHz" % (n, a, 5e7 / a))
+        b = speed(run(k, [W(r.randrange(16), J[0]) for _ in range(n)], full=True)); say("4. %d words, all through one joint: %.0f clocks a word" % (n, b))
+        x = speed(run(k, [W(r.randrange(16), r.randrange(16)) for _ in range(n)], full=True)); say("5. %d words to all outs mixed: %.0f clocks a word" % (n, x))
         k.rec = []; k.put(b"Z"); one = W(3, J[0]); T = []
         for g in (D[0], J[0]):
             s = []

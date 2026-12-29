@@ -15,8 +15,9 @@ def scenario(d, seed, n):
     for v in (201, 202):
         for l, u, c in few: one(l, u, v)
     s.wait(3 * long); s.cmd([72, 0]); s.end("a. the newest kept however long it takes", lambda g, m: "given up although nothing needed the slot" if g.E["G"] or g.E["F"] else M.newest_arrived(g, m))
-    if len(U) > 1:
-        a, b = U[0], U[1]
+    line = lambda x: d.list[4 * x[2]] >> 11 & 3; two = next(((p, q) for i, p in enumerate(U) for q in U[i + 1:] if line(p) == line(q)), None)      # two channels of one line out: with joined wirefabs each line has a buffer of its own
+    if two:
+        a, b = two
         for part, wait, ev, no in (("b. an old one makes room for a new one", W, "G", "F"), ("c. a young one does not", 65535, "F", "G")):
             # two readings of a first: one may be taken by an OUT block at once, so that the slot is then held by the second
             s.set(G.SLOTS, 0, 1); s.set(G.WAIT, 0, wait); s.cmd([72, 15]); [one(a[0], a[1], v) for v in (301, 302, 303)]; s.wait(2 * long if ev == "G" else 2000); one(b[0], b[1], 304); [one(b[0], b[1], v) for v in (305, 306)]; s.wait(2000); s.cmd([72, 0])

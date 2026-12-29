@@ -33,3 +33,9 @@ Limits:
 - The protocol code is no longer in the word. The bridges still write it there, so a bridge can not be put in front until it writes the group instead.
 
 Next: card test of `wfstk1`, then a bridge in front of the entrance.
+
+### wfstk1-2 (29 Dec 2026): on the card, PASS
+
+All nine parts right (`tests/RESULT_card_2026-12-29.txt`). Joined wirefabs, the live way in and names as {channel, group} have run on the Kintex card. The clocks are those of the simulation to the last one, but for part 3: 2,320 a word, not 1,873. The timing figures of the build were not pasted; the script writes a .bit only if timing is met.
+
+About part 3: the difference is 1.33 ms over the stretch that is measured. The script sent the 200 words in two batches, so one pause of the PC between them would do it: the entrance ran empty. Not proven. The script now loads all words before it opens the entrance; the next card run will show it.
