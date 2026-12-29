@@ -18,6 +18,8 @@ Every part is a block with fixed plugs, so that a design tool can join them late
 | OUT | `out_nmea_v1` (and `wf_can_tx_v1` of brg3, same plugs) | a reading in, bytes out |
 | line | `line_uart_tx_v1`; `board_uart_rx` and `board_uart_tx` of the core repository, unchanged | bytes to and from a serial wire |
 
+The IN and OUT blocks are the protocol, the line blocks the physical link (UART). They are chosen separately. For CAN there is no link block yet: its frames come in as bytes.
+
 The map solves two lines that both have a unit 1: each gets a channel of its own.
 
 `rtl/brg_port_v4.v` joins them and lets the PC play the three lines in. The serial wires are inside the chip. Its commands are in its header.

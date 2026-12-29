@@ -23,3 +23,7 @@ Build [`builds/brg1`](builds/brg1/LEDGER.md): Modbus in, Modbus out. Card test p
 ### bridges-6 (29 Dec): several ins to one out simulated; the picker
 
 [`builds/brg4`](builds/brg4/LEDGER.md), simulated. Alan's idea of an interface picker written up in [`docs/SCOPE_PICKER_v1.md`](docs/SCOPE_PICKER_v1.md).
+
+### bridges-7 (29 Dec): protocol and link kept apart
+
+Alan: the protocol (Modbus, NMEA) and the physical side (UART, I2C) are two things and must be separate in the designer. Taken into [`docs/SCOPE_PICKER_v1.md`](docs/SCOPE_PICKER_v1.md) with a table of the pairs. The texts so far used "CAN" for a frame layout; CAN is a link.
