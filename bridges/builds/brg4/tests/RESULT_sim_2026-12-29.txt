@@ -1,0 +1,53 @@
+brg4 simulation, 29 December 2026
+
+tests/test_brg_port_v4.py 40 (the bridge alone, Verilator; the merge alone, Icarus Verilog)
+  each line alone, edge values                   good  12  12  12, refused   0   0   0, jumps  0, no channel  0;  36 lines due,  36 sent, replaced 0, given up 0, no room 0, slots used 1: right
+  three lines at the same time                   good  80  86  88, refused   0   0   0, jumps  0, no channel  0; 254 lines due, 254 sent, replaced 0, given up 0, no room 0, slots used 7: right
+  damaged and odd traffic on all lines           good  11  11   9, refused  19  22  17, jumps 12, no channel  7;  24 lines due,  24 sent, replaced 0, given up 0, no room 0, slots used 1: right
+  one frame of every odd kind                    good   0   3   4, refused   2   5  12, jumps  4, no channel  0;   7 lines due,   7 sent, replaced 0, given up 0, no room 0, slots used 1: right
+  a reading to two numbers, some to none         good  20  28  32, refused   0   0   0, jumps  0, no channel  0;  63 lines due,  63 sent, replaced 0, given up 0, no room 0, slots used 2: right
+  too much for the line, only the newest counts  good 120 120 120, refused   0   0   0, jumps  0, no channel  0; 360 lines due, 157 sent, replaced 203, given up 0, no room 0, slots used 6: right
+  the line out stopped now and then              good  40  40  40, refused   0   0   0, jumps  0, no channel  0; 120 lines due,  64 sent, replaced 0, given up 56, no room 0, slots used 3: right
+  only two slots allowed                         good  39  39  39, refused   0   0   0, jumps  0, no channel  0; 117 lines due,  59 sent, replaced 0, given up 0, no room 58, slots used 2: right
+as it is: PASS
+port overfilled: 13 of 27 lines came out, all whole, the loss was counted: PASS
+slots needed: every line sends k readings in a row, all at the same moment, into one line of text at 115,200 baud
+  Modbus           k = 1: 1   k = 2: 1   k = 3: 1
+  Modbus and NMEA  k = 1: 1   k = 2: 2   k = 3: 3
+  CAN              k = 1: 1   k = 2: 1   k = 3: 2
+  all three        k = 1: 1   k = 2: 3   k = 3: 5
+broken: CAN: CRC not checked                       caught (damaged and odd traffic on all lines: frames refused on the CAN line: [5, 5, 2, 5, 5, 4, 4, 4, 4], w)
+broken: CAN: unknown identifier taken              caught (one frame of every odd kind: frames refused on the CAN line: [5, 5], wanted [3, 3, 3, 5, 5])
+broken: CAN: large value cut and passed            caught (damaged and odd traffic on all lines: frames refused on the CAN line: [1, 1, 1, 2, 1, 1, 4, 4, 4, 4])
+broken: CAN: jump not seen                         caught (damaged and odd traffic on all lines: sequence jumps [], wanted [16, 16, 20, 18, 20, 19, 18])
+broken: CAN: identifier compared in 8 bits         caught (one frame of every odd kind: frames refused on the CAN line: [3, 5, 5], wanted [3, 3, 3, 5, 5])
+broken: NMEA: sum not checked                      caught (one frame of every odd kind: frames refused on the NMEA line: [3, 5, 5, 5, 2, 2, 2, 2, 2, 4], wanted)
+broken: NMEA: number over 15 taken                 caught (damaged and odd traffic on all lines: frames refused on the NMEA line: [2, 4, 2, 4, 5, 2, 2, 4, 4, 2)
+broken: NMEA: 8 digits taken                       caught (one frame of every odd kind: frames refused on the NMEA line: [1, 1, 3, 5, 5, 2, 2, 2, 2, 2, 4], wan)
+broken: NMEA: -8388608 refused                     caught (each line alone, edge values: frames refused on the NMEA line: [5], wanted [])
+broken: NMEA: a new $ is not a new start           caught (damaged and odd traffic on all lines: frames refused on the NMEA line: [2, 4, 2, 4, 5, 2, 2, 2, 2, 2)
+broken: NMEA: minus sign lost                      caught (each line alone, edge values: number 11: b'$PSNS,11,1*2F\r\n' is wrong or out of order)
+broken: Modbus: table not used                     caught (three lines at the same time: frames refused on the Modbus line: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], )
+broken: merge: map without the line                caught (each line alone, edge values: number 1: b'$PSNS,1,0*1F\r\n' is wrong or out of order)
+broken: merge: no channel, no report               caught (damaged and odd traffic on all lines: readings without a channel on the Modbus line)
+broken: merge: a word taken twice                  caught (it hung)
+broken: line out does not stop                     caught (the line out stopped now and then: nothing was given up)
+the merge alone, three lines often in the same clock: 5343 sent, 4646 out, 697 without a channel, 0 wrong: PASS
+broken: merge alone: word lost when the buffer waits caught (11504 sent, 3980 out, 1469 without a channel, 3971 wrong: FAIL)
+broken: merge alone: a line without its turn       caught (2615 sent, 4599 out, 1593 without a channel, 4587 wrong: FAIL)
+BRIDGE SIMULATION PASS
+
+tests/chip_sim_v1.py (the whole test chip with the card script, Verilator)
+== brg4: Modbus, CAN and NMEA in, merged, one serial line of text out, over JTAG user register 4, 2026-12-29 10:52 ==
+   from the line out: $PSNS,1,1111*2F          (channel 1 = Modbus number 1)
+   from the line out: $PSNS,6,-2222*05         (channel 6 = CAN number 1)
+   from the line out: $PSNS,11,3333*1E         (channel 11 = NMEA number 1)
+1. three lines, each with a number 1, all at once: right
+2. sensorpack workshop, 63 Modbus, 36 CAN and 51 NMEA readings, read back from the one line by sensorpack: right
+3. slots needed by 1, 2 and 3 readings in a row on each line: Modbus 1, 1, 1; Modbus and NMEA 1, 1, 2; all three 1, 3, 4
+4. 90 frames, many damaged: 27 good, 63 refused, 3 jumps in CAN numbers, 11 without a channel: right
+5. more than the line can carry, only the newest counts: 90 readings, 64 sent, the others replaced and reported, the last of each channel arrived: right
+6. line out stopped: 14 given up and reported: right
+   running again: all sent: right
+BRIDGE 4 CARD TEST PASS (2.6 s)
+(128 million clocks simulated in 22 s, led 2 off)

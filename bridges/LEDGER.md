@@ -19,3 +19,7 @@ Build [`builds/brg1`](builds/brg1/LEDGER.md): Modbus in, Modbus out. Card test p
 ### bridges-5 (28 Dec): CAN step on the card
 
 [`builds/brg3`](builds/brg3/LEDGER.md) card test PASS. All three bridges without the wirefab are proven on the card. Next: step 1 of [`docs/PLAN_JOIN_v1.md`](docs/PLAN_JOIN_v1.md), the live way in.
+
+### bridges-6 (29 Dec): several ins to one out simulated; the picker
+
+[`builds/brg4`](builds/brg4/LEDGER.md), simulated. Alan's idea of an interface picker written up in [`docs/SCOPE_PICKER_v1.md`](docs/SCOPE_PICKER_v1.md).

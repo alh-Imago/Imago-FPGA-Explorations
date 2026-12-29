@@ -1,0 +1,43 @@
+# The interface picker: scope (v1, 29 Dec 2026)
+
+A plan. The picker is not built; the blocks it needs are in `builds/brg3` and `builds/brg4`.
+
+## The idea (Alan, 29 Dec)
+
+A design system for interface bridges. The user chooses which interface comes in and which must go out. The parts exist as blocks; the system puts the needed ones together as Verilog and adds the link to the wirefab, the S-Core and the rest. The result is a custom interface block ready to try, with a visual simulation. And it should meet timing.
+
+## How it can work
+
+    choose ins, outs, channels  ->  spec file  ->  generator  ->  Verilog + tables + test + build script
+                                                       |
+                                          catalogue of proven blocks
+
+1. **Catalogue.** A short file for each block: its kind (IN, merge, buffer, OUT, line, link), plugs, settings, what its table means, size, pins needed, its Python model, and how far it is proven (simulated, or on the card and in which build).
+2. **Spec.** One small text file with the user's choices. It is kept with the result, so a design can be made again or changed.
+3. **Generator.** It writes only the joining: the top file, the wires between the plugs, the settings. The blocks themselves are never rewritten, so what is proven stays proven.
+4. **Checks before any build**: does the out keep up with the ins (with the slots needed), are there enough of the 16 channels, are pins needed that the board does not have, is the size estimate within the chip.
+5. **Test.** Each block brings its model, so the generator can write the test of the whole as well. No design is handed over without its own simulation passed.
+6. **Visual simulation.** A page that plays back what the real simulation of the generated Verilog did: frames arriving, words, slots filling, frames leaving, refusals. Not a second model drawn separately, which could show something the hardware does not do.
+7. **Build script** with the same safety rule as now: no bitstream unless timing is met.
+
+## Timing
+
+The bridges have had much room at 50 MHz: +12.4 ns (brg1) and +10.3 ns (brg3) of a 20 ns clock. To keep it so in any combination, every plug should have a register, so that joining blocks makes no longer paths. To be checked: the CAN IN block's table search and the buffer with 8 slots are the longest inside. In the big chip with the wirefab the margin was +1.4 ns, and there the grid decides, not the bridges.
+
+## Steps
+
+| step | what | done when |
+|---|---|---|
+| 1 | catalogue and generator on the command line, blocks of today | it makes brg3 and brg4 again from two spec files, and they pass the tests of the hand-made ones |
+| 2 | combinations nobody made by hand, chosen at random | each passes its own generated test |
+| 3 | the visual simulation page | shows a run of step 1, frame for frame as in the test |
+| 4 | the picker page: choose, see checks and size, get the files | Alan makes a design with it and runs it on the card |
+| 5 | the wirefab link as a block (needs the live way in, `PLAN_JOIN_v1.md` step 1), then S-Core jobs and explorable memory | a picked design runs in the big chip |
+
+A web page cannot run Verilator or Vivado. The page makes the spec and shows results; the generator, simulation and build run on the PC (or in a session with Claude).
+
+## Not known yet
+
+- The word has 16 channels. A design with more needs a wider word, which touches the wirefab.
+- Serial pins: the Kintex card has none. A picked design with real wires needs a board such as the Tang Nano 20K; whether a design fits there is a check for the generator.
+- I2C, SPI and a Modbus that answers questions are different in kind: the other side sets the pace. They need plugs for asking, which today's blocks do not have.

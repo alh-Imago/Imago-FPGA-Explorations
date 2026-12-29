@@ -19,3 +19,5 @@ Known in advance:
 - JTAG user register 4 is used by the memory and by the bridge tests. They have to share it.
 - The grid takes one word at a time: about 1,870 clocks for a plain word, up to about 11,800 through the S-Core. Modbus at 115,200 baud brings one every 43,000 at most, so one line fits.
 - The fork exists for the Tang's grid, with core cells the Kintex grid does not have. Step 4 is the largest unknown.
+
+Added 29 Dec: step 1 gets several entrances from the start, with the merge of [`builds/brg4`](../builds/brg4/README.md) in front of the queue. The picker ([`SCOPE_PICKER_v1.md`](SCOPE_PICKER_v1.md)) needs step 1 for its wirefab link.

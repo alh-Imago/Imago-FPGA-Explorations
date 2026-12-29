@@ -34,3 +34,7 @@ Next: Alan's build and card test.
 ### brg3-2 (28 Dec): on the card, PASS
 
 Alan's build: WNS +10.345 ns, WHS +0.029 ns, unrouted nets 0. Card test (`tests/RESULT_card_2026-12-28.txt`): all parts right, 3.0 s. The slots needed at 500 and 125 kbit/s are the same as in the simulation, for each number of outs. Frames as bytes over JTAG, not a CAN bus. Size from Vivado not in yet.
+
+### brg3-3 (29 Dec): correction to brg3-1: the overfull test port
+
+brg3-1 says a full line buffer "is now played in any case". That is only partly so: after an overflow that loses the end mark, a rest can stay in the buffer until the next burst. Corrected in `brg4`. It concerns the test port only, when it is sent more than it can hold; the card test never does that.
