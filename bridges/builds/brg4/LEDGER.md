@@ -32,3 +32,7 @@ Size by yosys: IN blocks Modbus 137, CAN 537, NMEA 204 LUTs and a DSP block; mer
 Limits: simulation only. CAN as frame bytes, only frames of sensorpack's form (6 data bytes, 11-bit identifiers). NMEA only the PSNS sentence. Modbus replies only. The serial wires do not leave the chip.
 
 Next: Alan's build and card test.
+
+### brg4-2 (29 Dec): on the card, PASS
+
+Alan's build: WNS +8.946 ns, WHS +0.054 ns, unrouted nets 0. Card test (`tests/RESULT_card_2026-12-29.txt`): all parts right, 3.0 s. The serial wires are inside the chip, so UART framing is shown, but no pin or cable. In part 5 the card sent 68 of 90 where the simulation sent 64: what is replaced depends on when the frames arrive.
