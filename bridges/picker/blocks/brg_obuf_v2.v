@@ -18,12 +18,12 @@ module brg_obuf_v2 #(parameter integer NS = 8, parameter integer NB = 2) (
     input  wire [31:0] word, input wire wv, output wire wr,
     output reg  [23:0] o_value, output reg [10:0] o_ident, output reg [15:0] o_seq, output reg [NB-1:0] o_v, input wire [NB-1:0] o_r,   // to the OUT blocks
     output reg  ev, output reg [7:0] ev_kind, output reg [7:0] ev_data, input wire ev_r,
-    output reg  [15:0] n_new, n_gave, n_full, n_none, output reg [3:0] peak, output wire empty);
+    output reg  [15:0] n_new, n_gave, n_full, n_none, output reg [3:0] peak, output wire empty, output wire [3:0] used);
     reg [13:0] list [0:63]; reg [63:0] use_ = 0; reg [127:0] bus_ = 0; always @(posedge clk) if (l_we) begin list[l_a] <= l_d; use_[l_a] <= l_d[13]; bus_[{l_a, 1'b0} +: 2] <= l_d[12:11]; end
     reg [15:0] sq [0:15];
     // slots
     reg [27:0] sw [0:NS-1]; reg [15:0] ss [0:NS-1]; reg [3:0] sm [0:NS-1]; reg [7:0] sb [0:NS-1]; reg [15:0] sa [0:NS-1]; reg [3:0] n = 0;
-    reg [31:0] w = 0; reg hw = 0; assign wr = !hw; wire [3:0] ch = w[31:28]; wire [3:0] cu = use_[{ch, 2'd0} +: 4]; assign empty = (n == 0) && !hw && !ev && (o_v == 0);
+    reg [31:0] w = 0; reg hw = 0; assign wr = !hw; wire [3:0] ch = w[31:28]; wire [3:0] cu = use_[{ch, 2'd0} +: 4]; assign used = n; assign empty = (n == 0) && !hw && !ev && (o_v == 0);
     reg [7:0] tk = 0; wire tick = (tk == 8'hFF);
     // what is waiting: found by looking from the newest slot down, so that the oldest one is left standing
     integer i, e; reg f0, fn, fg, fs; reg [3:0] i0, in_, ig, is; reg [1:0] es; reg [1:0] sbus; reg [1:0] turn = 0; reg [NB-1:0] go; reg [3:0] mk; integer b;

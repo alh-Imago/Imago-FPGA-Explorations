@@ -1,0 +1,8 @@
+{"name": "like_brg4", "slots": 8, "wait_ms": 200,
+ "in": [
+  {"name": "meters", "protocol": "modbus_rtu", "link": "uart", "baud": 115200, "units": [{"address": 1, "channel": 0}, {"address": 2, "channel": 1}, {"address": 3, "channel": 2}, {"address": 4, "channel": 3, "bytes": 2}, {"address": 5, "channel": 4}]},
+  {"name": "machine", "protocol": "sensorpack_can", "link": "can_fields", "bits_per_second": 500000, "units": [{"identifier": "0x100", "channel": 5}, {"identifier": "0x101", "channel": 6}, {"identifier": "0x102", "channel": 7}, {"identifier": "0x7F3", "channel": 8}, {"identifier": "0x7F4", "channel": 9}]},
+  {"name": "text", "protocol": "nmea_psns", "link": "uart", "baud": 115200, "units": [{"number": 0, "channel": 10}, {"number": 1, "channel": 11}, {"number": 2, "channel": 12}, {"number": 3, "channel": 13}, {"number": 4, "channel": 14}]}],
+ "out": [{"name": "log", "protocol": "nmea_psns", "link": "uart", "baud": 115200}],
+ "routes": [{"channel": 0, "to": "log", "number": 0}, {"channel": 1, "to": "log", "number": 1}, {"channel": 2, "to": "log", "number": 2}, {"channel": 3, "to": "log", "number": 3}, {"channel": 4, "to": "log", "number": 4}, {"channel": 5, "to": "log", "number": 5}, {"channel": 6, "to": "log", "number": 6}, {"channel": 7, "to": "log", "number": 7},
+  {"channel": 8, "to": "log", "number": 8}, {"channel": 9, "to": "log", "number": 9}, {"channel": 10, "to": "log", "number": 10}, {"channel": 11, "to": "log", "number": 11}, {"channel": 12, "to": "log", "number": 12}, {"channel": 13, "to": "log", "number": 13}, {"channel": 14, "to": "log", "number": 14}]}

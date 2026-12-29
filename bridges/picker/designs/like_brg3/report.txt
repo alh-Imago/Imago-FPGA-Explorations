@@ -1,0 +1,28 @@
+like_brg3: made by gen_bridge_v1.py
+
+line in 0 'meters'
+   protocol:   Modbus RTU replies (function 3 or 4, one value)
+   link:       UART, 8 bits, no parity, 1 stop bit, 115200 bits a second
+   electrical: usually RS-485 (a transceiver chip outside the FPGA), or RS-232
+   blocks:     in_modbus_v1 (card: brg1 to brg4)
+   limits:     replies only: it does not wait to be asked
+line out 0 'bus_a'
+   protocol:   sensorpack's value frame for CAN (value and sequence number, 11-bit identifier)
+   link:       the fields of a CAN frame as bytes, 500000 bits a second
+   electrical: a CAN transceiver, once there is a real CAN link
+   blocks:     wf_can_tx_v1 (card: brg3)
+   limits:     this frame layout only
+line out 1 'bus_b'
+   protocol:   sensorpack's value frame for CAN (value and sequence number, 11-bit identifier)
+   link:       the fields of a CAN frame as bytes, 500000 bits a second
+   electrical: a CAN transceiver, once there is a real CAN link
+   blocks:     wf_can_tx_v1 (card: brg3)
+   limits:     this frame layout only
+
+channels: 0 from 'meters', 1 from 'meters', 2 from 'meters', 3 from 'meters', 4 from 'meters', 5 from 'meters', 6 from 'meters', 7 from 'meters'
+slots: 8, longest wait 200 ms
+line out 'bus_a': at most 56 % of what it can carry
+line out 'bus_b': at most 56 % of what it can carry
+size: about 2395 LUTs without the test player (sum of the blocks by yosys; Vivado decides)
+note: line out 'bus_a': link 'can_fields' is a stand-in for tests: no bit stuffing, arbitration or acknowledge. It can not be wired to a CAN bus
+note: line out 'bus_b': link 'can_fields' is a stand-in for tests: no bit stuffing, arbitration or acknowledge. It can not be wired to a CAN bus

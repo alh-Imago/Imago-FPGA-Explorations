@@ -1,0 +1,223 @@
+{
+ "name": "like_brg3",
+ "slots": 8,
+ "wait_ms": 200,
+ "in": [
+  {
+   "name": "meters",
+   "protocol": "modbus_rtu",
+   "link": "uart",
+   "baud": 115200,
+   "units": [
+    {
+     "address": 1,
+     "channel": 0
+    },
+    {
+     "address": 2,
+     "channel": 1
+    },
+    {
+     "address": 3,
+     "channel": 2
+    },
+    {
+     "address": 4,
+     "channel": 3
+    },
+    {
+     "address": 5,
+     "channel": 4
+    },
+    {
+     "address": 6,
+     "channel": 5
+    },
+    {
+     "address": 7,
+     "channel": 6
+    },
+    {
+     "address": 8,
+     "channel": 7
+    }
+   ]
+  }
+ ],
+ "out": [
+  {
+   "name": "bus_a",
+   "protocol": "sensorpack_can",
+   "link": "can_fields",
+   "bits_per_second": 500000
+  },
+  {
+   "name": "bus_b",
+   "protocol": "sensorpack_can",
+   "link": "can_fields",
+   "bits_per_second": 500000
+  }
+ ],
+ "routes": [
+  {
+   "channel": 0,
+   "to": "bus_a",
+   "identifier": "0x100"
+  },
+  {
+   "channel": 0,
+   "to": "bus_a",
+   "identifier": "0x200"
+  },
+  {
+   "channel": 0,
+   "to": "bus_b",
+   "identifier": "0x455"
+  },
+  {
+   "channel": 0,
+   "to": "bus_b",
+   "identifier": "0x7f0"
+  },
+  {
+   "channel": 1,
+   "to": "bus_a",
+   "identifier": "0x101"
+  },
+  {
+   "channel": 1,
+   "to": "bus_a",
+   "identifier": "0x201"
+  },
+  {
+   "channel": 1,
+   "to": "bus_b",
+   "identifier": "0x456"
+  },
+  {
+   "channel": 1,
+   "to": "bus_b",
+   "identifier": "0x7f1"
+  },
+  {
+   "channel": 2,
+   "to": "bus_a",
+   "identifier": "0x102"
+  },
+  {
+   "channel": 2,
+   "to": "bus_a",
+   "identifier": "0x202"
+  },
+  {
+   "channel": 2,
+   "to": "bus_b",
+   "identifier": "0x457"
+  },
+  {
+   "channel": 2,
+   "to": "bus_b",
+   "identifier": "0x7f2"
+  },
+  {
+   "channel": 3,
+   "to": "bus_a",
+   "identifier": "0x103"
+  },
+  {
+   "channel": 3,
+   "to": "bus_a",
+   "identifier": "0x203"
+  },
+  {
+   "channel": 3,
+   "to": "bus_b",
+   "identifier": "0x458"
+  },
+  {
+   "channel": 3,
+   "to": "bus_b",
+   "identifier": "0x7f3"
+  },
+  {
+   "channel": 4,
+   "to": "bus_a",
+   "identifier": "0x104"
+  },
+  {
+   "channel": 4,
+   "to": "bus_a",
+   "identifier": "0x204"
+  },
+  {
+   "channel": 4,
+   "to": "bus_b",
+   "identifier": "0x459"
+  },
+  {
+   "channel": 4,
+   "to": "bus_b",
+   "identifier": "0x7f4"
+  },
+  {
+   "channel": 5,
+   "to": "bus_a",
+   "identifier": "0x105"
+  },
+  {
+   "channel": 5,
+   "to": "bus_a",
+   "identifier": "0x205"
+  },
+  {
+   "channel": 5,
+   "to": "bus_b",
+   "identifier": "0x45a"
+  },
+  {
+   "channel": 5,
+   "to": "bus_b",
+   "identifier": "0x7f5"
+  },
+  {
+   "channel": 6,
+   "to": "bus_a",
+   "identifier": "0x106"
+  },
+  {
+   "channel": 6,
+   "to": "bus_a",
+   "identifier": "0x206"
+  },
+  {
+   "channel": 6,
+   "to": "bus_b",
+   "identifier": "0x45b"
+  },
+  {
+   "channel": 6,
+   "to": "bus_b",
+   "identifier": "0x7f6"
+  },
+  {
+   "channel": 7,
+   "to": "bus_a",
+   "identifier": "0x107"
+  },
+  {
+   "channel": 7,
+   "to": "bus_a",
+   "identifier": "0x207"
+  },
+  {
+   "channel": 7,
+   "to": "bus_b",
+   "identifier": "0x45c"
+  },
+  {
+   "channel": 7,
+   "to": "bus_b",
+   "identifier": "0x7f7"
+  }
+ ]
+}

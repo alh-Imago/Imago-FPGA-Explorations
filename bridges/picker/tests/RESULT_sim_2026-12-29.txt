@@ -1,0 +1,138 @@
+The picker's generator, simulation, 29 December 2026
+
+test_design_v1.py with --broken: like_brg3, like_brg4, workshop_gateway
+  as it comes up, every unit                8 readings,   32 frames due,   32 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  edge values on each line                 14 readings,   56 frames due,   56 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  all lines at the same time               16 readings,   64 frames due,   64 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  damaged and odd traffic                   7 readings,   28 frames due,   28 sent,  18 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  long bursts, only the newest counts      24 readings,   96 frames due,   96 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  lines out stopped, only the newest kept    5 readings,   20 frames due,    6 sent,   0 refused in,  0 too big, replaced  14, given up   0, no room   0, slots used 1: right
+  each line out stopped for a while        12 readings,   48 frames due,   26 sent,   0 refused in,  0 too big, replaced   0, given up  22, no room   0, slots used 1: right
+  one slot only                            24 readings,   96 frames due,   96 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  settings of the spec sent again           8 readings,   32 frames due,   32 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+like_brg3: PASS
+broken: the settings are not written at power-up   caught (as it comes up, every unit: refused frames on line in 'meters': [6, 6, 6, 6, 6, 6, 6, 6], )
+broken: a setting is missing                       caught (as it comes up, every unit: refused frames on line in 'meters': [6, 6], wanted [])
+broken: reports of the buffer cut off              caught (lines out stopped, only the newest kept: not sent {(0, 0): 3, (0, 1): 4, (0, 2): 3, (0, 3))
+broken: only the newest: never                     caught (lines out stopped, only the newest kept: older readings were not replaced)
+broken: a value bit lost between the blocks        caught (as it comes up, every unit: line out 'bus_a', address 257: b'\x01\x01\x06\x00\x00\x03\xe8\)
+broken: table of the wrong line                    caught (as it comes up, every unit: refused frames on line in 'meters': [6, 6, 6, 6, 6, 6, 6, 6], )
+broken: refusals of a line not connected           caught (damaged and odd traffic: refused frames on line in 'meters': [], wanted [6, 6, 3, 3, 4, 3,)
+broken: lines out mixed up                         caught (as it comes up, every unit: frames for a place where nothing is due: [(0, 1109), (0, 1110))
+GENERATED DESIGN like_brg3: PASS
+  as it comes up, every unit               15 readings,   15 frames due,   15 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  edge values on each line                 42 readings,   42 frames due,   42 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  all lines at the same time               48 readings,   48 frames due,   48 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 2: right
+  damaged and odd traffic                  13 readings,   13 frames due,   13 sent,  69 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  long bursts, only the newest counts      72 readings,   72 frames due,   45 sent,   0 refused in,  0 too big, replaced  27, given up   0, no room   0, slots used 6: right
+  lines out stopped, only the newest kept    5 readings,    5 frames due,    2 sent,   0 refused in,  0 too big, replaced   3, given up   0, no room   0, slots used 1: right
+  each line out stopped for a while        18 readings,   18 frames due,    1 sent,   0 refused in,  0 too big, replaced   0, given up  17, no room   0, slots used 3: right
+  one slot only                            72 readings,   72 frames due,   40 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room  32, slots used 1: right
+  settings of the spec sent again          24 readings,   24 frames due,   24 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 2: right
+like_brg4: PASS
+broken: the settings are not written at power-up   caught (as it comes up, every unit: refused frames on line in 'meters': [6, 6, 6, 6, 6], wanted [])
+broken: a setting is missing                       caught (as it comes up, every unit: refused frames on line in 'meters': [6, 6], wanted [])
+broken: reports of the buffer cut off              caught (long bursts, only the newest counts: not sent {(1, 0): 4, (5, 0): 1, (6, 0): 3, (11, 0): 9)
+broken: only the newest: never                     caught (lines out stopped, only the newest kept: older readings were not replaced)
+broken: a value bit lost between the blocks        caught (as it comes up, every unit: line out 'log', address 1: b'$PSNS,1,1000*2E\r\n' is wrong or )
+broken: lines in mixed up at the merge             caught (as it comes up, every unit: line out 'log', address 0: b'$PSNS,0,0*1E\r\n' is wrong or out)
+broken: table of the wrong line                    caught (as it comes up, every unit: refused frames on line in 'meters': [6, 6, 6, 6, 6], wanted [])
+broken: refusals of a line not connected           caught (damaged and odd traffic: refused frames on line in 'meters': [], wanted [6, 6, 3, 3, 4, 3,)
+broken: a line out has a wrong baud rate           caught (as it comes up, every unit: odd bytes b'' [b'\x8a\x93\x85@I,\x92\x02\x13\x85@I0\x82:2\x93\)
+GENERATED DESIGN like_brg4: PASS
+  as it comes up, every unit                7 readings,   12 frames due,   12 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  edge values on each line                 42 readings,  112 frames due,  106 sent,   0 refused in,  6 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  all lines at the same time               48 readings,   80 frames due,   79 sent,   0 refused in,  1 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  damaged and odd traffic                  11 readings,   22 frames due,   20 sent,  71 refused in,  2 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  long bursts, only the newest counts      72 readings,  130 frames due,  112 sent,   0 refused in,  6 too big, replaced  12, given up   0, no room   0, slots used 3: right
+  lines out stopped, only the newest kept    5 readings,   15 frames due,    5 sent,   0 refused in,  0 too big, replaced  10, given up   0, no room   0, slots used 1: right
+  each line out stopped for a while        54 readings,   84 frames due,   57 sent,   0 refused in,  2 too big, replaced   0, given up  25, no room   0, slots used 2: right
+  one slot only                            72 readings,  125 frames due,  102 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room  16, slots used 1: right
+  settings of the spec sent again          24 readings,   45 frames due,   42 sent,   0 refused in,  3 too big, replaced   0, given up   0, no room   0, slots used 1: right
+workshop_gateway: PASS
+broken: the settings are not written at power-up   caught (as it comes up, every unit: refused frames on line in 'meters': [6, 6, 6], wanted [])
+broken: a setting is missing                       caught (as it comes up, every unit: refused frames on line in 'meters': [6, 6], wanted [])
+broken: reports of the buffer cut off              caught (long bursts, only the newest counts: not sent {(0, 0): 1, (5, 1): 1, (6, 0): 1, (1, 0): 5})
+broken: only the newest: never                     caught (lines out stopped, only the newest kept: the newest reading did not arrive at line out 'lo)
+broken: a value bit lost between the blocks        caught (as it comes up, every unit: line out 'log', address 1: b'$PSNS,1,1000*2E\r\n' is wrong or )
+broken: lines in mixed up at the merge             caught (as it comes up, every unit: readings without a channel on line in 'weather': [0, 0], wante)
+broken: table of the wrong line                    caught (as it comes up, every unit: refused frames on line in 'meters': [6, 6, 6], wanted [])
+broken: refusals of a line not connected           caught (damaged and odd traffic: refused frames on line in 'meters': [], wanted [6, 6, 3, 3, 4, 3,)
+broken: a line out has a wrong baud rate           caught (as it comes up, every unit: odd bytes b'' [b'\x93\x85@\x822\x93\x85@M1\xbah\t@\x8a\x82f\t@)
+broken: lines out mixed up                         caught (as it comes up, every unit: frames for a place where nothing is due: [(1, 0), (1, 1), (1, )
+GENERATED DESIGN workshop_gateway: PASS
+
+tests/chip_sim_v1.py specs/workshop_gateway.json 8 (whole chip, card script, real clock)
+== generated design 'workshop_gateway' on the card, 2026-12-29 11:11 ==
+   line in  0 meters     protocol modbus_rtu      link uart       115200 bits a second
+   line in  1 weather    protocol nmea_psns       link uart       38400 bits a second
+   line in  2 machine    protocol sensorpack_can  link can_fields 250000 bits a second
+   line out 0 log        protocol nmea_psns       link uart       230400 bits a second
+   line out 1 controller protocol modbus_rtu      link uart       115200 bits a second
+   line out 2 machine_bus protocol sensorpack_can  link can_fields 500000 bits a second
+1. as it comes up, every unit                 7 readings,  12 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+2. edge values on each line                  42 readings, 106 sent,  0 refused in,  6 too big, replaced 0, given up 0, no room 0, slots used 1: right
+3. all lines at the same time                24 readings,  40 sent,  0 refused in,  1 too big, replaced 0, given up 0, no room 0, slots used 1: right
+4. damaged and odd traffic                    6 readings,  16 sent, 52 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+5. long bursts, only the newest counts       36 readings,  68 sent,  0 refused in,  2 too big, replaced 1, given up 0, no room 0, slots used 1: right
+6. lines out stopped, only the newest kept    5 readings,   5 sent,  0 refused in,  0 too big, replaced 10, given up 0, no room 0, slots used 1: right
+7. each line out stopped for a while         54 readings,  56 sent,  0 refused in,  5 too big, replaced 0, given up 27, no room 0, slots used 1: right
+8. one slot only                             36 readings,  55 sent,  0 refused in,  4 too big, replaced 0, given up 0, no room 2, slots used 1: right
+9. settings of the spec sent again           12 readings,  22 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+GENERATED DESIGN CARD TEST workshop_gateway PASS (3.6 s)
+(180 million clocks simulated in 36 s, led 2 off)
+
+test_random_v1.py 40
+  refused: a protocol over a link it does not use         line in 'meters': modbus_rtu does not travel over 'can_fields'; it can use: uart
+  refused: a link that is not made (I2C)                  line out 'log': nmea_psns does not travel over 'i2c'; it can use: uart
+  refused: a protocol that is not made (GPGLL)            line in 'text': protocol 'nmea_gpgll' is not in the catalogue (there are: modbus_rtu, nmea_psns, sensorpack_can)
+  refused: NMEA at its usual 4,800 baud                   line in 'text': 4800 baud is too slow for today's blocks at 50000000 Hz; the slowest is 37004 (their silence counters have 16 bits)
+  refused: a baud rate the clock can not make             line in 'meters': 4000000 baud can not be made well enough from a clock of 50000000 Hz
+  refused: a channel used twice                           line in 'machine', unit 1: channel 0 is used twice (also by meters)
+  refused: an address used twice on a line out            route of channel 1 to 'log': the address is used by channel 0 already
+  refused: a route from a channel nobody gives            route of channel 15 to 'log': no line in gives this channel
+  refused: a route to a line that is not there            route of channel 0 to 'nowhere': there is no such line out
+  refused: Modbus unit 17                                 line in 'meters', unit 1: addresses 1 to 16
+  refused: five places for one channel                    route of channel 0 to 'log': a channel can go to four places at most
+  refused: nine slots                                     1 to 8 slots
+  random_1   14 units, 17 routes, 8 slots | in: sensorpack_can/can_fields 125000, nmea_psns/uart 57600 | out: sensorpack_can/can_fields 500000 | PASS
+  random_2    1 units,  0 routes, 6 slots | in: nmea_psns/uart 38400 | out: nmea_psns/uart 230400 | PASS
+  random_3   10 units, 16 routes, 8 slots | in: sensorpack_can/can_fields 250000, modbus_rtu/uart 230400 | out: sensorpack_can/can_fields 250000, sensorpack_can/can_fields 125000 | PASS
+  random_4    7 units,  9 routes, 5 slots | in: modbus_rtu/uart 57600, nmea_psns/uart 38400 | out: nmea_psns/uart 460800, modbus_rtu/uart 230400, modbus_rtu/uart 38400 | PASS
+  random_5    7 units, 19 routes, 4 slots | in: sensorpack_can/can_fields 1000000, nmea_psns/uart 57600, modbus_rtu/uart 57600 | out: modbus_rtu/uart 38400, nmea_psns/uart 115200, sensorpack_can/can_fields 500000 | PASS
+  random_6   14 units, 28 routes, 2 slots | in: sensorpack_can/can_fields 125000 | out: sensorpack_can/can_fields 125000, sensorpack_can/can_fields 125000, modbus_rtu/uart 460800, sensorpack_can/can_fields 1000000 | lines out stopped, only the newest kept: older readings were not replaced
+  random_7    4 units,  9 routes, 2 slots | in: nmea_psns/uart 460800, sensorpack_can/can_fields 1000000, modbus_rtu/uart 230400 | out: sensorpack_can/can_fields 125000, nmea_psns/uart 230400 | PASS
+  random_8    9 units, 18 routes, 7 slots | in: sensorpack_can/can_fields 1000000, sensorpack_can/can_fields 1000000 | out: modbus_rtu/uart 460800, modbus_rtu/uart 57600, modbus_rtu/uart 115200 | PASS
+  random_9    7 units, 10 routes, 3 slots | in: nmea_psns/uart 57600, sensorpack_can/can_fields 1000000, modbus_rtu/uart 38400, modbus_rtu/uart 38400 | out: modbus_rtu/uart 460800, sensorpack_can/can_fields 125000, modbus_rtu/uart 38400 | PASS
+  random_10  14 units, 24 routes, 1 slots | in: modbus_rtu/uart 230400 | out: nmea_psns/uart 57600, sensorpack_can/can_fields 125000, nmea_psns/uart 38400, modbus_rtu/uart 38400 | PASS
+  random_11   8 units, 14 routes, 7 slots | in: sensorpack_can/can_fields 125000, modbus_rtu/uart 230400, sensorpack_can/can_fields 500000, nmea_psns/uart 38400 | out: modbus_rtu/uart 230400, nmea_psns/uart 230400, sensorpack_can/can_fields 500000, nmea_psns/uart 460800 | PASS
+  random_12   9 units, 12 routes, 3 slots | in: modbus_rtu/uart 460800, sensorpack_can/can_fields 125000, modbus_rtu/uart 460800, nmea_psns/uart 38400 | out: nmea_psns/uart 38400, sensorpack_can/can_fields 1000000, nmea_psns/uart 230400 | PASS
+  random_13  12 units, 18 routes, 1 slots | in: modbus_rtu/uart 115200, sensorpack_can/can_fields 1000000, nmea_psns/uart 460800 | out: nmea_psns/uart 38400, modbus_rtu/uart 38400, modbus_rtu/uart 230400 | PASS
+  random_14   5 units,  6 routes, 6 slots | in: nmea_psns/uart 460800 | out: modbus_rtu/uart 230400, nmea_psns/uart 230400 | PASS
+  random_15   8 units, 12 routes, 5 slots | in: modbus_rtu/uart 115200, nmea_psns/uart 38400 | out: sensorpack_can/can_fields 1000000 | PASS
+  random_16  11 units, 17 routes, 3 slots | in: sensorpack_can/can_fields 125000, sensorpack_can/can_fields 1000000, sensorpack_can/can_fields 500000 | out: sensorpack_can/can_fields 125000, nmea_psns/uart 57600, modbus_rtu/uart 57600, sensorpack_can/can_fields 250000 | PASS
+  random_17  13 units, 20 routes, 7 slots | in: sensorpack_can/can_fields 250000, sensorpack_can/can_fields 500000, modbus_rtu/uart 38400, sensorpack_can/can_fields 500000 | out: nmea_psns/uart 38400, modbus_rtu/uart 38400, modbus_rtu/uart 115200 | PASS
+  random_18   8 units, 13 routes, 6 slots | in: sensorpack_can/can_fields 250000, nmea_psns/uart 115200 | out: sensorpack_can/can_fields 125000 | PASS
+  random_19   7 units, 11 routes, 5 slots | in: sensorpack_can/can_fields 125000 | out: modbus_rtu/uart 57600 | PASS
+  random_20   7 units, 16 routes, 7 slots | in: modbus_rtu/uart 115200, modbus_rtu/uart 38400 | out: nmea_psns/uart 57600, sensorpack_can/can_fields 250000, nmea_psns/uart 38400 | PASS
+  random_21  13 units, 20 routes, 2 slots | in: modbus_rtu/uart 38400, nmea_psns/uart 57600 | out: modbus_rtu/uart 38400, nmea_psns/uart 230400, modbus_rtu/uart 38400, nmea_psns/uart 57600 | PASS
+  random_22  13 units, 20 routes, 1 slots | in: modbus_rtu/uart 115200, modbus_rtu/uart 460800 | out: nmea_psns/uart 115200, modbus_rtu/uart 115200 | PASS
+  random_23   9 units, 16 routes, 1 slots | in: modbus_rtu/uart 230400, modbus_rtu/uart 57600, nmea_psns/uart 460800 | out: nmea_psns/uart 460800 | PASS
+  random_24  11 units, 27 routes, 1 slots | in: modbus_rtu/uart 230400, nmea_psns/uart 38400, nmea_psns/uart 115200, nmea_psns/uart 460800 | out: modbus_rtu/uart 38400, sensorpack_can/can_fields 500000 | PASS
+  random_25   7 units,  8 routes, 4 slots | in: sensorpack_can/can_fields 250000, sensorpack_can/can_fields 1000000, modbus_rtu/uart 38400, sensorpack_can/can_fields 1000000 | out: modbus_rtu/uart 230400 | PASS
+  random_26  11 units, 22 routes, 1 slots | in: modbus_rtu/uart 57600, sensorpack_can/can_fields 500000 | out: modbus_rtu/uart 460800, modbus_rtu/uart 38400 | PASS
+  random_27  12 units, 16 routes, 2 slots | in: sensorpack_can/can_fields 1000000, nmea_psns/uart 460800, modbus_rtu/uart 57600, nmea_psns/uart 115200 | out: modbus_rtu/uart 57600, modbus_rtu/uart 115200, modbus_rtu/uart 460800 | PASS
+  random_28  11 units, 20 routes, 7 slots | in: modbus_rtu/uart 230400 | out: nmea_psns/uart 230400, modbus_rtu/uart 460800 | PASS
+  random_29  15 units, 16 routes, 6 slots | in: sensorpack_can/can_fields 250000 | out: sensorpack_can/can_fields 500000, modbus_rtu/uart 57600, modbus_rtu/uart 57600 | PASS
+  random_30   7 units, 12 routes, 7 slots | in: nmea_psns/uart 230400, sensorpack_can/can_fields 1000000, sensorpack_can/can_fields 125000 | out: sensorpack_can/can_fields 250000 | PASS
+  random_31   7 units, 13 routes, 3 slots | in: sensorpack_can/can_fields 1000000 | out: modbus_rtu/uart 115200, sensorpack_can/can_fields 1000000, sensorpack_can/can_fields 125000, nmea_psns/uart 38400 | PASS
+  random_32  10 units, 15 routes, 3 slots | in: modbus_rtu/uart 57600 | out: modbus_rtu/uart 57600, modbus_rtu/uart 115200 | PASS
+  random_33  12 units, 23 routes, 5 slots | in: nmea_psns/uart 38400, sensorpack_can/can_fields 250000 | out: sensorpack_can/can_fields 125000, nmea_psns/uart 460800 | lines out stopped, only the newest kept: older readings were not replaced
+  random_34   5 units, 11 routes, 6 slots | in: modbus_rtu/uart 460800, sensorpack_can/can_fields 1000000, nmea_psns/uart 460800 | out: modbus_rtu/uart 230400 | PASS
+  random_35   8 units, 19 routes, 1 slots | in: sensorpack_can/can_fields 500000, modbus_rtu/uart 57600, nmea_psns/uart 115200 | out: modbus_rtu/uart 460800, nmea_psns/uart 38400 | PASS
+  random_36   9 units, 16 routes, 2 slots | in: nmea_psns/uart 230400, modbus_rtu/uart 57600, sensorpack_can/can_fields 125000 | out: modbus_rtu/uart 57600 | PASS
+  random_37  14 units, 20 routes, 7 slots | in: sensorpack_can/can_fields 500000 | out: sensorpack_can/can_fields 1000000 | PASS
+  random_38  12 units, 25 routes, 4 slots | in: modbus_rtu/uart 57600, nmea_psns/uart 230400, modbus_rtu/uart 115200, modbus_rtu/uart 460800 | out: modbus_rtu/uart 57600, sensorpack_can/can_fields 500000, sensorpack_can/can_fields 125000, modbus_rtu/uart 230400 | PASS
+  random_39   9 units, 16 routes, 6 slots | in: modbus_rtu/uart 115200, sensorpack_can/can_fields 250000 | out: nmea_psns/uart 38400, nmea_psns/uart 230400, sensorpack_can/can_fields 500000 | PASS
+  random_40  10 units, 16 routes, 8 slots | in: modbus_rtu/uart 38400, nmea_psns/uart 230400, sensorpack_can/can_fields 125000, modbus_rtu/uart 57600 | out: nmea_psns/uart 460800 | PASS
+RANDOM DESIGNS FAIL: 2

@@ -1,0 +1,22 @@
+{
+ "about": "What the generator may join. protocol = what the bytes mean, link = how they travel on the wires: separate choices; 'links' lists the pairs that exist. 'proven' says how far each block has been tested.",
+ "protocols": {
+  "modbus_rtu": {"title": "Modbus RTU replies (function 3 or 4, one value)", "links": ["uart"], "electrical": "usually RS-485 (a transceiver chip outside the FPGA), or RS-232",
+   "in":  {"module": "in_modbus_v1", "files": ["wf_modbus_rx_v2.v", "in_modbus_v1.v"], "lut": 140, "proven": "card: brg1 to brg4"},
+   "out": {"module": "out_modbus_v1", "files": ["wf_modbus_tx_v1.v", "out_modbus_v1.v"], "lut": 150, "refuses": true, "proven": "inner part on the card: brg1, brg2; these plugs: simulation"},
+   "limits": "replies only: it does not wait to be asked"},
+  "nmea_psns": {"title": "NMEA 0183 text, sentence $PSNS,<number>,<value>", "links": ["uart"], "electrical": "usually RS-422 or RS-232 (a driver chip outside the FPGA)",
+   "in":  {"module": "in_nmea_v1", "files": ["in_nmea_v1.v"], "lut": 210, "proven": "card: brg4"},
+   "out": {"module": "out_nmea_v1", "files": ["wf_nmea_tx_v1.v", "out_nmea_v1.v"], "lut": 200, "proven": "card: brg2, brg4"},
+   "limits": "this one sentence only, not GPGLL and the like"},
+  "sensorpack_can": {"title": "sensorpack's value frame for CAN (value and sequence number, 11-bit identifier)", "links": ["can_fields"], "electrical": "a CAN transceiver, once there is a real CAN link",
+   "in":  {"module": "in_can_v1", "files": ["in_can_v1.v"], "lut": 540, "proven": "card: brg4"},
+   "out": {"module": "wf_can_tx_v1", "files": ["wf_can_tx_v1.v"], "lut": 190, "proven": "card: brg3"},
+   "limits": "this frame layout only"}
+ },
+ "links": {
+  "uart": {"title": "UART, 8 bits, no parity, 1 stop bit", "real": true, "in_files": ["board_uart_rx.v"], "out_files": ["board_uart_tx.v", "line_uart_tx_v1.v"], "lut": 35, "proven": "card: brg4, wires inside the chip"},
+  "can_fields": {"title": "the fields of a CAN frame as bytes", "real": false, "in_files": [], "out_files": [], "lut": 0, "proven": "card: brg3, brg4", "limits": "a stand-in for tests: no bit stuffing, arbitration or acknowledge. It can not be wired to a CAN bus"}
+ },
+ "core": {"files": ["brg_merge_v1.v", "brg_obuf_v2.v", "brg_events_v1.v"], "player": ["brg_play_v1.v", "board_uart_rx.v", "board_uart_tx.v"]}
+}

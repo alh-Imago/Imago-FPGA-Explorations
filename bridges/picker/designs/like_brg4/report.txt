@@ -1,0 +1,33 @@
+like_brg4: made by gen_bridge_v1.py
+
+line in 0 'meters'
+   protocol:   Modbus RTU replies (function 3 or 4, one value)
+   link:       UART, 8 bits, no parity, 1 stop bit, 115200 bits a second
+   electrical: usually RS-485 (a transceiver chip outside the FPGA), or RS-232
+   blocks:     in_modbus_v1 (card: brg1 to brg4)
+   limits:     replies only: it does not wait to be asked
+line in 1 'machine'
+   protocol:   sensorpack's value frame for CAN (value and sequence number, 11-bit identifier)
+   link:       the fields of a CAN frame as bytes, 500000 bits a second
+   electrical: a CAN transceiver, once there is a real CAN link
+   blocks:     in_can_v1 (card: brg4)
+   limits:     this frame layout only
+line in 2 'text'
+   protocol:   NMEA 0183 text, sentence $PSNS,<number>,<value>
+   link:       UART, 8 bits, no parity, 1 stop bit, 115200 bits a second
+   electrical: usually RS-422 or RS-232 (a driver chip outside the FPGA)
+   blocks:     in_nmea_v1 (card: brg4)
+   limits:     this one sentence only, not GPGLL and the like
+line out 0 'log'
+   protocol:   NMEA 0183 text, sentence $PSNS,<number>,<value>
+   link:       UART, 8 bits, no parity, 1 stop bit, 115200 bits a second
+   electrical: usually RS-422 or RS-232 (a driver chip outside the FPGA)
+   blocks:     out_nmea_v1 (card: brg2, brg4)
+   limits:     this one sentence only, not GPGLL and the like
+
+channels: 0 from 'meters', 1 from 'meters', 2 from 'meters', 3 from 'meters', 4 from 'meters', 5 from 'machine', 6 from 'machine', 7 from 'machine', 8 from 'machine', 9 from 'machine', 10 from 'text', 11 from 'text', 12 from 'text', 13 from 'text', 14 from 'text'
+slots: 8, longest wait 200 ms
+line out 'log': at most 1366 % of what it can carry
+size: about 3035 LUTs without the test player (sum of the blocks by yosys; Vivado decides)
+note: line out 'log' can be asked for 1366 % of what it can carry when all lines in run without a pause. Then readings are given up or refused (and reported), whatever the number of slots. With pauses, or 'newest_only', this need not matter
+note: line in 'machine': link 'can_fields' is a stand-in for tests: no bit stuffing, arbitration or acknowledge. It can not be wired to a CAN bus

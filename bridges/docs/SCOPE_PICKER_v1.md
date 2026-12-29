@@ -1,6 +1,6 @@
 # The interface picker: scope (v1, 29 Dec 2026)
 
-A plan. The picker is not built; the blocks it needs are in `builds/brg3` and `builds/brg4`.
+A plan. Steps 1 and 2 are done in simulation: [`../picker`](../picker/README.md).
 
 ## The idea (Alan, 29 Dec)
 

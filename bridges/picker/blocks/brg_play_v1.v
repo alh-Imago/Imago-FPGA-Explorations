@@ -6,6 +6,7 @@
 //              'K' kind address data(2)        one setting, see the generated bridge (kinds: 0 table, 1 map, 2 out list, 3 newest, 4 slots, 5 longest wait)
 //              'H' lines                       bit j = 1: line out j is stopped
 //              'S' lost(2) most slots used(1) -> 3 pairs 's'    'Z' both to 0    'V' the design's 8-byte mark
+//              'I'  is everything done? -> 'i' 1 = no burst is playing and the bridge (idle) has nothing left to send
 // card -> PC, always in pairs:  'a' + j, byte = from line out j;  kind, data = a report of the bridge (brg_events_v1);  '.' command = done;  'v' 's' byte;  '?' command = unknown
 `default_nettype none
 module brg_play_v1 #(parameter integer NI = 3, parameter integer NO = 1, parameter [3:0] IN_SER = 4'b0101, parameter [3:0] OUT_SER = 4'b0001, parameter [63:0] IN_CPB = 0, parameter [63:0] IN_BT = 0, parameter [79:0] PAUSE = 0,
@@ -13,7 +14,7 @@ module brg_play_v1 #(parameter integer NI = 3, parameter integer NO = 1, paramet
     input  wire clk, input wire rst, input wire [7:0] rb_data, input wire rb_valid, output reg [7:0] tb_data, output reg tb_send, input wire tb_busy,
     output wire [NI-1:0] in_rx, output wire [8*NI-1:0] in_b, output wire [NI-1:0] in_bv, input wire [NO-1:0] out_tx, output wire [NO-1:0] out_go, input wire [8*NO-1:0] out_b, input wire [NO-1:0] out_bv, output wire [NO-1:0] out_br,
     output reg cfg_we, output reg [2:0] cfg_k, output reg [5:0] cfg_a, output reg [15:0] cfg_d, input wire ev, input wire [7:0] ev_k, input wire [7:0] ev_d, output wire ev_r, input wire lost, input wire [3:0] used,
-    output reg [15:0] n_lost, output wire quiet);
+    input wire idle, output reg [15:0] n_lost, output wire quiet);
     reg zero = 0; reg [NI-1:0] lpush = 0; reg [8:0] ld = 0; wire [NI-1:0] lfull, lq;
     genvar g; generate for (g = 0; g < NI; g = g + 1) begin : line
         reg [8:0] m [0:255]; reg [8:0] w = 0, r = 0, nb = 0; reg [20:0] t = 0; reg [7:0] o = 0; reg ov = 0; reg all = 0; wire [8:0] q = m[r[7:0]]; wire step = (t == 0) && (w != r) && (nb != 0 || all); assign lfull[g] = ((w - r) == 9'd256); assign lq[g] = (w == r) && (t == 0) && !ov;
@@ -54,6 +55,7 @@ module brg_play_v1 #(parameter integer NI = 3, parameter integer NO = 1, paramet
                     "H": hold <= a[NO-1:0];
                     "Z": zero <= 1;
                     "V": begin rk <= "v"; rn <= 4'd8; rv <= MARK; end
+                    "I": begin rk <= "i"; rv <= {63'd0, (&lq) && lpush == 0 && op == 0 && !ev && idle}; end
                     "S": begin rk <= "s"; rn <= 4'd3; rv <= {40'd0, 4'd0, peak, n_lost}; end
                     default: rk <= "?";
                 endcase

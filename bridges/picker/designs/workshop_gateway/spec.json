@@ -1,0 +1,146 @@
+{
+ "name": "workshop_gateway",
+ "slots": 4,
+ "wait_ms": 200,
+ "in": [
+  {
+   "name": "meters",
+   "protocol": "modbus_rtu",
+   "link": "uart",
+   "baud": 115200,
+   "units": [
+    {
+     "address": 1,
+     "channel": 0
+    },
+    {
+     "address": 2,
+     "channel": 1,
+     "bytes": 2
+    },
+    {
+     "address": 3,
+     "channel": 2,
+     "function": 4
+    }
+   ]
+  },
+  {
+   "name": "weather",
+   "protocol": "nmea_psns",
+   "link": "uart",
+   "baud": 38400,
+   "units": [
+    {
+     "number": 1,
+     "channel": 3,
+     "newest_only": true
+    },
+    {
+     "number": 2,
+     "channel": 4,
+     "newest_only": true
+    }
+   ]
+  },
+  {
+   "name": "machine",
+   "protocol": "sensorpack_can",
+   "link": "can_fields",
+   "bits_per_second": 250000,
+   "units": [
+    {
+     "identifier": "0x120",
+     "channel": 5
+    },
+    {
+     "identifier": "0x7F0",
+     "channel": 6
+    }
+   ]
+  }
+ ],
+ "out": [
+  {
+   "name": "log",
+   "protocol": "nmea_psns",
+   "link": "uart",
+   "baud": 230400
+  },
+  {
+   "name": "controller",
+   "protocol": "modbus_rtu",
+   "link": "uart",
+   "baud": 115200
+  },
+  {
+   "name": "machine_bus",
+   "protocol": "sensorpack_can",
+   "link": "can_fields",
+   "bits_per_second": 500000
+  }
+ ],
+ "routes": [
+  {
+   "channel": 0,
+   "to": "log",
+   "number": 0
+  },
+  {
+   "channel": 1,
+   "to": "log",
+   "number": 1
+  },
+  {
+   "channel": 2,
+   "to": "log",
+   "number": 2
+  },
+  {
+   "channel": 3,
+   "to": "log",
+   "number": 3
+  },
+  {
+   "channel": 4,
+   "to": "log",
+   "number": 4
+  },
+  {
+   "channel": 5,
+   "to": "log",
+   "number": 5
+  },
+  {
+   "channel": 6,
+   "to": "log",
+   "number": 6
+  },
+  {
+   "channel": 3,
+   "to": "controller",
+   "address": 10
+  },
+  {
+   "channel": 5,
+   "to": "controller",
+   "address": 11,
+   "bytes": 2
+  },
+  {
+   "channel": 0,
+   "to": "machine_bus",
+   "identifier": "0x300"
+  },
+  {
+   "channel": 0,
+   "to": "machine_bus",
+   "identifier": "0x301"
+  },
+  {
+   "channel": 3,
+   "to": "machine_bus",
+   "identifier": "0x310"
+  }
+ ]
+}
