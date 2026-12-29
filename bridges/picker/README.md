@@ -1,16 +1,16 @@
-# The interface picker: the generator
+# The interface picker
 
-From a small file with choices to a bridge made of proven blocks (Alan's idea, 29 Dec 2026; plan: [`../docs/SCOPE_PICKER_v1.md`](../docs/SCOPE_PICKER_v1.md)). This is its first step, on the command line. Status: [`LEDGER.md`](LEDGER.md).
+From a small file with choices to a bridge made of proven blocks (Alan's idea, 29 Dec 2026; plan: [`../docs/SCOPE_PICKER_v1.md`](../docs/SCOPE_PICKER_v1.md)). It works on the command line; a page is to come. Status: [`LEDGER.md`](LEDGER.md).
 
 For each line in or out you choose two things separately:
 
-- the **protocol**: what the bytes mean (`modbus_rtu`, `nmea_psns`, `sensorpack_can`)
+- the **protocol**: what the bytes mean: `modbus_rtu`, `nmea_psns`, `sensorpack_can`, or any part of the library, known or your own
 - the **link**: how they travel on the wires (`uart` with its speed; `can_fields`, a stand-in, because a real CAN bus link is not made yet)
 
 Then which unit on a line is which channel, and where each channel goes. [`specs/workshop_gateway.json`](specs/workshop_gateway.json) is an example with three lines in and three out.
 
-    python3 gen_bridge_v1.py specs/workshop_gateway.json          makes designs/workshop_gateway/
-    python3 test_design_v1.py specs/workshop_gateway.json         tests it whole in simulation (Verilator 5)
+    python3 gen_bridge_v2.py specs/NAME.json         makes designs/NAME/
+    python3 test_design_v2.py specs/NAME.json        tests it whole in simulation (Verilator 5)
 
 The generator refuses what is not possible and says why, and warns when a line out can be asked for more than it can carry. `report.txt` of each design has the choices, the blocks and how far each is proven, the electrical parts needed outside, and the size.
 
@@ -18,21 +18,37 @@ The generator refuses what is not possible and says why, and warns when a line o
 |---|---|
 | `catalogue.json` | the blocks there are, which pairs of protocol and link exist, limits, how far proven |
 | `blocks/` | the blocks; the generator never changes them |
-| `gen_bridge_v1.py` | checks the choices, writes the joining (`NAME_bridge.v`), a test chip and the Vivado script |
-| `picker_model_v1.py` | what a design must do, a part for each protocol |
-| `test_design_v1.py`, `test_random_v1.py` | the test of a design; designs chosen at random |
-| `card/design_card_v1.py` | the same test on the Kintex card |
+| `library/known/`, `library_v1.py` | the known protocol descriptions; the library with your own parts and all notes |
+| `questions.json`, `ask_v1.py` | the standard questions for a new protocol |
+| `gen_bridge_v2.py` | checks the choices, writes the joining (`NAME_bridge.v`), a test chip and the Vivado script |
+| `picker_model_v2.py` | what a design must do, a part for each protocol |
+| `test_frame_v1.py`, `test_design_v2.py`, `test_random_v2.py` | the test of a library part, of a design, of designs chosen at random |
+| `card/design_card_v2.py` | the same test on the Kintex card; it notes the result in your library |
+| files with `v1` where there is a `v2` | the first generator; `like_brg3`, `like_brg4` and `workshop_gateway` in `designs/` were made with it |
 
 `NAME_bridge.v` is the part to use elsewhere. The settings of the spec are in it from power-up and can be changed later without a new build.
+
+## Your own protocol
+
+    python3 ask_v1.py                         the standard questions; needs at least two real messages with their values
+    python3 test_frame_v1.py NAME             tests the new part in simulation and notes the result
+    python3 library_v1.py list                all parts and their state: examples, simulated, timing, on the card
+    python3 library_v1.py show NAME           everything about a part, with all its notes
+    python3 library_v1.py copy KNOWN NEWNAME  a known part as the start of your own
+    python3 library_v1.py note NAME "text"    a remark of your own
+
+Your parts and notes are in `~/.imago-picker/library`, where `git pull` does not touch them. A part whose description is changed counts as untested again.
 
 ## Build, load, test
 
     source /media/alan/InternalHDD/Xilinx/2026.2/Vivado/settings64.sh
-    cd ~/Imago-FPGA-Explorations/bridges/picker/designs/workshop_gateway
-    vivado -mode batch -source run_vivado.tcl -tclargs workshop_gateway
+    cd ~/Imago-FPGA-Explorations/bridges/picker/designs/tank_yard
+    vivado -mode batch -source run_vivado.tcl -tclargs tank_yard
 
 The script writes a .bit only if timing is met. Load it to SRAM only, then test:
 
-    nix shell nixpkgs#openfpgaloader -c openFPGALoader -c ft232 vivado_out_workshop_gateway/workshop_gateway.bit
+    nix shell nixpkgs#openfpgaloader -c openFPGALoader -c ft232 vivado_out_tank_yard/tank_yard.bit
     cd ~/Imago-Unicell-score/s-core
-    nix shell nixpkgs#openocd -c python3 ~/Imago-FPGA-Explorations/bridges/picker/card/design_card_v1.py ~/Imago-FPGA-Explorations/bridges/picker/specs/workshop_gateway.json
+    nix shell nixpkgs#openocd -c python3 ~/Imago-FPGA-Explorations/bridges/picker/card/design_card_v2.py ~/Imago-FPGA-Explorations/bridges/picker/specs/tank_yard.json
+
+The card test notes card and timing results in your library. If timing FAILS there is nothing to load; then `python3 library_v1.py built tank_yard` notes the failure.

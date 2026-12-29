@@ -1,0 +1,2 @@
+{"when": "2026-12-29 11:56", "kind": "simulation", "result": "PASS", "detail": "the two blocks alone against the model, 3 x 300 messages, many damaged", "version": "8ab37bab38"}
+{"when": "2026-12-29 11:58", "kind": "simulation", "result": "PASS", "detail": "in the whole design 'tank_yard'", "version": "8ab37bab38"}

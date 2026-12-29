@@ -1,0 +1,82 @@
+{
+ "name": "tank_yard",
+ "slots": 4,
+ "wait_ms": 300,
+ "in": [
+  {
+   "name": "gauges",
+   "protocol": "example_tank_level",
+   "link": "uart",
+   "baud": 9600,
+   "units": [
+    {
+     "address": 3,
+     "channel": 0,
+     "newest_only": true
+    },
+    {
+     "address": 4,
+     "channel": 1,
+     "newest_only": true
+    }
+   ]
+  },
+  {
+   "name": "pumps",
+   "protocol": "modbus_fn3_2byte",
+   "link": "uart",
+   "baud": 19200,
+   "units": [
+    {
+     "address": 17,
+     "channel": 2
+    },
+    {
+     "address": 200,
+     "channel": 3
+    }
+   ]
+  }
+ ],
+ "out": [
+  {
+   "name": "display",
+   "protocol": "psns_text",
+   "link": "uart",
+   "baud": 4800
+  },
+  {
+   "name": "controller",
+   "protocol": "modbus_fn3_4byte",
+   "link": "uart",
+   "baud": 115200
+  }
+ ],
+ "routes": [
+  {
+   "channel": 0,
+   "to": "display",
+   "address": 0
+  },
+  {
+   "channel": 1,
+   "to": "display",
+   "address": 1
+  },
+  {
+   "channel": 2,
+   "to": "controller",
+   "address": 100
+  },
+  {
+   "channel": 0,
+   "to": "controller",
+   "address": 101
+  },
+  {
+   "channel": 3,
+   "to": "display",
+   "address": 33
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+tank_yard: made by gen_bridge_v2.py
+
+line in 0 'gauges'
+   protocol:   EXAMPLE: a tank level gauge that does not exist, #L3,12.50*HH
+   link:       UART, 8 bits, no parity, 1 stop bit, 9600 bits a second
+   electrical: RS-485
+   blocks:     in_frame_v1 (library, version 67130101b4; simulated: PASS (2026-12-29); timing: not yet; card: not yet)
+   limits:     an 8-bit check misses about one of 256 random damages
+line in 1 'pumps'
+   protocol:   Modbus RTU reply to function 3, one value of 2 bytes
+   link:       UART, 8 bits, no parity, 1 stop bit, 19200 bits a second
+   electrical: usually RS-485 or RS-232 (a driver chip outside the FPGA)
+   blocks:     in_frame_v1 (library, version 8ab37bab38; simulated: PASS (2026-12-29); timing: not yet; card: not yet)
+   limits:     the message has no start mark: after a damaged one the line must be silent before the next is found
+line out 0 'display'
+   protocol:   sensorpack's NMEA-style sentence $PSNS,<number>,<value>*HH
+   link:       UART, 8 bits, no parity, 1 stop bit, 4800 bits a second
+   electrical: usually RS-422 or RS-232 (a driver chip outside the FPGA)
+   blocks:     out_frame_v1 (library, version 0da29449a8; simulated: PASS (2026-12-29); timing: not yet; card: not yet)
+   limits:     an 8-bit check misses about one of 256 random damages
+line out 1 'controller'
+   protocol:   Modbus RTU reply to function 3, one value of 4 bytes
+   link:       UART, 8 bits, no parity, 1 stop bit, 115200 bits a second
+   electrical: usually RS-485 or RS-232 (a driver chip outside the FPGA)
+   blocks:     out_frame_v1 (library, version 9d131277cc; simulated: PASS (2026-12-29); timing: not yet; card: not yet)
+   limits:     the message has no start mark: after a damaged one the line must be silent before the next is found
+
+channels: 0 from 'gauges', 1 from 'gauges', 2 from 'pumps', 3 from 'pumps'
+slots: 4, longest wait 300 ms
+line out 'display': at most 1672 % of what it can carry
+line out 'controller': at most 38 % of what it can carry
+size: about 3300 LUTs without the test player (sum of the blocks by yosys; Vivado decides)
+note: line out 'display' can be asked for 1672 % of what it can carry when all lines in run without a pause. Then readings are given up or refused (and reported), whatever the number of slots. With pauses, or 'newest_only', this need not matter

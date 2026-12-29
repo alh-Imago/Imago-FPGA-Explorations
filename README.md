@@ -7,6 +7,22 @@ The core work (UniCell, the S-Core, the wirefab and their numbered ledger) lives
 That repository stays the source of truth for the ledger, the shared tools (assemblers, simulators, card host code)
 and the Vivado and card routines. This repository holds the applications built on top of it.
 
+## Latest experiments
+
+28 and 29 December 2026, newest first. All were run on real hardware unless it says otherwise.
+
+| what | in short | state |
+|---|---|---|
+| [**Library of protocols**](bridges/picker/README.md#your-own-protocol) | choose a known protocol, or describe your own by answering standard questions; each part keeps notes of what it has passed and failed | simulated, card pending |
+| [**Interface picker**](bridges/picker/README.md) | a small file with choices (protocol and wire kept apart) becomes a bridge made of proven blocks, with its own test | a generated design passed on the Kintex card |
+| [**Several ins, one out**](bridges/builds/brg4/README.md) | Modbus, CAN frames and NMEA text at the same time, merged into one buffered serial line | passed on the Kintex card |
+| [**One in, several outs**](bridges/builds/brg3/README.md) | a Modbus reading to up to four CAN units on two buses, kept once in a buffer until all have it | passed on the Kintex card |
+| [**First bridges**](bridges/README.md) | Modbus to Modbus, and Modbus to NMEA text, through the 32-bit word of the wirefab | passed on the Kintex card |
+| [**Explorable memory in the wirefab chip**](explorable-memory/builds/xmem6/README.md) | wirefab, S-Core and a memory searched by sensor, value or time, in one chip | passed on the Kintex card |
+| [**Explorable memory with an SD card**](explorable-memory/builds/xmem4/README.md) | 6,590 readings a second logged for ten minutes, none lost | passed on the Tang Nano 20K |
+
+In all bridge tests the PC plays the outside lines over JTAG; no outside wire has been connected yet. The bridges are not joined to the wirefab yet: [the plan](bridges/docs/PLAN_JOIN_v1.md).
+
 ## Layout
 
 One folder per design. Inside each design: `builds/` (one folder per build, holding the exact files that build used: `rtl/` Verilog, `jobs/` S-Core programs, `build/` top level and Vivado script, `card/` card tests, `tests/`), `model/` and `docs/`.
@@ -40,14 +56,14 @@ Dates are 2026. "Started" is the first ledger entry of that item, "Updated" the 
 | [`explorable-memory/builds/xmem4`](explorable-memory/builds/xmem4/LEDGER.md) | 28 Dec | 28 Dec | on the card (Tang Nano 20K), PASS | store v2, SD layer v2, top v3, PC program v3 | xmem3 with full-depth block RAM: 5 of 46 block RAMs instead of 35 and twice the buffer; 4,509 LUT4 (21 %), 104 MHz against 27; 10 minutes at 6,590 readings a second to the SD card with nothing lost, slowest of 20,607 writes 30.6 ms |
 | [`explorable-memory/builds/xmem5`](explorable-memory/builds/xmem5/LEDGER.md) | 28 Dec | 28 Dec | sim (with real wirefab sinks, no grid) | sink adapter v1, memory v4 | the memory behind the wirefab: 16 channels, 24-bit values, a double buffer per 1-bit sink, row chosen by the sink's ID; sensorpack words 0 wrong; 36.3 bits a reading against 60; about 2,200 LUTs on the Kintex (estimate) |
 | [`explorable-memory/builds/xmem6`](explorable-memory/builds/xmem6/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | wfsens4 chip + memory unit v1, memory v5 | the memory listening at the sinks of the Kintex wirefab chip, blocks read over a fourth JTAG register; WNS +1.386, WHS +0.049; card test 120 of 120 words right at the sinks and in the memory, grid no slower; whole chip 55,940 LUT (18.73 %), 2,252 more than wfsens4 |
-| [`bridges`](bridges/LEDGER.md) | 28 Dec | 28 Dec | scope only | none | translation bridges: strip an outside protocol to the 32-bit word on the way in, rebuild one on the way out; first step proposed is Modbus in and out over JTAG |
+| [`bridges`](bridges/LEDGER.md) | 28 Dec | 29 Dec | scopes and plans; builds below | none | translation bridges: strip an outside protocol to the 32-bit word on the way in, rebuild one on the way out |
 | [`bridges/builds/brg1`](bridges/builds/brg1/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | IN half v2, OUT half v1 | Modbus in, 32-bit word, Modbus out, no wirefab yet: good frames byte for byte the same, damaged ones refused and reported; WNS +12.410, WHS +0.056; about 150 and 120 LUTs (estimate) |
 | [`bridges/builds/brg2`](bridges/builds/brg2/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | NMEA OUT half v1, copying stage v1 | Modbus in, NMEA text and Modbus out on three lines, each reading to up to four places; 0 wrong |
 | [`bridges/builds/brg3`](bridges/builds/brg3/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | CAN OUT half v1, out buffer v1 | Modbus in, CAN frames out on two buses; a reading is kept once with a mark for each out; every reading sent or reported, also with a stopped bus and overload; slots needed measured; WNS +10.345, WHS +0.029 |
 | [`bridges/builds/brg4`](bridges/builds/brg4/LEDGER.md) | 29 Dec | 29 Dec | on the card (Kintex), PASS | IN blocks Modbus, CAN, NMEA v1, merge v1, OUT NMEA v1, UART | three different lines in at the same time, merged into one buffered serial line of text; every reading sent or reported; blocks with fixed plugs for a later design tool; WNS +8.946, WHS +0.054 |
-| [`bridges/picker`](bridges/picker/LEDGER.md) | 29 Dec | 29 Dec | sim (whole chip of one design), card pending | generator v1, blocks of brg1 to brg4, buffer v2 | choose protocol and link for each line, get a bridge of proven blocks with its test and build script; 3 designs and 40 random ones 0 wrong |
+| [`bridges/picker`](bridges/picker/LEDGER.md) | 29 Dec | 29 Dec | **generator v1**: on the card (Kintex), PASS; **library, generator v2**: sim (whole chip), card pending | generator v1 and v2, library v1, blocks of brg1 to brg4, buffer v2, described-protocol blocks v1 | v1: `workshop_gateway`, three lines in and three out, WNS +9.669, WHS +0.026, 0 wrong; v2: described protocols equal to the hand-made ones that ran on the card, 60 invented protocols and 24 random designs 0 wrong |
 
-Design pages: [`gps-chain/`](gps-chain/), [`explorable-memory/`](explorable-memory/), [`bridges/`](bridges/) (scope). The core repository is pinned as a submodule in `external/imago-unicell` (branch `S-Core_go`). Not yet done: recorded real fixes through the card, tracks longer than the 14-bit range.
+Design pages: [`gps-chain/`](gps-chain/), [`explorable-memory/`](explorable-memory/), [`bridges/`](bridges/). The core repository is pinned as a submodule in `external/imago-unicell` (branch `S-Core_go`). Not yet done: recorded real fixes through the card, tracks longer than the 14-bit range.
 
 Files are copied as completed and are never edited in place: a new version is a new file, as in the core repository.
 

@@ -1,0 +1,50 @@
+{
+ "about": "The standard questions for a new protocol. ask_v1.py asks them in this order; a page can use the same file. 'to' is the place in the description.",
+ "start": [
+  {"to": "name", "ask": "A short name for it (small letters, digits, _)", "help": "for example acme_flow_meter"},
+  {"to": "title", "ask": "What is it, in one line?"},
+  {"to": "source", "ask": "Where do you know it from? (manual and page, a recording from the device, your own design)", "help": "kept with the part, so that you can look it up later"},
+  {"to": "electrical", "ask": "What does the wire need: 3.3 V pins, RS-232, RS-485, RS-422, or not known?", "help": "The FPGA has 3.3 V pins only. The others need a small driver chip between."},
+  {"to": "form", "ask": "Is a message readable text, or bytes?", "choices": {"text": "characters you can read, like $T,1,23.5", "binary": "bytes, like 01 03 04 00 00 04 D2"}}
+ ],
+ "parts": {
+  "ask": "What comes next in the message?",
+  "choices": {
+   "fixed": "always the same: a start mark, a comma, a line end, a function code",
+   "address": "which unit or sensor it is from",
+   "value": "the reading itself",
+   "counter": "a number that goes up with each message (bytes only)",
+   "any": "bytes that do not matter to you, not checked (bytes only)",
+   "check": "a check sum or CRC",
+   "end": "nothing more: the message is complete"}
+ },
+ "fixed": {
+  "text": [{"to": "text", "ask": "The characters. Write \\r and \\n for a line end", "help": "A text message must begin with a character that occurs nowhere else in it, like $. Give the part that the check does not cover (often the $ and the *) as a fixed part of its own."}],
+  "binary": [{"to": "hex", "ask": "The bytes in hex, like AA 55"}]
+ },
+ "address": {"text": [], "binary": [{"to": "bytes", "ask": "How many bytes: 1 or 2?", "number": [1, 2]}, {"to": "order", "ask": "Which byte comes first?", "choices": {"high first": "big endian", "low first": "little endian"}, "when_bytes": 2}]},
+ "value": {
+  "text": [{"to": "places", "ask": "How many digits after the point? (0 = no point)", "number": [0, 6], "help": "They must always be the same number. 23.45 with 2 digits becomes 2345 inside."}],
+  "binary": [{"to": "bytes", "ask": "How many bytes: 1 to 4?", "number": [1, 4]}, {"to": "order", "ask": "Which byte comes first?", "choices": {"high first": "big endian", "low first": "little endian"}, "when_bytes": 2}, {"to": "signed", "ask": "Can it be below zero?", "yesno": true}]
+ },
+ "counter": {"binary": [{"to": "bytes", "ask": "How many bytes: 1 or 2?", "number": [1, 2]}, {"to": "order", "ask": "Which byte comes first?", "choices": {"high first": "big endian", "low first": "little endian"}, "when_bytes": 2}]},
+ "any": {"binary": [{"to": "bytes", "ask": "How many bytes?", "number": [1, 16]}, {"to": "send", "ask": "What to send there when a message is written (0 to 255)", "number": [0, 255]}]},
+ "check": {
+  "presets": {
+   "xor": {"title": "all bytes XORed together (NMEA 0183 does this)", "set": {"kind": "xor", "start": 0, "xor": 0}},
+   "sum": {"title": "all bytes added, lowest 8 bits", "set": {"kind": "sum", "start": 0, "xor": 0}},
+   "sum_negative": {"title": "all bytes added, bits turned over (ones' complement)", "set": {"kind": "sum", "start": 0, "xor": 255}},
+   "crc16_modbus": {"title": "CRC-16 as Modbus uses it", "set": {"kind": "crc16_low_first", "poly": "0xA001", "start": "0xFFFF", "xor": 0}},
+   "crc16_ccitt_ffff": {"title": "CRC-16-CCITT, starting with FFFF", "set": {"kind": "crc16_high_first", "poly": "0x1021", "start": "0xFFFF", "xor": 0}},
+   "crc16_xmodem": {"title": "CRC-16-CCITT, starting with 0 (XMODEM)", "set": {"kind": "crc16_high_first", "poly": "0x1021", "start": 0, "xor": 0}},
+   "crc16_x25": {"title": "CRC-16 of X.25 and HDLC", "set": {"kind": "crc16_low_first", "poly": "0x8408", "start": "0xFFFF", "xor": "0xFFFF"}},
+   "own": {"title": "another CRC-16: give its numbers yourself", "set": {}}},
+  "ask": "Which check?", "first": "The check covers the parts from number", "last": "to number",
+  "own": [{"to": "kind", "ask": "Does it work from the lowest or the highest bit?", "choices": {"crc16_low_first": "lowest bit first ('reflected'); give the polynomial mirrored, like 0xA001 for 0x8005", "crc16_high_first": "highest bit first"}}, {"to": "poly", "ask": "The polynomial in hex, like 0x1021"}, {"to": "start", "ask": "The start value in hex"}, {"to": "xor", "ask": "The value it is XORed with at the end (0 = none)"}],
+  "order": {"ask": "Which byte of the check comes first?", "choices": {"high first": "", "low first": "Modbus does this"}}
+ },
+ "end": [
+  {"to": "silence", "ask": "How long is the line silent between messages, in characters? (3.5 if you do not know)", "real": [1.5, 1000]},
+  {"to": "pause", "ask": "How long must WE be silent after a message we send, in characters? (0 = not needed; Modbus wants 3.5)", "real": [0, 1000]}],
+ "example": {"ask": "Now real messages, at least two with different values, from the device or its manual. They decide whether your description is right.", "message": {"text": "the message, with \\r and \\n (empty = no more)", "binary": "the message in hex (empty = no more)"}, "address": "which address is in it?", "value": "which value does it mean? (without the point: 23.45 is 2345)"}
+}

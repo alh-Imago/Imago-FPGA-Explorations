@@ -1,0 +1,54 @@
+{
+ "name": "modbus_fn4_4byte",
+ "title": "Modbus RTU reply to function 4, one value of 4 bytes",
+ "about": "What a unit answers when a master has read 2 registers. Replies only: the block does not ask.",
+ "source": "Modbus RTU frame rules; examples made with sensorpack's CRC",
+ "form": "binary",
+ "links": [
+  "uart"
+ ],
+ "electrical": "usually RS-485 or RS-232 (a driver chip outside the FPGA)",
+ "frame": [
+  {
+   "is": "address",
+   "bytes": 1
+  },
+  {
+   "is": "fixed",
+   "hex": "04 04"
+  },
+  {
+   "is": "value",
+   "bytes": 4,
+   "order": "high first",
+   "signed": true
+  },
+  {
+   "is": "check",
+   "kind": "crc16_low_first",
+   "poly": "0xA001",
+   "start": "0xFFFF",
+   "xor": "0x0000",
+   "order": "low first"
+  }
+ ],
+ "silence": 3.5,
+ "pause": 3.5,
+ "examples": [
+  {
+   "hex": "01 04 04 00 00 04 d2 79 19",
+   "address": 1,
+   "value": 1234
+  },
+  {
+   "hex": "07 04 04 ff ff ef 1f 90 58",
+   "address": 7,
+   "value": -4321
+  },
+  {
+   "hex": "10 04 04 ff ff ff ff fb 11",
+   "address": 16,
+   "value": -1
+  }
+ ]
+}

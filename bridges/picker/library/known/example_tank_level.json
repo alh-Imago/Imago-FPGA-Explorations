@@ -1,0 +1,63 @@
+{
+ "name": "example_tank_level",
+ "title": "EXAMPLE: a tank level gauge that does not exist, #L3,12.50*HH",
+ "source": "invented on 29 Dec 2026 to show the questions of ask_v1.py",
+ "electrical": "RS-485",
+ "form": "text",
+ "links": [
+  "uart"
+ ],
+ "frame": [
+  {
+   "is": "fixed",
+   "text": "#"
+  },
+  {
+   "is": "fixed",
+   "text": "L"
+  },
+  {
+   "is": "address"
+  },
+  {
+   "is": "fixed",
+   "text": ","
+  },
+  {
+   "is": "value",
+   "places": 2
+  },
+  {
+   "is": "fixed",
+   "text": "*"
+  },
+  {
+   "is": "check",
+   "kind": "xor",
+   "start": 0,
+   "xor": 0,
+   "covers": [
+    2,
+    5
+   ]
+  },
+  {
+   "is": "fixed",
+   "text": "\r\n"
+  }
+ ],
+ "silence": 5.0,
+ "pause": 0.0,
+ "examples": [
+  {
+   "text": "#L3,12.50*7B\r\n",
+   "address": 3,
+   "value": 1250
+  },
+  {
+   "text": "#L4,-0.05*62\r\n",
+   "address": 4,
+   "value": -5
+  }
+ ]
+}

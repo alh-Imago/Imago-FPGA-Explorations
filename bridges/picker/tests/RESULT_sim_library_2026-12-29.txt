@@ -1,0 +1,117 @@
+The picker, second step: library parts and generator v2, simulation, 29 December 2026
+
+test_frame_v1.py (the two blocks that follow a description)
+known part modbus_fn3_2byte     PASS
+known part modbus_fn3_4byte     PASS
+known part modbus_fn4_2byte     PASS
+known part modbus_fn4_4byte     PASS
+known part psns_text            PASS
+modbus_fn3_4byte   against in_modbus_v1  that ran on the card, one message at a time: 692 and 692 readings, all the same
+                     several in a row, some damaged: 65 really there, the new block takes 65, the hand-made one 40, all of them among those: yes
+psns_text          against in_nmea_v1    that ran on the card, one message at a time: 682 and 682 readings, all the same
+                     several in a row, some damaged: 8 really there, the new block takes 8, the hand-made one 8, all of them among those: yes
+60 invented protocols: PASS   (binary crc16_high_first 6, binary crc16_low_first 11, binary none 8, binary sum 5, binary xor 9, text crc16_high_first 4, text crc16_low_first 5, text none 1, text sum 5, text xor 6)
+broken: IN: check not looked at                              caught (reading 30: ('X', 3), wanted ('X', 1))
+broken: IN: unknown address taken                            caught (reading 15: ('W', 0, 26), wanted ('X', 3))
+broken: IN: large value cut                                  caught (reading 115: ('W', 4, -6777216), wanted ('X', 5))
+broken: IN: always signed                                    caught (reading 11: ('W', 3, -32768), wanted ('W', 3, 32768))
+broken: IN: digits after the point not counted               caught (reading 52: ('X', 1), wanted ('X', 2))
+broken: IN: no new start at a mark                           caught (reading 44: ('X', 2), wanted ('X', 4))
+broken: IN: a mark at the place of an error is missed        caught (reading 33: ('X', 3), wanted ('W', 3, 1000000))
+broken: IN: old number not cleared                           caught (reading 66: ('X', 1), wanted ('X', 2))
+broken: IN: jump of an 8-bit counter compared in 16 bits     caught (reading 18: ('J', 0), wanted ('W', 0, 1))
+broken: IN: silence does not end a message                   caught (reading 27: ('X', 3), wanted ('X', 2))
+broken: OUT: value not fitted                                caught (writing 1: b'4\xc7"\n', wanted None)
+broken: OUT: point missing                                   caught (writing 0: b'$PSNS,1579/6537600kg,2450\n', wanted b'$PSNS,1579/6.537600kg,B38A\n')
+broken: OUT: leading zero before the point missing           caught (writing 1: b'$PSNS,1040/100kg,084F\n', wanted b'$PSNS,1040/0.000100kg,C047\n')
+broken: OUT: check over everything                           caught (writing 0: b'\x89\x12c\x00\x00\x04\x0c\x0f', wanted b'\x89\x12c\x00\x00\x04\x0c\x07')
+broken: OUT: end value of the check not used                 caught (writing 0: b'\x89\x12c\x00\x00\x04\x0c\xf8', wanted b'\x89\x12c\x00\x00\x04\x0c\x07')
+broken: OUT: no pause                                        caught (a pause too short)
+broken: OUT: old check kept                                  caught (writing 2: b'\x89\x12\xdc\r#\x02Yn', wanted b'\x89\x12\xdc\r#\x02Y\x96')
+FRAME BLOCKS PASS
+
+test_design_v2.py specs/tank_yard.json 8 --broken
+  as it comes up, every unit                4 readings,    5 frames due,    5 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  edge values on each line                 28 readings,   42 frames due,   42 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  all lines at the same time               16 readings,   20 frames due,   20 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  damaged and odd traffic                  10 readings,   14 frames due,   14 sent,  28 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+  long bursts, only the newest counts      24 readings,   27 frames due,   25 sent,   0 refused in,  0 too big, replaced   2, given up   0, no room   0, slots used 2: right
+  lines out stopped, only the newest kept    5 readings,   10 frames due,    4 sent,   0 refused in,  0 too big, replaced   6, given up   0, no room   0, slots used 1: right
+  each line out stopped for a while        24 readings,   27 frames due,   14 sent,   0 refused in,  0 too big, replaced   0, given up  13, no room   0, slots used 1: right
+  one slot only                            24 readings,   32 frames due,   24 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   5, slots used 1: right
+  settings of the spec sent again           8 readings,    8 frames due,    8 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
+tank_yard: PASS
+broken: the settings are not written at power-up   caught (as it comes up, every unit: refused frames on line in 'gauges': [3, 3], wanted [])
+broken: a setting is missing                       caught (as it comes up, every unit: refused frames on line in 'gauges': [3, 3], wanted [])
+broken: reports of the buffer cut off              caught (long bursts, only the newest counts: line out 'display', address 1: 1 readings missing wit)
+broken: only the newest: never                     caught (lines out stopped, only the newest kept: older readings were not replaced)
+broken: a value bit lost between the blocks        caught (as it comes up, every unit: line out 'display', address 1: b'$PSNS,1,1000*2E\r\n' is wrong)
+broken: lines in mixed up at the merge             caught (as it comes up, every unit: line out 'display', address 0: b'$PSNS,0,0*1E\r\n' is wrong or)
+broken: table of the wrong line                    caught (as it comes up, every unit: refused frames on line in 'gauges': [3, 3], wanted [])
+broken: refusals of a line not connected           caught (damaged and odd traffic: refused frames on line in 'gauges': [], wanted [5, 5, 4, 4, 2, 4,)
+broken: a line out has a wrong baud rate           caught (as it comes up, every unit: odd bytes b'' [b'@\x18\x82\x02\x02\x93\x85@K,\x82\n\x93\x85@KF)
+broken: lines out mixed up                         caught (as it comes up, every unit: frames for a place where nothing is due: [(0, 100), (0, 101), )
+GENERATED DESIGN tank_yard: PASS
+
+test_random_v2.py 24
+  refused: a protocol over a link it does not use         line in 'meters': modbus_rtu does not travel over 'can_fields'; it can use: uart
+  refused: a link that is not made (I2C)                  line out 'log': nmea_psns does not travel over 'i2c'; it can use: uart
+  refused: a protocol that is not made (GPGLL)            line in 'text': there is no protocol 'nmea_gpgll' (there are: modbus_rtu, nmea_psns, sensorpack_can, example_tank_level, modbus_fn3_2byte, modbus_fn3_
+  refused: NMEA at its usual 4,800 baud                   line in 'text': 4800 baud is too slow for today's blocks at 50000000 Hz; the slowest is 37004 (their silence counters have 16 bits). Protocols from th
+  refused: a baud rate the clock can not make             line in 'meters': 4000000 baud can not be made well enough from a clock of 50000000 Hz
+  refused: a channel used twice                           line in 'machine', unit 1: channel 0 is used twice (also by meters)
+  refused: an address used twice on a line out            route of channel 1 to 'log': the address is used by channel 0 already
+  refused: a route from a channel nobody gives            route of channel 15 to 'log': no line in gives this channel
+  refused: a route to a line that is not there            route of channel 0 to 'nowhere': there is no such line out
+  refused: Modbus unit 17                                 line in 'meters', unit 1: addresses 1 to 16
+  refused: five places for one channel                    route of channel 0 to 'log': a channel can go to four places at most
+  refused: nine slots                                     1 to 8 slots
+  refused: a protocol that is in no library               line in 'text': there is no protocol 'acme_meter' (there are: modbus_rtu, nmea_psns, sensorpack_can, example_tank_level, modbus_fn3_2byte, modbus_fn3_
+  refused: a library part, address over one byte          line in 'meters', unit 1: addresses 0 to 255
+  refused: a library part whose examples do not come out  protocol 'wrong_example' in the library is not ready: example 1 gives address 1, value 1234, but should give address 1, value 9
+  random_1    9 units, 11 routes, 8 slots | in: invented_1003/uart 460800, modbus_rtu/uart 57600 | out: modbus_rtu/uart 57600 | PASS
+  random_2    9 units, 13 routes, 6 slots | in: modbus_fn3_4byte/uart 460800 | out: psns_text/uart 9600 | PASS
+  random_3    9 units, 10 routes, 4 slots | in: sensorpack_can/can_fields 125000, invented_1010/uart 230400 | out: psns_text/uart 460800, modbus_rtu/uart 230400 | PASS
+  random_4    7 units, 10 routes, 2 slots | in: invented_1012/uart 38400, invented_1013/uart 115200 | out: invented_1013/uart 460800, modbus_rtu/uart 38400, psns_text/uart 230400 | PASS
+  random_5    8 units, 16 routes, 1 slots | in: invented_1015/uart 230400, modbus_fn3_4byte/uart 57600, sensorpack_can/can_fields 500000 | out: psns_text/uart 115200, modbus_rtu/uart 460800, modbus_rtu/uart 57600 | PASS
+  random_6    3 units,  9 routes, 4 slots | in: invented_1019/uart 9600 | out: nmea_psns/uart 115200, invented_1019/uart 460800, nmea_psns/uart 460800, modbus_rtu/uart 460800 | PASS
+  random_7    8 units, 18 routes, 2 slots | in: psns_text/uart 38400, nmea_psns/uart 460800, nmea_psns/uart 460800 | out: psns_text/uart 19200, psns_text/uart 57600 | PASS
+  random_8    8 units, 15 routes, 7 slots | in: invented_1024/uart 19200, modbus_rtu/uart 460800 | out: modbus_fn4_2byte/uart 115200, psns_text/uart 57600, invented_1026/uart 19200 | PASS
+  random_9   13 units, 21 routes, 3 slots | in: modbus_fn4_2byte/uart 9600, psns_text/uart 19200, invented_1027/uart 9600, psns_text/uart 38400 | out: nmea_psns/uart 57600, sensorpack_can/can_fields 500000, nmea_psns/uart 38400 | PASS
+  random_10  14 units, 21 routes, 3 slots | in: invented_1032/uart 230400 | out: modbus_rtu/uart 115200, invented_1031/uart 230400, invented_1032/uart 38400, sensorpack_can/can_fields 500000 | PASS
+  random_11   5 units,  7 routes, 7 slots | in: sensorpack_can/can_fields 125000, invented_1033/uart 460800, invented_1033/uart 460800, invented_1034/uart 230400 | out: invented_1033/uart 460800, nmea_psns/uart 460800, psns_text/uart 230400, invented_1034/uart 19200 | PASS
+  random_12  13 units, 27 routes, 6 slots | in: modbus_rtu/uart 38400, psns_text/uart 57600, modbus_fn4_2byte/uart 230400, nmea_psns/uart 57600 | out: psns_text/uart 19200, invented_1037/uart 38400, invented_1038/uart 38400 | PASS
+  random_13  11 units, 17 routes, 5 slots | in: nmea_psns/uart 230400, psns_text/uart 9600, invented_1040/uart 9600 | out: invented_1040/uart 460800, invented_1041/uart 57600, invented_1039/uart 115200 | PASS
+  random_14   6 units, 10 routes, 5 slots | in: sensorpack_can/can_fields 500000 | out: nmea_psns/uart 460800, psns_text/uart 460800 | PASS
+  random_15   6 units, 12 routes, 5 slots | in: invented_1045/uart 19200, psns_text/uart 230400 | out: modbus_fn3_4byte/uart 230400 | PASS
+  random_16   9 units, 17 routes, 5 slots | in: invented_1048/uart 460800, invented_1048/uart 19200, sensorpack_can/can_fields 125000 | out: modbus_fn4_2byte/uart 230400, sensorpack_can/can_fields 250000, sensorpack_can/can_fields 250000, modbus_fn4_2byte/uart 57600 | PASS
+  random_17  10 units, 11 routes, 7 slots | in: modbus_rtu/uart 57600, sensorpack_can/can_fields 500000, modbus_rtu/uart 38400, sensorpack_can/can_fields 500000 | out: invented_1053/uart 38400, invented_1053/uart 38400, invented_1052/uart 230400 | PASS
+  random_18   5 units, 11 routes, 6 slots | in: sensorpack_can/can_fields 250000, invented_1054/uart 19200 | out: invented_1055/uart 19200 | PASS
+  random_19   7 units, 12 routes, 5 slots | in: invented_1057/uart 38400 | out: sensorpack_can/can_fields 250000 | PASS
+  random_20  11 units, 21 routes, 4 slots | in: invented_1062/uart 115200, modbus_rtu/uart 57600 | out: psns_text/uart 115200, nmea_psns/uart 115200, invented_1061/uart 19200 | PASS
+  random_21   9 units, 14 routes, 2 slots | in: invented_1063/uart 57600, psns_text/uart 460800 | out: invented_1063/uart 38400, invented_1064/uart 57600, modbus_fn4_2byte/uart 38400, modbus_fn4_2byte/uart 57600 | PASS
+  random_22  14 units, 16 routes, 1 slots | in: modbus_rtu/uart 115200, sensorpack_can/can_fields 500000 | out: nmea_psns/uart 57600, invented_1066/uart 230400 | PASS
+  random_23   7 units, 11 routes, 2 slots | in: modbus_fn3_4byte/uart 230400, modbus_rtu/uart 38400, invented_1069/uart 460800 | out: modbus_rtu/uart 460800 | PASS
+  random_24  12 units, 21 routes, 8 slots | in: modbus_fn3_4byte/uart 9600, invented_1073/uart 38400, invented_1072/uart 9600, invented_1072/uart 38400 | out: invented_1073/uart 460800, sensorpack_can/can_fields 1000000 | PASS
+RANDOM DESIGNS PASS
+exit 0
+
+tests/chip_sim_v2.py specs/tank_yard.json 6 (whole chip, card script, real clock)
+== generated design 'tank_yard' on the card, 2026-12-29 11:52 ==
+   line in  0 gauges     protocol example_tank_level link uart       9600 bits a second
+   line in  1 pumps      protocol modbus_fn3_2byte link uart       19200 bits a second
+   line out 0 display    protocol psns_text       link uart       4800 bits a second
+   line out 1 controller protocol modbus_fn3_4byte link uart       115200 bits a second
+1. as it comes up, every unit                 4 readings,   5 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+2. edge values on each line                  28 readings,  42 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+3. all lines at the same time                12 readings,  14 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+4. damaged and odd traffic                    5 readings,   7 sent, 28 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+5. long bursts, only the newest counts       18 readings,  18 sent,  0 refused in,  0 too big, replaced 4, given up 0, no room 0, slots used 2: right
+6. lines out stopped, only the newest kept    5 readings,   4 sent,  0 refused in,  0 too big, replaced 6, given up 0, no room 0, slots used 1: right
+7. each line out stopped for a while         24 readings,  16 sent,  0 refused in,  0 too big, replaced 0, given up 14, no room 0, slots used 1: right
+8. one slot only                             18 readings,  14 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 7, slots used 1: right
+9. settings of the spec sent again            6 readings,   8 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+GENERATED DESIGN CARD TEST tank_yard PASS (14.4 s)
+(no timing result of this design was found to note)
+noted in the library for: example_tank_level, modbus_fn3_2byte, psns_text, modbus_fn3_4byte
+(719 million clocks simulated in 213 s, led 2 off)

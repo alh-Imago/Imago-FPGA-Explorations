@@ -7,7 +7,7 @@ Add-on halves around the wirefab: one strips an outside protocol down to the 32-
 - [`builds/brg2`](builds/brg2/README.md): Modbus in, NMEA text out, one reading to several places.
 - [`builds/brg3`](builds/brg3/README.md): Modbus in, CAN out on two buses, the buffer for several outs.
 - [`builds/brg4`](builds/brg4/README.md): Modbus, CAN and NMEA in, one buffered serial line out.
-- [`picker`](picker/README.md): the interface picker: from a file with choices to a bridge.
+- [`picker`](picker/README.md): the interface picker: from a file with choices to a bridge; with a library of protocols, known and your own.
 - [`docs/SCOPE_v2_CAN.md`](docs/SCOPE_v2_CAN.md): plan for CAN and the buffer on the way out.
 - [`docs/PLAN_JOIN_v1.md`](docs/PLAN_JOIN_v1.md): order of work for joining the bridges to the wirefab.
 - [`docs/SCOPE_PICKER_v1.md`](docs/SCOPE_PICKER_v1.md): plan for a picker: choose the interfaces, get the design.

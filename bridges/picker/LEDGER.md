@@ -29,3 +29,36 @@ picker-1 says that all 40 random designs passed. When it was written the run had
 Cause: the test, not the designs. In the part "lines out stopped, only the newest kept" the lines were let go before the last readings had arrived: after 64,000 clocks where five readings take about 76,000 (random_6), 208,000 where they take about 300,000 (random_33). The account of the readings was right in both. The test now waits until they are in.
 
 Run again after the correction: 40 of 40 random designs pass; the three designs pass; 27 of 27 faults caught; the whole chip of `workshop_gateway` with the card script passes. The result file holds this second set.
+
+### picker-3 (29 Dec): a generated design on the card, PASS
+
+`workshop_gateway`, made by `gen_bridge_v1.py` from its spec file, a combination nobody made by hand: WNS +9.669 ns, WHS +0.026 ns, unrouted nets 0; all nine parts of the card test right (`tests/RESULT_card_workshop_gateway_2026-12-29.txt`). The settings of the spec worked from power-up. The blocks new in picker-1 have thus all run on the card. The serial wires are inside the chip.
+
+### picker-4 (29 Dec): a library of protocol parts, and the user's own, simulated
+
+Alan (29 Dec): should the picker have a library of used protocols and wiring types, or a standard way to describe them so that users can add their own? Decided: both. The user selects known parts, or makes something new by answering standard questions; it goes into the user's local library with notes on its state: simulated, tested on the FPGA, meets timing or fails.
+
+How it is made:
+- **Protocols are described, not programmed.** Two new blocks, `in_frame_v1` and `out_frame_v1`, follow a list of steps made from the description. A new protocol needs no new Verilog.
+- **Links stay a library of hand-made blocks**, because they depend on timing and electrical behaviour. Still UART only, and the CAN stand-in.
+- `questions.json` has the standard questions, `ask_v1.py` asks them. A part is only ready when at least two real messages with their values come out right; otherwise it stays a draft that says why. The generator refuses a part whose examples do not.
+- The user's library is outside the repository (`~/.imago-picker/library`). Notes are only added to, by the tests themselves, passes and failures alike. Each belongs to a version of the description: change it, and the part counts as untested again.
+- `gen_bridge_v2.py` takes library parts, also on slow lines (4,800 baud and below), which picker-1 could not. Version 1 and its designs are left as they are.
+
+Checks (`tests/RESULT_sim_library_2026-12-29.txt`):
+- Modbus (function 3, four bytes) and PSNS by description against the hand-made blocks that ran on the card: 692 and 682 readings, all the same. With several messages in a row, some damaged, the described Modbus takes all 65 that are there, the hand-made one 40: it needs a silence after a damaged one, the new one does not.
+- 60 protocols invented at random against the model; 17 broken copies, all caught (two only after cases were added).
+- 24 random designs that mix hand-made, known and invented protocols; 15 impossible choices refused.
+- `tank_yard`, with a gauge protocol made with the questions, lines at 4,800 to 115,200 baud: right, 10 planted faults caught, and as a whole chip with the card script.
+- On the way the test itself was wrong once more: it stopped slow lines for longer than the longest wait there is (18.75 against 16.78 million clocks) and then expected the reading.
+
+Size by yosys: IN block 670 to 730 LUTs, OUT block 130 to 250. The hand-made ones take 140 to 200, so a described protocol costs more, above all on the way in.
+
+Limits:
+- Simulation only; no part made from a description has been on the card.
+- One value for each message. Up to 40 steps. Text messages must begin with a character that occurs nowhere else, and numbers must have a fixed number of digits after the point. CRC-16, XOR and 8-bit sums only. Values up to 24 bits.
+- No protocols that ask and answer.
+- The longest wait in the buffer is 335 ms at 50 MHz.
+- The questions are asked in a terminal; there is no page yet.
+
+Next: Alan's build of `tank_yard`. Then the page.

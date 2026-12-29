@@ -1,0 +1,61 @@
+{
+ "name": "psns_text",
+ "title": "sensorpack's NMEA-style sentence $PSNS,<number>,<value>*HH",
+ "about": "Framed as NMEA 0183. The name PSNS is sensorpack's own.",
+ "source": "sensorpack",
+ "form": "text",
+ "links": [
+  "uart"
+ ],
+ "electrical": "usually RS-422 or RS-232 (a driver chip outside the FPGA)",
+ "frame": [
+  {
+   "is": "fixed",
+   "text": "$"
+  },
+  {
+   "is": "fixed",
+   "text": "PSNS,"
+  },
+  {
+   "is": "address"
+  },
+  {
+   "is": "fixed",
+   "text": ","
+  },
+  {
+   "is": "value",
+   "places": 0
+  },
+  {
+   "is": "fixed",
+   "text": "*"
+  },
+  {
+   "is": "check",
+   "kind": "xor",
+   "covers": [
+    2,
+    5
+   ]
+  },
+  {
+   "is": "fixed",
+   "text": "\r\n"
+  }
+ ],
+ "silence": 10,
+ "examples": [
+  {
+   "text": "$PSNS,1,1111*2F\r\n",
+   "address": 1,
+   "value": 1111
+  },
+  {
+   "text": "$PSNS,12,-4321*34\r\n",
+   "address": 12,
+   "value": -4321
+  }
+ ]
+}
