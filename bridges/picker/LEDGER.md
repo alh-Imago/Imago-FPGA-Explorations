@@ -105,3 +105,15 @@ Checks (`tests/RESULT_sim_live2_2026-12-29.txt`): 4,000 values through random sc
 Limits: not yet used with the real card. Times are the PC's. The history is the PC's own and is separate from the explorable memory in the chip (`explorable-memory`); the search by sensor, value and time and the look at one moment follow the same idea. `live_v1.py` is left as it was.
 
 Open from picker-6: whether "newest only" should keep the newest for as long as it takes.
+
+### picker-8 (29 Dec): "newest only" keeps the last reading, `gen_bridge_v3.py`, simulated
+
+Alan (29 Dec): yes, the last reading of a "newest only" channel is kept for as long as it takes. Until now it was given up after the longest wait, and a display that had stopped was left with an older one (picker-6).
+
+`brg_obuf_v3`: on such a channel a reading older than the longest wait is given up only when another reading needs its slot. Without that exception a stopped line could fill all slots and stop the other lines too. For all other channels nothing changed.
+
+Generator v3 is v2 with this buffer. It writes into `designs_v3/`; the designs that ran on the card stay in `designs/`. `live_v2.py` opens designs of all three generators and makes its simulated chip with v3.
+
+Checks (`tests/RESULT_sim_v3_2026-12-29.txt`): the four designs with three more parts: kept and sent after three times the longest wait; an old one makes room; a young one does not. The old buffer fails the first. `tank_yard` also as a whole chip at the real clock. There the test itself was wrong at first: it waited longer than the longest wait there is.
+
+No card run of v3 yet.

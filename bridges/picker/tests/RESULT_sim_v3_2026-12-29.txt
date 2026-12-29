@@ -1,0 +1,54 @@
+generator v3 (buffer that keeps the newest reading), simulation, 29 December 2026
+
+test_design_v3.py all 8
+like_brg3: PASS
+like_brg4: PASS
+tank_yard: PASS
+workshop_gateway: PASS
+GENERATED DESIGNS V3: PASS
+exit 0
+
+test_design_v3.py specs/tank_yard.json 6 --old (the buffer of version 2: part a must fail)
+tank_yard: a. the newest kept however long it takes: given up although nothing needed the slot
+
+tests/chip_sim_v3.py specs/tank_yard.json 6 (whole chip, card script, real clock)
+== generated design 'tank_yard' on the card, 2026-12-29 13:35 ==
+   line in  0 gauges     protocol example_tank_level link uart       9600 bits a second
+   line in  1 pumps      protocol modbus_fn3_2byte link uart       19200 bits a second
+   line out 0 display    protocol psns_text       link uart       4800 bits a second
+   line out 1 controller protocol modbus_fn3_4byte link uart       115200 bits a second
+1. as it comes up, every unit                 4 readings,   5 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+2. edge values on each line                  28 readings,  42 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+3. all lines at the same time                12 readings,  14 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+4. damaged and odd traffic                    5 readings,   7 sent, 28 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+5. long bursts, only the newest counts       18 readings,  18 sent,  0 refused in,  0 too big, replaced 4, given up 0, no room 0, slots used 2: right
+6. lines out stopped, only the newest kept    5 readings,   4 sent,  0 refused in,  0 too big, replaced 6, given up 0, no room 0, slots used 1: right
+7. each line out stopped for a while         24 readings,  16 sent,  0 refused in,  0 too big, replaced 0, given up 14, no room 0, slots used 1: right
+8. one slot only                             18 readings,  14 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 7, slots used 1: right
+9. settings of the spec sent again            6 readings,   8 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+10. a. the newest kept however long it takes   8 readings,   7 sent,  0 refused in,  0 too big, replaced 3, given up 0, no room 0, slots used 4: right
+11. b. an old one makes room for a new one     6 readings,   3 sent,  0 refused in,  0 too big, replaced 4, given up 2, no room 0, slots used 1: right
+12. c. a young one does not                    6 readings,   4 sent,  0 refused in,  0 too big, replaced 2, given up 0, no room 3, slots used 1: right
+GENERATED DESIGN CARD TEST tank_yard PASS (18.1 s)
+(no timing result of this design was found to note)
+noted in the library for: example_tank_level, modbus_fn3_2byte, psns_text, modbus_fn3_4byte
+(905 million clocks simulated in 210 s, led 2 off)
+
+test_live_v2.py, with chips of generator v3
+4000 values through random scales and back                         right
+150 searches through 3000 readings with 5 scales                   right
+the page starts                                                    right
+scale from the protocol: 1250 is 12.50                             right
+a real value goes in as its whole number                           right
+no differences from what was expected                              right
+old readings keep their scale                                      right
+the history holds what the session says                            right
+12 senseless wishes refused                                        right
+and the sheet is as it was                                         right
+other web sites are refused                                        right
+senseless searches                                                 right
+after a kill, looking back with no chip and no Verilator           right
+sending is refused there                                           right
+search by real value                                               right
+it stops cleanly                                                   right
+LIVE VIEW 2 PASS

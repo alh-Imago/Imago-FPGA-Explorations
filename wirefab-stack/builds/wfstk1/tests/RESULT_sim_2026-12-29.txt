@@ -1,0 +1,57 @@
+Joined wirefabs, simulation of whole chips, 29 December 2026
+
+tests/chip_sim_v1.py --n 200
+== joined wirefabs wfstk1: 2 of them, 15 direct outs and 16 behind joints, 2026-12-29 15:07 ==
+1. set up: 2 wirefabs answer, tables read back right
+2. all 256 names once: every word at its own out, unchanged; 31 outs used
+3. 200 words to direct outs: 1873 clocks a word, 26694 words a second at 50 MHz
+4. 200 words, all through one joint: 1885 clocks a word
+5. 200 words to all outs mixed: 1873 clocks a word
+6. one word alone: 2207 clocks to a direct out, 3284 through the joint (44 and 66 us)
+7. the second wirefab stopped: 16 words waited at the joint, 23 at the entrance; after that all 40 right, none lost
+8. an out that does not exist: its 2 words come back as not delivered, the other 10 are right
+9. the out put back: right again
+JOINED WIREFABS wfstk1 PASS (4.2 s)
+(8458929 clocks simulated in 150 s, led 2 off)
+
+tests/chip_sim_v1.py build/wfstk4.json --n 200 (before the waiting rules of the script were changed; the checks are the same)
+compiled in 881 s
+== joined wirefabs wfstk4: 5 of them, 12 direct outs and 64 behind joints, 2026-12-29 13:41 ==
+1. set up: 5 wirefabs answer, tables read back right
+2. all 256 names once: every word at its own out, unchanged; 76 outs used
+3. 200 words to direct outs: 1872 clocks a word, 26704 words a second at 50 MHz
+4. 200 words, all through one joint: 1870 clocks a word
+5. 200 words to all outs mixed: 1866 clocks a word
+6. one word alone: 2207 clocks to a direct out, 3269 through the joint (44 and 65 us)
+7. the second wirefab stopped: 16 words waited at the joint, 23 at the entrance; after that all 40 right, none lost
+8. an out that does not exist: its 2 words come back as not delivered, the other 10 are right
+9. the out put back: right again
+JOINED WIREFABS wfstk4 PASS (5.5 s)
+(10977149 clocks simulated in 679 s, led 2 off)
+exit 0
+
+tests/broken_copies_v1.py
+fault: the first wirefab looks at the channel, not at the group   noticed: FAIL: wirefab 0, out 49: ['0xaf5f658', '0x234c3b7', '0xa5cd68', '0xc0e4dc4', '0x6552df6', '0x94d7298'], wanted ['0x3018b8ff', '0xd
+fault: the joint says there is always room                        noticed: FAIL: a stopped wirefab does not hold the one in front of it; status {'waiting': 0, 'lost_in': 0, 'flags': 1, 'peak': 16, 'held': 
+fault: a word that failed is passed on as good                    noticed: FAIL: reported as not delivered: [], expected ['0x5fc5e544', '0x5fc5e544'] {'waiting': 0, 'lost_in': 0, 'flags': 0, 'peak': 16, 'h
+fault: the live word is taken from the uploaded list              noticed: FAIL: wirefab 0, out 49: ['0x0', '0x0', '0x0', '0x0', '0x0', '0x0'], wanted ['0x3018b8ff', '0xd023c417', '0xc0d61aa9', '0xa5cd68',
+fault: the joint hangs on another out                             noticed: FAIL: wirefab 1, out 25: ['0xecd8292'], wanted ['0xf474bdf'] None
+BROKEN COPIES PASS
+exit 0
+
+yosys synth_xilinx, one grid alone: 8 x 8
+     FDRE                         4746
+     LUT1                           45
+     LUT2                         5016
+     LUT3                         2505
+     LUT4                         1968
+     LUT5                         1863
+     LUT6                         3820
+16 x 8
+     FDRE                         7438
+     LUT1                          241
+     LUT2                         9736
+     LUT3                         4087
+     LUT4                         2974
+     LUT5                         2651
+     LUT6                         5744

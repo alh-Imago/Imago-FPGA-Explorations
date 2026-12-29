@@ -13,6 +13,7 @@ and the Vivado and card routines. This repository holds the applications built o
 
 | what | in short | state |
 |---|---|---|
+| [**Joined wirefabs**](wirefab-stack/builds/wfstk1/README.md) | one wirefab with others behind it: 76 outs, 256 names, and words that enter by themselves instead of as an uploaded list | simulated, card pending |
 | [**Live view**](bridges/picker/README.md#live-view-send-and-receive) | a page that sends messages into a running design and shows what comes out, byte by byte; a scale and unit for each channel; and the history of all of it, searchable | simulated, card pending |
 | [**Library of protocols**](bridges/picker/README.md#your-own-protocol) | choose a known protocol, or describe your own by answering standard questions; each part keeps notes of what it has passed and failed | passed on the Kintex card |
 | [**Interface picker**](bridges/picker/README.md) | a small file with choices (protocol and wire kept apart) becomes a bridge made of proven blocks, with its own test | a generated design passed on the Kintex card |
@@ -22,7 +23,7 @@ and the Vivado and card routines. This repository holds the applications built o
 | [**Explorable memory in the wirefab chip**](explorable-memory/builds/xmem6/README.md) | wirefab, S-Core and a memory searched by sensor, value or time, in one chip | passed on the Kintex card |
 | [**Explorable memory with an SD card**](explorable-memory/builds/xmem4/README.md) | 6,590 readings a second logged for ten minutes, none lost | passed on the Tang Nano 20K |
 
-In all bridge tests the PC plays the outside lines over JTAG; no outside wire has been connected yet. The bridges are not joined to the wirefab yet: [the plan](bridges/docs/PLAN_JOIN_v1.md).
+In all bridge tests the PC plays the outside lines over JTAG; no outside wire has been connected yet. The bridges are not joined to the wirefab yet, but its live way in is made: [the plan](bridges/docs/PLAN_JOIN_v1.md).
 
 ## Layout
 
@@ -57,6 +58,7 @@ Dates are 2026. "Started" is the first ledger entry of that item, "Updated" the 
 | [`explorable-memory/builds/xmem4`](explorable-memory/builds/xmem4/LEDGER.md) | 28 Dec | 28 Dec | on the card (Tang Nano 20K), PASS | store v2, SD layer v2, top v3, PC program v3 | xmem3 with full-depth block RAM: 5 of 46 block RAMs instead of 35 and twice the buffer; 4,509 LUT4 (21 %), 104 MHz against 27; 10 minutes at 6,590 readings a second to the SD card with nothing lost, slowest of 20,607 writes 30.6 ms |
 | [`explorable-memory/builds/xmem5`](explorable-memory/builds/xmem5/LEDGER.md) | 28 Dec | 28 Dec | sim (with real wirefab sinks, no grid) | sink adapter v1, memory v4 | the memory behind the wirefab: 16 channels, 24-bit values, a double buffer per 1-bit sink, row chosen by the sink's ID; sensorpack words 0 wrong; 36.3 bits a reading against 60; about 2,200 LUTs on the Kintex (estimate) |
 | [`explorable-memory/builds/xmem6`](explorable-memory/builds/xmem6/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | wfsens4 chip + memory unit v1, memory v5 | the memory listening at the sinks of the Kintex wirefab chip, blocks read over a fourth JTAG register; WNS +1.386, WHS +0.049; card test 120 of 120 words right at the sinks and in the memory, grid no slower; whole chip 55,940 LUT (18.73 %), 2,252 more than wfsens4 |
+| [`wirefab-stack/builds/wfstk1`](wirefab-stack/builds/wfstk1/LEDGER.md) | 29 Dec | 29 Dec | sim (whole chip), card pending | live way in v1, joint v1, front end v5 on the grid of wfsens4 | 5 wirefabs, 76 outs, 256 names 0 wrong; 1,866 to 1,885 clocks a word, as before |
 | [`bridges`](bridges/LEDGER.md) | 28 Dec | 29 Dec | scopes and plans; builds below | none | translation bridges: strip an outside protocol to the 32-bit word on the way in, rebuild one on the way out |
 | [`bridges/builds/brg1`](bridges/builds/brg1/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | IN half v2, OUT half v1 | Modbus in, 32-bit word, Modbus out, no wirefab yet: good frames byte for byte the same, damaged ones refused and reported; WNS +12.410, WHS +0.056; about 150 and 120 LUTs (estimate) |
 | [`bridges/builds/brg2`](bridges/builds/brg2/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | NMEA OUT half v1, copying stage v1 | Modbus in, NMEA text and Modbus out on three lines, each reading to up to four places; 0 wrong |

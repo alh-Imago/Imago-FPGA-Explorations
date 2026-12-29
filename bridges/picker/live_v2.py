@@ -5,10 +5,11 @@
       cd ~/Imago-Unicell-score/s-core
       nix shell nixpkgs#openocd -c python3 ~/Imago-FPGA-Explorations/bridges/picker/live_v2.py ~/Imago-FPGA-Explorations/bridges/picker/specs/NAME.json --card
   --history           only looks back: needs no card and no Verilator
+It takes designs of all three generators; the simulated chip is made by the newest (gen_bridge_v3).
 Scales and history are kept in ~/.imago-picker/data/DESIGN (or $PICKER_DATA). The page is only served to this computer (127.0.0.1). Stop with Ctrl-C."""
 import http.server, json, os, sys, threading, time, urllib.parse, webbrowser
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "live")]
-import gen_bridge_v2 as G, session_v1 as S, links_v1 as L, live_v1 as V1, channels_v1 as C, history_v1 as H
+import gen_bridge_v2 as V2, gen_bridge_v3 as G, session_v1 as S, links_v1 as L, live_v1 as V1, channels_v1 as C, history_v1 as H
 def defaults(d): return {c: {"name": "%s %d" % (l.name, k), "step": "1" if not (l.f and l.f.places) else "0." + "0" * (l.f.places - 1) + "1"} for l in d.ins for k, c in enumerate((c for x, n, c in d.units if x is l), 1)}
 class Runner(V1.Runner):
     """values from the page are real ones; the session gets them in the form of the protocol"""
@@ -78,7 +79,7 @@ def main():
     try:
         d = G.Design(json.load(open(f[0]))); ch = C.Channels(d.name, defaults(d)); hist = H.History(d.name)
         if "--history" in a: s = S.Session(d, NoLink)
-        else: link = L.CardLink(d) if "--card" in a else L.SimLink(d, say=print); s = S.Session(d, link); s.connect(); hist.begin(link.name); r = Runner(s, ch, hist)
+        else: link = L.CardLink(d) if "--card" in a else L.SimLink(d, say=print); s = S.Session(d, link); s.marks.append(V2.Design(d.spec).mark); s.connect(); hist.begin(link.name); r = Runner(s, ch, hist)
         h = server(d.name, s.info(), ch, hist, r, port)
     except (G.Wrong, L.NoLink, S.Trouble, C.Bad, OSError, ValueError) as e:
         print("FAIL: %s" % e)

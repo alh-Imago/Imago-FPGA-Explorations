@@ -43,3 +43,7 @@ Alan: the protocol (Modbus, NMEA) and the physical side (UART, I2C) are two thin
 ### bridges-11 (29 Dec): scales and history
 
 [`picker`](picker/LEDGER.md): each channel has a scale, unit and meaning, kept by the user's own program, and all that was sent can be searched later (picker-7). Simulated.
+
+### bridges-12 (29 Dec): the last reading is kept; the live way in
+
+[`picker`](picker/LEDGER.md): "newest only" keeps the last reading (picker-8). Step 1 of the join plan, a live way in to the grid, is made and simulated in [`wirefab-stack`](../wirefab-stack/builds/wfstk1/LEDGER.md).

@@ -9,8 +9,8 @@ For each line in or out you choose two things separately:
 
 Then which unit on a line is which channel, and where each channel goes. [`specs/workshop_gateway.json`](specs/workshop_gateway.json) is an example with three lines in and three out.
 
-    python3 gen_bridge_v2.py specs/NAME.json         makes designs/NAME/
-    python3 test_design_v2.py specs/NAME.json        tests it whole in simulation (Verilator 5)
+    python3 gen_bridge_v3.py specs/NAME.json         makes designs_v3/NAME/
+    python3 test_design_v3.py specs/NAME.json        tests it whole in simulation (Verilator 5)
 
 The generator refuses what is not possible and says why, and warns when a line out can be asked for more than it can carry. `report.txt` of each design has the choices, the blocks and how far each is proven, the electrical parts needed outside, and the size.
 
@@ -25,6 +25,7 @@ The generator refuses what is not possible and says why, and warns when a line o
 | `test_frame_v1.py`, `test_design_v2.py`, `test_random_v2.py` | the test of a library part, of a design, of designs chosen at random |
 | `live_v2.py`, `live/`, `test_live_v1.py`, `test_live_v2.py` | the live view with scales and history, its parts and its tests |
 | `card/design_card_v2.py` | the same test on the Kintex card; it notes the result in your library |
+| `gen_bridge_v3.py`, `test_design_v3.py`, `card/design_card_v3.py`, `designs_v3/` | the newest: v2 with a buffer that keeps the last reading of a "newest only" channel; not yet on the card |
 | files with `v1` where there is a `v2` | the first generator; `like_brg3`, `like_brg4` and `workshop_gateway` in `designs/` were made with it |
 
 `NAME_bridge.v` is the part to use elsewhere. The settings of the spec are in it from power-up and can be changed later without a new build.

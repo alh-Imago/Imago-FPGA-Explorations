@@ -195,9 +195,9 @@ def main():
     return 0
 def built(design):
     """the result the build script left behind -> a note for each library part in the design"""
-    D = os.path.join(HERE, "designs", design); w = [os.path.join(D, x, "timing_result.txt") for x in os.listdir(D) if x.startswith("vivado_out_")]; w = [x for x in w if os.path.exists(x)]
+    w = [os.path.join(D, x, "timing_result.txt") for D in (os.path.join(HERE, k, design) for k in ("designs", "designs_v3")) if os.path.isdir(D) for x in os.listdir(D) if x.startswith("vivado_out_")]; w = [x for x in w if os.path.exists(x)]
     if not w: raise Wrong("no finished Vivado run of '%s' was found" % design)
-    t = open(max(w, key=os.path.getmtime)).read().strip(); wns, whs, un = re.fullmatch(r"WNS (\S+) WHS (\S+) UNROUTED (\d+)", t).groups(); ok = float(wns) >= 0 and float(whs) >= 0 and un == "0"; spec = json.load(open(os.path.join(D, "spec.json"))); done = []
+    w = max(w, key=os.path.getmtime); D = os.path.dirname(os.path.dirname(w)); t = open(w).read().strip(); wns, whs, un = re.fullmatch(r"WNS (\S+) WHS (\S+) UNROUTED (\d+)", t).groups(); ok = float(wns) >= 0 and float(whs) >= 0 and un == "0"; spec = json.load(open(os.path.join(D, "spec.json"))); done = []
     used = json.load(open(os.path.join(D, "parts.json"))); line = "in design '%s': WNS %s, WHS %s, unrouted nets %s" % (design, wns, whs, un)
     for n, v in used.items():
         if not any(x["kind"] == "timing" and x["detail"] == line and x["version"] == v for x in notes(n)): note(n, "timing", "MET" if ok else "FAILED", line, v); done.append(n)
