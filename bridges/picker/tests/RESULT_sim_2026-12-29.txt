@@ -1,4 +1,4 @@
-The picker's generator, simulation, 29 December 2026
+The picker's generator, simulation, 29 December 2026 (second set, after the correction in picker-2)
 
 test_design_v1.py with --broken: like_brg3, like_brg4, workshop_gateway
   as it comes up, every unit                8 readings,   32 frames due,   32 sent,   0 refused in,  0 too big, replaced   0, given up   0, no room   0, slots used 1: right
@@ -62,8 +62,8 @@ broken: a line out has a wrong baud rate           caught (as it comes up, every
 broken: lines out mixed up                         caught (as it comes up, every unit: frames for a place where nothing is due: [(1, 0), (1, 1), (1, )
 GENERATED DESIGN workshop_gateway: PASS
 
-tests/chip_sim_v1.py specs/workshop_gateway.json 8 (whole chip, card script, real clock)
-== generated design 'workshop_gateway' on the card, 2026-12-29 11:11 ==
+tests/chip_sim_v1.py specs/workshop_gateway.json 12 (whole chip, card script, real clock)
+== generated design 'workshop_gateway' on the card, 2026-12-29 11:24 ==
    line in  0 meters     protocol modbus_rtu      link uart       115200 bits a second
    line in  1 weather    protocol nmea_psns       link uart       38400 bits a second
    line in  2 machine    protocol sensorpack_can  link can_fields 250000 bits a second
@@ -72,15 +72,15 @@ tests/chip_sim_v1.py specs/workshop_gateway.json 8 (whole chip, card script, rea
    line out 2 machine_bus protocol sensorpack_can  link can_fields 500000 bits a second
 1. as it comes up, every unit                 7 readings,  12 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
 2. edge values on each line                  42 readings, 106 sent,  0 refused in,  6 too big, replaced 0, given up 0, no room 0, slots used 1: right
-3. all lines at the same time                24 readings,  40 sent,  0 refused in,  1 too big, replaced 0, given up 0, no room 0, slots used 1: right
-4. damaged and odd traffic                    6 readings,  16 sent, 52 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
-5. long bursts, only the newest counts       36 readings,  68 sent,  0 refused in,  2 too big, replaced 1, given up 0, no room 0, slots used 1: right
+3. all lines at the same time                36 readings,  61 sent,  0 refused in,  4 too big, replaced 0, given up 0, no room 0, slots used 1: right
+4. damaged and odd traffic                   11 readings,  25 sent, 59 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
+5. long bursts, only the newest counts       54 readings,  96 sent,  0 refused in,  2 too big, replaced 2, given up 0, no room 0, slots used 2: right
 6. lines out stopped, only the newest kept    5 readings,   5 sent,  0 refused in,  0 too big, replaced 10, given up 0, no room 0, slots used 1: right
-7. each line out stopped for a while         54 readings,  56 sent,  0 refused in,  5 too big, replaced 0, given up 27, no room 0, slots used 1: right
-8. one slot only                             36 readings,  55 sent,  0 refused in,  4 too big, replaced 0, given up 0, no room 2, slots used 1: right
-9. settings of the spec sent again           12 readings,  22 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0, slots used 1: right
-GENERATED DESIGN CARD TEST workshop_gateway PASS (3.6 s)
-(180 million clocks simulated in 36 s, led 2 off)
+7. each line out stopped for a while         54 readings,  58 sent,  0 refused in,  5 too big, replaced 0, given up 33, no room 0, slots used 1: right
+8. one slot only                             54 readings,  85 sent,  0 refused in,  5 too big, replaced 0, given up 0, no room 3, slots used 1: right
+9. settings of the spec sent again           18 readings,  27 sent,  0 refused in,  1 too big, replaced 0, given up 0, no room 0, slots used 1: right
+GENERATED DESIGN CARD TEST workshop_gateway PASS (4.2 s)
+(208 million clocks simulated in 42 s, led 2 off)
 
 test_random_v1.py 40
   refused: a protocol over a link it does not use         line in 'meters': modbus_rtu does not travel over 'can_fields'; it can use: uart
@@ -100,7 +100,7 @@ test_random_v1.py 40
   random_3   10 units, 16 routes, 8 slots | in: sensorpack_can/can_fields 250000, modbus_rtu/uart 230400 | out: sensorpack_can/can_fields 250000, sensorpack_can/can_fields 125000 | PASS
   random_4    7 units,  9 routes, 5 slots | in: modbus_rtu/uart 57600, nmea_psns/uart 38400 | out: nmea_psns/uart 460800, modbus_rtu/uart 230400, modbus_rtu/uart 38400 | PASS
   random_5    7 units, 19 routes, 4 slots | in: sensorpack_can/can_fields 1000000, nmea_psns/uart 57600, modbus_rtu/uart 57600 | out: modbus_rtu/uart 38400, nmea_psns/uart 115200, sensorpack_can/can_fields 500000 | PASS
-  random_6   14 units, 28 routes, 2 slots | in: sensorpack_can/can_fields 125000 | out: sensorpack_can/can_fields 125000, sensorpack_can/can_fields 125000, modbus_rtu/uart 460800, sensorpack_can/can_fields 1000000 | lines out stopped, only the newest kept: older readings were not replaced
+  random_6   14 units, 28 routes, 2 slots | in: sensorpack_can/can_fields 125000 | out: sensorpack_can/can_fields 125000, sensorpack_can/can_fields 125000, modbus_rtu/uart 460800, sensorpack_can/can_fields 1000000 | PASS
   random_7    4 units,  9 routes, 2 slots | in: nmea_psns/uart 460800, sensorpack_can/can_fields 1000000, modbus_rtu/uart 230400 | out: sensorpack_can/can_fields 125000, nmea_psns/uart 230400 | PASS
   random_8    9 units, 18 routes, 7 slots | in: sensorpack_can/can_fields 1000000, sensorpack_can/can_fields 1000000 | out: modbus_rtu/uart 460800, modbus_rtu/uart 57600, modbus_rtu/uart 115200 | PASS
   random_9    7 units, 10 routes, 3 slots | in: nmea_psns/uart 57600, sensorpack_can/can_fields 1000000, modbus_rtu/uart 38400, modbus_rtu/uart 38400 | out: modbus_rtu/uart 460800, sensorpack_can/can_fields 125000, modbus_rtu/uart 38400 | PASS
@@ -127,7 +127,7 @@ test_random_v1.py 40
   random_30   7 units, 12 routes, 7 slots | in: nmea_psns/uart 230400, sensorpack_can/can_fields 1000000, sensorpack_can/can_fields 125000 | out: sensorpack_can/can_fields 250000 | PASS
   random_31   7 units, 13 routes, 3 slots | in: sensorpack_can/can_fields 1000000 | out: modbus_rtu/uart 115200, sensorpack_can/can_fields 1000000, sensorpack_can/can_fields 125000, nmea_psns/uart 38400 | PASS
   random_32  10 units, 15 routes, 3 slots | in: modbus_rtu/uart 57600 | out: modbus_rtu/uart 57600, modbus_rtu/uart 115200 | PASS
-  random_33  12 units, 23 routes, 5 slots | in: nmea_psns/uart 38400, sensorpack_can/can_fields 250000 | out: sensorpack_can/can_fields 125000, nmea_psns/uart 460800 | lines out stopped, only the newest kept: older readings were not replaced
+  random_33  12 units, 23 routes, 5 slots | in: nmea_psns/uart 38400, sensorpack_can/can_fields 250000 | out: sensorpack_can/can_fields 125000, nmea_psns/uart 460800 | PASS
   random_34   5 units, 11 routes, 6 slots | in: modbus_rtu/uart 460800, sensorpack_can/can_fields 1000000, nmea_psns/uart 460800 | out: modbus_rtu/uart 230400 | PASS
   random_35   8 units, 19 routes, 1 slots | in: sensorpack_can/can_fields 500000, modbus_rtu/uart 57600, nmea_psns/uart 115200 | out: modbus_rtu/uart 460800, nmea_psns/uart 38400 | PASS
   random_36   9 units, 16 routes, 2 slots | in: nmea_psns/uart 230400, modbus_rtu/uart 57600, sensorpack_can/can_fields 125000 | out: modbus_rtu/uart 57600 | PASS
@@ -135,4 +135,4 @@ test_random_v1.py 40
   random_38  12 units, 25 routes, 4 slots | in: modbus_rtu/uart 57600, nmea_psns/uart 230400, modbus_rtu/uart 115200, modbus_rtu/uart 460800 | out: modbus_rtu/uart 57600, sensorpack_can/can_fields 500000, sensorpack_can/can_fields 125000, modbus_rtu/uart 230400 | PASS
   random_39   9 units, 16 routes, 6 slots | in: modbus_rtu/uart 115200, sensorpack_can/can_fields 250000 | out: nmea_psns/uart 38400, nmea_psns/uart 230400, sensorpack_can/can_fields 500000 | PASS
   random_40  10 units, 16 routes, 8 slots | in: modbus_rtu/uart 38400, nmea_psns/uart 230400, sensorpack_can/can_fields 125000, modbus_rtu/uart 57600 | out: nmea_psns/uart 460800 | PASS
-RANDOM DESIGNS FAIL: 2
+RANDOM DESIGNS PASS

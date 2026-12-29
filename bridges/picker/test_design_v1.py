@@ -45,6 +45,7 @@ def scenario(d, seed, n):
     s.end("long bursts, only the newest counts", lambda g, m: M.newest_arrived(g, m) if not g.E["F"] else "")
     s.quiet(); s.cmd([72, 15]); i, u = next(((l.i, u) for l, u, c in d.units if any(d.list[4 * c:4 * c + 4])), (0, s.units(0)[0]))
     for v in range(101, 106): s.burst(i, [s.m.good(i, u, v)]); s.wait(16 * s.slow)
+    s.wait(100 * s.slow)                                                         # the last reading must be in before the lines go on
     s.cmd([72, 0]); s.end("lines out stopped, only the newest kept", lambda g, m: M.newest_arrived(g, m) or ("" if not m.due() or len(g.E["W"]) >= 3 else "older readings were not replaced"))
     s.newest(0); s.set(G.WAIT, 0, 30)
     for j in range(len(d.outs)):

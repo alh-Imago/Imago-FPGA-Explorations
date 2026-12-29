@@ -21,3 +21,11 @@ Limits:
 - "At most N %" is a worst case, every line in running without a pause.
 
 Next: Alan's build of `workshop_gateway`. Then slower lines, the page with the choices, and the playback.
+
+### picker-2 (29 Dec): correction to picker-1: two of the 40 random designs had failed
+
+picker-1 says that all 40 random designs passed. When it was written the run had ended with 2 failures (random_6 and random_33); I wrote the entry before looking at the result. Its other figures were right.
+
+Cause: the test, not the designs. In the part "lines out stopped, only the newest kept" the lines were let go before the last readings had arrived: after 64,000 clocks where five readings take about 76,000 (random_6), 208,000 where they take about 300,000 (random_33). The account of the readings was right in both. The test now waits until they are in.
+
+Run again after the correction: 40 of 40 random designs pass; the three designs pass; 27 of 27 faults caught; the whole chip of `workshop_gateway` with the card script passes. The result file holds this second set.
