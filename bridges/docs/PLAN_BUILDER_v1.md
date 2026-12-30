@@ -12,4 +12,4 @@ The builder is to be scoped only after the parts it would build from have run.
 
 ## Beside it: the small box (Alan, 30 Dec 2026)
 
-A small box with an FPGA, an ESP32 and daughter boards as a home for these designs: [scope](SMALL_BOX_v1.md). Nothing built. Its first step, **one real wire into the card**, is proposed as the next piece of work, before step 4.
+A small box with an FPGA, an ESP32 and daughter boards as a home for these designs: [scope](SMALL_BOX_v1.md). Nothing built. Its first step, **one real wire, into the Tang Nano 20K** (the Kintex card has no free pins), is proposed as the next piece of work, before step 4.

@@ -9,7 +9,7 @@ Alan is not a programmer and often dictates; explain plainly. Read this, then `b
 - Step 3: `wfstk4`, a splitter at the entrance with a table, PASS on the card (30 Dec). 73,374 LUTs.
 
 ## Next
-0. Proposed first: one real outside wire into the Kintex card. It is also step 1 of the small box (`bridges/docs/SMALL_BOX_v1.md`).
+0. Proposed first: one real outside wire, into the Tang Nano 20K; the Kintex card has no free pins. It is also step 1 of the small box (`bridges/docs/SMALL_BOX_v1.md`).
 1. Step 4: splitting inside the fabric together with internal functions. Needs a grid cell that both holds routes and splits; the present generator (`gen_grid_v54.py`) refuses `--hold` with `--fork`.
 2. The designer front end (Alan, 30 Dec), and step 5, the scope of the full builder.
 3. The live page does not know the splitter yet.
