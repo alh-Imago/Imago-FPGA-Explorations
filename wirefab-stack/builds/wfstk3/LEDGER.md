@@ -34,3 +34,7 @@ Decision (Alan, 30 Dec) for step 3: the destination of the second leg of a split
 - **All eight planted faults are noticed** (`tests/RESULT_broken_copies_2026-12-30.txt`), among them none or one place kept for answers. A first run had passed one of them wrongly: the copy had used a cached generator and was a good chip. The script now leaves caches out and checks that the fault is in the Verilog.
 - **Live page on this chip** (`bridges/picker/test_live_v3s.py`, `tests/RESULT_sim_live_2026-12-30.txt`): random messages and words, also through the S-Core, none different from the model; the memory read back right; three planted faults noticed; the wishes of the page through the local server. The test found a false alarm: reading the memory while a message was still on its way; the page now waits until all has arrived.
 - Not done: the live page with the card, and a look at the page in a browser for this chip.
+
+### wfstk3-5 (30 Dec 2026): the live page with the card, first look
+
+Alan opened the live page on revision 3 on the card and sent one message from each line in (value 1250, seen in his screenshot): 3 in, 4 out, 0 differences. `meters` 1 arrived at `panel` 1 after 4.44 ms, `gps` 0 at `panel` 2 and 3 after 4.70 and 4.83 ms, `vehicle` 257 at `logger` 513 after 2.16 ms. The picture with S-Core and memory shows as meant. None of the three goes by way of the S-Core, and the memory was not read, so these two are not yet seen on the page with the card.
