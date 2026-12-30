@@ -84,19 +84,24 @@ def main(argv):
             other = next(x for x in free if x not in st.copies and x not in [m for _, m in lines] and x not in st.rows and W.where(c, word(x[0], x[1], 0)) != W.where(c, word(a[0], a[1], 0))); h = [q for q in range(len(lines)) if lines[q][0] == a and lines[q][1][0] != sg][0]; was = lines[h]
             lines[h] = (a, other); splits(k, st, lines, p); alone(V[4:6], "after a change of the table"); lines[h] = was; splits(k, st, lines, p); alone(V[6:], "with the table as it was")
             say("%2d. words %d.%d of the PC go to %d places, one of them through the S-Core; a line of the table changed to %d.%d while the chip runs, and back: right" % ((no[0],) + a + (1 + len(st.copies[a]),) + other))
-        plainly = [x for x in free if x not in st.copies]; T = 5 * n; L = [word(a, x, r.randrange(1 << 24)) for a, x in (r.choice(plainly) for _ in range(T))] + [word(a[0], a[1], r.randrange(-5000, 5000)) for a in mine for _ in range(n)]; r.shuffle(L); q = T3.T.Script.__new__(T3.T.Script); M.Model = lambda design: mod
-        try: q.__init__(d, 5)
-        finally: M.Model = plain
-        mod.zero(); k.rec = []; k.put(b"".join(b"D" + w.to_bytes(4, "big") for w in L)); want = expect(L); su = [(l.i, u) for l, u, x in d.units if st.job(x) is not None]; T = sum(map(len, want.values()))
-        for _ in range(n):
-            for i in range(len(d.ins)): q.burst(i, [q.good(i)])
-            for i, u in su[:2]: q.burst(i, [q.m.good(i, u, r.randrange(-999, 999)) for _ in range(3)])
-            q.wait(9000)
-        q.quiet(); q.cmd(b"S"); res = []; p.script(q.L, still, d.clock, lambda: res.append(M.check(p.g, mod))); k.words(T); got = came()
-        if res != [""] or want != got: raise Fail("everything together: %s" % (res if res != [""] else "the words of the PC"))
-        a = k.status()
-        if a["lost_in"] or a["flags"]: raise Fail("status %r" % a)
-        say("%2d. everything together: %d words of the PC became %d, the lines gave %d readings to the lines out, %d of them by the S-Core: right" % (no[0] + 1, len(L), T, len(mod.R), sum(st.job(x[0]) is not None for x in mod.R)))
+        # everything together, three rounds at a time: the player's queue to the PC holds 1,024 bytes of the lines out, and with the copies more would come than the cable takes away
+        def seen(): e = M.check(p.g, mod); return "the test player lost %d bytes on the way to the PC (its queue was full); %s" % (p.g.lost(), e) if p.g.lost() else e
+        plainly = [x for x in free if x not in st.copies]; su = [(l.i, u) for l, u, x in d.units if st.job(x) is not None]; sums = [0] * 4; left = n
+        while left:
+            m = min(left, 3); left -= m; L = [word(a, x, r.randrange(1 << 24)) for a, x in (r.choice(plainly) for _ in range(5 * m))] + [word(a[0], a[1], r.randrange(-5000, 5000)) for a in mine for _ in range(m)]; r.shuffle(L); q = T3.T.Script.__new__(T3.T.Script); M.Model = lambda design: mod
+            try: q.__init__(d, 5 + left)
+            finally: M.Model = plain
+            mod.zero(); k.rec = []; k.put(b"".join(b"D" + w.to_bytes(4, "big") for w in L)); want = expect(L); T = sum(map(len, want.values()))
+            for _ in range(m):
+                for i in range(len(d.ins)): q.burst(i, [q.good(i)])
+                for i, u in su[:2]: q.burst(i, [q.m.good(i, u, r.randrange(-999, 999)) for _ in range(3)])
+                q.wait(9000)
+            q.quiet(); q.cmd(b"S"); q.cmd(b"Z"); res = []; p.script(q.L, still, d.clock, lambda: res.append(seen())); k.words(T); got = came()
+            if res != [""] or want != got: raise Fail("everything together: %s" % (res if res != [""] else "the words of the PC"))
+            a = k.status()
+            if a["lost_in"] or a["flags"]: raise Fail("status %r" % a)
+            sums = [x + y for x, y in zip(sums, (len(L), T, len(mod.R), sum(st.job(x[0]) is not None for x in mod.R)))]
+        say("%2d. everything together: %d words of the PC became %d, the lines gave %d readings to the lines out, %d of them by the S-Core: right" % ((no[0] + 1,) + tuple(sums)))
         no[0] += 1
         if sg is not None and own:                                                # a flood: more words for the S-Core than all queues hold, with readings of the lines among them whose answers must go back in at the entrance
             # 120: both queues must still be full of them when the readings of the lines, which come in the middle, have their answers
@@ -105,7 +110,7 @@ def main(argv):
             finally: M.Model = plain
             for v in V: a, mod.state[j] = SS.job(j, v, mod.state.get(j, (0, 0))); want.append(word(sg, x, a)); kept.append(((sg, x), v))
             k.put(b"".join(b"D" + word(sg, x, v).to_bytes(4, "big") for v in V)); [q.burst(i, [q.m.good(i, u, r.randrange(-999, 999))]) for i, u in su]
-            q.quiet(); q.cmd(b"S"); res = []; p.script(q.L, still, d.clock, lambda: res.append(M.check(p.g, mod))); a = k.status(); got = [y[3] for y in k.rec if y[0] == N and not y[2] & 1]
+            q.quiet(); q.cmd(b"S"); res = []; p.script(q.L, still, d.clock, lambda: res.append(seen())); a = k.status(); got = [y[3] for y in k.rec if y[0] == N and not y[2] & 1]
             if len(got) < 120 and got == want[:len(got)]: time.sleep(0.2); k.status(); more = sum(y[0] == N and not y[2] & 1 for y in k.rec); raise Fail("the flood: at rest was reported with %d of 120 answers out%s" % (len(got), "" if more == 120 else "; the others did not come"))
             if res != [""] or got != want: raise Fail("the flood: %s; %d answers to the PC, %d wanted" % (res if res != [""] else "answers to the PC differ", len(got), len(want)))
             no[0] += 1

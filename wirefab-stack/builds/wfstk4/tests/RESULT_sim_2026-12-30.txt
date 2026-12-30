@@ -1,4 +1,4 @@
-== wfstk4: lines, 2 joined wirefabs, S-Core, explorable memory, splitter, 2026-12-30 22:00 ==
+== wfstk4: lines, 2 joined wirefabs, S-Core, explorable memory, splitter, 2026-12-30 23:04 ==
    S-Core: 0.0 -> peak hold, sinking 1/64 a reading -> 3.9
    S-Core: 0.1 -> low pass, shift 2  -> 15.1
    S-Core: 0.2 -> low pass, shift 3  -> 15.12
@@ -11,20 +11,20 @@
 (set up after 6974165 clocks)
  1. as it comes up, every unit                  12 readings ( 3 by the S-Core),  13 sent,  0 refused in, replaced 0, given up 0, no room 0: right
  2. edge values on each line                    70 readings ( 0 by the S-Core),  84 sent,  0 refused in, replaced 0, given up 0, no room 0: right
- 3. all lines at the same time                   7 readings ( 2 by the S-Core),   7 sent,  0 refused in, replaced 0, given up 0, no room 0: right
- 4. damaged and odd traffic                      7 readings ( 0 by the S-Core),  10 sent, 32 refused in, replaced 0, given up 0, no room 0: right
- 5. long bursts, only the newest counts          0 readings ( 0 by the S-Core),   0 sent,  0 refused in, replaced 0, given up 0, no room 0: right
+ 3. all lines at the same time                  25 readings ( 6 by the S-Core),  27 sent,  0 refused in, replaced 0, given up 0, no room 0: right
+ 4. damaged and odd traffic                      9 readings ( 1 by the S-Core),  12 sent, 43 refused in, replaced 0, given up 0, no room 0: right
+ 5. long bursts, only the newest counts         29 readings ( 5 by the S-Core),  27 sent,  0 refused in, replaced 6, given up 0, no room 0: right
  6. lines out stopped, only the newest kept     15 readings ( 0 by the S-Core),   6 sent,  0 refused in, replaced 9, given up 0, no room 0: right
- 7. each line out stopped for a while           88 readings (22 by the S-Core),  60 sent,  0 refused in, replaced 0, given up 35, no room 0: right
- 8. one slot only                                0 readings ( 0 by the S-Core),   0 sent,  0 refused in, replaced 0, given up 0, no room 0: right
- 9. settings of the spec sent again              0 readings ( 0 by the S-Core),   0 sent,  0 refused in, replaced 0, given up 0, no room 0: right
+ 7. each line out stopped for a while           78 readings (22 by the S-Core),  52 sent,  0 refused in, replaced 0, given up 32, no room 0: right
+ 8. one slot only                               29 readings ( 8 by the S-Core),  23 sent,  0 refused in, replaced 0, given up 0, no room 7: right
+ 9. settings of the spec sent again             11 readings ( 4 by the S-Core),  11 sent,  0 refused in, replaced 0, given up 0, no room 0: right
 10. a. the newest kept however long it takes    12 readings ( 0 by the S-Core),  10 sent,  0 refused in, replaced 4, given up 0, no room 0: right
 11. b. an old one makes room for a new one      12 readings ( 0 by the S-Core),   7 sent,  0 refused in, replaced 7, given up 1, no room 0: right
 12. c. a young one does not                     12 readings ( 0 by the S-Core),   6 sent,  0 refused in, replaced 3, given up 0, no room 3: right
 13. 10 words of the PC through 'low pass, shift 1': answers right, and a word for a channel without a job comes back marked
 14. words 5.5 of the PC go to 3 places, one of them through the S-Core; a line of the table changed to 1.0 while the chip runs, and back: right
-15. everything together: 6 words of the PC became 8, the lines gave 15 readings to the lines out, 7 of them by the S-Core: right
+15. everything together: 30 words of the PC became 40, the lines gave 78 readings to the lines out, 33 of them by the S-Core: right
 16. a flood of 120 words for the S-Core, 5 readings for lines out among them: every queue full, nothing lost, no standstill
-17. the memory: 393 words kept in 15 rows, 391 changes, 29 blocks read: every value and order right
-LINES, WIREFABS, S-CORE, MEMORY, SPLITTER wfstk4 PASS (3.8 s)
-(27876755 clocks simulated in 842 s, led 2 off)
+17. the memory: 580 words kept in 15 rows, 578 changes, 35 blocks read: every value and order right
+LINES, WIREFABS, S-CORE, MEMORY, SPLITTER wfstk4 PASS (3.9 s)
+(31587225 clocks simulated in 868 s, led 2 off)

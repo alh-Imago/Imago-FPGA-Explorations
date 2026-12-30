@@ -1,0 +1,3 @@
+(shortened from what Alan pasted) wfstk4 on the Kintex card, 2026-12-30 22:58, first script
+parts 1 to 14: right (part 14: words 5.5 of the PC go to 3 places, one of them through the S-Core; a line of the table changed to 1.0 while the chip runs, and back)
+FAIL: everything together: ["odd bytes b'' [b'', b'\x03\x04\xff\xff\xf6n', b'', b'']"] None

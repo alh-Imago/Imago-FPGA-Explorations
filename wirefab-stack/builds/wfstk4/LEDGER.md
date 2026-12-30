@@ -10,3 +10,11 @@ Step 3 of the order of work. What it is and why it is built this way: [README](R
 - A fault in the card script on the way, not in the chip: table and player of the lines share a register of the cable, and a reply that has been read but not confirmed is shown again to whoever asks next. The script now ends the conversation before it hands the register over.
 
 Limits: 16 lines in the table; a reading of a line can not be copied to the S-Core in this version; 16 names of readings and copies together in the test.
+
+### wfstk4-2 (30 Dec 2026): first run on the card: 14 of 17 parts right, then a FAIL, probably of the test
+
+Timing was met (the bitstream was written and loaded; the figures were not sent). Parts 1 to 14 were right, the splitter and the change of its table among them. Part 15, everything together, failed: single bytes of `plant` had not reached the PC.
+
+Suspected, not proven: the test player's queue to the PC (1,024 entries) overflowed. By a rough count this part gives some 2,400 entries in 12 rounds, against 1,300 in wfstk3, and the cable is slower than that. The simulation has a fast cable, so it could not show this. The script now sends this part three rounds at a time and says how many bytes the player lost. In simulation it is right (5 rounds, 17 parts). To be run on the card with the same bitstream.
+
+Planted faults so far: four of the first five noticed. **Not noticed: answers that wait for the S-Core's queue like other words.** The model says that this can come to a standstill, so the test has a gap: it does not send enough readings whose answers go back in. The chip as built does not have this fault; the model finds no standstill for it. The gap is to be closed.
