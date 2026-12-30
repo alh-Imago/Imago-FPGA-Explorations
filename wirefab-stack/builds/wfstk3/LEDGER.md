@@ -28,3 +28,9 @@ This version stops for good under a longer rush (wfstk3-1), which this script di
 Revision 3, Alan's run at 19:48 (`tests/RESULT_card_2026-12-30.txt`): WNS +2.908 ns, WHS +0.051 ns, unrouted nets 0; all 16 parts right. In them the rush of 120 words for the S-Core with readings of the lines among them: every queue full, nothing lost, no standstill; and 722 words in the memory, every value and order right. Step 2 of the order of work is done.
 
 Decision (Alan, 30 Dec) for step 3: the destination of the second leg of a splitter is fixed by a table, not carried in the word.
+
+### wfstk3-4 (30 Dec 2026): planted faults and the live page, simulated
+
+- **All eight planted faults are noticed** (`tests/RESULT_broken_copies_2026-12-30.txt`), among them none or one place kept for answers. A first run had passed one of them wrongly: the copy had used a cached generator and was a good chip. The script now leaves caches out and checks that the fault is in the Verilog.
+- **Live page on this chip** (`bridges/picker/test_live_v3s.py`, `tests/RESULT_sim_live_2026-12-30.txt`): random messages and words, also through the S-Core, none different from the model; the memory read back right; three planted faults noticed; the wishes of the page through the local server. The test found a false alarm: reading the memory while a message was still on its way; the page now waits until all has arrived.
+- Not done: the live page with the card, and a look at the page in a browser for this chip.

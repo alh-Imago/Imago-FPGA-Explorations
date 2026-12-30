@@ -1,0 +1,11 @@
+loading the tables of the wirefabs
+29 messages, 25 sent out, 5 refused, 8 readings by the S-Core                  right
+23 words by hand, 10 through the S-Core: all came out                          right
+words the S-Core has no job or no free answer for: refused                     right
+the memory: 43 readings in 10 rows, exactly what went by                       right
+fault: the S-Core's answer to the PC is off by one                             right
+fault: the memory misses a reading                                             right
+fault: a reading the S-Core worked out differs from the job                    right
+the page and what it needs                                                     right
+a word and a message through the S-Core, and the memory read, by the page      right
+LIVE VIEW 3, S-CORE AND MEMORY PASS (799 s)

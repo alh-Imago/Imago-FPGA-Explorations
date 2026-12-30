@@ -131,3 +131,7 @@ The picture is honest about what is known: where a word goes in and where it com
 Checks (`tests/RESULT_sim_live3_2026-12-30.txt`): random messages and words mixed, none different from the model; four faults in the link noticed; the builder with stand-ins for Vivado and nix in 14 cases, among them late timing, a crash, a missing bitstream, a changed description: nothing loaded in any of them.
 
 Limits: neither has run with the real card or the real Vivado yet. The description is still a file written by hand; the page does not change it. The simulated chip needs a minute to start, and 4 minutes to make the first time.
+
+### picker-10 (30 Dec): live page and builder take chips with S-Core and memory, simulated
+
+`live_v3.py` and `builder_v1.py` take `wirefab-stack/builds/wfstk3/build/wfstk3.json`. New on the page: the S-Core and the memory in the picture, the detour of a message, and reading the memory. Checks and limits: [wfstk3-4](../../wirefab-stack/builds/wfstk3/LEDGER.md).

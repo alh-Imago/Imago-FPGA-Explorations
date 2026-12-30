@@ -63,13 +63,16 @@ class Session(S.Session):
     def read_memory(s):
         """asks for all that the chip's memory holds up to now; memory_step does it bit by bit"""
         if not s.rich: raise Refused("this design has no memory")
-        s.reading = s.k.mem.status()["now"], time.monotonic(), {n: list(L) for n, L in s.kept.items()}; s.touch()
+        s.reading = "wait"; s.touch()
     def memory_step(s):
         """called all the time: keeps the chip's memory from running full, and finishes a reading that was asked for"""
         if not s.rich or s.k.mem is None: return
         m = s.k.mem; now = time.monotonic()
         if s.reading is None:
             if s.k.name == "card" and now - s.drained > 0.3: s.drained = now; s.k.memory()
+            return
+        if s.reading == "wait":                                                  # what is still on its way is not in the memory yet: only at rest are the two comparable
+            if s.rest: s.reading = m.status()["now"], now, {n: list(L) for n, L in s.kept.items()}
             return
         T, t0, kept = s.reading
         if any(m.fin.get(s.st.rows[n], -1) < T for n in kept):                   # a silent row is written out by itself in about 2 s of chip time

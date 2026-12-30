@@ -1,0 +1,11 @@
+fault: no place is kept free for answers                          noticed after '14. everything together: 5 words of the PC,': FAIL: the chip does not come to rest {'waiting': 0, 'lost_in': 0, 'flags': 0, 'peak': 8, 'held': 0}
+fault: answers of the S-Core enter last                           noticed after '14. everything together: 5 words of the PC,': FAIL: the chip does not come to rest {'waiting': 0, 'lost_in': 0, 'flags': 0, 'peak': 8, 'held': 0}
+fault: group and channel of an answer changed over                noticed after '1. as it comes up, every unit': FAIL: part 1 None
+fault: the queue of the S-Core says there is always room          noticed after '14. everything together: 5 words of the PC,': FAIL: the flood: ["line out 'plant', address 21: 1 readings missing without a report"]; 41 answers to the PC, 120 wanted {'waiting
+fault: rest is reported while the S-Core works                    noticed after '14. everything together: 5 words of the PC,': FAIL: the flood: at rest was reported with 113 of 120 answers out {'waiting': 0, 'lost_in': 0, 'flags': 0, 'peak': 15, 'held': 0}
+fault: the memory hears the first wirefab only                    noticed after '15. a flood of 120 words for the S-Core, 3 r': FAIL: memory: 252 words kept, 316 expected; 0 too close, flags 0 {'waiting': 0, 'lost_in': 0, 'flags': 0, 'peak': 15, 'held': 0}
+fault: the memory goes by the channel only                        noticed after '15. a flood of 120 words for the S-Core, 3 r': FAIL: memory: 148 words kept, 316 expected; 0 too close, flags 0 {'waiting': 0, 'lost_in': 0, 'flags': 0, 'peak': 15, 'held': 0}
+BROKEN COPIES PASS
+exit 0
+fault: only one place is kept free for answers                    noticed after '14. everything together: 5 words of the PC,': FAIL: the chip does not come to rest {'waiting': 0, 'lost_in': 0, 'flags': 0, 'peak': 8, 'held': 0}
+BROKEN COPIES PASS

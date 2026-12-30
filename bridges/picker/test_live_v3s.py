@@ -24,7 +24,7 @@ def refused(*a):
 ck("words the S-Core has no job or no free answer for: refused", refused(st.sgroup, 9, 1) and refused(st.sgroup, 0, 1))
 def readall():
     s.read_memory()
-    while s.reading: s.memory_step()
+    while s.reading: s.tick(); s.memory_step()
 readall(); m = s.memview(); ck("the memory: %d readings in %d rows, exactly what went by" % (sum(x["count"] for x in m["rows"]), len(m["rows"])), m["ok"] and not s.errors and len(m["rows"]) == len(s.kept), s.errors[:3])
 def fault(name, change, act, want):
     real = k.words, k.read; change(real); act(); T.rest(s); k.words, k.read = real; e = [x["text"] for x in s.errors]; ck("fault: " + name, any(want in x for x in e), e); s.errors = []; s.b = [b""] * 4
