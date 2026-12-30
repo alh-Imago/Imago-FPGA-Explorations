@@ -13,8 +13,8 @@ def one(a):
         if s.count(x) != 1: print("fault does not fit: %s (%d)" % (name, s.count(x))); return 1
         s = s.replace(x, y)
     open(p, "w").write(s); e = ""
-    try: r = subprocess.run([sys.executable, os.path.join(B, "tests/chip_sim_v3.py"), "--n", str(n)], capture_output=True, text=True, timeout=2700); L = [l for l in r.stdout.split("\n") if l.startswith("FAIL")]; e = (r.stdout + r.stderr)[-200:]
-    except subprocess.TimeoutExpired: L = []; e = "no end in 45 minutes"
+    try: r = subprocess.run([sys.executable, "-u", os.path.join(B, "tests/chip_sim_v3.py"), "--n", str(n)], capture_output=True, text=True, timeout=2700); L = [l for l in r.stdout.split("\n") if l.startswith("FAIL")]; e = (r.stdout + r.stderr)[-200:]
+    except subprocess.TimeoutExpired as x: L = []; e = "no end in 45 minutes; it got to: " + ([l for l in (x.stdout or b"").decode("utf-8", "replace").split("\n") if l.strip()] or ["nothing"])[-1][:120]
     print("fault: %-58s %s" % (name, "noticed: " + L[0][:130] if L else "NOT NOTICED " + e), flush=True); shutil.rmtree(D, ignore_errors=True); return not L
 only = [int(x) for x in sys.argv[1:]]; bad = sum(ThreadPoolExecutor(2).map(one, [f for i, f in enumerate(F, 1) if not only or i in only]))
 print("BROKEN COPIES %s" % ("FAIL" if bad else "PASS")); sys.exit(bad != 0)
