@@ -2,7 +2,7 @@
 // Each word goes bit by bit into the adapter that has run on the card (wf_sc_adapter_v5), the answer comes back bit by bit, gets the NAME that the table has for the channel it came from, and leaves as a new word for the entrance of the first wirefab.
 // The table is a wf_idtable_v2 of its own, looked up by the channel (bits 31:28): kind 1 and the job number as ever; bits [8:0] of the entry, unused until now: {name given, group, channel} of the answer.
 // To the PC as a record (stage = STAGE): a word without a job (cell 15, flag 0), a job that ended with a fault (cell = its code, flag 0), an answer without a name (cell 0, no flag; the word is the answer).
-// No standstill: answers enter before everything else, and a next word is only taken while there is a place for its answer. So each word taken makes room for one, and the answer finds it.
+// No standstill: answers enter before everything else, and a next word is only taken while there is a place for its answer. The entrance keeps two places free for answers (wf_joint_v2): others would take the place while a job runs, and as the wirefab can have a second word on its way when this queue closes, a word taken here does not always let one leave the entrance (tests/standstill_v1.py).
 `default_nettype none
 module wf_score_port_v1 #(parameter [7:0] STAGE = 8'd2) (input wire clk, input wire rst, input wire on,
     input wire wr, input wire [31:0] wd, output wire room,

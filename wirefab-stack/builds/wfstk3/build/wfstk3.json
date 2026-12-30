@@ -1,5 +1,6 @@
 {
  "name": "wfstk3",
+ "revision": 3,
  "stages": [
   {
    "w": 16,

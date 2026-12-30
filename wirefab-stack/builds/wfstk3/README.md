@@ -9,7 +9,7 @@ The chip of [`wfstk2`](../wfstk2/README.md), with two units of the core project 
                                    every word that arrives anywhere is also heard by the explorable memory
 
 - **The S-Core sits on one out of the first wirefab.** Which channel a word has says which job is done with it. The answer gets a new name and goes back in at the entrance, so the wirefabs bring it to its line.
-- **Answers enter first.** The entrance takes a new word only when there is no answer waiting. Otherwise the way in could fill with words for the S-Core while the S-Core waits to get rid of an answer, and both would stand still for good.
+- **Answers enter first, and two places at the entrance are only for them.** Otherwise the way in fills with words for the S-Core while the S-Core waits to get rid of an answer, and both stand still for good. This did happen in the simulated chip (see the log); `tests/standstill_v1.py` goes through every order of events of a small model and finds that two places are needed and enough.
 - **The memory listens.** It gets a copy of every word that arrives at an out of any wirefab, and keeps the names it was told to, each in its own row, with the time of every change. It is not an out itself: without the fork (step 3) a word can go to one place only.
 
 | name in | job | answer | goes to |
@@ -21,12 +21,13 @@ The chip of [`wfstk2`](../wfstk2/README.md), with two units of the core project 
 
 A job takes about 47,000 clocks (0.94 ms), a word through the wirefabs about 1,870. So the S-Core does about 1,000 readings a second here, and the words behind a full queue wait at the entrance.
 
-New blocks: `rtl/wf_score_port_v1.v` (queue, S-Core, new names), `rtl/xmem_unit_v2.v` (the memory, fed by all wirefabs). `build/gen_stack_v3.py` writes the chip from `build/wfstk3.json`; `"score"` and `"memory"` there say what goes where. The S-Core itself, the wirefab cells and the protocol blocks are unchanged.
+New blocks: `rtl/wf_joint_v2.v` (the queue at the entrance), `rtl/wf_score_port_v1.v` (queue, S-Core, new names), `rtl/xmem_unit_v2.v` (the memory, fed by all wirefabs). `build/gen_stack_v3.py` writes the chip from `build/wfstk3.json`; `"score"` and `"memory"` there say what goes where. The S-Core itself, the wirefab cells and the protocol blocks are unchanged.
 
 ## Simulation
 
     python3 tests/chip_sim_v3.py --n 6         the whole chip with the card script: about 5 minutes to compile, 16 to run
     python3 tests/broken_copies_v3.py          with a planted fault each
+    python3 tests/standstill_v1.py             can the parts wait for each other for ever? A second
 
 ## Build, load, test
 

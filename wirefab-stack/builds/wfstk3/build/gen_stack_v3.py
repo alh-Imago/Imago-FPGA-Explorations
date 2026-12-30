@@ -54,15 +54,15 @@ class Stack(S2.Stack):
         J = lambda st: " || ".join("at_[%d:%d] == 8'd%s" % (8*st+7, 8*st, k) for k in s.c["stages"][st].get("joints", {})) or "1'b0"
         A.append("    wire xm_bad; xmem_unit_v2 #(.N(%d), .TICK(TICK)) memory (.clk(clk), .rst(rst), .iv({%s}), .iw(ow), .rb_data(rd2), .rb_valid(rv2 && run), .tb_data(td2m), .tb_send(ts2m), .tb_busy(tb2 || !run), .trouble(xm_bad));" % (N, ", ".join("done[%d] && !bad[%d] && !(%s)" % (i, i, J(i)) for i in range(N - 1, -1, -1))))
         i = t.index("    // ---- the entrance"); t = t[:i] + "\n".join(A) + "\n" + t[i:]
-        # the entrance: answers first
-        t = sub(t, "wire ent_r = room[0]; wire pc_take = pc_v && !ent_v && room[0];", "assign ans_r = room[0]; wire ent_r = room[0] && !ans_v; wire pc_take = pc_v && !ent_v && !ans_v && room[0];      // answers of the S-Core before all others")
-        t = sub(t, ".wr(room[0] && (ent_v || pc_v)), .wd(ent_v ? ent_w : pc_w)", ".wr(room[0] && (ans_v || ent_v || pc_v)), .wd(ans_v ? ans_w : ent_v ? ent_w : pc_w)")
+        # the entrance: answers first, and two places in its queue are only for them (tests/standstill_v1.py). Without them, words that came in while a job ran could take the last place; then the answer waits for the entrance, the S-Core for the answer, the wirefab for the S-Core and the entrance for the wirefab
+        t = sub(t, "wire ent_r = room[0]; wire pc_take = pc_v && !ent_v && room[0];", "wire far; assign ans_r = room[0]; wire ent_r = far && !ans_v; wire pc_take = pc_v && !ent_v && !ans_v && far;")
+        t = sub(t, ".wr(room[0] && (ent_v || pc_v)), .wd(ent_v ? ent_w : pc_w), .room(room[0]),", ".wr(ans_v ? room[0] : far && (ent_v || pc_v)), .wd(ans_v ? ans_w : ent_v ? ent_w : pc_w), .room(room[0]), .room_far(far),"); t = sub(t, "wf_joint_v1 joint0", "wf_joint_v2 #(.KEEP(2)) joint0")
         t = sub(t, "&& (uv == 0) && !pc_v;", "&& (uv == 0) && !pc_v && !sc_active;")
         m = re.search(r"\.lv_on\(on\[0\]", t); t = t[:m.end()] + " && sc_room" + t[m.end():]; m = re.search(r"wire j0 = !bad\[0\] && \((.*?)\); reg", t); t = sub(t, m[0], "wire j0 = !bad[0] && (%s || at_sc); reg" % m[1])
         t = sub(t, "wfstk_port_v1 #(.NS(%d)" % N, "wfstk_port_v1 #(.NS(%d)" % (N + 1)); t = sub(t, ".on(on), .sel(sel), .rv(rv), .rd(rd), .rtake(rtake)", ".on({sc_on, on}), .sel(sel), .rv({sc_rv, rv}), .rd({sc_rd, rd}), .rtake({sc_rt, rtake})"); t = sub(t, ".over(|over)", ".over(|over || sc_over)")
         return sub(t, "{trouble | blost | (n_lost != 0), act1 |", "{trouble | blost | (n_lost != 0) | xm_bad | (a_er != 0) | sled[0], act1 |")
     def files(s):
-        CORE = V1.CORE; W4 = os.path.join(X, "gps-chain/builds/wfsens4"); F = S2.Stack.files(s) + [os.path.join(H, "../rtl", f) for f in ("wf_score_port_v1.v", "xmem_unit_v2.v")] + [os.path.join(X, "explorable-memory/builds/xmem6/rtl", f) for f in ("xmem_live_v5.v", "xmem_store_v3.v")]
+        CORE = V1.CORE; W4 = os.path.join(X, "gps-chain/builds/wfsens4"); F = S2.Stack.files(s) + [os.path.join(H, "../rtl", f) for f in ("wf_joint_v2.v", "wf_score_port_v1.v", "xmem_unit_v2.v")] + [os.path.join(X, "explorable-memory/builds/xmem6/rtl", f) for f in ("xmem_live_v5.v", "xmem_store_v3.v")]
         if s.sgroup is not None: F += [os.path.join(CORE, f) for f in "uc_core_v2w.v sc_sys_v30.v fit_search_tree_v2.v uc_unity32.v uc_unitm32.v".split()] + [os.path.join(CORE, "fpga", f) for f in "host_bridge_v13.v blk_rd_v2.v blk_cmd_v1.v farram_bram_v2.v far_copy.v batch_seq_v2.v far_arb.v sc_block_v11.v".split()] + [os.path.join(W4, f) for f in ("rtl/wf_sc_adapter_v5.v", "build/sc_top_k7_fused_v6.v")]
         return F
 def mark(c): return V1.mark(c)
