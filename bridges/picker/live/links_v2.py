@@ -7,7 +7,9 @@ H = os.path.dirname(os.path.abspath(__file__)); K = os.path.normpath(os.path.joi
 sys.path[:0] = [os.path.join(K, "wfstk3/build"), os.path.join(K, "wfstk3/card")]
 import gen_stack_v2 as S2, gen_stack_v3 as S3
 def rich(c): return "score" in c or "memory" in c                               # a chip of build wfstk3
-def stack(c): return (S3 if rich(c) else S2).Stack(c)
+def stack(c):
+    if "copies" in c: sys.path.insert(0, os.path.join(K, "wfstk4/build")); import gen_stack_v4 as S4; return S4.Stack(c)      # a chip of build wfstk4
+    return (S3 if rich(c) else S2).Stack(c)
 class Lines:
     """what both ways share"""
     def start(s, st, scanner):
@@ -17,6 +19,7 @@ class Lines:
             PAUSE = s.PAUSE
             def poll(c): c.p.timeout = 0.0; c.p.exchange(); W.Chip.poll(c)
         s.score = s.mem = None
+        if "copies" in st.c: raise NoLink("the live page does not know the splitter yet (build wfstk4)")
         try:
             s.chip = Chip(st.c); sh = s.chip.g.sc.sh
             if rich(st.c):

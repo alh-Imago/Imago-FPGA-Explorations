@@ -13,6 +13,7 @@ and the Vivado and card routines. This repository holds the applications built o
 
 | what | in short | state |
 |---|---|---|
+| [**One reading to several places**](wirefab-stack/builds/wfstk4/README.md) | a splitter at the entrance of the wirefabs, with a table that can be changed while the chip runs | simulated, card pending |
 | [**S-Core and explorable memory in joined wirefabs**](wirefab-stack/builds/wfstk3/README.md) | readings take a detour through the S-Core and go on to their line; a memory hears everything that passes | passed on the Kintex card |
 | [**Live page and one-command build**](wirefab-stack/builds/wfstk2/README.md#one-command-and-the-live-page) | from description to running design; loads only if timing is met; a picture shows messages crossing the wirefabs | simulated, card pending |
 | [**Protocols through joined wirefabs**](wirefab-stack/builds/wfstk2/README.md) | Modbus, GPS-style text and CAN frames in, through two wirefabs, and out in other protocols | passed on the Kintex card |
@@ -64,6 +65,7 @@ Dates are 2026. "Started" is the first ledger entry of that item, "Updated" the 
 | [`wirefab-stack/builds/wfstk1`](wirefab-stack/builds/wfstk1/LEDGER.md) | 29 Dec | 29 Dec | `wfstk1` on the card (Kintex), PASS; `wfstk4` sim | live way in v1, joint v1, front end v5 on the grid of wfsens4 | 5 wirefabs, 76 outs, 256 names 0 wrong; 1,866 to 1,885 clocks a word, as before |
 | [`wirefab-stack/builds/wfstk2`](wirefab-stack/builds/wfstk2/LEDGER.md) | 29 Dec | 30 Dec | on the card (Kintex), PASS | wfstk1 with the lines of the picker (generator v3), merge v2 | three lines in, three out, two wirefabs: 13 parts 0 wrong, WNS +4.591, WHS +0.024 |
 | [`wirefab-stack/builds/wfstk3`](wirefab-stack/builds/wfstk3/LEDGER.md) | 30 Dec | 30 Dec | on the card (Kintex), PASS | wfstk2 with an S-Core and an explorable memory | 16 parts 0 wrong, a rush of 120 words among them, WNS +2.908, WHS +0.051; two places at the entrance kept for answers |
+| [`wirefab-stack/builds/wfstk4`](wirefab-stack/builds/wfstk4/LEDGER.md) | 30 Dec | 30 Dec | simulated, card pending | wfstk3 with a splitter and a queue of their own for answers | 17 parts right in simulation |
 | [`bridges`](bridges/LEDGER.md) | 28 Dec | 29 Dec | scopes and plans; builds below | none | translation bridges: strip an outside protocol to the 32-bit word on the way in, rebuild one on the way out |
 | [`bridges/builds/brg1`](bridges/builds/brg1/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | IN half v2, OUT half v1 | Modbus in, 32-bit word, Modbus out, no wirefab yet: good frames byte for byte the same, damaged ones refused and reported; WNS +12.410, WHS +0.056; about 150 and 120 LUTs (estimate) |
 | [`bridges/builds/brg2`](bridges/builds/brg2/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | NMEA OUT half v1, copying stage v1 | Modbus in, NMEA text and Modbus out on three lines, each reading to up to four places; 0 wrong |

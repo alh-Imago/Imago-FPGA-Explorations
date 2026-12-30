@@ -1,0 +1,7 @@
+the entrance as generated                                          54271 words due, 54271 came, left 0, wrong 0: right
+fault: the queue is looked up a clock too late                     54675 words due, 54675 came, left 32572, wrong 32572: WRONG
+fault: other words do not wait for the S-Core's queue              72764 words due, 72764 came, left 0, wrong 19738: WRONG
+fault: a copy does not wait for room                               32096 words due, 55060 came, left 1, wrong 426754: WRONG
+fault: the last line of the table is not looked at                 66449 words due, 51596 came, left 66442, wrong 51589: WRONG
+fault: a word is taken without room                                54757 words due, 54297 came, left 22695, wrong 425506: WRONG
+ENTRANCE PASS

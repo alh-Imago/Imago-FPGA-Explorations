@@ -1,0 +1,489 @@
+{
+ "name": "wfstk4",
+ "stages": [
+  {
+   "w": 16,
+   "h": 8,
+   "kinds": {
+    "S": [
+     0,
+     2,
+     9,
+     16
+    ],
+    "K": [
+     10,
+     49,
+     51,
+     53,
+     55,
+     57,
+     59,
+     61,
+     63,
+     80,
+     82,
+     84,
+     86,
+     88,
+     90,
+     92,
+     94,
+     113,
+     127
+    ]
+   },
+   "ports": [
+    113,
+    16
+   ],
+   "ports2": [
+    10,
+    9
+   ],
+   "sinks": [
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94
+   ],
+   "joints": {
+    "94": 1
+   },
+   "key": 127
+  },
+  {
+   "w": 8,
+   "h": 8,
+   "kinds": {
+    "S": [
+     0,
+     2,
+     5,
+     8
+    ],
+    "K": [
+     3,
+     7,
+     25,
+     27,
+     29,
+     31,
+     32,
+     34,
+     36,
+     38,
+     41,
+     43,
+     45,
+     47,
+     48,
+     50,
+     52,
+     54,
+     63
+    ]
+   },
+   "ports": [
+    7,
+    8
+   ],
+   "ports2": [
+    3,
+    5
+   ],
+   "sinks": [
+    25,
+    27,
+    29,
+    31,
+    32,
+    34,
+    36,
+    38,
+    41,
+    43,
+    45,
+    47,
+    48,
+    50,
+    52,
+    54
+   ],
+   "key": 63
+  }
+ ],
+ "slots": 4,
+ "wait_ms": 100,
+ "in": [
+  {
+   "name": "meters",
+   "protocol": "modbus_rtu",
+   "link": "uart",
+   "baud": 921600,
+   "units": [
+    {
+     "address": 1,
+     "group": 3,
+     "channel": 0,
+     "bytes": 4
+    },
+    {
+     "address": 2,
+     "group": 15,
+     "channel": 0,
+     "bytes": 4
+    },
+    {
+     "address": 3,
+     "group": 15,
+     "channel": 9,
+     "bytes": 2
+    }
+   ]
+  },
+  {
+   "name": "gps",
+   "protocol": "nmea_psns",
+   "link": "uart",
+   "baud": 921600,
+   "units": [
+    {
+     "number": 0,
+     "group": 3,
+     "channel": 5,
+     "newest_only": true
+    },
+    {
+     "number": 7,
+     "group": 0,
+     "channel": 1,
+     "newest_only": true
+    }
+   ]
+  },
+  {
+   "name": "vehicle",
+   "protocol": "sensorpack_can",
+   "link": "can_fields",
+   "bits_per_second": 1000000,
+   "units": [
+    {
+     "identifier": 257,
+     "group": 15,
+     "channel": 8
+    },
+    {
+     "identifier": 258,
+     "group": 0,
+     "channel": 0
+    },
+    {
+     "identifier": 259,
+     "group": 0,
+     "channel": 2
+    }
+   ]
+  }
+ ],
+ "out": [
+  {
+   "name": "panel",
+   "protocol": "nmea_psns",
+   "link": "uart",
+   "baud": 460800,
+   "group": 3
+  },
+  {
+   "name": "plant",
+   "protocol": "modbus_fn3_4byte",
+   "link": "uart",
+   "baud": 921600,
+   "group": 15,
+   "channels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "logger",
+   "protocol": "sensorpack_can",
+   "link": "can_fields",
+   "bits_per_second": 500000,
+   "group": 15,
+   "channels": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "group": 3,
+   "channel": 0,
+   "to": "panel",
+   "number": 1
+  },
+  {
+   "group": 3,
+   "channel": 5,
+   "to": "panel",
+   "number": 2
+  },
+  {
+   "group": 3,
+   "channel": 5,
+   "to": "panel",
+   "number": 3
+  },
+  {
+   "group": 3,
+   "channel": 9,
+   "to": "panel",
+   "number": 4
+  },
+  {
+   "group": 15,
+   "channel": 0,
+   "to": "plant",
+   "address": 20
+  },
+  {
+   "group": 15,
+   "channel": 1,
+   "to": "plant",
+   "address": 21
+  },
+  {
+   "group": 15,
+   "channel": 8,
+   "to": "logger",
+   "identifier": 513
+  },
+  {
+   "group": 15,
+   "channel": 9,
+   "to": "logger",
+   "identifier": 514
+  },
+  {
+   "group": 15,
+   "channel": 12,
+   "to": "logger",
+   "identifier": 515
+  },
+  {
+   "group": 15,
+   "channel": 2,
+   "to": "plant",
+   "address": 22
+  },
+  {
+   "group": 15,
+   "channel": 13,
+   "to": "logger",
+   "identifier": 518
+  },
+  {
+   "group": 15,
+   "channel": 10,
+   "to": "logger",
+   "identifier": 516
+  },
+  {
+   "group": 15,
+   "channel": 11,
+   "to": "logger",
+   "identifier": 517
+  }
+ ],
+ "score": {
+  "group": 0,
+  "jobs": [
+   {
+    "channel": 0,
+    "job": 0,
+    "answer": {
+     "group": 3,
+     "channel": 9
+    }
+   },
+   {
+    "channel": 1,
+    "job": 1,
+    "answer": {
+     "group": 15,
+     "channel": 1
+    }
+   },
+   {
+    "channel": 2,
+    "job": 2,
+    "answer": {
+     "group": 15,
+     "channel": 12
+    }
+   },
+   {
+    "channel": 3,
+    "job": 3
+   }
+  ]
+ },
+ "memory": [
+  {
+   "group": 3,
+   "channel": 0,
+   "row": 0
+  },
+  {
+   "group": 15,
+   "channel": 0,
+   "row": 1
+  },
+  {
+   "group": 15,
+   "channel": 9,
+   "row": 2
+  },
+  {
+   "group": 3,
+   "channel": 5,
+   "row": 3
+  },
+  {
+   "group": 15,
+   "channel": 8,
+   "row": 4
+  },
+  {
+   "group": 0,
+   "channel": 0,
+   "row": 5
+  },
+  {
+   "group": 3,
+   "channel": 9,
+   "row": 6
+  },
+  {
+   "group": 0,
+   "channel": 1,
+   "row": 7
+  },
+  {
+   "group": 15,
+   "channel": 1,
+   "row": 8
+  },
+  {
+   "group": 0,
+   "channel": 2,
+   "row": 9
+  },
+  {
+   "group": 15,
+   "channel": 12,
+   "row": 10
+  },
+  {
+   "group": 0,
+   "channel": 3,
+   "row": 11
+  },
+  {
+   "group": 5,
+   "channel": 0,
+   "row": 12
+  },
+  {
+   "group": 15,
+   "channel": 2,
+   "row": 13
+  },
+  {
+   "group": 15,
+   "channel": 10,
+   "row": 14
+  },
+  {
+   "group": 15,
+   "channel": 11,
+   "row": 15
+  }
+ ],
+ "copies": [
+  {
+   "group": 3,
+   "channel": 0,
+   "also": [
+    {
+     "group": 15,
+     "channel": 2
+    },
+    {
+     "group": 15,
+     "channel": 13
+    }
+   ]
+  },
+  {
+   "group": 0,
+   "channel": 1,
+   "also": [
+    {
+     "group": 15,
+     "channel": 10
+    }
+   ]
+  },
+  {
+   "group": 3,
+   "channel": 9,
+   "also": [
+    {
+     "group": 15,
+     "channel": 11
+    }
+   ]
+  },
+  {
+   "group": 5,
+   "channel": 5,
+   "also": [
+    {
+     "group": 0,
+     "channel": 3
+    },
+    {
+     "group": 6,
+     "channel": 6
+    }
+   ]
+  }
+ ]
+}

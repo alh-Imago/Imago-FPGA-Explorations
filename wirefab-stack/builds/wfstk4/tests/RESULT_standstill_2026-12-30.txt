@@ -1,0 +1,14 @@
+one queue, 2 places kept     , 0 copies of an answer:    1365 states, standstill never
+one queue, 3 places kept     , 0 copies of an answer:     709 states, standstill never
+one queue, 4 places kept     , 0 copies of an answer:     345 states, standstill never
+one queue, 2 places kept     , 1 copies of an answer:    1745 states, standstill possible
+one queue, 3 places kept     , 1 copies of an answer:    1007 states, standstill possible
+one queue, 4 places kept     , 1 copies of an answer:     557 states, standstill possible
+one queue, 2 places kept     , 2 copies of an answer:    1722 states, standstill possible
+one queue, 3 places kept     , 2 copies of an answer:    1092 states, standstill possible
+one queue, 4 places kept     , 2 copies of an answer:     594 states, standstill possible
+answers in a queue of their own, 0 copies of an answer:   10287 states, standstill never
+answers in a queue of their own, 1 copies of an answer:   13716 states, standstill never
+answers in a queue of their own, 2 copies of an answer:   17145 states, standstill never
+answers in a queue of their own, 3 copies of an answer:   20574 states, standstill never
+STANDSTILL PASS: with a queue of their own for answers there is none, however many copies

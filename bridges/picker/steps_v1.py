@@ -4,7 +4,7 @@ import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "live")]
 from channels_v1 import DATA; import links_v2
 BUILDS = os.path.normpath(os.path.join(HERE, "../../wirefab-stack/builds")); STACK = os.path.join(BUILDS, "wfstk2")
-def place(st): return os.path.join(BUILDS, "wfstk3" if links_v2.rich(st.c) else "wfstk2")
+def place(st): return os.path.join(BUILDS, "wfstk4" if "copies" in st.c else "wfstk3" if links_v2.rich(st.c) else "wfstk2")
 def tool(st, kind): return os.path.join(place(st), {"gen": "build/gen_stack_v%s.py", "tcl": "build/run_vivado_v%s.tcl", "card": "card/wfstk%s_card_v1.py"}[kind] % place(st)[-1])
 def mark(st): return st.d.mark.hex()
 def file(name): return os.path.join(DATA(), name, "steps.jsonl")
