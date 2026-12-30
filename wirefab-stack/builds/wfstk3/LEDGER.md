@@ -22,3 +22,9 @@ The model assumes the queues and the wirefab as they are here (16 places, "room"
 Alan's run at 19:18 (`tests/RESULT_card_rev1_2026-12-30.txt`): revision 1 of the description, the card script with 15 parts, 12 rounds: all right. Among them 84 readings of the lines through the S-Core with 60 words of the PC at the same time, and 596 words in the memory. The S-Core and the explorable memory have thus run inside joined wirefabs on the Kintex card. WNS and WHS were not sent with it; the bitstream is only written when timing is met.
 
 This version stops for good under a longer rush (wfstk3-1), which this script did not try. Revision 3 is to be tested with the script of 16 parts.
+
+### wfstk3-3 (30 Dec 2026): the cured version on the card, PASS
+
+Revision 3, Alan's run at 19:48 (`tests/RESULT_card_2026-12-30.txt`): WNS +2.908 ns, WHS +0.051 ns, unrouted nets 0; all 16 parts right. In them the rush of 120 words for the S-Core with readings of the lines among them: every queue full, nothing lost, no standstill; and 722 words in the memory, every value and order right. Step 2 of the order of work is done.
+
+Decision (Alan, 30 Dec) for step 3: the destination of the second leg of a splitter is fixed by a table, not carried in the word.
