@@ -18,3 +18,13 @@ Timing was met (the bitstream was written and loaded; the figures were not sent)
 Suspected, not proven: the test player's queue to the PC (1,024 entries) overflowed. By a rough count this part gives some 2,400 entries in 12 rounds, against 1,300 in wfstk3, and the cable is slower than that. The simulation has a fast cable, so it could not show this. The script now sends this part three rounds at a time and says how many bytes the player lost. In simulation it is right (5 rounds, 17 parts). To be run on the card with the same bitstream.
 
 Planted faults so far: four of the first five noticed. **Not noticed: answers that wait for the S-Core's queue like other words.** The model says that this can come to a standstill, so the test has a gap: it does not send enough readings whose answers go back in. The chip as built does not have this fault; the model finds no standstill for it. The gap is to be closed.
+
+### wfstk4-3 (30 Dec 2026): on the card, PASS
+
+Same bitstream, script of wfstk4-2 (`tests/RESULT_card_2026-12-30.txt`): all 17 parts right in 12 rounds, the table changed while the chip ran, 964 words in the memory. Part 15, sent in portions, was right and the player lost nothing. That fits the suspicion of wfstk4-2, an overflow of the player's queue, but the loss itself was not measured in the failed run. Step 3 of the order of work is done.
+
+Size: 73,374 LUTs (24.57 %), 46,073 registers (7.71 %), 117 block RAM tiles (12.25 %). WNS and WHS were not sent; the bitstream is only written when timing is met.
+
+A run between the two failed in part 1 with sequence jumps: the bitstream had not been loaded again, and the chip still knew the numbers of the run before. The script now says so.
+
+Open: the test gap of wfstk4-2 (answers that wait for the S-Core's queue).

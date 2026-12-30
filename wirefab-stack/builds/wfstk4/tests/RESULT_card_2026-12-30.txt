@@ -1,0 +1,8 @@
+(from what Alan pasted) wfstk4 on the Kintex card, 2026-12-30 23:21, bitstream loaded again before the run, 12 rounds
+parts 1 to 17: right. Among them:
+14. words 5.5 of the PC go to 3 places, one of them through the S-Core; a line of the table changed to 1.0 while the chip runs, and back: right
+15. everything together: 72 words of the PC became 96, the lines gave 201 readings to the lines out, 86 of them by the S-Core: right
+16. a flood of 120 words for the S-Core, 5 readings for lines out among them: every queue full, nothing lost, no standstill
+17. the memory: 964 words kept in 15 rows, 956 changes, 11 blocks read: every value and order right
+LINES, WIREFABS, S-CORE, MEMORY, SPLITTER wfstk4 PASS (7.9 s)
+Slice LUTs 73374 of 298600 (24.57 %), Slice Registers 46073 of 597200 (7.71 %), Block RAM Tile 117 of 955 (12.25 %)

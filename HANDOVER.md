@@ -6,12 +6,12 @@ Alan is not a programmer and often dictates; explain plainly. Read this, then `b
 - Steps 1 and 2 of the order of work. `wfstk3` is on the Kintex card, PASS: protocol lines in and out, two joined wirefabs, an S-Core, an explorable memory.
 - `bridges/picker/`: interface picker, protocol library, live page (`live_v3.py`), one-command build (`builder_v1.py`). They take the descriptions of wfstk2 and wfstk3.
 
+- Step 3: `wfstk4`, a splitter at the entrance with a table, PASS on the card (30 Dec). 73,374 LUTs.
+
 ## Next
-1. **Step 3, the splitter.** One reading to several lines. Decided by Alan: the destination of the second leg stands in a table and stays until the table is changed; the word carries one name as now.
-   - How the splitter of the core project works (`s-core/wirefab/rtl/wf_func_v6.v`, core ledger #2038 to #2065, on the Tang card): each out has a header and a scout of its own, one after the other; each bit goes to both, and the next only when both have taken it. So a stopped sink holds up the other: give each out a queue.
-   - It adds words. Look at `wirefab-stack/builds/wfstk3/tests/standstill_v1.py` before choosing where copies enter: words that go round again can make the parts wait for each other for ever.
-2. Step 4: the splitter together with internal functions.
-3. The designer front end (Alan, 30 Dec: after the split cells), and step 5, the scope of the full builder.
+1. Step 4: splitting inside the fabric together with internal functions. Needs a grid cell that both holds routes and splits; the present generator (`gen_grid_v54.py`) refuses `--hold` with `--fork`.
+2. The designer front end (Alan, 30 Dec), and step 5, the scope of the full builder.
+3. The live page does not know the splitter yet.
 
 ## Still open
 See the last entry of `wirefab-stack/builds/wfstk3/LEDGER.md` for what is not checked.

@@ -50,6 +50,7 @@ def main(argv):
         def part():
             name, m, also = s.parts[no[0]]; g = p.g; w = M.check(g, m) or also(g, m); E = g.E; b = lambda q: sum(bin(y >> 4).count("1") for y in E[q]); no[0] += 1; js = sum(st.job(x[0]) is not None for x in m.R)
             say("%2d. %-42s %3d readings (%2d by the S-Core), %3d sent, %2d refused in, replaced %d, given up %d, no room %d: %s" % (no[0], name, len(m.R), js, g.frames(), len(E["X"]), b("W"), b("G"), len(E["F"]), "WRONG: " + w[:400] if w else "right"))
+            if w and no[0] == 1 and "sequence jumps" in w: say("    The chip still knows the numbers of an earlier run: load the bitstream again, then run this test.")
             if w: raise Fail("part %d" % no[0])
             while mem.take(): pass
         p.script(s.L, still, d.clock, part)
