@@ -1,0 +1,16 @@
+wfstk2 on the Kintex-7 card, Alan, 30 December 2026 12:41 (pasted). Vivado: WNS 4.591  WHS 0.024  unrouted nets 0
+
+ 1. as it comes up, every unit                   8 readings,   8 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0: right
+ 2. edge values on each line                    42 readings,  56 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0: right
+ 3. all lines at the same time                  36 readings,  34 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0: right
+ 4. damaged and odd traffic                     13 readings,  16 sent, 57 refused in,  0 too big, replaced 0, given up 0, no room 0: right
+ 5. long bursts, only the newest counts         54 readings,  53 sent,  0 refused in,  0 too big, replaced 7, given up 0, no room 0: right
+ 6. lines out stopped, only the newest kept      5 readings,   2 sent,  0 refused in,  0 too big, replaced 3, given up 0, no room 0: right
+ 7. each line out stopped for a while           54 readings,  33 sent,  0 refused in,  0 too big, replaced 0, given up 25, no room 0: right
+ 8. one slot only                               54 readings,  48 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 3: right
+ 9. settings of the spec sent again             18 readings,  20 sent,  0 refused in,  0 too big, replaced 0, given up 0, no room 0: right
+10. a. the newest kept however long it takes     8 readings,   8 sent,  0 refused in,  0 too big, replaced 2, given up 0, no room 0: right
+11. b. an old one makes room for a new one       6 readings,   3 sent,  0 refused in,  0 too big, replaced 5, given up 1, no room 0: right
+12. c. a young one does not                      6 readings,   2 sent,  0 refused in,  0 too big, replaced 1, given up 0, no room 3: right
+13. 72 words of the PC to 14 other outs, and 36 readings of the lines, at the same time: right; most waiting at a joint: 9
+LINES AND JOINED WIREFABS wfstk2 PASS (3.4 s)

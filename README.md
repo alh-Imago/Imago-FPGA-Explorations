@@ -9,11 +9,12 @@ and the Vivado and card routines. This repository holds the applications built o
 
 ## Latest experiments
 
-28 and 29 December 2026, newest first. All were run on real hardware unless it says otherwise.
+28 to 30 December 2026, newest first. All were run on real hardware unless it says otherwise.
 
 | what | in short | state |
 |---|---|---|
-| [**Protocols through joined wirefabs**](wirefab-stack/builds/wfstk2/README.md) | Modbus, GPS-style text and CAN frames in, through two wirefabs, and out in other protocols | simulated, card pending |
+| [**Live page and one-command build**](wirefab-stack/builds/wfstk2/README.md#one-command-and-the-live-page) | from description to running design; loads only if timing is met; a picture shows messages crossing the wirefabs | simulated, card pending |
+| [**Protocols through joined wirefabs**](wirefab-stack/builds/wfstk2/README.md) | Modbus, GPS-style text and CAN frames in, through two wirefabs, and out in other protocols | passed on the Kintex card |
 | [**Joined wirefabs**](wirefab-stack/builds/wfstk1/README.md) | one wirefab with others behind it, 256 names, and words that enter by themselves instead of as an uploaded list | passed on the Kintex card with two wirefabs; five (76 outs) simulated |
 | [**Live view**](bridges/picker/README.md#live-view-send-and-receive) | a page that sends messages into a running design and shows what comes out, byte by byte; a scale and unit for each channel; and the history of all of it, searchable | simulated, card pending |
 | [**Library of protocols**](bridges/picker/README.md#your-own-protocol) | choose a known protocol, or describe your own by answering standard questions; each part keeps notes of what it has passed and failed | passed on the Kintex card |
@@ -24,7 +25,7 @@ and the Vivado and card routines. This repository holds the applications built o
 | [**Explorable memory in the wirefab chip**](explorable-memory/builds/xmem6/README.md) | wirefab, S-Core and a memory searched by sensor, value or time, in one chip | passed on the Kintex card |
 | [**Explorable memory with an SD card**](explorable-memory/builds/xmem4/README.md) | 6,590 readings a second logged for ten minutes, none lost | passed on the Tang Nano 20K |
 
-In all bridge tests the PC plays the outside lines over JTAG; no outside wire has been connected yet. The bridges are joined to the wirefab in simulation: [the plan](bridges/docs/PLAN_JOIN_v1.md).
+In all bridge tests the PC plays the outside lines over JTAG; no outside wire has been connected yet. The bridges are joined to the wirefab, also on the card: [the plan](bridges/docs/PLAN_JOIN_v1.md).
 
 ## Layout
 
@@ -60,13 +61,13 @@ Dates are 2026. "Started" is the first ledger entry of that item, "Updated" the 
 | [`explorable-memory/builds/xmem5`](explorable-memory/builds/xmem5/LEDGER.md) | 28 Dec | 28 Dec | sim (with real wirefab sinks, no grid) | sink adapter v1, memory v4 | the memory behind the wirefab: 16 channels, 24-bit values, a double buffer per 1-bit sink, row chosen by the sink's ID; sensorpack words 0 wrong; 36.3 bits a reading against 60; about 2,200 LUTs on the Kintex (estimate) |
 | [`explorable-memory/builds/xmem6`](explorable-memory/builds/xmem6/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | wfsens4 chip + memory unit v1, memory v5 | the memory listening at the sinks of the Kintex wirefab chip, blocks read over a fourth JTAG register; WNS +1.386, WHS +0.049; card test 120 of 120 words right at the sinks and in the memory, grid no slower; whole chip 55,940 LUT (18.73 %), 2,252 more than wfsens4 |
 | [`wirefab-stack/builds/wfstk1`](wirefab-stack/builds/wfstk1/LEDGER.md) | 29 Dec | 29 Dec | `wfstk1` on the card (Kintex), PASS; `wfstk4` sim | live way in v1, joint v1, front end v5 on the grid of wfsens4 | 5 wirefabs, 76 outs, 256 names 0 wrong; 1,866 to 1,885 clocks a word, as before |
-| [`wirefab-stack/builds/wfstk2`](wirefab-stack/builds/wfstk2/LEDGER.md) | 29 Dec | 29 Dec | sim (whole chip), card pending | wfstk1 with the lines of the picker (generator v3), merge v2 | three lines in, three out, two wirefabs: 13 parts 0 wrong |
+| [`wirefab-stack/builds/wfstk2`](wirefab-stack/builds/wfstk2/LEDGER.md) | 29 Dec | 30 Dec | on the card (Kintex), PASS | wfstk1 with the lines of the picker (generator v3), merge v2 | three lines in, three out, two wirefabs: 13 parts 0 wrong, WNS +4.591, WHS +0.024 |
 | [`bridges`](bridges/LEDGER.md) | 28 Dec | 29 Dec | scopes and plans; builds below | none | translation bridges: strip an outside protocol to the 32-bit word on the way in, rebuild one on the way out |
 | [`bridges/builds/brg1`](bridges/builds/brg1/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | IN half v2, OUT half v1 | Modbus in, 32-bit word, Modbus out, no wirefab yet: good frames byte for byte the same, damaged ones refused and reported; WNS +12.410, WHS +0.056; about 150 and 120 LUTs (estimate) |
 | [`bridges/builds/brg2`](bridges/builds/brg2/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | NMEA OUT half v1, copying stage v1 | Modbus in, NMEA text and Modbus out on three lines, each reading to up to four places; 0 wrong |
 | [`bridges/builds/brg3`](bridges/builds/brg3/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | CAN OUT half v1, out buffer v1 | Modbus in, CAN frames out on two buses; a reading is kept once with a mark for each out; every reading sent or reported, also with a stopped bus and overload; slots needed measured; WNS +10.345, WHS +0.029 |
 | [`bridges/builds/brg4`](bridges/builds/brg4/LEDGER.md) | 29 Dec | 29 Dec | on the card (Kintex), PASS | IN blocks Modbus, CAN, NMEA v1, merge v1, OUT NMEA v1, UART | three different lines in at the same time, merged into one buffered serial line of text; every reading sent or reported; blocks with fixed plugs for a later design tool; WNS +8.946, WHS +0.054 |
-| [`bridges/picker`](bridges/picker/LEDGER.md) | 29 Dec | 29 Dec | **generator v1**: on the card (Kintex), PASS; **library, generator v2**: on the card (Kintex), PASS; **live view with scales and history**: sim, card pending | generator v1 and v2, library v1, blocks of brg1 to brg4, buffer v2, described-protocol blocks v1 | v1: `workshop_gateway`, three lines in and three out, WNS +9.669, WHS +0.026, 0 wrong; v2: `tank_yard` WNS +10.505, WHS +0.056, 0 wrong; described protocols equal to the hand-made ones that ran on the card, 60 invented protocols and 24 random designs 0 wrong |
+| [`bridges/picker`](bridges/picker/LEDGER.md) | 29 Dec | 29 Dec | **generator v1**: on the card (Kintex), PASS; **library, generator v2**: on the card (Kintex), PASS; **live page v3, builder v1**: sim, card pending | generator v1 and v2, library v1, blocks of brg1 to brg4, buffer v2, described-protocol blocks v1 | v1: `workshop_gateway`, three lines in and three out, WNS +9.669, WHS +0.026, 0 wrong; v2: `tank_yard` WNS +10.505, WHS +0.056, 0 wrong; described protocols equal to the hand-made ones that ran on the card, 60 invented protocols and 24 random designs 0 wrong |
 
 Design pages: [`gps-chain/`](gps-chain/), [`explorable-memory/`](explorable-memory/), [`bridges/`](bridges/). The core repository is pinned as a submodule in `external/imago-unicell` (branch `S-Core_go`). Not yet done: recorded real fixes through the card, tracks longer than the 14-bit range.
 

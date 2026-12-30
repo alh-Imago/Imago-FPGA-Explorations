@@ -51,3 +51,7 @@ Alan: the protocol (Modbus, NMEA) and the physical side (UART, I2C) are two thin
 ### bridges-13 (29 Dec): joined to the wirefab
 
 Steps 2 and 3 of the join plan are made and simulated in [`wirefab-stack/builds/wfstk2`](../wirefab-stack/builds/wfstk2/LEDGER.md): Modbus, PSNS text and CAN frames in, through two joined wirefabs, and out in other protocols. Step 1, the live way in, passed on the card (wfstk1-2).
+
+### bridges-14 (30 Dec): joined to the wirefab, on the card; live page and builder
+
+The chip with protocol lines on both sides of two wirefabs passed on the card ([wfstk2-2](../wirefab-stack/builds/wfstk2/LEDGER.md)). A live page for it, and one command from description to card, simulated ([picker-9](picker/LEDGER.md)).

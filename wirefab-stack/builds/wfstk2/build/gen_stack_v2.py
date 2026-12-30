@@ -94,5 +94,5 @@ def main():
     except Wrong as e: print("NOT POSSIBLE: %s" % e); return 1
     g = s.write(sys.argv[2])
     for f in s.files(): open(os.path.join(sys.argv[2], os.path.basename(f)), "w").write(open(f).read())
-    V1.gather(sys.argv[2]); print("%s: %s; all files of the chip are in %s" % (s.name, ", ".join(g), sys.argv[2])); return 0
+    V1.gather(sys.argv[2]); open(os.path.join(sys.argv[2], "mark.txt"), "w").write(s.d.mark.hex() + "\n"); print("%s: %s; all files of the chip are in %s" % (s.name, ", ".join(g), sys.argv[2])); return 0
 if __name__ == "__main__": sys.exit(main())

@@ -45,6 +45,9 @@ class Lines:
                 else: s.send(b)
                 s.poll()
             if len(s.g.c) == 3: part(); s.g.clear()
+def keep(argv, kind, rc, what):
+    """the result goes into the notes of the design (bridges/picker/steps_v1.py)"""
+    f = [a for a in argv if a.endswith(".json")]; import steps_v1; steps_v1.note(S2.Stack(json.load(open(f[0] if f else os.path.join(HERE, "../build/wfstk2.json")))), kind, not rc, what)
 def main(argv):
     f = [a for a in argv if a.endswith(".json")]; st = S2.Stack(json.load(open(f[0] if f else os.path.join(HERE, "../build/wfstk2.json")))); c, d = st.c, st.d; n = int(argv[argv.index("--n") + 1]) if "--n" in argv else 12; t0 = time.time(); bad = 0; k = None; no = [0]
     say("== %s: lines in, %d joined wirefabs, lines out, %s ==" % (st.name, len(c["stages"]), time.strftime("%Y-%m-%d %H:%M")))
@@ -75,4 +78,4 @@ def main(argv):
         say("%2d. %d words of the PC to %d other outs, and %d readings of the lines, at the same time: right; most waiting at a joint: %d" % (no[0] + 1, N, len(want), len(m2.R), a["peak"]))
     except (Fail, AssertionError) as e: say("FAIL: %s %r" % (e, k and k.st)); bad = 1
     say("LINES AND JOINED WIREFABS %s %s (%.1f s)" % (st.name, "FAIL" if bad else "PASS", time.time() - t0)); k and k.sc.close(); return bad
-if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
+if __name__ == "__main__": rc = main(sys.argv[1:]); keep(sys.argv[1:], "card", rc, "card test " + ("failed" if rc else "right")); sys.exit(rc)

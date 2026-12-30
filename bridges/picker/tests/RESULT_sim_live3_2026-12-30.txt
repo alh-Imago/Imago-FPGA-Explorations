@@ -1,0 +1,38 @@
+live_v3 and builder_v1, 30 December 2026
+
+test_live_v3.py 40 (whole simulated chip wfstk2)
+loading the tables of the wirefabs
+42 messages, 22 sent out, 16 refused, 8 dropped, 40 words by hand        right
+every word by hand arrived where it belongs                              right
+some readings were dropped, each with a reason                           right
+words that can not be: refused                                           right
+fault: a word is swallowed                                               right
+fault: a word is changed                                                 right
+fault: a word comes out elsewhere                                        right
+fault: bytes of a line are changed                                       right
+the page and what it needs                                               right
+the steps                                                                right
+a word and a message through the page                                    right
+in the history, with the way it took                                     right
+senseless wishes refused                                                 right
+LIVE VIEW 3 PASS (558 s)
+exit 0
+
+test_builder_v1.py (stand-ins for Vivado and nix)
+timing not met: stops, nothing loaded                                right
+Vivado ends with a fault: nothing loaded                             right
+no figures: nothing loaded                                           right
+result of another version: nothing loaded                            right
+figures but no bitstream: nothing loaded                             right
+no Vivado: says so                                                   right
+timing met: built, loaded, page opened, in this order                right
+loads by cable into SRAM only                                        right
+the second time it is not built again; test before the page          right
+card test fails: the page does not open                              right
+loading fails: stops                                                 right
+--again --no-load                                                    right
+changed description: built anew, the old bitstream is not loaded     right
+impossible description: refused before anything runs                 right
+BUILDER PASS
+
+the way to the card, with the simulated chip in the place of OpenOCD: one cable opened, one message and one word right

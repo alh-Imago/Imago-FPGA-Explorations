@@ -57,6 +57,8 @@ Press "Scale and meaning" at a channel to give it a name, a unit, a scale and a 
 
 `live/recording_tank_yard_v2.html` is a recording that plays without the program.
 
+For chips of joined wirefabs there is `live_v3.py`, and `builder_v1.py`, which goes from the description to the running design in one command: see [`wfstk2`](../../wirefab-stack/builds/wfstk2/README.md#one-command-and-the-live-page).
+
 ## Build, load, test
 
     source /media/alan/InternalHDD/Xilinx/2026.2/Vivado/settings64.sh

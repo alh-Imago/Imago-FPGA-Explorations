@@ -29,7 +29,20 @@ All outside lines are played by the PC, inside the chip. No outside wire is conn
     python3 tests/chip_sim_v2.py --n 6         the whole chip with the card script: 4 minutes to compile, 7 to run
     python3 tests/broken_copies_v2.py          with a planted fault each
 
-## Build, load, test
+## One command, and the live page
+
+    cd ~/Imago-FPGA-Explorations/bridges/picker
+    python3 builder_v1.py ../../wirefab-stack/builds/wfstk2/build/wfstk2.json
+
+It writes the Verilog, runs Vivado, loads the design only if timing is met, and opens a page in the browser from which data can be sent into the card. With `--test` the card test runs first. The disk with Vivado must be mounted.
+
+The same page on the simulated chip:
+
+    python3 live_v3.py ../../wirefab-stack/builds/wfstk2/build/wfstk2.json
+
+`bridges/picker/live/recording_wfstk2.html` is a recording that plays without the program.
+
+## Build, load, test by hand
 
     source /media/alan/InternalHDD/Xilinx/2026.2/Vivado/settings64.sh
     cd ~/Imago-FPGA-Explorations/wirefab-stack/builds/wfstk2

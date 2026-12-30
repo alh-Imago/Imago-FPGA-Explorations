@@ -26,3 +26,9 @@ Limits:
 - No S-Core and no explorable memory.
 
 Next: card test. Then the fork, or the S-Core and memory: Alan's choice.
+
+### wfstk2-2 (30 Dec 2026): on the card, PASS
+
+WNS +4.591 ns, WHS +0.024 ns, unrouted nets 0; all 13 parts right (`tests/RESULT_card_2026-12-30.txt`). Modbus, PSNS text and CAN frames have gone in, through two joined wirefabs, and out in other protocols, on the Kintex card. The buffer that keeps the newest reading (`brg_obuf_v3`, picker-8) has thus run on the card too, in this chip. The outside lines are played inside the chip.
+
+The Vivado script now notes its figures and the version of the description in `timing_result.txt`, and removes the old result and bitstream when it begins, so that nothing old can be loaded by mistake. The card script and the simulation note their results for the live page.

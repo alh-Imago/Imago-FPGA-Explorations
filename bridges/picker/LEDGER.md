@@ -117,3 +117,17 @@ Generator v3 is v2 with this buffer. It writes into `designs_v3/`; the designs t
 Checks (`tests/RESULT_sim_v3_2026-12-29.txt`): the four designs with three more parts: kept and sent after three times the longest wait; an old one makes room; a young one does not. The old buffer fails the first. `tank_yard` also as a whole chip at the real clock. There the test itself was wrong at first: it waited longer than the longest wait there is.
 
 No card run of v3 yet.
+
+### picker-9 (30 Dec): the live page for joined wirefabs, and one command from description to card, simulated
+
+Alan (30 Dec): an interactive page first, tied into the builder part: if it passes timing, load; and an interactive live model, so that the user sends data in its format and sees it come out. Then S-Core and memory, the fork, the fork with internal functions, and then the scope of the full builder (`../docs/PLAN_BUILDER_v1.md`).
+
+- **`live_v3.py`**: the live page for chips of `wirefab-stack/builds/wfstk2`, on the card or with the whole simulated chip. New: a picture of the design, on which a message is shown crossing it; words by hand to outs that have no line; and how far the design has come, with the next command. Scales and history as in `live_v2.py`.
+- **`builder_v1.py`**: checks the description, writes the Verilog, runs Vivado, loads only if timing is met for exactly this version, and opens the page on the card.
+- `steps_v1.py`: the notes on each version of a description.
+
+The picture is honest about what is known: where a word goes in and where it comes out. The way inside a wirefab is found by the wirefab and is not read back; the straight line there stands for it.
+
+Checks (`tests/RESULT_sim_live3_2026-12-30.txt`): random messages and words mixed, none different from the model; four faults in the link noticed; the builder with stand-ins for Vivado and nix in 14 cases, among them late timing, a crash, a missing bitstream, a changed description: nothing loaded in any of them.
+
+Limits: neither has run with the real card or the real Vivado yet. The description is still a file written by hand; the page does not change it. The simulated chip needs a minute to start, and 4 minutes to make the first time.

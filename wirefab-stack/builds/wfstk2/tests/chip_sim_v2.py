@@ -22,4 +22,4 @@ class Cable:
     def close(s): pass
 sys.path.insert(0, CORE); import jtagport_v3 as jp; jp.FastOpenOcdScanner = Cable
 real = time.time; t0 = real(); time.time = lambda: 1.8e9 + clk[0] / 50e6; time.sleep = lambda s: clocks(max(1, int(s * 50e6)))
-import wfstk2_card_v1 as X; X.Lines.PAUSE = X.W.Chip.PAUSE = 0.0001; X.W.Chip.LONG = 0.05; rc = X.main(sys.argv[1:]); led = clocks(10); print("(%d clocks simulated in %.0f s, led 2 %s)" % (clk[0], real() - t0, "on" if led >> 2 else "off")); p.kill(); sys.exit(rc)
+import wfstk2_card_v1 as X; X.Lines.PAUSE = X.W.Chip.PAUSE = 0.0001; X.W.Chip.LONG = 0.05; rc = X.main(sys.argv[1:]); led = clocks(10); print("(%d clocks simulated in %.0f s, led 2 %s)" % (clk[0], real() - t0, "on" if led >> 2 else "off")); p.kill(); X.keep(sys.argv[1:], "simulated", rc, "whole chip in simulation, all parts " + ("not right" if rc else "right")); sys.exit(rc)

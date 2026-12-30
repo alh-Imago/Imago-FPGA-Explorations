@@ -26,8 +26,8 @@ def act_bad(f):
         except C.Bad as e: raise S.Refused(str(e))
     return g
 Runner.act = act_bad(Runner.act)
-def server(name, info, ch, hist, runner, port):
-    page = open(os.path.join(HERE, "live", "page_v2.html"), encoding="utf-8").read(); lock = runner.lock if runner else threading.Lock()
+def server(name, info, ch, hist, runner, port, page="page_v2.html", more={}):
+    page = open(os.path.join(HERE, "live", page), encoding="utf-8").read(); lock = runner.lock if runner else threading.Lock()
     class Hd(http.server.BaseHTTPRequestHandler):
         def log_message(s, *a): pass
         def out(s, code, b, kind="application/json", **hd):
@@ -41,6 +41,7 @@ def server(name, info, ch, hist, runner, port):
             if p.path == "/": return s.out(200, page.encode(), "text/html")
             if p.path == "/info": return s.out(200, dict(info, live=runner is not None))
             if p.path == "/view" and runner: v = runner.view(int(q["rev"]) if q.get("rev", "").isdigit() else 0); v["sheet"] = ch.table(); return s.out(200, v)
+            if p.path in more: return s.out(200, more[p.path]())
             if p.path == "/sheet": return s.out(200, ch.table())
             if p.path in ("/history", "/moment", "/csv"):
                 try:
