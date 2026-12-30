@@ -10,10 +10,11 @@ import wfstk_card_v1 as W, gen_stack_v2 as S2, picker_model_v2 as M, test_design
 from wfstk_card_v1 import say, Fail
 class Lines:
     """the test player for the lines, on JTAG user register 1"""
-    PAUSE = 0.02
+    LIMIT = 20                                                                   # seconds it may take to come to rest
+    PAUSE = 0.02; VIEW = 0x02                                                    # JTAG user register 1
     def __init__(s, st, sh):
         import jtagport_v3 as jp
-        s.st = st; s.s = jp.JtagSerial("jtag", timeout=s.PAUSE, scanner=W.View(sh, 0x02)); s.g = M.Reader(st.d); s.part = b""; s.n = 0; s.s.reset_input_buffer()
+        s.st = st; s.s = jp.JtagSerial("jtag", timeout=s.PAUSE, scanner=W.View(sh, s.VIEW)); s.g = M.Reader(st.d); s.part = b""; s.n = 0; s.s.reset_input_buffer()
         while s.s.read(64): pass
         s.g.v = b""; s.send(b"V"); s.wait(lambda: len(s.g.v) >= 8)
         if s.g.v != st.d.mark: raise Fail("the lines of the chip are not those of this specification (mark %s, wanted %s)" % (s.g.v.hex() or "none", st.d.mark.hex()))
@@ -30,7 +31,7 @@ class Lines:
     def quiet(s, still):
         t0 = time.time(); good = 0
         while good < 2:
-            if time.time() - t0 > 20: raise Fail("the chip does not come to rest")
+            if time.time() - t0 > s.LIMIT: raise Fail("the chip does not come to rest")
             s.g.rest = None; n = s.n; s.send(b"I")
             if not s.wait(lambda: s.g.rest is not None, 2.0): raise Fail("no answer from the lines")
             good = good + 1 if s.g.rest and s.n == n + 1 else 0; time.sleep(still)

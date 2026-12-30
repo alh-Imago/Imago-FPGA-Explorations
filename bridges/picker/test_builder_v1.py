@@ -3,7 +3,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); D = tempfile.mkdtemp(prefix="bld_"); os.environ["PICKER_DATA"] = D + "/data"; sys.path[:0] = [HERE, HERE + "/live"]
 import steps_v1 as ST, links_v2 as L
-c = json.load(open(ST.STACK + "/build/wfstk2.json")); c["name"] = "tstbuild"; spec = D + "/spec.json"; json.dump(c, open(spec, "w")); st = L.S2.Stack(c); out = ST.out("tstbuild"); bad = 0; os.mkdir(D + "/bin")
+c = json.load(open(ST.STACK + "/build/wfstk2.json")); c["name"] = "tstbuild"; spec = D + "/spec.json"; json.dump(c, open(spec, "w")); st = L.S2.Stack(c); out = ST.out(st); bad = 0; os.mkdir(D + "/bin")
 open(D + "/settings64.sh", "w").write("export PATH=%s/bin:$PATH\n" % D)
 open(D + "/bin/vivado", "w").write('''#!/usr/bin/env python3
 import os, sys

@@ -3,7 +3,9 @@
 import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "live")]
 from channels_v1 import DATA; import links_v2
-STACK = os.path.normpath(os.path.join(HERE, "../../wirefab-stack/builds/wfstk2"))
+BUILDS = os.path.normpath(os.path.join(HERE, "../../wirefab-stack/builds")); STACK = os.path.join(BUILDS, "wfstk2")
+def place(st): return os.path.join(BUILDS, "wfstk3" if links_v2.rich(st.c) else "wfstk2")
+def tool(st, kind): return os.path.join(place(st), {"gen": "build/gen_stack_v%s.py", "tcl": "build/run_vivado_v%s.tcl", "card": "card/wfstk%s_card_v1.py"}[kind] % place(st)[-1])
 def mark(st): return st.d.mark.hex()
 def file(name): return os.path.join(DATA(), name, "steps.jsonl")
 def note(st, kind, ok, detail):
@@ -12,10 +14,10 @@ def note(st, kind, ok, detail):
 def notes(st):
     try: return [json.loads(l) for l in open(file(st.name)) if l.strip()]
     except OSError: return []
-def out(name): return os.path.join(STACK, "build", "vivado_out_" + name)
+def out(st): return os.path.join(place(st), "build", "vivado_out_" + st.name)
 def timing(st):
     """(met, text, mark) of the last build; None if there is none"""
-    d = out(st.name)
+    d = out(st)
     try: w = open(os.path.join(d, "timing_result.txt")).read().split(); r = dict(zip(w[0::2], w[1::2]))
     except OSError: return (True, "a bitstream is there, from before the results were noted; it is only written when timing is met", None) if os.path.exists(os.path.join(d, st.name + ".bit")) else None
     try: ok = float(r["WNS"]) >= 0 and float(r["WHS"]) >= 0 and int(r["UNROUTED"]) == 0 and os.path.exists(os.path.join(d, st.name + ".bit"))
@@ -28,6 +30,5 @@ def steps(st):
     last("simulated", "simulated", "not yet"); t = timing(st)
     S.append({"step": "timing", "state": "open" if not t or t[2] not in (None, m) else "done" if t[0] else "failed", "text": "not built yet" if not t else "built from an earlier version of the description" if t[2] not in (None, m) else t[1] if t[0] else t[1] + ": not met. Nothing to load"}); last("card", "on the card", "not yet"); return S
 if __name__ == "__main__":
-    import gen_stack_v2 as S2
-    st = S2.Stack(json.load(open(sys.argv[1])))
+    st = links_v2.stack(json.load(open(sys.argv[1])))
     for s in steps(st): print("%-12s %-7s %s" % (s["step"], s["state"], s["text"]))

@@ -4,7 +4,10 @@ import hashlib, os, shutil, subprocess, sys, tempfile, time
 import links_v1 as L1
 from links_v1 import NoLink, CORE
 H = os.path.dirname(os.path.abspath(__file__)); K = os.path.normpath(os.path.join(H, "../../../wirefab-stack/builds")); sys.path[:0] = [os.path.join(K, "wfstk2/build"), os.path.join(K, "wfstk1/card"), os.path.join(K, "wfstk1/build")]
-import gen_stack_v2 as S2
+sys.path[:0] = [os.path.join(K, "wfstk3/build"), os.path.join(K, "wfstk3/card")]
+import gen_stack_v2 as S2, gen_stack_v3 as S3
+def rich(c): return "score" in c or "memory" in c                               # a chip of build wfstk3
+def stack(c): return (S3 if rich(c) else S2).Stack(c)
 class Lines:
     """what both ways share"""
     def start(s, st, scanner):
@@ -13,10 +16,21 @@ class Lines:
         class Chip(W.Chip):
             PAUSE = s.PAUSE
             def poll(c): c.p.timeout = 0.0; c.p.exchange(); W.Chip.poll(c)
-        try: s.chip = Chip(st.c); s.chip.setup()
+        s.score = s.mem = None
+        try:
+            s.chip = Chip(st.c); sh = s.chip.g.sc.sh
+            if rich(st.c):
+                import score_setup_v1 as SS
+                if s.name != "card": SS.WAIT = lambda t: s.clocks(1000000 if t > 0.25 else 50000)
+                else: SS.WAIT = time.sleep
+                if st.sgroup is not None: s.score = SS.Score(sh)
+                s.chip.setup()
+                if s.score: s.score.table(s.chip, st.jobs)
+                s.chip.put(b"T\7"); s.mem = SS.Memory(sh, st.rows); s.chip.on = (1 << len(st.c["stages"]) + 1) - 1; s.chip.put(b"E" + bytes([s.chip.on]))
+            else: s.chip.setup()
         except W.Fail as e: raise NoLink(str(e))
         finally: jp.FastOpenOcdScanner = own
-        s.s = jp.JtagSerial("jtag", timeout=0.0, scanner=W.View(s.chip.g.sc.sh, 0x02)); s.chip.rec = []
+        s.s = jp.JtagSerial("jtag", timeout=0.0, scanner=W.View(sh, 0x22 if rich(st.c) else 0x02)); s.chip.rec = []
     def write(s, b):
         b = bytes(b)
         if len(b) == 5 and b[0] == 75: b = b"".join(bytes([75, k, a, v & 255, v >> 8]) for k, a, v in s.st.setting(b[1], b[2], b[3] | b[4] << 8))
@@ -28,6 +42,10 @@ class Lines:
         except KeyError: raise NoLink("a report names a buffer and a channel that do not belong together")
         return o
     def word(s, w): s.chip.put(b"D" + w.to_bytes(4, "big"))
+    def memory(s):
+        """takes the full blocks out of the chip's memory; True if there was one"""
+        try: return s.mem is not None and s.mem.take()
+        except s.W.Fail as e: raise NoLink(str(e))
     def words(s): s.chip.poll(); r, s.chip.rec = s.chip.rec, []; return r
 class CardLink(Lines):
     name = "card"; PAUSE = 0.02
@@ -43,14 +61,14 @@ class SimLink(Lines):
     name = "simulated chip"; tap = "sim"; PAUSE = 0.0; CH = {0x02: 1, 0x03: 2, 0x22: 3, 0x23: 4}
     def __init__(s, st, say=lambda t: None, exe=None):
         if not CORE: raise NoLink("the folder s-core of the core repository was not found; set CORE to it")
-        exe = exe or s.compile(st, say); s.p = subprocess.Popen([exe], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1); s.clk = 0; s.ch = 2; s.step = 300; s.clocks(1000); say("loading the tables of the wirefabs")
+        exe = exe or s.compile(st, say); s.p = subprocess.Popen([exe], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1); s.clk = 0; s.ch = 2; s.step = 300; s.clocks(200000 if rich(st.c) else 1000); say("loading the tables of the wirefabs")
         try: s.start(st, s)
         except BaseException: s.close(); raise
         s.step = 2000                                                            # from here on: 40 us of chip time for each look
     @staticmethod
     def compile(st, say):
         if not shutil.which("verilator"): raise NoLink("the simulated chip needs Verilator 5 and a C++ compiler; with nix: nix shell nixpkgs#verilator nixpkgs#gcc nixpkgs#gnumake -c python3 live_v3.py ...")
-        base = os.environ.get("PICKER_SIM") or os.path.expanduser("~/.imago-picker/sim"); os.makedirs(base, exist_ok=True); W = tempfile.mkdtemp(dir=base); src = os.path.join(W, "src"); T = os.path.join(K, "wfstk2/tests")
+        base = os.environ.get("PICKER_SIM") or os.path.expanduser("~/.imago-picker/sim"); os.makedirs(base, exist_ok=True); W = tempfile.mkdtemp(dir=base); src = os.path.join(W, "src"); T = os.path.join(K, "wfstk3/tests" if rich(st.c) else "wfstk2/tests")
         try:
             names = st.write(src); [shutil.copy(f, src) for f in st.files()]; S2.V1.gather(src); F = [os.path.join(T, "bscane2_dpi_v1.v")] + sorted(os.path.join(src, f) for f in os.listdir(src) if f.endswith(".v"))
             h = hashlib.sha256(b"".join(open(f, "rb").read() for f in F + [os.path.join(T, "sim_main_v1.cpp")])).hexdigest()[:16]; D = os.path.join(base, "%s_%s" % (st.name, h)); exe = os.path.join(D, "obj/Vsimtop")

@@ -29,15 +29,15 @@ def main():
     spec = os.path.abspath(f[0])
     try:
         say("1. the description")
-        try: st = L.S2.Stack(json.load(open(spec)))
+        try: st = L.stack(json.load(open(spec)))
         except (L.S2.Wrong, OSError, ValueError) as e: raise Stop("not possible: %s" % e)
-        [print("   %-12s %-7s %s" % (x["step"], x["state"], x["text"])) for x in ST.steps(st)]; t = ST.timing(st); have = t and t[0] and t[2] == ST.mark(st); bit = os.path.join(ST.out(st.name), st.name + ".bit")
+        [print("   %-12s %-7s %s" % (x["step"], x["state"], x["text"])) for x in ST.steps(st)]; t = ST.timing(st); have = t and t[0] and t[2] == ST.mark(st); bit = os.path.join(ST.out(st), st.name + ".bit")
         if have and "--again" not in a: say("2, 3. this version is built already: %s" % t[1])
         else:
             say("2. the Verilog"); src = os.path.join(ST.DATA(), st.name, "verilog"); shutil.rmtree(src, ignore_errors=True)
-            if run([sys.executable, os.path.join(ST.STACK, "build/gen_stack_v2.py"), spec, src], "the generator"): raise Stop("the Verilog could not be written")
-            v = vivado(); say("3. Vivado (%s). This takes a while" % v); d = os.path.join(ST.DATA(), st.name, "vivado"); os.makedirs(d, exist_ok=True); [os.remove(x) for x in (bit, os.path.join(ST.out(st.name), "timing_result.txt")) if os.path.exists(x)]
-            run(["bash", "-c", 'source "$1" && shift && exec vivado "$@"', "bash", v, "-mode", "batch", "-source", os.path.join(ST.STACK, "build/run_vivado_v2.tcl"), "-tclargs", src, st.name], "Vivado", d); t = ST.timing(st)
+            if run([sys.executable, ST.tool(st, "gen"), spec, src], "the generator"): raise Stop("the Verilog could not be written")
+            v = vivado(); say("3. Vivado (%s). This takes a while" % v); d = os.path.join(ST.DATA(), st.name, "vivado"); os.makedirs(d, exist_ok=True); [os.remove(x) for x in (bit, os.path.join(ST.out(st), "timing_result.txt")) if os.path.exists(x)]
+            run(["bash", "-c", 'source "$1" && shift && exec vivado "$@"', "bash", v, "-mode", "batch", "-source", ST.tool(st, "tcl"), "-tclargs", src, st.name], "Vivado", d); t = ST.timing(st)
             if not t or t[2] != ST.mark(st): raise Stop("the build did not come to an end. Look at the messages of Vivado above; its log is in %s" % d)
             if not t[0]: raise Stop("TIMING IS NOT MET: %s. Nothing is loaded. The design must be made smaller or slower" % t[1])
             say("timing is met: %s" % t[1])
@@ -47,7 +47,7 @@ def main():
         core = L.CORE or None
         if "--test" in a:
             say("the card test")
-            if run(nix("openocd", ["python3", os.path.join(ST.STACK, "card/wfstk2_card_v1.py"), spec]), "the card test", core): raise Stop("the card test failed; see above")
+            if run(nix("openocd", ["python3", ST.tool(st, "card"), spec]), "the card test", core): raise Stop("the card test failed; see above")
         if "--no-open" in a: return 0
         say("5. the live page"); return run(nix("openocd", ["python3", os.path.join(HERE, "live_v3.py"), spec, "--card"]), "the live page", core)
     except Stop as e: print("\nSTOPPED: %s" % e, flush=True); return 1

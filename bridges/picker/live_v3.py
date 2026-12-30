@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""live_v3.py SPEC.json [--card | --history] [--port 8765] [--no-browser]: the live page (live_v2.py) for a chip of joined wirefabs with lines (wirefab-stack/builds/wfstk2). It shows the design as a picture, messages crossing it, how far the design has come (described, simulated, timing, on the card), and it can send words straight into the wirefabs.
+"""live_v3.py SPEC.json [--card | --history] [--port 8765] [--no-browser]: the live page (live_v2.py) for a chip of joined wirefabs with lines (wirefab-stack/builds/wfstk2), also with S-Core and explorable memory (wfstk3). It shows the design as a picture, messages crossing it, how far the design has come (described, simulated, timing, on the card), and it can send words straight into the wirefabs.
   without an option   the whole chip in simulation (needs Verilator 5 and a C++ compiler; 4 minutes to make once, then about a minute to start)
   --card              the design on the Kintex card, bitstream loaded:
       cd ~/Imago-Unicell-score/s-core
@@ -11,11 +11,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 import live_v2 as V2, live_v1 as V1, links_v2 as L, session_v2 as S, channels_v1 as C, history_v1 as H, steps_v1 as ST
 class Runner(V2.Runner):
     def act(s, c):
+        if c.get("do") == "memory": s.s.read_memory(); return {}
         if c.get("do") != "word": return V2.Runner.act(s, c)
         if type(c.get("group")) is not int or type(c.get("channel")) is not int: raise S.Refused("group and channel are whole numbers")
         try: v = int(str(c.get("value", "")).strip())
         except ValueError: raise S.Refused("a whole number is needed")
         return {"id": s.s.word(c["group"], c["channel"], v)}
+    def repeats(s): V2.Runner.repeats(s); s.s.memory_step()
 def advice(st, spec):
     X = ST.steps(st); Q = {x["step"]: x["state"] for x in X}; b = "cd %s\npython3 builder_v1.py %s" % (HERE, os.path.abspath(spec))
     if Q["timing"] != "done": n = ("Timing is not met: the design must be made smaller or slower" if Q["timing"] == "failed" else "Next: build it, and load it if timing is met"), b
@@ -31,7 +33,7 @@ def main():
     try:
         c = json.load(open(f[0]))
         if "stages" not in c: return V2.main()
-        st = L.S2.Stack(c); ch = C.Channels(st.name, V2.defaults(st.d)); hist = H.History(st.name)
+        st = L.stack(c); ch = C.Channels(st.name, V2.defaults(st.d)); hist = H.History(st.name)
         if "--history" in a: s = S.Session(st, V2.NoLink)
         else: link = L.CardLink(st) if "--card" in a else L.SimLink(st, say=lambda x: print(x, flush=True)); s = S.Session(st, link); s.connect(); hist.begin(link.name); r = Runner(s, ch, hist)
         h = V2.server(st.name, s.info(), ch, hist, r, port, "page_v3.html", {"/steps": lambda: advice(st, f[0])})
