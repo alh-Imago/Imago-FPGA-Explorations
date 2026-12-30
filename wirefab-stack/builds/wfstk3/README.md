@@ -14,7 +14,7 @@ The chip of [`wfstk2`](../wfstk2/README.md), with two units of the core project 
 
 | name in | job | answer | goes to |
 |---|---|---|---|
-| 0.0 (`vehicle`) | peak hold | 3.9 | `panel` |
+| 0.0 (`vehicle`) | peak hold, sinking by 1/64 at each reading | 3.9 | `panel` |
 | 0.1 (`gps`) | low pass, shift 2 | 15.1 | `plant` |
 | 0.2 (`vehicle`) | low pass, shift 3 | 15.12 | `logger` |
 | 0.3 (PC) | low pass, shift 1 | none | the PC |

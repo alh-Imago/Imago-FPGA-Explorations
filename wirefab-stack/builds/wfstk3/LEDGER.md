@@ -38,3 +38,9 @@ Decision (Alan, 30 Dec) for step 3: the destination of the second leg of a split
 ### wfstk3-5 (30 Dec 2026): the live page with the card, first look
 
 Alan opened the live page on revision 3 on the card and sent one message from each line in (value 1250, seen in his screenshot): 3 in, 4 out, 0 differences. `meters` 1 arrived at `panel` 1 after 4.44 ms, `gps` 0 at `panel` 2 and 3 after 4.70 and 4.83 ms, `vehicle` 257 at `logger` 513 after 2.16 ms. The picture with S-Core and memory shows as meant. None of the three goes by way of the S-Core, and the memory was not read, so these two are not yet seen on the page with the card.
+
+### wfstk3-6 (30 Dec 2026): the live page with the card, S-Core and memory seen
+
+Alan sent 1000 and 2000 through `gps` 7 and 500 and 300 through `vehicle` 258. Out came 1250 as the last value at `plant` 21 (low pass, shift 2) and 493 at `panel` 4. The memory, read from the page, held all seven names that had passed, before and after the S-Core (1000, 2000 and 1000, 1250; 500, 300 and 500, 493), and the page found every row right. With this the live page is used in full on the card.
+
+I had told him to expect 500 at `panel` 4. That was my mistake: this peak hold sinks by 1/64 of itself at each new reading (build wfsens3), 500 to 493. The label on the page now says so; the chip is unchanged (same Verilog).

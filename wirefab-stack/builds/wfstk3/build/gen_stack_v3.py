@@ -9,7 +9,7 @@ import copy, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); X = os.path.normpath(os.path.join(H, "../../../..")); sys.path.insert(0, os.path.join(H, "../../wfstk2/build"))
 import gen_stack_v2 as S2, gen_stack_v1 as V1
 from gen_stack_v2 import Wrong, need, sub, G
-JOBS = ("peak hold", "low pass, shift 2", "low pass, shift 3", "low pass, shift 1")
+JOBS = ("peak hold, sinking 1/64 a reading", "low pass, shift 2", "low pass, shift 3", "low pass, shift 1")
 class Stack(S2.Stack):
     def __init__(s, spec):
         c = copy.deepcopy(spec); sc = spec.get("score") or {"group": None, "jobs": []}; g = sc["group"]; a = spec["stages"][0]; s.jobs = {}; s.sgroup = g
