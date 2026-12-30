@@ -1,0 +1,25 @@
+== wfstk3: lines, 2 joined wirefabs, S-Core, explorable memory, 2026-12-30 13:33 ==
+   S-Core: 0.0 -> peak hold          -> 3.9
+   S-Core: 0.1 -> low pass, shift 2  -> 15.1
+   S-Core: 0.2 -> low pass, shift 3  -> 15.12
+   S-Core: 0.3 -> low pass, shift 1  -> the PC
+   S-Core: version 12, 8 slices, image and job table read back right; memory: 13 names in 13 rows
+(set up after 7824832 clocks)
+ 1. as it comes up, every unit                   8 readings ( 3 by the S-Core),   9 sent,  0 refused in, replaced 0, given up 0, no room 0: right
+ 2. edge values on each line                    42 readings ( 0 by the S-Core),  56 sent,  0 refused in, replaced 0, given up 0, no room 0: right
+ 3. all lines at the same time                  18 readings ( 8 by the S-Core),  20 sent,  0 refused in, replaced 0, given up 0, no room 0: right
+ 4. damaged and odd traffic                      7 readings ( 2 by the S-Core),  10 sent, 45 refused in, replaced 0, given up 0, no room 0: right
+ 5. long bursts, only the newest counts         27 readings ( 9 by the S-Core),  27 sent,  0 refused in, replaced 5, given up 0, no room 0: right
+ 6. lines out stopped, only the newest kept      5 readings ( 0 by the S-Core),   2 sent,  0 refused in, replaced 3, given up 0, no room 0: right
+ 7. each line out stopped for a while           54 readings (21 by the S-Core),  41 sent,  0 refused in, replaced 0, given up 21, no room 0: right
+ 8. one slot only                               27 readings (13 by the S-Core),  28 sent,  0 refused in, replaced 0, given up 0, no room 1: right
+ 9. settings of the spec sent again              9 readings ( 3 by the S-Core),  11 sent,  0 refused in, replaced 0, given up 0, no room 0: right
+10. a. the newest kept however long it takes     8 readings ( 0 by the S-Core),   8 sent,  0 refused in, replaced 2, given up 0, no room 0: right
+11. b. an old one makes room for a new one       6 readings ( 0 by the S-Core),   3 sent,  0 refused in, replaced 5, given up 1, no room 0: right
+12. c. a young one does not                      6 readings ( 0 by the S-Core),   2 sent,  0 refused in, replaced 1, given up 0, no room 3: right
+13. 10 words of the PC through 'low pass, shift 1': answers right, and a word for a channel without a job comes back marked
+14. everything together: 30 words of the PC, 54 readings of the lines, 41 of them by the S-Core: right
+15. the memory: 381 words kept in 12 rows, 380 changes, 25 blocks read: every value and order right
+LINES, WIREFABS, S-CORE, MEMORY wfstk3 PASS (4.3 s)
+(30551097 clocks simulated in 943 s, led 2 off)
+exit 0

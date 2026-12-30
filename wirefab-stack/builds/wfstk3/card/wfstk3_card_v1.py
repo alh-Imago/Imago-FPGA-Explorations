@@ -63,7 +63,20 @@ def main(argv):
         a = k.status()
         if a["lost_in"] or a["flags"]: raise Fail("status %r" % a)
         say("%2d. everything together: %d words of the PC, %d readings of the lines, %d of them by the S-Core: right" % (no[0] + 1, T, len(mod.R), sum(st.job(x[0]) is not None for x in mod.R)))
-        want = {}; [want.setdefault(st.rows[nm], []).append(v & 0xFFFFFF) for nm, v in kept if nm in st.rows]; cnt, bl = mem.check(want, sum(map(len, want.values()))); say("%2d. the memory: %d words kept in %d rows, %d changes, %d blocks read: every value and order right" % (no[0] + 2, sum(map(len, want.values())), len(want), cnt, bl))
+        no[0] += 1
+        if sg is not None and own:                                                # a flood: more words for the S-Core than all queues hold, with readings of the lines among them whose answers must go back in at the entrance
+            x = own[0]; j = st.jobs[x][0]; V = [r.randrange(-5000, 5000) for _ in range(60)]; mod.zero(); k.rec = []; want = []; q = T3.T.Script.__new__(T3.T.Script); M.Model = lambda design: mod
+            try: q.__init__(d, 6)
+            finally: M.Model = plain
+            for v in V: a, mod.state[j] = SS.job(j, v, mod.state.get(j, (0, 0))); want.append(word(sg, x, a)); kept.append(((sg, x), v))
+            k.put(b"".join(b"D" + word(sg, x, v).to_bytes(4, "big") for v in V)); [q.burst(i, [q.m.good(i, u, r.randrange(-999, 999))]) for i, u in su]
+            q.quiet(); q.cmd(b"S"); res = []; p.script(q.L, still, d.clock, lambda: res.append(M.check(p.g, mod))); a = k.status(); got = [y[3] for y in k.rec if y[0] == N and not y[2] & 1]
+            if len(got) < 60 and got == want[:len(got)]: time.sleep(0.2); k.status(); more = sum(y[0] == N and not y[2] & 1 for y in k.rec); raise Fail("the flood: at rest was reported with %d of 60 answers out%s" % (len(got), "" if more == 60 else "; the others did not come"))
+            if res != [""] or got != want: raise Fail("the flood: %s; %d answers to the PC, %d wanted" % (res if res != [""] else "answers to the PC differ", len(got), len(want)))
+            no[0] += 1
+            if a["lost_in"] or a["flags"] or a["peak"] < 15: raise Fail("after the flood: status %r (the queue at the entrance must have been full)" % a)
+            say("%2d. a flood of 60 words for the S-Core, %d readings of the lines among them: every queue full, nothing lost, no standstill" % (no[0], len(mod.R)))
+        want = {}; [want.setdefault(st.rows[nm], []).append(v & 0xFFFFFF) for nm, v in kept if nm in st.rows]; cnt, bl = mem.check(want, sum(map(len, want.values()))); say("%2d. the memory: %d words kept in %d rows, %d changes, %d blocks read: every value and order right" % (no[0] + 1, sum(map(len, want.values())), len(want), cnt, bl))
     except (Fail, AssertionError) as e: say("FAIL: %s %r" % (e, k and k.st)); bad = 1
     say("LINES, WIREFABS, S-CORE, MEMORY %s %s (%.1f s)" % (st.name, "FAIL" if bad else "PASS", time.time() - t0)); k and k.sc.close(); return bad
 def keep(argv, kind, rc, what): f = [a for a in argv if a.endswith(".json")]; import steps_v1; steps_v1.note(S3.Stack(json.load(open(f[0] if f else os.path.join(HERE, "../build/wfstk3.json")))), kind, not rc, what)
