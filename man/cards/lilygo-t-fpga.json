@@ -1,0 +1,109 @@
+{
+ "man": "3.0",
+ "id": "lilygo-t-fpga",
+ "short": "Lilygo T FPGA",
+ "name": "Lilygo T FPGA",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "GW1NSR-LV4CQN48PC6/I5",
+  "maker": "Gowin",
+  "tool_family": "GW1NS-4",
+  "logic": 4608,
+  "logic_unit": "LUT4",
+  "block_ram": 10,
+  "block_ram_unit": "blocks of 18 Kbit",
+  "registers": 3456,
+  "multipliers": 16,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "45", "dir": "in", "hz": 27000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "15", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS18" },
+  { "id": "uart_tx", "pin": "28", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "27", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "46", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" }
+ ],
+ "pinfile": {
+  "format": "cst",
+  "clock": "PULL_MODE=NONE",
+  "out": "DRIVE=8",
+  "up": "PULL_MODE=UP",
+  "down": "PULL_MODE=DOWN",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "yosys synth_gowin, nextpnr-himbaechel --vopt family=GW1NS-4, gowin_pack (open)",
+  "device": "GW1NSR-LV4CQN48PC6/I5",
+  "load": "openFPGALoader --board lilygo-t-fpga --freq 500000 FILE.fs",
+  "note": "the command as the published file has it; not tried"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector P3",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "21", "kind": "io" },
+    { "n": 1, "pin": "20", "kind": "io" },
+    { "n": 2, "pin": "19", "kind": "io" },
+    { "n": 3, "pin": "18", "kind": "io" },
+    { "n": 4, "pin": "17", "kind": "io" },
+    { "n": 5, "pin": "16", "kind": "io" },
+    { "n": 6, "pin": "14", "kind": "io" },
+    { "n": 7, "pin": "13", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector P5",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "35", "kind": "io" },
+    { "n": 1, "pin": "34", "kind": "io" },
+    { "n": 2, "pin": "32", "kind": "io" },
+    { "n": 3, "pin": "31", "kind": "io" },
+    { "n": 4, "pin": "30", "kind": "io" },
+    { "n": 5, "pin": "29", "kind": "io" },
+    { "n": 6, "pin": "28", "kind": "io" },
+    { "n": 7, "pin": "27", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "Its signals work at several levels: 1.8, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/lilygo_t_fpga.py; nothing tried by us",
+  "pins": "every one of its 19 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/lilygo_t_fpga.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2026 Sahaj Sarup <sahajsarup@gmail.com>"
+ ],
+ "signals": {
+  "board": "lilygo-t-fpga",
+  "chip": "GW1NSR-LV4CQN48PC6/I5",
+  "note": "Read out of LiteX-Boards, platforms/lilygo_t_fpga.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led", "pin": "15", "group": "lights", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n", "pin": "46", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk27", "pin": "45", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "27", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "28", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

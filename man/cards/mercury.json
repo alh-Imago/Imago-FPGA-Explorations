@@ -1,0 +1,157 @@
+{
+ "man": "3.0",
+ "id": "mercury",
+ "short": "Mercury",
+ "name": "Mercury",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC3S200A-VQ100-4",
+  "maker": "AMD",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "P43", "dir": "in", "hz": 50000000, "trust": "Amaranth-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "button1", "pin": "P41", "dir": "in", "trust": "Amaranth-Boards, not tried" }
+ ],
+ "tools": {
+  "build": "Xilinx ISE (the older tool; Vivado does not know this chip)",
+  "device": "XC3S200A-VQ100-4",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector gpio 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "P59", "kind": "io" },
+    { "n": 2, "pin": "P60", "kind": "io" },
+    { "n": 3, "pin": "P61", "kind": "io" },
+    { "n": 4, "pin": "P62", "kind": "io" },
+    { "n": 5, "pin": "P64", "kind": "io" },
+    { "n": 6, "pin": "P57", "kind": "io" },
+    { "n": 7, "pin": "P56", "kind": "io" },
+    { "n": 8, "pin": "P52", "kind": "io" },
+    { "n": 9, "pin": "P50", "kind": "io" },
+    { "n": 10, "pin": "P49", "kind": "io" },
+    { "n": 11, "pin": "P85", "kind": "io" },
+    { "n": 12, "pin": "P84", "kind": "io" },
+    { "n": 13, "pin": "P83", "kind": "io" },
+    { "n": 14, "pin": "P78", "kind": "io" },
+    { "n": 15, "pin": "P77", "kind": "io" },
+    { "n": 16, "pin": "P65", "kind": "io" },
+    { "n": 17, "pin": "P70", "kind": "io" },
+    { "n": 18, "pin": "P71", "kind": "io" },
+    { "n": 19, "pin": "P72", "kind": "io" },
+    { "n": 20, "pin": "P73", "kind": "io" },
+    { "n": 21, "pin": "P5", "kind": "io" },
+    { "n": 22, "pin": "P4", "kind": "io" },
+    { "n": 23, "pin": "P6", "kind": "io" },
+    { "n": 24, "pin": "P98", "kind": "io" },
+    { "n": 25, "pin": "P94", "kind": "io" },
+    { "n": 26, "pin": "P93", "kind": "io" },
+    { "n": 27, "pin": "P90", "kind": "io" },
+    { "n": 28, "pin": "P89", "kind": "io" },
+    { "n": 29, "pin": "P88", "kind": "io" },
+    { "n": 30, "pin": "P86", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector dio 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "P20", "kind": "io" },
+    { "n": 2, "pin": "P32", "kind": "io" },
+    { "n": 3, "pin": "P33", "kind": "io" },
+    { "n": 4, "pin": "P34", "kind": "io" },
+    { "n": 5, "pin": "P35", "kind": "io" },
+    { "n": 6, "pin": "P36", "kind": "io" },
+    { "n": 7, "pin": "P37", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector clkio 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "P40", "kind": "io" },
+    { "n": 2, "pin": "P44", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector input 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "P68", "kind": "io" },
+    { "n": 2, "pin": "P97", "kind": "io" },
+    { "n": 3, "pin": "P7", "kind": "io" },
+    { "n": 4, "pin": "P82", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector led 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "P13", "kind": "io" },
+    { "n": 2, "pin": "P15", "kind": "io" },
+    { "n": 3, "pin": "P16", "kind": "io" },
+    { "n": 4, "pin": "P19", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "P5", "kind": "io" },
+    { "n": 2, "pin": "P4", "kind": "io" },
+    { "n": 3, "pin": "P6", "kind": "io" },
+    { "n": 4, "pin": "P98", "kind": "io" },
+    { "n": 5, "pin": "P94", "kind": "io" },
+    { "n": 6, "pin": "P93", "kind": "io" },
+    { "n": 7, "pin": "P90", "kind": "io" },
+    { "n": 8, "pin": "P89", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from Amaranth-Boards, mercury.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/mercury.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (C) 2019-2023 Amaranth HDL contributors"
+ ],
+ "signals": {
+  "board": "mercury",
+  "chip": "XC3S200A-VQ100-4",
+  "note": "Read out of Amaranth-Boards, mercury.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "button", "pin": "P41", "group": "buttons and switches", "level": "LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "clk50", "pin": "P43", "group": "clocks", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.cs", "pin": "P27", "group": "loading flash", "level": "LVTTL", "also_called": [ "spi_flash_2x.cs" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_adc.cipo", "pin": "P21", "group": "slow buses", "level": "LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_adc.clk", "pin": "P9", "group": "slow buses", "level": "LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_adc.copi", "pin": "P10", "group": "slow buses", "level": "LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_adc.cs", "pin": "P12", "group": "slow buses", "level": "LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_serial.cipo", "pin": "P51", "group": "slow buses", "level": "LVTTL", "also_called": [ "spi_flash_1x.cipo", "spi_flash_2x.dq[1]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_serial.clk", "pin": "P53", "group": "slow buses", "level": "LVTTL", "also_called": [ "spi_flash_1x.clk", "spi_flash_2x.clk" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_serial.copi", "pin": "P46", "group": "slow buses", "level": "LVTTL", "also_called": [ "spi_flash_1x.copi", "spi_flash_2x.dq[0]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_serial.cs", "pin": "P39", "group": "slow buses", "level": "LVTTL", "trust": "Amaranth-Boards, not tried" }
+  ]
+ }
+}

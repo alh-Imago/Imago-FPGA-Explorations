@@ -1,0 +1,75 @@
+{
+ "man": "3.0",
+ "id": "tinyfpga-ax1",
+ "short": "TinyFPGA AX1",
+ "name": "TinyFPGA AX1",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": null,
+  "stands": null,
+  "trust": "not said"
+ },
+ "chip": {
+  "part": "LCMXO2-256HCSG324",
+  "maker": "Lattice",
+  "trust": "the published file names the chip"
+ },
+ "roles": [],
+ "tools": {
+  "build": "not known here",
+  "device": "LCMXO2-256HCSG324",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector gpio 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "13", "kind": "io" },
+    { "n": 2, "pin": "14", "kind": "io" },
+    { "n": 3, "pin": "16", "kind": "io" },
+    { "n": 4, "pin": "17", "kind": "io" },
+    { "n": 5, "pin": "20", "kind": "io" },
+    { "n": 6, "pin": "21", "kind": "io" },
+    { "n": 7, "pin": "23", "kind": "io" },
+    { "n": 8, "pin": "25", "kind": "io" },
+    { "n": 9, "pin": "26", "kind": "io" },
+    { "n": 10, "pin": "27", "kind": "io" },
+    { "n": 11, "pin": "28", "kind": "io" },
+    { "n": 16, "pin": "4", "kind": "io" },
+    { "n": 17, "pin": "5", "kind": "io" },
+    { "n": 18, "pin": "8", "kind": "io" },
+    { "n": 19, "pin": "9", "kind": "io" },
+    { "n": 20, "pin": "10", "kind": "io" },
+    { "n": 21, "pin": "11", "kind": "io" },
+    { "n": 22, "pin": "12", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from Amaranth-Boards, tinyfpga_ax1.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/tinyfpga_ax1.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (C) 2019-2023 Amaranth HDL contributors"
+ ],
+ "signals": {
+  "board": "tinyfpga-ax1",
+  "chip": "LCMXO2-256HCSG324",
+  "note": "Read out of Amaranth-Boards, tinyfpga_ax1.py.",
+  "groups": {},
+  "sources": [],
+  "nets": []
+ }
+}

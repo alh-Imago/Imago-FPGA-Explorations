@@ -1,0 +1,187 @@
+{
+ "man": "3.0",
+ "id": "antmicro-sdi-mipi-video-converter",
+ "short": "Antmicro Sdi Mipi Video Converter",
+ "name": "Antmicro Sdi Mipi Video Converter",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "LIFCL-40-9BG256C",
+  "maker": "Lattice",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "G15", "dir": "in", "hz": 40000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "E15", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "E16", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "J12", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "J11", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "tools": {
+  "build": "not known here",
+  "device": "LIFCL-40-9BG256C",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector ffc1",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "B2", "kind": "io" },
+    { "n": 2, "pin": "B1", "kind": "io" },
+    { "n": 3, "pin": "F2", "kind": "io" },
+    { "n": 4, "pin": "F1", "kind": "io" },
+    { "n": 5, "pin": "C2", "kind": "io" },
+    { "n": 6, "pin": "C1", "kind": "io" },
+    { "n": 7, "pin": "E2", "kind": "io" },
+    { "n": 8, "pin": "E1", "kind": "io" },
+    { "n": 10, "pin": "D2", "kind": "io" },
+    { "n": 11, "pin": "D1", "kind": "io" },
+    { "n": 19, "pin": "K7", "kind": "io" },
+    { "n": 20, "pin": "L6", "kind": "io" },
+    { "n": 21, "pin": "M7", "kind": "io" },
+    { "n": 22, "pin": "L7", "kind": "io" },
+    { "n": 23, "pin": "M4", "kind": "io" },
+    { "n": 24, "pin": "N4", "kind": "io" },
+    { "n": 25, "pin": "N3", "kind": "io" },
+    { "n": 26, "pin": "P3", "kind": "io" },
+    { "n": 28, "pin": "P2", "kind": "io" },
+    { "n": 29, "pin": "P1", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector ffc2",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 19, "pin": "B7", "kind": "io" },
+    { "n": 20, "pin": "A7", "kind": "io" },
+    { "n": 21, "pin": "B3", "kind": "io" },
+    { "n": 22, "pin": "A3", "kind": "io" },
+    { "n": 23, "pin": "B6", "kind": "io" },
+    { "n": 24, "pin": "A6", "kind": "io" },
+    { "n": 25, "pin": "B4", "kind": "io" },
+    { "n": 26, "pin": "A4", "kind": "io" },
+    { "n": 28, "pin": "B5", "kind": "io" },
+    { "n": 29, "pin": "A5", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector gpio",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 2, "pin": "H16", "kind": "io" },
+    { "n": 3, "pin": "H14", "kind": "io" },
+    { "n": 4, "pin": "H15", "kind": "io" },
+    { "n": 5, "pin": "J15", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "Its signals work at several levels: 1.2, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/antmicro_sdi_mipi_video_converter.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/antmicro_sdi_mipi_video_converter.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2023 Antmicro <www.antmicro.com>"
+ ],
+ "signals": {
+  "board": "antmicro-sdi-mipi-video-converter",
+  "chip": "LIFCL-40-9BG256C",
+  "note": "Read out of LiteX-Boards, platforms/antmicro_sdi_mipi_video_converter.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "E15", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "E16", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_dip_btn0", "pin": "F15", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_dip_btn1", "pin": "H10", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.reset_trst", "pin": "D4", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk40", "pin": "G15", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "J11", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "J12", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash4x.clk", "pin": "C16", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash.clk" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash4x.cs_n", "pin": "C15", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash.cs_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash4x.dq[0]", "pin": "C14", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash.mosi" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash4x.dq[1]", "pin": "D16", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash.miso" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash4x.dq[2]", "pin": "D15", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash4x.dq[3]", "pin": "D12", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c.scl", "pin": "G10", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c.sda", "pin": "G9", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi0.clkn", "pin": "D2", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi0.clkp", "pin": "D1", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi0.dn[0]", "pin": "E2", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi0.dn[1]", "pin": "C2", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi0.dn[2]", "pin": "F2", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi0.dn[3]", "pin": "B2", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi0.dp[0]", "pin": "E1", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi0.dp[1]", "pin": "C1", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi0.dp[2]", "pin": "F1", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi0.dp[3]", "pin": "B1", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi1.clkn", "pin": "B5", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi1.clkp", "pin": "A5", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi1.dn[0]", "pin": "B4", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi1.dn[1]", "pin": "B6", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi1.dn[2]", "pin": "B3", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi1.dn[3]", "pin": "B7", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi1.dp[0]", "pin": "A4", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi1.dp[1]", "pin": "A6", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi1.dp[2]", "pin": "A3", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi1.dp[3]", "pin": "A7", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "gpio[0]", "pin": "H16", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "gpio[1]", "pin": "H14", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "gpio[2]", "pin": "H15", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "gpio[3]", "pin": "J15", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.cs_tms_n", "pin": "E4", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[0]", "pin": "L1", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[1]", "pin": "L2", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[2]", "pin": "K1", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[3]", "pin": "K2", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[4]", "pin": "J1", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[5]", "pin": "J2", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[6]", "pin": "L3", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[7]", "pin": "H1", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[8]", "pin": "H4", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[9]", "pin": "K3", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[10]", "pin": "H5", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[11]", "pin": "H2", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[12]", "pin": "J6", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[13]", "pin": "K5", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[14]", "pin": "D5", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[15]", "pin": "J5", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[16]", "pin": "L4", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[17]", "pin": "E6", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[18]", "pin": "K6", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.data[19]", "pin": "K4", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.dvb_asi", "pin": "H11", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.pclk", "pin": "L5", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.sclk_tck", "pin": "E5", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.sdin_tdi", "pin": "H6", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.sdo_en_dis", "pin": "G6", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.sdout_tdo", "pin": "F4", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.standby", "pin": "F6", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.stat[0]", "pin": "N2", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.stat[1]", "pin": "M3", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.stat[2]", "pin": "M2", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.stat[3]", "pin": "N1", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.stat[4]", "pin": "M1", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.stat[5]", "pin": "G3", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdi.sw_en", "pin": "D6", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

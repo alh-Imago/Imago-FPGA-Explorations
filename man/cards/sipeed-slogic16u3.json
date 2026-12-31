@@ -1,0 +1,102 @@
+{
+ "man": "3.0",
+ "id": "sipeed-slogic16u3",
+ "short": "Sipeed SLOGIC16U3",
+ "name": "Sipeed SLOGIC16U3",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 1.5,
+  "stands": 1.5,
+  "trust": "the commonest level in the published file"
+ },
+ "chip": {
+  "part": "GW5AT-LV15MG132C1/I0",
+  "maker": "Gowin",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "led0", "pin": "G14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "F14", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "E14", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "tools": {
+  "build": "not known here",
+  "device": "GW5AT-LV15MG132C1/I0",
+  "load": "openFPGALoader --cable ft2232 FILE.bit",
+  "note": "the command as the published file has it; not tried"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector LA",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "J14", "kind": "io" },
+    { "n": 1, "pin": "J13", "kind": "io" },
+    { "n": 2, "pin": "N14", "kind": "io" },
+    { "n": 3, "pin": "P14", "kind": "io" },
+    { "n": 4, "pin": "N13", "kind": "io" },
+    { "n": 5, "pin": "P13", "kind": "io" },
+    { "n": 6, "pin": "N12", "kind": "io" },
+    { "n": 7, "pin": "P12", "kind": "io" },
+    { "n": 8, "pin": "N11", "kind": "io" },
+    { "n": 9, "pin": "P11", "kind": "io" },
+    { "n": 10, "pin": "N10", "kind": "io" },
+    { "n": 11, "pin": "P10", "kind": "io" },
+    { "n": 12, "pin": "N9", "kind": "io" },
+    { "n": 13, "pin": "P9", "kind": "io" },
+    { "n": 14, "pin": "N8", "kind": "io" },
+    { "n": 15, "pin": "P8", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "Its signals work at several levels: 1.5, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/sipeed_slogic16u3.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/sipeed_slogic16u3.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2025-2026 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "sipeed-slogic16u3",
+  "chip": "GW5AT-LV15MG132C1/I0",
+  "note": "Read out of LiteX-Boards, platforms/sipeed_slogic16u3.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led", "pin": "G14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk125_oe", "pin": "D14", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "E14", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "F14", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_pullup", "pin": "C14", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[0]", "pin": "J14", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[1]", "pin": "J13", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[2]", "pin": "N14", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[3]", "pin": "P14", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[4]", "pin": "N13", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[5]", "pin": "P13", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[6]", "pin": "N12", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[7]", "pin": "P12", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[8]", "pin": "N11", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[9]", "pin": "P11", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[10]", "pin": "N10", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[11]", "pin": "P10", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[12]", "pin": "N9", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[13]", "pin": "P9", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[14]", "pin": "N8", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" },
+   { "net": "la.ch[15]", "pin": "P8", "group": "other", "level": "LVCMOS15UD33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

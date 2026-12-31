@@ -1,0 +1,125 @@
+{
+ "man": "3.0",
+ "id": "analog-pocket",
+ "short": "Analog Pocket",
+ "name": "Analog Pocket",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "5CEBA4F23C8",
+  "maker": "Intel",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "V15", "dir": "in", "hz": 74250000, "trust": "LiteX-Boards, not tried", "level": "3.3-V LVCMOS" },
+  { "id": "uart_tx", "pin": "K21", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "K22", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "qsf",
+  "up": "WEAK_PULL_UP_RESISTOR ON",
+  "family": "Cyclone V",
+  "io": "3.3-V LVCMOS"
+ },
+ "tools": {
+  "build": "Intel Quartus",
+  "device": "5CEBA4F23C8",
+  "load": "openFPGALoader --cable usb-blaster FILE.sof",
+  "note": "the command as the published file has it; not tried"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [
+  "Its signals work at several levels: 1.8, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/analog_pocket.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/analog_pocket.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2023 Florent Kermarrec <florent@enjoy-digital.fr>",
+  "Copyright (c) 2020 Paul Sajna <sajattack@gmail.com>",
+  "Copyright (c) 2022 Thomas Watson <twatson52@icloud.com>"
+ ],
+ "signals": {
+  "board": "analog-pocket",
+  "chip": "5CEBA4F23C8",
+  "note": "Read out of LiteX-Boards, platforms/analog_pocket.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "clk74a", "pin": "V15", "group": "clocks", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk74b", "pin": "H16", "group": "clocks", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "K22", "group": "serial", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "K21", "group": "serial", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[0]", "pin": "D17", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[1]", "pin": "D12", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[2]", "pin": "F12", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[3]", "pin": "E14", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[4]", "pin": "F13", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[5]", "pin": "E16", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[6]", "pin": "E15", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[7]", "pin": "F14", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[8]", "pin": "J18", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[9]", "pin": "G17", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[10]", "pin": "C13", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[11]", "pin": "F15", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[12]", "pin": "J17", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.ba[0]", "pin": "C16", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.ba[1]", "pin": "E12", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.cas_n", "pin": "B16", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.cke", "pin": "G18", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dm[0]", "pin": "D13", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dm[1]", "pin": "H18", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[0]", "pin": "C15", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[1]", "pin": "B15", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[2]", "pin": "A15", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[3]", "pin": "B13", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[4]", "pin": "A14", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[5]", "pin": "B12", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[6]", "pin": "A13", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[7]", "pin": "A12", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[8]", "pin": "J13", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[9]", "pin": "G15", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[10]", "pin": "G16", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[11]", "pin": "G13", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[12]", "pin": "H13", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[13]", "pin": "J19", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[14]", "pin": "G11", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[15]", "pin": "K20", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.ras_n", "pin": "B11", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.we_n", "pin": "C11", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram_clock", "pin": "G12", "group": "memory", "level": "1.8V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.clk", "pin": "R17", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[0]", "pin": "R21", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[1]", "pin": "P22", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[2]", "pin": "N16", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[3]", "pin": "P18", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[4]", "pin": "P19", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[5]", "pin": "T20", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[6]", "pin": "T19", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[7]", "pin": "T18", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[8]", "pin": "T22", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[9]", "pin": "R22", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[10]", "pin": "R15", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.data[11]", "pin": "R16", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.de", "pin": "N20", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.hsync", "pin": "P17", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.skip", "pin": "N21", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "video.vsync", "pin": "T15", "group": "other", "level": "1.8 V", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

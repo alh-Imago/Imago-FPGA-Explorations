@@ -61,7 +61,7 @@ def main(a):
         for x in sorted(S["builds"], key=lambda x: x["logic"]): print("  %d x %2d x %d  %8s logic %8s registers  %3d min to build  %s" % (x["blocks"], x["slices"], x["units"], "{:,}".format(x["logic"]), "{:,}".format(x["registers"]), x["minutes"], x["build"]))
         return
     if a[0] != "fit" or len(a) < 3: raise SystemExit(__doc__)
-    sys.path.insert(0, H); import man_v1; b = man_v1.pick(a[1], man_v1.things())
+    sys.path.insert(0, H); import man_v1; b = man_v1.card(a[1])
     if "logic" not in b.get("chip", {}) or not chip_of(b): raise SystemExit("%s: nothing measured for this chip" % b["name"])
     L, T, have, p, say = fit(b, a[2:]); print(b["name"]); line = lambda n, q, how="": print("  %-28s %9s %9s %7s %6s   %s" % ((n,) + tuple("{:,}".format(q[k]) if q.get(k) is not None else "?" for k in Q) + (how,))); print("  %-28s %9s %9s %7s %6s" % ("", "logic", "registers", "RAM", "mult."))
     for n, x, q, how in L: line(("%d x " % n if n > 1 else "") + x, q, how)

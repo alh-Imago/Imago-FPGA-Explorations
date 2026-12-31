@@ -1,0 +1,196 @@
+{
+ "man": "3.0",
+ "id": "machxo2-breakout-lcmxo2-7000he",
+ "short": "MACHXO2 Breakout (LCMXO2-7000HE)",
+ "name": "MACHXO2 Breakout (LCMXO2-7000HE)",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": null,
+  "stands": null,
+  "trust": "not said"
+ },
+ "chip": {
+  "part": "LCMXO2-7000HETG1444",
+  "maker": "Lattice",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "led0", "pin": "97", "dir": "out", "lit": "low", "trust": "Amaranth-Boards, not tried" },
+  { "id": "led1", "pin": "98", "dir": "out", "lit": "low", "trust": "Amaranth-Boards, not tried" },
+  { "id": "led2", "pin": "99", "dir": "out", "lit": "low", "trust": "Amaranth-Boards, not tried" },
+  { "id": "led3", "pin": "100", "dir": "out", "lit": "low", "trust": "Amaranth-Boards, not tried" },
+  { "id": "led4", "pin": "104", "dir": "out", "lit": "low", "trust": "Amaranth-Boards, not tried" },
+  { "id": "led5", "pin": "105", "dir": "out", "lit": "low", "trust": "Amaranth-Boards, not tried" },
+  { "id": "led6", "pin": "106", "dir": "out", "lit": "low", "trust": "Amaranth-Boards, not tried" },
+  { "id": "led7", "pin": "107", "dir": "out", "lit": "low", "trust": "Amaranth-Boards, not tried" }
+ ],
+ "tools": {
+  "build": "not known here",
+  "device": "LCMXO2-7000HETG1444",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector j 2",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "109", "kind": "io" },
+    { "n": 5, "pin": "111", "kind": "io" },
+    { "n": 6, "pin": "112", "kind": "io" },
+    { "n": 9, "pin": "113", "kind": "io" },
+    { "n": 10, "pin": "114", "kind": "io" },
+    { "n": 11, "pin": "115", "kind": "io" },
+    { "n": 12, "pin": "117", "kind": "io" },
+    { "n": 13, "pin": "119", "kind": "io" },
+    { "n": 14, "pin": "120", "kind": "io" },
+    { "n": 17, "pin": "121", "kind": "io" },
+    { "n": 18, "pin": "122", "kind": "io" },
+    { "n": 19, "pin": "125", "kind": "io" },
+    { "n": 20, "pin": "126", "kind": "io" },
+    { "n": 21, "pin": "127", "kind": "io" },
+    { "n": 22, "pin": "128", "kind": "io" },
+    { "n": 27, "pin": "132", "kind": "io" },
+    { "n": 28, "pin": "133", "kind": "io" },
+    { "n": 33, "pin": "138", "kind": "io" },
+    { "n": 34, "pin": "139", "kind": "io" },
+    { "n": 35, "pin": "140", "kind": "io" },
+    { "n": 36, "pin": "141", "kind": "io" },
+    { "n": 37, "pin": "142", "kind": "io" },
+    { "n": 38, "pin": "143", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector j 3",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 5, "pin": "74", "kind": "io" },
+    { "n": 6, "pin": "73", "kind": "io" },
+    { "n": 7, "pin": "76", "kind": "io" },
+    { "n": 8, "pin": "75", "kind": "io" },
+    { "n": 11, "pin": "78", "kind": "io" },
+    { "n": 12, "pin": "77", "kind": "io" },
+    { "n": 13, "pin": "82", "kind": "io" },
+    { "n": 14, "pin": "81", "kind": "io" },
+    { "n": 17, "pin": "84", "kind": "io" },
+    { "n": 18, "pin": "83", "kind": "io" },
+    { "n": 19, "pin": "86", "kind": "io" },
+    { "n": 20, "pin": "85", "kind": "io" },
+    { "n": 23, "pin": "92", "kind": "io" },
+    { "n": 24, "pin": "91", "kind": "io" },
+    { "n": 25, "pin": "94", "kind": "io" },
+    { "n": 26, "pin": "93", "kind": "io" },
+    { "n": 29, "pin": "96", "kind": "io" },
+    { "n": 30, "pin": "95", "kind": "io" },
+    { "n": 31, "pin": "98", "kind": "io" },
+    { "n": 32, "pin": "97", "kind": "io" },
+    { "n": 35, "pin": "100", "kind": "io" },
+    { "n": 36, "pin": "99", "kind": "io" },
+    { "n": 37, "pin": "105", "kind": "io" },
+    { "n": 38, "pin": "104", "kind": "io" },
+    { "n": 39, "pin": "107", "kind": "io" },
+    { "n": 40, "pin": "106", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector j 4",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 5, "pin": "1", "kind": "io" },
+    { "n": 6, "pin": "2", "kind": "io" },
+    { "n": 7, "pin": "3", "kind": "io" },
+    { "n": 8, "pin": "4", "kind": "io" },
+    { "n": 9, "pin": "5", "kind": "io" },
+    { "n": 10, "pin": "6", "kind": "io" },
+    { "n": 11, "pin": "9", "kind": "io" },
+    { "n": 12, "pin": "10", "kind": "io" },
+    { "n": 15, "pin": "11", "kind": "io" },
+    { "n": 16, "pin": "12", "kind": "io" },
+    { "n": 17, "pin": "13", "kind": "io" },
+    { "n": 18, "pin": "14", "kind": "io" },
+    { "n": 21, "pin": "19", "kind": "io" },
+    { "n": 22, "pin": "20", "kind": "io" },
+    { "n": 23, "pin": "21", "kind": "io" },
+    { "n": 24, "pin": "22", "kind": "io" },
+    { "n": 27, "pin": "23", "kind": "io" },
+    { "n": 28, "pin": "24", "kind": "io" },
+    { "n": 29, "pin": "25", "kind": "io" },
+    { "n": 30, "pin": "26", "kind": "io" },
+    { "n": 33, "pin": "27", "kind": "io" },
+    { "n": 34, "pin": "28", "kind": "io" },
+    { "n": 37, "pin": "32", "kind": "io" },
+    { "n": 38, "pin": "33", "kind": "io" },
+    { "n": 39, "pin": "34", "kind": "io" },
+    { "n": 40, "pin": "35", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector j 5",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "71", "kind": "io" },
+    { "n": 4, "pin": "69", "kind": "io" },
+    { "n": 5, "pin": "70", "kind": "io" },
+    { "n": 6, "pin": "68", "kind": "io" },
+    { "n": 7, "pin": "67", "kind": "io" },
+    { "n": 8, "pin": "62", "kind": "io" },
+    { "n": 9, "pin": "65", "kind": "io" },
+    { "n": 10, "pin": "61", "kind": "io" },
+    { "n": 13, "pin": "60", "kind": "io" },
+    { "n": 14, "pin": "58", "kind": "io" },
+    { "n": 15, "pin": "59", "kind": "io" },
+    { "n": 16, "pin": "57", "kind": "io" },
+    { "n": 19, "pin": "56", "kind": "io" },
+    { "n": 20, "pin": "54", "kind": "io" },
+    { "n": 21, "pin": "55", "kind": "io" },
+    { "n": 22, "pin": "52", "kind": "io" },
+    { "n": 25, "pin": "50", "kind": "io" },
+    { "n": 26, "pin": "48", "kind": "io" },
+    { "n": 27, "pin": "49", "kind": "io" },
+    { "n": 28, "pin": "47", "kind": "io" },
+    { "n": 31, "pin": "45", "kind": "io" },
+    { "n": 32, "pin": "43", "kind": "io" },
+    { "n": 33, "pin": "44", "kind": "io" },
+    { "n": 34, "pin": "42", "kind": "io" },
+    { "n": 37, "pin": "41", "kind": "io" },
+    { "n": 38, "pin": "39", "kind": "io" },
+    { "n": 39, "pin": "40", "kind": "io" },
+    { "n": 40, "pin": "38", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from Amaranth-Boards, machxo2_breakout.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/machxo2_breakout.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (C) 2019-2023 Amaranth HDL contributors"
+ ],
+ "signals": {
+  "board": "machxo2-breakout-lcmxo2-7000he",
+  "chip": "LCMXO2-7000HETG1444",
+  "note": "Read out of Amaranth-Boards, machxo2_breakout.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "led0", "pin": "97", "group": "lights", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led1", "pin": "98", "group": "lights", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led2", "pin": "99", "group": "lights", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led3", "pin": "100", "group": "lights", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led4", "pin": "104", "group": "lights", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led5", "pin": "105", "group": "lights", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led6", "pin": "106", "group": "lights", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led7", "pin": "107", "group": "lights", "trust": "Amaranth-Boards, not tried" }
+  ]
+ }
+}

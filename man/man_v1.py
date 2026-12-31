@@ -8,6 +8,7 @@
     python3 man_v1.py pins rw4            the pin file of the build, whole
     python3 man_v1.py target kintex blink the pin file of a design for another board, in that maker's form
     python3 man_v1.py header kintex       what the Verilog of a design needs to know of the board (clock, lights, sizes)
+    python3 man_v1.py cards [WORD]        the cards gathered from the net, all or those with WORD in name or chip
     python3 man_v1.py check               looks through everything
 A plan that would do harm is refused. A name can be shortened as long as only one fits."""
 import glob, json, os, sys
@@ -16,6 +17,18 @@ GIVES = ("io", "io, with care", "out only"); TAKES = ("io", "io, with care", "in
 def load(p): return json.load(open(p))
 def things(): return {d["id"]: d for d in map(load, sorted(glob.glob(H + "/boards/*.json")) + sorted(glob.glob(H + "/modules/*.json")) + sorted(glob.glob(OWN + "/boards/*.json")))}
 def plans(): return {os.path.basename(p)[:-5]: load(p) for p in sorted(glob.glob(H + "/plans/*.json"))}
+def library():
+    """the gathered cards (man/cards, see its README): {id: path}. Read only when asked for: they are many, and none has been tried by us"""
+    return {os.path.basename(p)[:-5]: p for p in sorted(glob.glob(H + "/cards/*.json"))}
+def card(name, D=None):
+    """a board by its name: ours and the user's own first, then the gathered ones"""
+    D = things() if D is None else D; B = library(); n = name.lower().replace(" ", "-").replace("_", "-")
+    try: return pick(name, D)
+    except SystemExit as e:
+        if "which one?" in str(e): raise
+    m = [n] if n in B else [k for k in B if all(w in k for w in n.split("-"))]
+    if len(m) == 1: return load(B[m[0]])
+    raise SystemExit("'%s': %s" % (name, "which one? " + ", ".join(m) if m else "not there. Ours: %s. And %d gathered ones: python3 man/man_v1.py cards [WORD]. Or put it in: man/add_v1.py" % (", ".join(D), len(B))))
 def pick(name, D):
     if name in D: return D[name]
     n = name.lower(); x = [k for k in D if str(D[k].get("short", "")).lower() == n]
@@ -124,14 +137,16 @@ def pinfile(d, ports, name):
             if r["trust"].startswith("NOT"): unsure.append("%s (%s): %s" % (n, pin, r["trust"]))
         if pin in seen: bad.append("%s and %s on the same pin %s" % (seen[pin], n, pin))
         seen[pin] = n; clk = bool(r and "hz" in r)
-        if f["format"] == "cst": o += ['IO_LOC "%s" %s;' % (n, pin), 'IO_PORT "%s" %s;' % (n, " ".join(["IO_TYPE=" + f["io"]] + ([f["clock"]] if clk else [f["out"]] if way == "out" else []) + ([f[pull]] if pull else [])))]
+        io = (r or {}).get("level") or f.get("io")
+        if f["format"] == "cst": o += ['IO_LOC "%s" %s;' % (n, pin), 'IO_PORT "%s" %s;' % (n, " ".join(["IO_TYPE=" + io] + ([f["clock"]] if clk else [f["out"]] if way == "out" else []) + ([f[pull]] if pull else [])))]
         elif f["format"] == "pcf": o.append(" ".join(["set_io"] + ([f[pull]] if pull and pull in f else []) + [n, pin])); clk and end.append("set_frequency %s %g" % (n, r["hz"] / 1e6))
-        elif f["format"] == "lpf": o += ['LOCATE COMP "%s" SITE "%s";' % (n, pin), 'IOBUF PORT "%s" %s;' % (n, " ".join(["IO_TYPE=" + f["io"]] + ([f[pull]] if pull else [])))]; clk and end.append('FREQUENCY PORT "%s" %g MHZ;' % (n, r["hz"] / 1e6))
+        elif f["format"] == "lpf": o += ['LOCATE COMP "%s" SITE "%s";' % (n, pin), 'IOBUF PORT "%s" %s;' % (n, " ".join(["IO_TYPE=" + io] + ([f[pull]] if pull else [])))]; clk and end.append('FREQUENCY PORT "%s" %g MHZ;' % (n, r["hz"] / 1e6))
         elif f["format"] == "xdc":
-            q = "[get_ports {%s}]" % n; o += ["set_property PACKAGE_PIN %s %s" % (pin, q), "set_property IOSTANDARD %s %s" % (f["io"], q)] + (["set_property %s %s" % (f[pull], q)] if pull else [])
+            q = "[get_ports {%s}]" % n; o += ["set_property PACKAGE_PIN %s %s" % (pin, q), "set_property IOSTANDARD %s %s" % (io, q)] + (["set_property %s %s" % (f[pull], q)] if pull else [])
             if clk: end.append("create_clock -period %.3f -name %s %s" % (1e9 / r["hz"], n, q))
         else:
             o.append("set_location_assignment %s -to %s" % (pin, n))
+            if io: o.append('set_instance_assignment -name IO_STANDARD "%s" -to %s' % (io, n))
             if pull == "up": o.append("set_instance_assignment -name %s -to %s" % (f["up"], n))
             if clk: end.append("# for the .sdc file: create_clock -period %.3f -name %s [get_ports %s]" % (1e9 / r["hz"], n, n))
     if f["format"] == "qsf": o = ['set_global_assignment -name FAMILY "%s"' % f["family"]] * (f.get("family", "?") != "?") + ["set_global_assignment -name DEVICE " + d["tools"]["device"]] + o
@@ -142,7 +157,7 @@ def header(d):
 def show(d, only=False):
     c = d.get("chip"); o = ["%s   (have it: %s)" % (d["name"], d["have"])] + (["  WHICH ONE: " + d["variant"]] if "variant" in d else [])
     if c: o.append("  chip %s: %s %s%s%s" % (c["part"], format(c.get("logic", 0), ",") if c.get("logic") else "", c.get("logic_unit", ""), ", %s registers" % format(c["registers"], ",") if "registers" in c else "", ", block RAM %s %s" % (c["block_ram"], c["block_ram_unit"]) if "block_ram" in c else ""))
-    o += ["  clock on pin %s: %g MHz" % (x["pin"], x["hz"] / 1e6) for x in d.get("roles", []) if "hz" in x] + ["  inside: " + ", ".join("%s %s" % (x["id"], x["pin"]) + ("?" if x["trust"].startswith("NOT") else "") for x in d.get("roles", []) if "hz" not in x)] * (len(d.get("roles", [])) > 1) + ["  signals: %.1f V, stands %.1f V   (%s)" % (d["io"]["volts"], d["io"]["stands"], d["io"]["trust"])] + ["  USB %s: %s" % (u["id"], u["what"]) for u in d.get("usb", [])] + ["  hold it: " + d["hold"]]
+    o += ["  clock on pin %s: %g MHz" % (x["pin"], x["hz"] / 1e6) for x in d.get("roles", []) if "hz" in x] + ["  inside: " + ", ".join("%s %s" % (x["id"], x["pin"]) + ("?" if x["trust"].startswith("NOT") else "") for x in d.get("roles", []) if "hz" not in x)] * (len(d.get("roles", [])) > 1) + [("  signals: %.1f V, stands %.1f V   (%s)" % (d["io"]["volts"], d["io"]["stands"], d["io"]["trust"]) if d["io"]["volts"] else "  signals: level not known")] + ["  USB %s: %s" % (u["id"], u["what"]) for u in d.get("usb", [])] + ["  hold it: " + d["hold"]]
     for r in d["rows"]:
         o.append("  %s, %s" % (r["name"], r["count"]))
         for p in r["pins"]:
@@ -176,15 +191,21 @@ def main(a):
         for i, d in T.items(): print("  %-20s %-62s have it: %s" % (i, d["name"], d["have"]))
         print("plans: " + ", ".join(L)); return 0
     if a[0] == "check": r = check(); print("\n".join(r + ["%d boards and modules, %d plans: %s" % (len(T), len(L), "NOT RIGHT" if r else "right")])); return bool(r)
-    if a[0] in ("show", "free") and len(a) == 2: print(show(pick(a[1], T), a[0] == "free")); return 0
+    if a[0] == "cards" and len(a) <= 2:
+        w = a[1].lower() if len(a) == 2 else ""; n = 0
+        for k, p in library().items():
+            d = load(p); c = d["chip"]; t = "%-34s %-34s %-24s %12s" % (k, d["name"][:34], c["part"][:24], format(c["logic"], ",") + " " + c.get("logic_unit", "")[:4] if "logic" in c else "size ?")
+            if w in (t + " " + c["maker"]).lower(): n += 1; print(t + ("" if d.get("pinfile") and role(d, "clock") and role(d, "led0") else "   description only"))
+        print("%d gathered cards%s. Published by others, not tried by us. One of them: python3 man/kit_v1.py NAME" % (n, " with '%s'" % w if w else "")); return 0
+    if a[0] in ("show", "free") and len(a) == 2: print(show(card(a[1], T), a[0] == "free")); return 0
     if a[0] == "find" and len(a) == 3:
-        d = pick(a[1], T); P = places(d, a[2]) or places(d, a[2].upper()); print("\n".join("%s %s: %s   (%s)" % (d["short"], p["pin"], where(r, p), p["kind"] + (", " + p["also"] if "also" in p else "")) for r, p in P) or "no pin '%s' on the rows of %s" % (a[2], d["name"])); return not P
+        d = card(a[1], T); P = places(d, a[2]) or places(d, a[2].upper()); print("\n".join("%s %s: %s   (%s)" % (d["short"], p["pin"], where(r, p), p["kind"] + (", " + p["also"] if "also" in p else "")) for r, p in P) or "no pin '%s' on the rows of %s" % (a[2], d["name"])); return not P
     plan = lambda n: load(n) if n.endswith(".json") else L[n] if n in L else pick(n, L)
     if a[0] == "wires" and len(a) == 2: p = Plan(plan(a[1])); print(p.text()); return bool(p.bad)
-    if a[0] == "header" and len(a) == 2: print(header(pick(a[1], T))); return 0
+    if a[0] == "header" and len(a) == 2: print(header(card(a[1], T))); return 0
     if a[0] == "pins" and len(a) == 2 or a[0] == "target" and len(a) == 3:
         q = plan(a[-1])
-        if a[0] == "target": d = pick(a[1], T); away = [x[0] for x in q["ports"] if ":" in x[1]]; b = ["these ports hang on wires of the plan: " + ", ".join(away)] if away else []
+        if a[0] == "target": d = card(a[1], T); away = [x[0] for x in q["ports"] if ":" in x[1]]; b = ["these ports hang on wires of the plan: " + ", ".join(away)] if away else []
         else: p = Plan(q); b = p.bad; d = p.board()
         t, c = pinfile(d, q["ports"], q["name"]); b = b + c; print("\n".join("NOT WRITTEN: " + x for x in b) if b else t); return bool(b)
     print(__doc__); return 2

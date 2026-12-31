@@ -1,0 +1,213 @@
+{
+ "man": "3.0",
+ "id": "fpgawars-alhambra2",
+ "short": "Fpgawars ALHAMBRA2",
+ "name": "Fpgawars ALHAMBRA2",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "iCE40HX4K-TQ144",
+  "maker": "Lattice",
+  "tool_device": "hx4k",
+  "tool_package": "tq144",
+  "logic": 3520,
+  "logic_unit": "LUT4",
+  "registers": 3520,
+  "block_ram": 20,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 0,
+  "plls": 2,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "49", "dir": "in", "hz": 12000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "61", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "62", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --hx4k --package tq144, icepack (open)",
+  "device": "iCE40HX4K-TQ144",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector d0",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "2", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d1",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "1", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d2",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "4", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d3",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "3", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d4",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "8", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d5",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "7", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d6",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "10", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d7",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "9", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d8",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "20", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d9",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "19", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d10",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "22", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d11",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "21", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d12",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "63", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector d13",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "64", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector a0",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "114", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector a1",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "115", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector a2",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "116", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector a3",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "117", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/fpgawars_alhambra2.py; nothing tried by us",
+  "pins": "every one of its 35 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/fpgawars_alhambra2.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2022 JM Robles <roblesjm@gmail.com>",
+  "Copyright (c) 2021 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "fpgawars-alhambra2",
+  "chip": "iCE40HX4K-TQ144",
+  "note": "Read out of LiteX-Boards, platforms/fpgawars_alhambra2.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_leds0", "pin": "45", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_leds1", "pin": "44", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_leds2", "pin": "43", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_leds3", "pin": "42", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_leds4", "pin": "41", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_leds5", "pin": "39", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_leds6", "pin": "38", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_leds7", "pin": "37", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sw1", "pin": "34", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sw2", "pin": "33", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk12", "pin": "49", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "62", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "61", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.clk", "pin": "70", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "71", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "68", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "67", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

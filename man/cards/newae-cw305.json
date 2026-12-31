@@ -1,0 +1,109 @@
+{
+ "man": "3.0",
+ "id": "newae-cw305",
+ "short": "Newae CW305",
+ "name": "Newae CW305",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the commonest level in the published file"
+ },
+ "chip": {
+  "part": "XC7A100TFTG256-2",
+  "maker": "AMD",
+  "vivado_part": "xc7a100tftg256-2",
+  "logic": 63400,
+  "logic_unit": "LUT6",
+  "registers": 126800,
+  "block_ram": 135,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 240,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "led0", "pin": "T2", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "T3", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "T4", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "button1", "pin": "R1", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7a100tftg256-2",
+  "device": "XC7A100TFTG256-2",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector expansion",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 5, "pin": "A12", "kind": "io" },
+    { "n": 6, "pin": "B12", "kind": "io" },
+    { "n": 7, "pin": "A14", "kind": "io" },
+    { "n": 8, "pin": "A13", "kind": "io" },
+    { "n": 9, "pin": "A15", "kind": "io" },
+    { "n": 10, "pin": "B15", "kind": "io" },
+    { "n": 11, "pin": "C12", "kind": "io" },
+    { "n": 12, "pin": "C11", "kind": "io" },
+    { "n": 13, "pin": "B14", "kind": "io" },
+    { "n": 14, "pin": "C14", "kind": "io" },
+    { "n": 15, "pin": "B16", "kind": "io" },
+    { "n": 16, "pin": "C16", "kind": "io" },
+    { "n": 17, "pin": "C13", "kind": "io" },
+    { "n": 18, "pin": "D13", "kind": "io" },
+    { "n": 23, "pin": "D15", "kind": "io" },
+    { "n": 25, "pin": "E15", "kind": "io" },
+    { "n": 26, "pin": "D16", "kind": "io" },
+    { "n": 27, "pin": "E13", "kind": "io" },
+    { "n": 28, "pin": "E16", "kind": "io" },
+    { "n": 29, "pin": "F15", "kind": "io" },
+    { "n": 30, "pin": "F12", "kind": "io" },
+    { "n": 31, "pin": "E11", "kind": "io" },
+    { "n": 32, "pin": "F13", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/newae_cw305.py; nothing tried by us",
+  "pins": "every one of its 33 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/newae_cw305.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2022 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "newae-cw305",
+  "chip": "XC7A100TFTG256-2",
+  "note": "Read out of LiteX-Boards, platforms/newae_cw305.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "T2", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "T3", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led2", "pin": "T4", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn", "pin": "R1", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw0", "pin": "J16", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw1", "pin": "K16", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw2", "pin": "K15", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw3", "pin": "L14", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sma_clk_in", "pin": "N11", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sma_clk_out", "pin": "T13", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "man": "3.0",
+ "id": "cora-z7-xc7z010",
+ "short": "Cora Z7 (xc7z010)",
+ "name": "Cora Z7 (xc7z010)",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7Z010CLG400-1",
+  "maker": "AMD",
+  "vivado_part": "xc7z010clg400-1",
+  "logic": 17600,
+  "logic_unit": "LUT6",
+  "registers": 35200,
+  "block_ram": 60,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 80,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "H16", "dir": "in", "hz": 125000000, "trust": "Amaranth-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "button1", "pin": "D19", "dir": "in", "trust": "Amaranth-Boards, not tried" },
+  { "id": "button2", "pin": "D20", "dir": "in", "trust": "Amaranth-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7z010clg400-1",
+  "device": "XC7Z010CLG400-1",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector pmod 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "Y18", "kind": "io" },
+    { "n": 2, "pin": "Y19", "kind": "io" },
+    { "n": 3, "pin": "Y16", "kind": "io" },
+    { "n": 4, "pin": "Y17", "kind": "io" },
+    { "n": 7, "pin": "U18", "kind": "io" },
+    { "n": 8, "pin": "U19", "kind": "io" },
+    { "n": 9, "pin": "W18", "kind": "io" },
+    { "n": 10, "pin": "W19", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 1",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "W14", "kind": "io" },
+    { "n": 2, "pin": "Y14", "kind": "io" },
+    { "n": 3, "pin": "T11", "kind": "io" },
+    { "n": 4, "pin": "T10", "kind": "io" },
+    { "n": 7, "pin": "V16", "kind": "io" },
+    { "n": 8, "pin": "W16", "kind": "io" },
+    { "n": 9, "pin": "V12", "kind": "io" },
+    { "n": 10, "pin": "W13", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector user dio 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "L19", "kind": "io" },
+    { "n": 2, "pin": "M19", "kind": "io" },
+    { "n": 3, "pin": "N20", "kind": "io" },
+    { "n": 4, "pin": "P20", "kind": "io" },
+    { "n": 5, "pin": "P19", "kind": "io" },
+    { "n": 6, "pin": "R19", "kind": "io" },
+    { "n": 7, "pin": "T20", "kind": "io" },
+    { "n": 8, "pin": "T19", "kind": "io" },
+    { "n": 9, "pin": "U20", "kind": "io" },
+    { "n": 10, "pin": "V20", "kind": "io" },
+    { "n": 11, "pin": "W20", "kind": "io" },
+    { "n": 12, "pin": "K19", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from Amaranth-Boards, cora_z7.py; nothing tried by us",
+  "pins": "every one of its 87 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/cora_z7.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (C) 2019-2023 Amaranth HDL contributors"
+ ],
+ "signals": {
+  "board": "cora-z7-xc7z010",
+  "chip": "XC7Z010CLG400-1",
+  "note": "Read out of Amaranth-Boards, cora_z7.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "rgb_led0.b", "pin": "L15", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "rgb_led0.g", "pin": "G17", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "rgb_led0.r", "pin": "N15", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "rgb_led1.b", "pin": "G14", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "rgb_led1.g", "pin": "L14", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "rgb_led1.r", "pin": "M15", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "button0", "pin": "D19", "group": "buttons and switches", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "button1", "pin": "D20", "group": "buttons and switches", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "clk125", "pin": "H16", "group": "clocks", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "i2c.scl", "pin": "P16", "group": "slow buses", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "i2c.sda", "pin": "P15", "group": "slow buses", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi.cipo", "pin": "W15", "group": "slow buses", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi.clk", "pin": "H15", "group": "slow buses", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi.copi", "pin": "T12", "group": "slow buses", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi.cs", "pin": "F16", "group": "slow buses", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "crypto_sda", "pin": "J15", "group": "other", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io0", "pin": "U14", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io1", "pin": "V13", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io2", "pin": "T14", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io3", "pin": "T15", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io4", "pin": "V17", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io5", "pin": "V18", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io6", "pin": "R17", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io7", "pin": "R14", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io8", "pin": "N18", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io9", "pin": "M18", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io10", "pin": "U15", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io11", "pin": "K18", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io12", "pin": "J18", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_0.io13", "pin": "G15", "group": "connector ck_io_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io26", "pin": "R16", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io27", "pin": "U12", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io28", "pin": "U13", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io29", "pin": "V15", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io30", "pin": "T16", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io31", "pin": "U17", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io32", "pin": "T17", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io33", "pin": "R18", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io34", "pin": "P18", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io35", "pin": "N17", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io36", "pin": "M17", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io37", "pin": "L17", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io38", "pin": "H17", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io39", "pin": "H18", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io40", "pin": "G18", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_io_1.io41", "pin": "L20", "group": "connector ck_io_1", "trust": "Amaranth-Boards, not tried" },
+   { "net": "ck_ioa_0.a", "pin": "M20", "group": "connector ck_ioa_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux1_n", "pin": "D18", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux1_p", "pin": "E17", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux5_n", "pin": "H20", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux5_p", "pin": "J20", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux6_n", "pin": "J14", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux6_p", "pin": "K14", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux9_n", "pin": "E19", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux9_p", "pin": "E18", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux13_n", "pin": "G20", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux13_p", "pin": "G19", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux15_n", "pin": "J16", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux15_p", "pin": "K16", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" }
+  ]
+ }
+}

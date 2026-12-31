@@ -1,0 +1,137 @@
+{
+ "man": "3.0",
+ "id": "seeedstudio-spartan-edge-accelerator",
+ "short": "Seeedstudio Spartan Edge Accelerator",
+ "name": "Seeedstudio Spartan Edge Accelerator",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7S15FTGB196-1",
+  "maker": "AMD",
+  "vivado_part": "xc7s15ftgb196-1",
+  "logic": 8000,
+  "logic_unit": "LUT6",
+  "registers": 16000,
+  "block_ram": 10,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 20,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "H4", "dir": "in", "hz": 100000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "J1", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "A13", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "button1", "pin": "C3", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button2", "pin": "M4", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7s15ftgb196-1",
+  "device": "XC7S15FTGB196-1",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector i2c",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "P12", "kind": "io" },
+    { "n": 1, "pin": "P13", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "6 of its 57 pins are not signal pins of this chip in the open tools' table: C7, D5, D7, D8, E7, F5. They can be pins of a fixed use, or a mistake in the published file.",
+  "Its signals work at several levels: 1.2, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/seeedstudio_spartan_edge_accelerator.py; nothing tried by us",
+  "pins": "51 of 57 pins are, 6 are not in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/seeedstudio_spartan_edge_accelerator.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2022 Primesh Pinto <primeshp@gmailcom>"
+ ],
+ "signals": {
+  "board": "seeedstudio-spartan-edge-accelerator",
+  "chip": "XC7S15FTGB196-1",
+  "note": "Read out of LiteX-Boards, platforms/seeedstudio_spartan_edge_accelerator.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "rgb", "pin": "N11", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led0", "pin": "J1", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "A13", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn0", "pin": "C3", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn1", "pin": "M4", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "rst_n", "pin": "D14", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100", "pin": "H4", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.cec", "pin": "E4", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.clk_n", "pin": "F4", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.clk_p", "pin": "G4", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.data0_n", "pin": "F1", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.data0_p", "pin": "G1", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.data1_n", "pin": "D2", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.data1_p", "pin": "E2", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.data2_n", "pin": "C1", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.data2_p", "pin": "D1", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.hpd", "pin": "D4", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.scl", "pin": "F3", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi.sda", "pin": "F2", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi.clkn", "pin": "F11", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi.clkp", "pin": "G11", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi.dn[0]", "pin": "J12", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi.dn[1]", "pin": "P11", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi.dp[0]", "pin": "J11", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi.dp[1]", "pin": "P10", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.a0", "pin": "F5", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.a1", "pin": "D8", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.a2", "pin": "C7", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.a3", "pin": "E7", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.a4", "pin": "D7", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.a5", "pin": "D5", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d0", "pin": "A12", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d1", "pin": "C12", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d4", "pin": "A5", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d5", "pin": "B5", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d6", "pin": "A4", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d7", "pin": "A3", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d8", "pin": "B3", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d9", "pin": "A2", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d10", "pin": "B2", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d11", "pin": "B1", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d12", "pin": "H1", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "ar_io.d13", "pin": "H2", "group": "connector ar_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "digital_d2.d2_0", "pin": "A10", "group": "connector digital_d2", "also_called": [ "ar_io.d2" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "digital_d2.d2_1", "pin": "B6", "group": "connector digital_d2", "also_called": [ "ar_io.d3" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "j10.j10_0", "pin": "N14", "group": "connector j10", "trust": "LiteX-Boards, not tried" },
+   { "net": "j10.j10_1", "pin": "M14", "group": "connector j10", "trust": "LiteX-Boards, not tried" },
+   { "net": "j10.j10_2", "pin": "C4", "group": "connector j10", "trust": "LiteX-Boards, not tried" },
+   { "net": "j10.j10_3", "pin": "B13", "group": "connector j10", "trust": "LiteX-Boards, not tried" },
+   { "net": "j10.j10_4", "pin": "N10", "group": "connector j10", "trust": "LiteX-Boards, not tried" },
+   { "net": "j10.j10_5", "pin": "M10", "group": "connector j10", "trust": "LiteX-Boards, not tried" },
+   { "net": "j10.j10_6", "pin": "B14", "group": "connector j10", "trust": "LiteX-Boards, not tried" },
+   { "net": "j10.j10_7", "pin": "D3", "group": "connector j10", "trust": "LiteX-Boards, not tried" },
+   { "net": "j10.j10_8", "pin": "P5", "group": "connector j10", "trust": "LiteX-Boards, not tried" },
+   { "net": "j10.j10_9", "pin": "E11", "group": "connector j10", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

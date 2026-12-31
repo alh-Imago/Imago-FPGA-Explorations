@@ -1,0 +1,229 @@
+{
+ "man": "3.0",
+ "id": "blackice",
+ "short": "Blackice",
+ "name": "Blackice",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "iCE40HX4K-TQ144",
+  "maker": "Lattice",
+  "tool_device": "hx4k",
+  "tool_package": "tq144",
+  "logic": 3520,
+  "logic_unit": "LUT4",
+  "registers": 3520,
+  "block_ram": 20,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 0,
+  "plls": 2,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "129", "dir": "in", "hz": 100000000, "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led0", "pin": "71", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led1", "pin": "67", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led2", "pin": "68", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led3", "pin": "70", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "uart_tx", "pin": "85", "dir": "out", "trust": "Amaranth-Boards, not tried" },
+  { "id": "uart_rx", "pin": "88", "dir": "in", "trust": "Amaranth-Boards, not tried" },
+  { "id": "button1", "pin": "63", "dir": "in", "trust": "Amaranth-Boards, not tried" },
+  { "id": "button2", "pin": "64", "dir": "in", "trust": "Amaranth-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --hx4k --package tq144, icepack (open)",
+  "device": "iCE40HX4K-TQ144",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector pmod 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "94", "kind": "io" },
+    { "n": 2, "pin": "91", "kind": "io" },
+    { "n": 3, "pin": "88", "kind": "io" },
+    { "n": 4, "pin": "85", "kind": "io" },
+    { "n": 7, "pin": "95", "kind": "io" },
+    { "n": 8, "pin": "93", "kind": "io" },
+    { "n": 9, "pin": "90", "kind": "io" },
+    { "n": 10, "pin": "87", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 1",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "105", "kind": "io" },
+    { "n": 2, "pin": "102", "kind": "io" },
+    { "n": 3, "pin": "99", "kind": "io" },
+    { "n": 4, "pin": "97", "kind": "io" },
+    { "n": 7, "pin": "104", "kind": "io" },
+    { "n": 8, "pin": "101", "kind": "io" },
+    { "n": 9, "pin": "98", "kind": "io" },
+    { "n": 10, "pin": "96", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 2",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "143", "kind": "io" },
+    { "n": 2, "pin": "114", "kind": "io" },
+    { "n": 3, "pin": "112", "kind": "io" },
+    { "n": 4, "pin": "107", "kind": "io" },
+    { "n": 7, "pin": "144", "kind": "io" },
+    { "n": 8, "pin": "113", "kind": "io" },
+    { "n": 9, "pin": "110", "kind": "io" },
+    { "n": 10, "pin": "106", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 3",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "10", "kind": "io" },
+    { "n": 2, "pin": "9", "kind": "io" },
+    { "n": 3, "pin": "2", "kind": "io" },
+    { "n": 4, "pin": "1", "kind": "io" },
+    { "n": 7, "pin": "8", "kind": "io" },
+    { "n": 8, "pin": "7", "kind": "io" },
+    { "n": 9, "pin": "4", "kind": "io" },
+    { "n": 10, "pin": "3", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 4",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "20", "kind": "io" },
+    { "n": 2, "pin": "19", "kind": "io" },
+    { "n": 3, "pin": "16", "kind": "io" },
+    { "n": 4, "pin": "15", "kind": "io" },
+    { "n": 7, "pin": "18", "kind": "io" },
+    { "n": 8, "pin": "17", "kind": "io" },
+    { "n": 9, "pin": "12", "kind": "io" },
+    { "n": 10, "pin": "11", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 5",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "34", "kind": "io" },
+    { "n": 2, "pin": "33", "kind": "io" },
+    { "n": 3, "pin": "22", "kind": "io" },
+    { "n": 4, "pin": "21", "kind": "io" },
+    { "n": 7, "pin": "32", "kind": "io" },
+    { "n": 8, "pin": "31", "kind": "io" },
+    { "n": 9, "pin": "26", "kind": "io" },
+    { "n": 10, "pin": "25", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 6",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "29", "kind": "io" },
+    { "n": 2, "pin": "28", "kind": "io" },
+    { "n": 3, "pin": "24", "kind": "io" },
+    { "n": 4, "pin": "23", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 7",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "71", "kind": "io" },
+    { "n": 2, "pin": "67", "kind": "io" },
+    { "n": 3, "pin": "68", "kind": "io" },
+    { "n": 4, "pin": "70", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from Amaranth-Boards, blackice.py; nothing tried by us",
+  "pins": "every one of its 100 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/blackice.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (C) 2019-2023 Amaranth HDL contributors"
+ ],
+ "signals": {
+  "board": "blackice",
+  "chip": "iCE40HX4K-TQ144",
+  "note": "Read out of Amaranth-Boards, blackice.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "led0", "pin": "71", "group": "lights", "level": "SB_LVCMOS", "also_called": [ "led_b" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "led1", "pin": "67", "group": "lights", "level": "SB_LVCMOS", "also_called": [ "led_g" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "led2", "pin": "68", "group": "lights", "level": "SB_LVCMOS", "also_called": [ "led_o" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "led3", "pin": "70", "group": "lights", "level": "SB_LVCMOS", "also_called": [ "led_r" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "button0", "pin": "63", "group": "buttons and switches", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "button1", "pin": "64", "group": "buttons and switches", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "switch0", "pin": "37", "group": "buttons and switches", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "switch1", "pin": "38", "group": "buttons and switches", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "switch2", "pin": "39", "group": "buttons and switches", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "switch3", "pin": "41", "group": "buttons and switches", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "clk100", "pin": "129", "group": "clocks", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.rx", "pin": "88", "group": "serial", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.tx", "pin": "85", "group": "serial", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[0]", "pin": "137", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[1]", "pin": "138", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[2]", "pin": "139", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[3]", "pin": "141", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[4]", "pin": "142", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[5]", "pin": "42", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[6]", "pin": "43", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[7]", "pin": "44", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[8]", "pin": "73", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[9]", "pin": "74", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[10]", "pin": "75", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[11]", "pin": "76", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[12]", "pin": "115", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[13]", "pin": "116", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[14]", "pin": "117", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[15]", "pin": "118", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[16]", "pin": "119", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.a[17]", "pin": "78", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.cs", "pin": "136", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[0]", "pin": "135", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[1]", "pin": "134", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[2]", "pin": "130", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[3]", "pin": "128", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[4]", "pin": "125", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[5]", "pin": "124", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[6]", "pin": "122", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[7]", "pin": "121", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[8]", "pin": "61", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[9]", "pin": "60", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[10]", "pin": "56", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[11]", "pin": "55", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[12]", "pin": "52", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[13]", "pin": "49", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[14]", "pin": "48", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.d[15]", "pin": "47", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.oe", "pin": "45", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "sram.we", "pin": "120", "group": "memory", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" }
+  ]
+ }
+}

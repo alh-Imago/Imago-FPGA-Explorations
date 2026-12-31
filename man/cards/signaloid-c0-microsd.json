@@ -1,0 +1,97 @@
+{
+ "man": "3.0",
+ "id": "signaloid-c0-microsd",
+ "short": "Signaloid C0 Microsd",
+ "name": "Signaloid C0 Microsd",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "iCE40UP5K-UWG30",
+  "maker": "Lattice",
+  "tool_device": "up5k",
+  "tool_package": "uwg30",
+  "logic": 5280,
+  "logic_unit": "LUT4",
+  "registers": 5280,
+  "block_ram": 30,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 8,
+  "plls": 1,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "B3", "dir": "in", "hz": 12000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "B5", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "A5", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "A4", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "B3", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --up5k --package uwg30, icepack (open)",
+  "device": "iCE40UP5K-UWG30",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector SD",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "E5", "kind": "io" },
+    { "n": 2, "pin": "F5", "kind": "io" },
+    { "n": 3, "pin": "A4", "kind": "io" },
+    { "n": 5, "pin": "B3", "kind": "io" },
+    { "n": 7, "pin": "A1", "kind": "io" },
+    { "n": 8, "pin": "A2", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "Its signals work at several levels: 1.8, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/signaloid_c0_microsd.py; nothing tried by us",
+  "pins": "every one of its 12 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/signaloid_c0_microsd.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2024, Signaloid <developer-support@signaloid.com>"
+ ],
+ "signals": {
+  "board": "signaloid-c0-microsd",
+  "chip": "iCE40UP5K-UWG30",
+  "note": "Read out of LiteX-Boards, platforms/signaloid_c0_microsd.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "B5", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "A5", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "B3", "group": "serial", "level": "LVCMOS33", "also_called": [ "clk12", "SD_CLK" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "A4", "group": "serial", "level": "LVCMOS33", "also_called": [ "SD_CMD" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.clk", "pin": "D1", "group": "loading flash", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "C1", "group": "loading flash", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "E1", "group": "loading flash", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "F1", "group": "loading flash", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "SD_DAT0", "pin": "A1", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "SD_DAT1", "pin": "A2", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "SD_DAT2", "pin": "E5", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "SD_DAT3", "pin": "F5", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

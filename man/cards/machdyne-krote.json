@@ -1,0 +1,156 @@
+{
+ "man": "3.0",
+ "id": "machdyne-krote",
+ "short": "Machdyne Krote",
+ "name": "Machdyne Krote",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "iCE40HX8K-BG121",
+  "maker": "Lattice",
+  "tool_device": "hx8k",
+  "tool_package": "bg121",
+  "logic": 7680,
+  "logic_unit": "LUT4",
+  "registers": 7680,
+  "block_ram": 32,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 0,
+  "plls": 2,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "B6", "dir": "in", "hz": 100000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "E2", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "F1", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "G2", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led3", "pin": "J2", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "K5", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "K3", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --hx8k --package bg121, icepack (open)",
+  "device": "iCE40HX8K-BG121",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector PMODA",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "E1", "kind": "io" },
+    { "n": 1, "pin": "B1", "kind": "io" },
+    { "n": 2, "pin": "A2", "kind": "io" },
+    { "n": 3, "pin": "A4", "kind": "io" },
+    { "n": 4, "pin": "D1", "kind": "io" },
+    { "n": 5, "pin": "C1", "kind": "io" },
+    { "n": 6, "pin": "A1", "kind": "io" },
+    { "n": 7, "pin": "A3", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector PMODB",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "L3", "kind": "io" },
+    { "n": 1, "pin": "L1", "kind": "io" },
+    { "n": 2, "pin": "H1", "kind": "io" },
+    { "n": 3, "pin": "G3", "kind": "io" },
+    { "n": 4, "pin": "L2", "kind": "io" },
+    { "n": 5, "pin": "K1", "kind": "io" },
+    { "n": 6, "pin": "J1", "kind": "io" },
+    { "n": 7, "pin": "F2", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector PMODC",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "A8", "kind": "io" },
+    { "n": 1, "pin": "A10", "kind": "io" },
+    { "n": 2, "pin": "A11", "kind": "io" },
+    { "n": 3, "pin": "C11", "kind": "io" },
+    { "n": 4, "pin": "A9", "kind": "io" },
+    { "n": 5, "pin": "D10", "kind": "io" },
+    { "n": 6, "pin": "B11", "kind": "io" },
+    { "n": 7, "pin": "D11", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector PMODD",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "E9", "kind": "io" },
+    { "n": 1, "pin": "G10", "kind": "io" },
+    { "n": 2, "pin": "F10", "kind": "io" },
+    { "n": 3, "pin": "H11", "kind": "io" },
+    { "n": 4, "pin": "E11", "kind": "io" },
+    { "n": 5, "pin": "G11", "kind": "io" },
+    { "n": 6, "pin": "G9", "kind": "io" },
+    { "n": 7, "pin": "H10", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector PMODE",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "L8", "kind": "io" },
+    { "n": 1, "pin": "K5", "kind": "io" },
+    { "n": 2, "pin": "K3", "kind": "io" },
+    { "n": 3, "pin": "L5", "kind": "io" },
+    { "n": 4, "pin": "L7", "kind": "io" },
+    { "n": 5, "pin": "K4", "kind": "io" },
+    { "n": 6, "pin": "K2", "kind": "io" },
+    { "n": 7, "pin": "L4", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/machdyne_krote.py; nothing tried by us",
+  "pins": "every one of its 49 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/machdyne_krote.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2018 William D. Jones <thor0505@comcast.net>",
+  "Copyright (c) 2019 Florent Kermarrec <florent@enjoy-digital.fr>",
+  "Copyright (c) 2022 Lone Dynamics Corporation <info@lonedynamics.com>"
+ ],
+ "signals": {
+  "board": "machdyne-krote",
+  "chip": "iCE40HX8K-BG121",
+  "note": "Read out of LiteX-Boards, platforms/machdyne_krote.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led[0]", "pin": "E2", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led[1]", "pin": "F1", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led[2]", "pin": "G2", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led[3]", "pin": "J2", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100", "pin": "B6", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "K3", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "K5", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.clk", "pin": "L10", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "K10", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "J9", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "K9", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

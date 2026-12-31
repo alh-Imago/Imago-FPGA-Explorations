@@ -1,0 +1,97 @@
+{
+ "man": "3.0",
+ "id": "aliexpress-xc7k420t",
+ "short": "Aliexpress XC7K420T",
+ "name": "Aliexpress XC7K420T",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7K420TFFG901-1",
+  "maker": "AMD",
+  "vivado_part": "xc7k420tffg901-1",
+  "logic": 260600,
+  "logic_unit": "LUT6",
+  "registers": 521200,
+  "block_ram": 835,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 1680,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "G27", "dir": "in", "hz": 100000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "AJ22", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "AJ21", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "AK21", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led3", "pin": "AK20", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led4", "pin": "AK19", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led5", "pin": "AJ19", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led6", "pin": "AK18", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led7", "pin": "AJ18", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "AK23", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "AJ23", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7k420tffg901-1",
+  "device": "XC7K420TFFG901-1",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [
+  "1 of its 19 pins are not signal pins of this chip in the open tools' table: W12. They can be pins of a fixed use, or a mistake in the published file."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/aliexpress_xc7k420t.py; nothing tried by us",
+  "pins": "18 of 19 pins are, 1 are not in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/aliexpress_xc7k420t.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2022 Alex Petrov <sysman@sysman.net>"
+ ],
+ "signals": {
+  "board": "aliexpress-xc7k420t",
+  "chip": "XC7K420TFFG901-1",
+  "note": "Read out of LiteX-Boards, platforms/aliexpress_xc7k420t.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "AJ22", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "AJ21", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led2", "pin": "AK21", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led3", "pin": "AK20", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led4", "pin": "AK19", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led5", "pin": "AJ19", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led6", "pin": "AK18", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led7", "pin": "AJ18", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_k2", "pin": "AK16", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_k3", "pin": "AK15", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "cpu_reset", "pin": "W12", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100", "pin": "G27", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "AJ23", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "AK23", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "V26", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.cs_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.hold", "pin": "T28", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[3]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "T30", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[1]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "R30", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[0]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.wp", "pin": "R28", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[2]" ], "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

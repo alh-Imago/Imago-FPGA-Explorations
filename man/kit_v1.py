@@ -23,8 +23,9 @@ def fits(b):
         except SystemExit: pass
     return o
 def sheet(s, files):
-    b = s.b; c = b["chip"]; h = s.chip["has"] if s.chip else {k: c[k] for k in c if k in ("logic", "logic_unit", "registers", "block_ram", "block_ram_unit", "multipliers")}; T = b["tools"]; o = []; add = o.append
+    b = s.b; c = b["chip"]; h = s.chip["has"] if s.chip else {k: c[k] for k in c if k in ("logic", "logic_unit", "registers", "block_ram", "block_ram_unit", "multipliers") and c[k] is not None}; T = b["tools"]; o = []; add = o.append
     own = b.get("own"); add("<h1>%s</h1><p class=\"s\">%s, %s. Written by man/kit_v1.py on %s from the MAN database.</p>" % (E(b["name"]), E(c["part"]), E(c["maker"]), time.strftime("%d %B %Y")))
+    if b.get("gathered"): add('<div class="w">Gathered from a published description. We have not tried this card: compare it with the card and its papers before you wire or load anything.</div><p></p>')
     if b.get("cautions"): add('<div class="w"><ul>%s</ul></div>' % "".join("<li>%s</li>" % E(x) for x in b["cautions"]))
     names = dict(logic="logic cells (%s)" % h.get("logic_unit", "?"), registers="registers", block_ram="block RAM (%s)" % h.get("block_ram_unit", "blocks"), multipliers="multipliers", clock_managers="clock managers", plls="PLLs", transceivers="fast transceivers", pcie_blocks="PCIe blocks", slices="slices", slices_with_ram="of these can be small RAM", jtag_chains="JTAG chains for the design", clock_nets="clock nets")
     add("<h2>What the chip has</h2>" + table(("", "how many"), [(v, n_(h.get(k))) for k, v in names.items() if k in h or k in ("logic", "registers", "block_ram", "multipliers")], (1,)))
@@ -33,7 +34,7 @@ def sheet(s, files):
     f = fits(b)
     if f: add("<h2>What fits</h2>" + table(("", "logic cells", "of the chip", ""), f, (1, 2)) + '<p class="s">Estimates from blocks measured alone; see man/README.md. Another list: <code>python3 man/costs_v1.py fit %s ...</code></p>' % E(b["id"]))
     add("<h2>On the card</h2>" + table(("", "pin", "", "how sure"), [(r["id"], r["pin"] + (" (%s)" % M.where(*M.places(b, r["pin"])[0]) if M.places(b, r["pin"]) else ""), "%g MHz" % (r["hz"] / 1e6) if "hz" in r else "; ".join(x for x in (("lit = " + r["lit"]) if "lit" in r else "", {"in": "into the chip", "out": "out of the chip", "both": "both ways"}.get(r["dir"], r["dir"]), r.get("also", "")) if x), r["trust"]) for r in b.get("roles", [])]))
-    add("<p>Signals work at <b>%s V</b>; a pin stands up to %s V. <span class=\"s\">(%s)</span></p>" % (b["io"]["volts"], b["io"]["stands"], E(b["io"]["trust"])))
+    add("<p>Signals work at <b>%s</b>; a pin stands up to %s. <span class=\"s\">(%s)</span></p>" % (tuple("%s V" % x if x else "a level that is not known" for x in (b["io"]["volts"], b["io"]["stands"])) + (E(b["io"]["trust"]),)))
     if b.get("usb"): add("<p>USB: %s.</p>" % "; ".join("%s, %s" % (E(u["id"]), E(u["what"])) for u in b["usb"]))
     if b["rows"]:
         add("<h2>Pins to wire</h2><p>Hold it: %s. Numbers printed on the card: %s.</p><div class=\"rows\">" % (E(b["hold"]), {True: "yes", False: "no, count"}.get(b.get("numbers_printed"), E(b.get("numbers_printed")))))
@@ -91,8 +92,8 @@ project_close
 def build(b, chip):
     """(build script, name of what comes out, other files)"""
     f = b["pinfile"]["format"]; hz = M.role(b, "clock")["hz"]; mhz = "%g" % (hz / 1e6); name = b["name"]; h = HEAD % ("build.sh", name)
-    fam = (chip or {}).get("tool_family")
-    if f == "cst": return h + OPEN % "out/blink.fs" + "yosys -q -p 'read_verilog -I. blink.v; synth_gowin -top blink -nowidelut -json out/blink.json' || exit 1\nPNR=$(find_ nextpnr-himbaechel nextpnr-himbaechel-gowin yowasp-nextpnr-himbaechel-gowin) || exit 1\n\"$PNR\" --device '%s' %s--vopt cst=blink.cst --json out/blink.json --write out/pnr.json --freq %s > out/pnr.log 2>&1 || { grep ERROR out/pnr.log; exit 1; }\nF=$(grep 'Max frequency' out/pnr.log | tail -1); echo \"$F\"; case \"$F\" in *PASS*) ;; *) echo 'timing not met: nothing to load'; exit 1;; esac\ngowin_pack -d '%s' -o out/blink.fs out/pnr.json && echo 'made: out/blink.fs'\n" % (b["tools"]["device"], "--vopt family=%s " % fam if fam else "", mhz, fam or b["tools"]["device"]), "out/blink.fs", {}
+    fam = (chip or {}).get("tool_family"); five = (fam or "").startswith("GW5")                 # on these chips the lights often sit on loading pins, which have to be let go
+    if f == "cst": return h + OPEN % "out/blink.fs" + "yosys -q -p 'read_verilog -I. blink.v; synth_gowin -top blink -nowidelut -json out/blink.json' || exit 1\nPNR=$(find_ nextpnr-himbaechel nextpnr-himbaechel-gowin yowasp-nextpnr-himbaechel-gowin) || exit 1\n\"$PNR\" --device '%s' %s--vopt cst=blink.cst --json out/blink.json --write out/pnr.json --freq %s > out/pnr.log 2>&1 || { grep ERROR out/pnr.log; exit 1; }\nF=$(grep 'Max frequency' out/pnr.log | tail -1); echo \"$F\"; case \"$F\" in *PASS*) ;; *) echo 'timing not met: nothing to load'; exit 1;; esac\ngowin_pack %s-d '%s' -o out/blink.fs out/pnr.json && echo 'made: out/blink.fs'\n" % (b["tools"]["device"], ("--vopt family=%s " % fam if fam else "") + ("--vopt sspi_as_gpio " if five else ""), mhz, "--sspi_as_gpio " if five else "", fam or b["tools"]["device"]), "out/blink.fs", {}
     if f in ("pcf", "lpf"):
         ice = f == "pcf"; x = dict(s="ice40" if ice else "ecp5", d=chip["tool_device"], k=chip["tool_package"], f=f, m=mhz, o="asc" if ice else "config", w="--asc" if ice else "--textcfg", p="icepack out/blink.asc out/blink.bin" if ice else "ecppack out/blink.config out/blink.bit", e="bin" if ice else "bit", c="--pcf" if ice else "--lpf")
         return h + (OPEN % "out/blink.%(e)s") % x + ("yosys -q -p 'read_verilog -I. blink.v; synth_%(s)s -top blink -json out/blink.json' || exit 1\nPNR=$(find_ nextpnr-%(s)s yowasp-nextpnr-%(s)s) || exit 1\n\"$PNR\" --%(d)s --package %(k)s %(c)s blink.%(f)s --json out/blink.json %(w)s out/blink.%(o)s --freq %(m)s > out/pnr.log 2>&1 || { grep ERROR out/pnr.log; exit 1; }\nF=$(grep 'Max frequency' out/pnr.log | tail -1); echo \"$F\"; case \"$F\" in *PASS*) ;; *) echo 'timing not met: nothing to load'; exit 1;; esac\n%(p)s && echo 'made: out/blink.%(e)s'\n") % x, "out/blink." + x["e"], {}
@@ -106,19 +107,21 @@ def signals(s):
             if x["group"] == g: n, p, l = x["net"], x["pin"], x.get("level"); o.append("%s " % h + {"cst": 'IO_LOC "%s" %s;' % (n, p), "pcf": "set_io %s %s" % (n, p), "lpf": 'LOCATE COMP "%s" SITE "%s";%s' % (n, p, ' IOBUF PORT "%s" IO_TYPE=%s;' % (n, l) if l else ""), "xdc": "set_property -dict {PACKAGE_PIN %s%s} [get_ports {%s}]" % (p, " IOSTANDARD " + l if l else "", n), "qsf": "set_location_assignment PIN_%s -to %s" % (p, n)}[f])
     return "\n".join(o) + "\n"
 def make(name, out=None):
-    B = C.boards(); s = B[M.pick(name, {k: x.b for k, x in B.items()})["id"]]; b = s.b; out = out or H + "/kits/" + b["id"]; F = {}; e = b["pinfile"]["format"]; why = None
+    s = C.one(name); b = s.b; out = out or H + "/kits/" + b["id"]; F = {}; e = (b.get("pinfile") or {}).get("format"); why = None
     if os.path.isdir(out) and os.listdir(out) and not os.path.exists(out + "/SHEET.html"): raise SystemExit("%s is there and was not made by this program: not touched" % out)
     leds = [r for r in b.get("roles", []) if r["id"].startswith("led") and not r["trust"].startswith("NOT")]; clock = M.role(b, "clock")
-    if clock and leds:
-        n = len(leds); F["board.vh"] = M.header(b) + "\n"; t, bad = M.pinfile(b, [["CLK", "clock"]] + [["LED[%d]" % i if n > 1 or e != "pcf" else "LED", r["id"]] for i, r in enumerate(leds)], "blink")
+    if not e: why = "no way to write a pin file for %s chips from here yet" % b["chip"]["maker"]
+    elif clock and leds:
+        leds = [r for r in leds if r["lit"] == leds[0]["lit"]][:8]
+        n = len(leds); F["board.vh"] = M.header(b) + "\n"; t, bad = M.pinfile(b, [["CLK", "clock"]] + [["LED[%d]" % i if n > 1 or e not in ("pcf", "cst") else "LED", r["id"]] for i, r in enumerate(leds)], "blink")
         if bad: raise SystemExit("\n".join(bad))
         if len({r["lit"] for r in leds}) > 1: why = "its lights are not all lit by the same level"
         else:
-            F["blink.v"] = BLINK % (b["name"], "blink." + e, n); F["blink." + e] = t + "\n"; F["build.sh"], made, more = build(b, s.chip); F.update(more); load = b["tools"].get("load", "")
+            F["blink.v"] = BLINK % (b["name"], "blink." + e, n); F["blink." + e] = t + "\n"; F["build.sh"], made, more = build(b, s.chip or b["chip"]); F.update(more); load = b["tools"].get("load", "")
             if re.search(r"\bFILE\.\w+$", load):
                 w = b["tools"].get("load_with"); cmd = re.sub(r"FILE\.\w+$", made, load); F["load.sh"] = HEAD % ("load.sh", b["name"]) + ("# %s\n" % b["tools"]["note"] if "note" in b["tools"] else "") + "[ -f %s ] || { echo 'nothing built yet: bash build.sh'; exit 1; }\n" % made + ("command -v %s >/dev/null && exec %s %s\n" % (w.split()[0], w, cmd) if w else "") + cmd + "\n"
     else: why = "no %s of it is known for sure" % ("clock" if not clock else "light")
-    if s.nets.get("nets"): F["signals." + e] = signals(s)
+    if s.nets.get("nets") and e: F["signals." + e] = signals(s)
     F["SHEET.html"] = sheet(s, sorted(list(F) + ["SHEET.html"])); os.makedirs(out, exist_ok=True)
     for f, t in F.items(): open(out + "/" + f, "w").write(t)
     return s, out, F, why

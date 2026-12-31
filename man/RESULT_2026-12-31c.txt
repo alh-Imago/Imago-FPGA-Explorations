@@ -77,7 +77,7 @@ the chip, from a blank project
 the card
   ok    from the .xdc that comes with it 
   ok        a design for any board gets its pin file for this one 
-  ok        and its header 
+  ok        and its header, with the size of the chip 
   ok        and can be shown 
   ok        it can be looked at like ours 
   ok        and is checked with ours 
@@ -109,6 +109,27 @@ cards of the other makers, and their kits
   ok    the card taken out, with its signals 
   ok    refused: something that is not there 
   ok    nothing of ours was touched 
+PASS
+== test_cards_v1.py
+  ok    275 cards 
+  ok    each has the name of its file 
+  ok    each names source, licence and people 
+  ok    nothing in them is called tried 
+  ok    none has the name of one of ours 
+  ok    clock, lights and the rest are among the signals of the card 
+  ok    one line for a pin 
+  ok    one pin for a name 
+  ok    clocks between 1 and 500 MHz 
+  ok    names as they are written 
+  ok    each can be opened, checked and put on a page 
+  ok    tang, kintex, icebreaker, qmtech still mean ours 
+  ok    a gathered one by a part of its name 
+  ok    'zynq?': 'zynq?': not there. Ours: arria10-mustang-f100, icebreaker, kintex7-yp 
+  ok    'alinx': 'alinx': which one? alinx-ax7010, alinx-ax7020, alinx-ax7035, alinx-ax 
+  ok    Basys 3: the sheet says that it was not tried; clock and eight lights in the project 
+  ok    KC705: its clock is a pair, so a description only 
+  ok    DE0-Nano: family and level for Quartus 
+  ok    the sweep knows every card, and nothing failed in it 
 PASS
 == test_man_v1.py
 every file whole, every plan sound: 9 boards and modules, 7 plans                                    right

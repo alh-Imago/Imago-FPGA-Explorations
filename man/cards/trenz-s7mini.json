@@ -1,0 +1,107 @@
+{
+ "man": "3.0",
+ "id": "trenz-s7mini",
+ "short": "Trenz S7MINI",
+ "name": "Trenz S7MINI",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7S25FTGB196-1",
+  "maker": "AMD",
+  "vivado_part": "xc7s25ftgb196-1",
+  "logic": 14600,
+  "logic_unit": "LUT6",
+  "registers": 29200,
+  "block_ram": 45,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 80,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "L5", "dir": "in", "hz": 100000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "D14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "C14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "A5", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "A12", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "A4", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7s25ftgb196-1",
+  "device": "XC7S25FTGB196-1",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector porta",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "C3", "kind": "io" },
+    { "n": 1, "pin": "E4", "kind": "io" },
+    { "n": 2, "pin": "C5", "kind": "io" },
+    { "n": 3, "pin": "B3", "kind": "io" },
+    { "n": 4, "pin": "A3", "kind": "io" },
+    { "n": 5, "pin": "D4", "kind": "io" },
+    { "n": 6, "pin": "C4", "kind": "io" },
+    { "n": 7, "pin": "A2", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/trenz_s7mini.py; nothing tried by us",
+  "pins": "every one of its 28 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/trenz_s7mini.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "This file is Copyright (c) 2019 Antti Lukats <antti.lukats@gmail.com>",
+  "This file is Copyright (c) 2015-2019 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "trenz-s7mini",
+  "chip": "XC7S25FTGB196-1",
+  "note": "Read out of LiteX-Boards, platforms/trenz_s7mini.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "D14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "C14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn", "pin": "A4", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw", "pin": "D3", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "cpu_reset", "pin": "A10", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.rst_n", "pin": "P3", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100", "pin": "L5", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "A12", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "A5", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.clk", "pin": "N1", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.cs_n", "pin": "P2", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[0]", "pin": "P11", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[1]", "pin": "P12", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[2]", "pin": "N4", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[3]", "pin": "P10", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[4]", "pin": "P5", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[5]", "pin": "N10", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[6]", "pin": "N11", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[7]", "pin": "P13", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.rwds", "pin": "P4", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

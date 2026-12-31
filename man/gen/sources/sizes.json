@@ -1,0 +1,10 @@
+{
+ "note": "how much a chip has, where the pin tables do not say. 7 series: AMD's 7 Series Product Selection Guide (registers, block RAM, multipliers; logic is half the registers, four LUTs and eight registers a slice), read 31 Dec 2026; the 12 dies the open tools' database describes itself were counted there and are the same. Zynq: counted in that database. ECP5: Lattice's product page, logic in rounded thousands as printed there.",
+ "7series": {
+  "xc7s6": [3750, 7500, 5, 10], "xc7s15": [8000, 16000, 10, 20], "xc7s25": [14600, 29200, 45, 80], "xc7s50": [32600, 65200, 75, 120], "xc7s75": [48000, 96000, 90, 140], "xc7s100": [64000, 128000, 120, 160],
+  "xc7a12t": [8000, 16000, 20, 40], "xc7a15t": [10400, 20800, 25, 45], "xc7a25t": [14600, 29200, 45, 80], "xc7a35t": [20800, 41600, 50, 90], "xc7a50t": [32600, 65200, 75, 120], "xc7a75t": [47200, 94400, 105, 180], "xc7a100t": [63400, 126800, 135, 240], "xc7a200t": [134600, 269200, 365, 740],
+  "xc7k70t": [41000, 82000, 135, 240], "xc7k160t": [101400, 202800, 325, 600], "xc7k325t": [203800, 407600, 445, 840], "xc7k355t": [222600, 445200, 715, 1440], "xc7k410t": [254200, 508400, 795, 1540], "xc7k420t": [260600, 521200, 835, 1680], "xc7k480t": [298600, 597200, 955, 1920],
+  "xc7z010": [17600, 35200, 60, 80], "xc7z020": [53200, 106400, 140, 220]
+ },
+ "ecp5": { "12": [12000, null, 32, 28], "25": [24000, null, 56, 28], "45": [44000, null, 108, 72], "85": [84000, null, 208, 156] }
+}

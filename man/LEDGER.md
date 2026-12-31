@@ -76,3 +76,19 @@ Alan: it should be the same for Gowin and the iCEBreaker; and the database shoul
 - **Found on the way:** the iCEBreaker and the Tang show the same USB number (0403:6010). `tools/ports_v1.py` and the front end's program now tell them apart by the name USB gives ("iCEBreaker", general knowledge, not seen here). One printed Gowin name can stand for two versions of a chip, whose designs do not load into each other; the program asks which. On Lattice and Gowin chips a clock may come in on an ordinary pin, so there it is a remark, no refusal.
 
 Tests: `test_add_v1.py` builds and places the first project for the Tang, the iCEBreaker, an HX8K and a GW1NR-9 with the real open tools. **No kit has been loaded into a card yet**, and those for Vivado and Quartus have not been run. The older sizes page is unchanged: blocks are measured for the Tang and the 7 series only, so the iCEBreaker's page has no "what fits".
+
+### man-8 (31 Dec 2026): the first kit in a card, PASS; 275 cards gathered from the net
+
+**The Kintex kit runs.** Alan built and loaded `kits/kintex7-ypcb00338`: Vivado, WNS 17.211 ns of 20, WHS 0.194 ns, nothing unrouted, loaded into SRAM, `done 1`, and the three lights count. So the way from the database over pin file, Vivado and loader to lights on a card is proved, and with it clock, light pins and polarity of that card once more.
+
+Alan: now that there is a page for a card, fill the database from what is free on the net.
+
+- **`cards/`: 275 cards** out of two open collections, LiteX-Boards and Amaranth-Boards (both BSD-2; `cards/LICENCES.md`). Kept apart from `boards/`, which are the ones we have. Each names its source and its authors and says that we have not tried it.
+- **How far to trust them:** four of ours are in LiteX-Boards as well. Kintex card: all 328 signals the same. Tang, iCEBreaker, QMTECH: clock, lights, buttons, serial pins the same. (The Kintex files there may go back to the same maker's file as ours.)
+- **Each pin was looked up in the chip's own table** where there is an open one; 40-odd cards have pins that are not in it, and say which.
+- **The sweep** (`gen/gather/sweep_v1.py`, `cards/SWEEP.md`): 58 first projects built and placed with the open tools, 103 written for Vivado or Quartus, 114 cards a description only. Its first run found five faults, all in this repository's tools (single lights on Gowin, a level that is not known, capitals in names, loading pins of the GW5A, cards without a pin file form).
+- **Sizes of chips** (`gen/sources/sizes.json`): AMD's product guide and Lattice's page. For the 7-series chips that the open database counts itself, both agree.
+- **Ours gained too:** flash, SD, HDMI of the Tang and memory and flash of the QMTECH board, from LiteX-Boards, marked not tried.
+- **A slip:** the first version said of cards with one source that "the second source says the same". Corrected before anything was kept.
+
+Test: `test_cards_v1.py`, PASS. Not there: Efinix cards (their file needs the maker's tool), pin file forms for Lattice Nexus and MachXO, Cologne Chip, Microchip, Anlogic, Spartan-6 (ISE); clocks that come as a pair.

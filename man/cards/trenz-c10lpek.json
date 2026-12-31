@@ -1,0 +1,96 @@
+{
+ "man": "3.0",
+ "id": "trenz-c10lpek",
+ "short": "Trenz C10LPEK",
+ "name": "Trenz C10LPEK",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "10CL025YU256I7G",
+  "maker": "Intel",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "E1", "dir": "in", "hz": 50000000, "trust": "LiteX-Boards, not tried", "level": "3.3-V LVTTL" },
+  { "id": "led0", "pin": "L14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "3.3-V LVTTL" },
+  { "id": "led1", "pin": "K15", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "3.3-V LVTTL" },
+  { "id": "led2", "pin": "J14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "3.3-V LVTTL" },
+  { "id": "led3", "pin": "J13", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "3.3-V LVTTL" },
+  { "id": "uart_tx", "pin": "L13", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "L16", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "qsf",
+  "up": "WEAK_PULL_UP_RESISTOR ON",
+  "family": "Cyclone 10 LP",
+  "io": "3.3-V LVTTL"
+ },
+ "tools": {
+  "build": "Intel Quartus",
+  "device": "10CL025YU256I7G",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [
+  "Its signals work at several levels: 1.8, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/trenz_c10lpek.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/trenz_c10lpek.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "This file is Copyright (c) 2019 Antti Lukats <antti.lukats@gmail.com>",
+  "This file is Copyright (c) 2014-2019 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "trenz-c10lpek",
+  "chip": "10CL025YU256I7G",
+  "note": "Read out of LiteX-Boards, platforms/trenz_c10lpek.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "L14", "group": "lights", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "K15", "group": "lights", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led2", "pin": "J14", "group": "lights", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led3", "pin": "J13", "group": "lights", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw0", "pin": "M16", "group": "buttons and switches", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw1", "pin": "A8", "group": "buttons and switches", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw2", "pin": "A9", "group": "buttons and switches", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "cpu_reset_n", "pin": "E15", "group": "reset", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.rst_n", "pin": "N9", "group": "reset", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk50", "pin": "E1", "group": "clocks", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "L16", "group": "serial", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "L13", "group": "serial", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.clk", "pin": "P14", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.clk_n", "pin": "R14", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.cs_n", "pin": "P9", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[0]", "pin": "T12", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[1]", "pin": "T13", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[2]", "pin": "T11", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[3]", "pin": "R10", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[4]", "pin": "T10", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[5]", "pin": "R11", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[6]", "pin": "R12", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[7]", "pin": "R13", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.rwds", "pin": "T14", "group": "memory", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "epcs.asd0", "pin": "C1", "group": "loading flash", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "epcs.data0", "pin": "H2", "group": "loading flash", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "epcs.dclk", "pin": "H1", "group": "loading flash", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "epcs.ncs0", "pin": "D2", "group": "loading flash", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "man": "3.0",
+ "id": "cmod-s7",
+ "short": "Cmod S7",
+ "name": "Cmod S7",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7S25CSGA225-1",
+  "maker": "AMD",
+  "vivado_part": "xc7s25csga225-1",
+  "logic": 14600,
+  "logic_unit": "LUT6",
+  "registers": 29200,
+  "block_ram": 45,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 80,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "M9", "dir": "in", "hz": 12000000, "trust": "Amaranth-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "E2", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "K1", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "J1", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led3", "pin": "E1", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "L12", "dir": "out", "trust": "Amaranth-Boards, not tried" },
+  { "id": "uart_rx", "pin": "K15", "dir": "in", "trust": "Amaranth-Boards, not tried" },
+  { "id": "button1", "pin": "D2", "dir": "in", "trust": "Amaranth-Boards, not tried" },
+  { "id": "button2", "pin": "D1", "dir": "in", "trust": "Amaranth-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7s25csga225-1",
+  "device": "XC7S25CSGA225-1",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector pmod 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "J2", "kind": "io" },
+    { "n": 2, "pin": "H2", "kind": "io" },
+    { "n": 3, "pin": "H4", "kind": "io" },
+    { "n": 4, "pin": "F3", "kind": "io" },
+    { "n": 7, "pin": "H3", "kind": "io" },
+    { "n": 8, "pin": "H1", "kind": "io" },
+    { "n": 9, "pin": "G1", "kind": "io" },
+    { "n": 10, "pin": "F4", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector gpio 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "L1", "kind": "io" },
+    { "n": 2, "pin": "M4", "kind": "io" },
+    { "n": 3, "pin": "M3", "kind": "io" },
+    { "n": 4, "pin": "N2", "kind": "io" },
+    { "n": 5, "pin": "M2", "kind": "io" },
+    { "n": 6, "pin": "P3", "kind": "io" },
+    { "n": 7, "pin": "N3", "kind": "io" },
+    { "n": 8, "pin": "P1", "kind": "io" },
+    { "n": 9, "pin": "N1", "kind": "io" },
+    { "n": 16, "pin": "P14", "kind": "io" },
+    { "n": 17, "pin": "P15", "kind": "io" },
+    { "n": 18, "pin": "N13", "kind": "io" },
+    { "n": 19, "pin": "N15", "kind": "io" },
+    { "n": 20, "pin": "N14", "kind": "io" },
+    { "n": 21, "pin": "M15", "kind": "io" },
+    { "n": 22, "pin": "M14", "kind": "io" },
+    { "n": 23, "pin": "L15", "kind": "io" },
+    { "n": 26, "pin": "L14", "kind": "io" },
+    { "n": 27, "pin": "K14", "kind": "io" },
+    { "n": 28, "pin": "J15", "kind": "io" },
+    { "n": 29, "pin": "L13", "kind": "io" },
+    { "n": 30, "pin": "M13", "kind": "io" },
+    { "n": 31, "pin": "J11", "kind": "io" },
+    { "n": 40, "pin": "C5", "kind": "io" },
+    { "n": 41, "pin": "A2", "kind": "io" },
+    { "n": 42, "pin": "B2", "kind": "io" },
+    { "n": 43, "pin": "B1", "kind": "io" },
+    { "n": 44, "pin": "C1", "kind": "io" },
+    { "n": 45, "pin": "B3", "kind": "io" },
+    { "n": 46, "pin": "B4", "kind": "io" },
+    { "n": 47, "pin": "A3", "kind": "io" },
+    { "n": 48, "pin": "A4", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "2 of its 63 pins are not signal pins of this chip in the open tools' table: D17, F5. They can be pins of a fixed use, or a mistake in the published file."
+ ],
+ "trust": {
+  "rows": "from Amaranth-Boards, cmod_s7.py; nothing tried by us",
+  "pins": "61 of 63 pins are, 2 are not in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/cmod_s7.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (C) 2019-2023 Amaranth HDL contributors"
+ ],
+ "signals": {
+  "board": "cmod-s7",
+  "chip": "XC7S25CSGA225-1",
+  "note": "Read out of Amaranth-Boards, cmod_s7.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "led0", "pin": "E2", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led1", "pin": "K1", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led2", "pin": "J1", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led3", "pin": "E1", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "rgb_led.b", "pin": "F1", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "rgb_led.g", "pin": "D3", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "rgb_led.r", "pin": "F2", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "button0", "pin": "D2", "group": "buttons and switches", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "button1", "pin": "D1", "group": "buttons and switches", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "clk12", "pin": "M9", "group": "clocks", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.rx", "pin": "K15", "group": "serial", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.tx", "pin": "L12", "group": "serial", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.cipo", "pin": "H15", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spi_flash_4x.dq[1]", "spi_flash_2x.dq[1]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.clk", "pin": "F5", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spi_flash_4x.clk", "spi_flash_2x.clk" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.copi", "pin": "H14", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spi_flash_4x.dq[0]", "spi_flash_2x.dq[0]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.cs", "pin": "L11", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spi_flash_4x.cs", "spi_flash_2x.cs" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.hold", "pin": "K13", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spi_flash_4x.dq[3]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.wp", "pin": "J12", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spi_flash_4x.dq[2]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "atsha204a", "pin": "D17", "group": "other", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux5_n", "pin": "A13", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux5_p", "pin": "A14", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux12_n", "pin": "A11", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" },
+   { "net": "xadc_0.vaux12_p", "pin": "A12", "group": "connector xadc_0", "trust": "Amaranth-Boards, not tried" }
+  ]
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "man": "3.0",
+ "id": "arrow-axe5000",
+ "short": "Arrow AXE5000",
+ "name": "Arrow AXE5000",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 1.3,
+  "stands": 1.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "A5EC008BM16AE6S",
+  "maker": "Intel",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "A7", "dir": "in", "hz": 25000000, "trust": "LiteX-Boards, not tried", "level": "1.3-V LVCMOS" },
+  { "id": "led0", "pin": "AG21", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "3.3-V LVCMOS" },
+  { "id": "uart_tx", "pin": "AG24", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "AG23", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "A12", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" }
+ ],
+ "pinfile": {
+  "format": "qsf",
+  "up": "WEAK_PULL_UP_RESISTOR ON",
+  "family": "Agilex 5",
+  "io": "1.3-V LVCMOS"
+ },
+ "tools": {
+  "build": "Intel Quartus",
+  "device": "A5EC008BM16AE6S",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector J3",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 2, "pin": "N7", "kind": "io" },
+    { "n": 3, "pin": "AH26", "kind": "io" },
+    { "n": 5, "pin": "AJ29", "kind": "io" },
+    { "n": 6, "pin": "N6", "kind": "io" },
+    { "n": 7, "pin": "AJ27", "kind": "io" },
+    { "n": 8, "pin": "AF1", "kind": "io" },
+    { "n": 10, "pin": "AE10", "kind": "io" },
+    { "n": 11, "pin": "AJ28", "kind": "io" },
+    { "n": 14, "pin": "N2", "kind": "io" },
+    { "n": 15, "pin": "V6", "kind": "io" },
+    { "n": 16, "pin": "N1", "kind": "io" },
+    { "n": 17, "pin": "W5", "kind": "io" },
+    { "n": 20, "pin": "R2", "kind": "io" },
+    { "n": 21, "pin": "AC7", "kind": "io" },
+    { "n": 22, "pin": "T1", "kind": "io" },
+    { "n": 23, "pin": "AD7", "kind": "io" },
+    { "n": 26, "pin": "T2", "kind": "io" },
+    { "n": 27, "pin": "U5", "kind": "io" },
+    { "n": 28, "pin": "U1", "kind": "io" },
+    { "n": 29, "pin": "AC6", "kind": "io" },
+    { "n": 32, "pin": "V1", "kind": "io" },
+    { "n": 33, "pin": "V3", "kind": "io" },
+    { "n": 34, "pin": "V2", "kind": "io" },
+    { "n": 35, "pin": "W3", "kind": "io" },
+    { "n": 38, "pin": "T3", "kind": "io" },
+    { "n": 39, "pin": "U4", "kind": "io" },
+    { "n": 40, "pin": "R4", "kind": "io" },
+    { "n": 41, "pin": "U3", "kind": "io" },
+    { "n": 44, "pin": "Y1", "kind": "io" },
+    { "n": 45, "pin": "P5", "kind": "io" },
+    { "n": 46, "pin": "W2", "kind": "io" },
+    { "n": 47, "pin": "P4", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector j7_8",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "AE25", "kind": "io" },
+    { "n": 1, "pin": "AF21", "kind": "io" },
+    { "n": 2, "pin": "AH20", "kind": "io" },
+    { "n": 3, "pin": "AG19", "kind": "io" },
+    { "n": 4, "pin": "AF19", "kind": "io" },
+    { "n": 5, "pin": "AG20", "kind": "io" },
+    { "n": 6, "pin": "AK19", "kind": "io" },
+    { "n": 7, "pin": "AJ19", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector j9_10",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "AH27", "kind": "io" },
+    { "n": 1, "pin": "AH21", "kind": "io" },
+    { "n": 2, "pin": "AJ20", "kind": "io" },
+    { "n": 3, "pin": "AH18", "kind": "io" },
+    { "n": 4, "pin": "AH23", "kind": "io" },
+    { "n": 5, "pin": "AJ23", "kind": "io" },
+    { "n": 6, "pin": "AK22", "kind": "io" },
+    { "n": 7, "pin": "AJ22", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "Its signals work at several levels: 1.3, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/arrow_axe5000.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/arrow_axe5000.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2025 Gwenhael Goavec-merou<gwenhael.goavec-merou@trabucayre.com>"
+ ],
+ "signals": {
+  "board": "arrow-axe5000",
+  "chip": "A5EC008BM16AE6S",
+  "note": "Read out of LiteX-Boards, platforms/arrow_axe5000.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "rgb_led.b", "pin": "AK20", "group": "lights", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.g", "pin": "AK21", "group": "lights", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.r", "pin": "AH22", "group": "lights", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led", "pin": "AG21", "group": "lights", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n", "pin": "A12", "group": "buttons and switches", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw0", "pin": "A14", "group": "buttons and switches", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw1", "pin": "A13", "group": "buttons and switches", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.rst_n", "pin": "F7", "group": "reset", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk25", "pin": "A7", "group": "clocks", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "sys_clk100", "pin": "BF111", "group": "clocks", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial0.rx", "pin": "AG23", "group": "serial", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial0.tx", "pin": "AG24", "group": "serial", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial1.rx", "pin": "AH23", "group": "serial", "level": "3.3-V LVCMOS", "also_called": [ "arduino_io.D13", "mikrobus.RX", "qwiic_j5.RX" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "serial1.tx", "pin": "AJ23", "group": "serial", "level": "3.3-V LVCMOS", "also_called": [ "arduino_io.D14", "mikrobus.TX", "qwiic_j5.TX" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.clk", "pin": "D7", "group": "memory", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.cs_n", "pin": "D8", "group": "memory", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[0]", "pin": "C3", "group": "memory", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[1]", "pin": "C2", "group": "memory", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[2]", "pin": "B4", "group": "memory", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[3]", "pin": "B6", "group": "memory", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[4]", "pin": "D3", "group": "memory", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[5]", "pin": "A4", "group": "memory", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[6]", "pin": "B3", "group": "memory", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[7]", "pin": "C6", "group": "memory", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.rwds", "pin": "A6", "group": "memory", "level": "1.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "accel_i2c.scl", "pin": "AH25", "group": "slow buses", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "accel_i2c.sda", "pin": "AK26", "group": "slow buses", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c.scl", "pin": "AK22", "group": "slow buses", "level": "3.3-V LVCMOS", "also_called": [ "arduino_io.D12", "mikrobus.SCL", "qwiic_j6.SCL" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c.sda", "pin": "AJ22", "group": "slow buses", "level": "3.3-V LVCMOS", "also_called": [ "arduino_io.D11", "mikrobus.SDA", "qwiic_j6.SDA" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spi.clk", "pin": "AH18", "group": "slow buses", "level": "3.3-V LVCMOS", "also_called": [ "arduino_io.D9", "mikrobus.SCK" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spi.cs_n", "pin": "AH27", "group": "slow buses", "level": "3.3-V LVCMOS", "also_called": [ "arduino_io.AIN4", "mikrobus.CS" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spi.miso", "pin": "AJ20", "group": "slow buses", "level": "3.3-V LVCMOS", "also_called": [ "arduino_io.D10", "mikrobus.MISO" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spi.mosi", "pin": "AH21", "group": "slow buses", "level": "3.3-V LVCMOS", "also_called": [ "arduino_io.D8", "mikrobus.MOSI" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "accel_int[0]", "pin": "AK24", "group": "other", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "accel_int[1]", "pin": "AJ25", "group": "other", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "int", "pin": "AF27", "group": "other", "level": "3.3-V LVCMOS", "also_called": [ "arduino_io.AIN5", "mikrobus.INT" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "pwm", "pin": "AF26", "group": "other", "level": "3.3-V LVCMOS", "also_called": [ "arduino_io.AIN6", "mikrobus.PWM" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "refclk", "pin": "AJ28", "group": "other", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "vsel_1v3", "pin": "AJ24", "group": "other", "level": "3.3-V LVCMOS", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.AIN0", "pin": "AF23", "group": "connector arduino_io", "also_called": [ "mikrobus.AN" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.AIN1", "pin": "AF24", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.AIN2", "pin": "AG26", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.AIN3", "pin": "AH28", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.AREF", "pin": "AF22", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.D0", "pin": "AE25", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.D1", "pin": "AF21", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.D2", "pin": "AH20", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.D3", "pin": "AG19", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.D4", "pin": "AF19", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.D5", "pin": "AG20", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.D6", "pin": "AK19", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" },
+   { "net": "arduino_io.D7", "pin": "AJ19", "group": "connector arduino_io", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

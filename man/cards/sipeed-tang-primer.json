@@ -1,0 +1,110 @@
+{
+ "man": "3.0",
+ "id": "sipeed-tang-primer",
+ "short": "Sipeed Tang Primer",
+ "name": "Sipeed Tang Primer",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "EG4S20BG256",
+  "maker": "Anlogic",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "K14", "dir": "in", "hz": 24000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "R3", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "J14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "P13", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "J13", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "H13", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "K16", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" }
+ ],
+ "tools": {
+  "build": "not known here",
+  "device": "EG4S20BG256",
+  "load": "openFPGALoader --board licheeTang FILE.bit",
+  "note": "the command as the published file has it; not tried"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector GPIO",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "A3", "kind": "io" },
+    { "n": 1, "pin": "N3", "kind": "io" },
+    { "n": 2, "pin": "M4", "kind": "io" },
+    { "n": 3, "pin": "P4", "kind": "io" },
+    { "n": 4, "pin": "B10", "kind": "io" },
+    { "n": 5, "pin": "B14", "kind": "io" },
+    { "n": 6, "pin": "A14", "kind": "io" },
+    { "n": 7, "pin": "B15", "kind": "io" },
+    { "n": 8, "pin": "B16", "kind": "io" },
+    { "n": 9, "pin": "C16", "kind": "io" },
+    { "n": 10, "pin": "C15", "kind": "io" },
+    { "n": 11, "pin": "E16", "kind": "io" },
+    { "n": 12, "pin": "F16", "kind": "io" },
+    { "n": 13, "pin": "J11", "kind": "io" },
+    { "n": 14, "pin": "L12", "kind": "io" },
+    { "n": 15, "pin": "M12", "kind": "io" },
+    { "n": 16, "pin": "H13", "kind": "io" },
+    { "n": 17, "pin": "J13", "kind": "io" },
+    { "n": 18, "pin": "R16", "kind": "io" },
+    { "n": 19, "pin": "N12", "kind": "io" },
+    { "n": 20, "pin": "P12", "kind": "io" },
+    { "n": 21, "pin": "N11", "kind": "io" },
+    { "n": 22, "pin": "L10", "kind": "io" },
+    { "n": 23, "pin": "P11", "kind": "io" },
+    { "n": 24, "pin": "M10", "kind": "io" },
+    { "n": 25, "pin": "R7", "kind": "io" },
+    { "n": 26, "pin": "T7", "kind": "io" },
+    { "n": 27, "pin": "P5", "kind": "io" },
+    { "n": 28, "pin": "N5", "kind": "io" },
+    { "n": 29, "pin": "R2", "kind": "io" },
+    { "n": 30, "pin": "P2", "kind": "io" },
+    { "n": 31, "pin": "N4", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/sipeed_tang_primer.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/sipeed_tang_primer.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2021 Miodrag Milanovic <mmicko@gmail.com>"
+ ],
+ "signals": {
+  "board": "sipeed-tang-primer",
+  "chip": "EG4S20BG256",
+  "note": "Read out of LiteX-Boards, platforms/sipeed_tang_primer.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "R3", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "J14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led2", "pin": "P13", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n", "pin": "K16", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk24", "pin": "K14", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "H13", "group": "serial", "level": "LVCMOS33", "also_called": [ "E203.RX" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "J13", "group": "serial", "level": "LVCMOS33", "also_called": [ "E203.TX" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "E203.TCK", "pin": "C5", "group": "connector E203", "trust": "LiteX-Boards, not tried" },
+   { "net": "E203.TDI", "pin": "B6", "group": "connector E203", "trust": "LiteX-Boards, not tried" },
+   { "net": "E203.TDO", "pin": "A4", "group": "connector E203", "trust": "LiteX-Boards, not tried" },
+   { "net": "E203.TMS", "pin": "C9", "group": "connector E203", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

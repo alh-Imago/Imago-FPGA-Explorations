@@ -1,0 +1,77 @@
+{
+ "man": "3.0",
+ "id": "trenz-te0710",
+ "short": "Trenz TE0710",
+ "name": "Trenz TE0710",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 1.5,
+  "stands": 1.5,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7A35TCSG324-2",
+  "maker": "AMD",
+  "vivado_part": "xc7a35tcsg324-2",
+  "logic": 20800,
+  "logic_unit": "LUT6",
+  "registers": 41600,
+  "block_ram": 50,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 90,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "F4", "dir": "in", "hz": 100000000, "trust": "LiteX-Boards, not tried", "level": "SSTL15" },
+  { "id": "led0", "pin": "L15", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "B8", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "A8", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "SSTL15"
+ },
+ "tools": {
+  "build": "Vivado, part xc7a35tcsg324-2",
+  "device": "XC7A35TCSG324-2",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [
+  "Its signals work at several levels: 1.5, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/trenz_te0710.py; nothing tried by us",
+  "pins": "every one of its 5 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/trenz_te0710.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "This file is Copyright (c) 2019 Antti Lukats <antti.lukats@gmail.com>",
+  "This file is Copyright (c) 2015-2019 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "trenz-te0710",
+  "chip": "XC7A35TCSG324-2",
+  "note": "Read out of LiteX-Boards, platforms/trenz_te0710.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led", "pin": "L15", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "cpu_reset", "pin": "F5", "group": "reset", "level": "LVCMOS15", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100", "pin": "F4", "group": "clocks", "level": "SSTL15", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "A8", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "B8", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

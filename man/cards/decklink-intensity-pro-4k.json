@@ -1,0 +1,94 @@
+{
+ "man": "3.0",
+ "id": "decklink-intensity-pro-4k",
+ "short": "Decklink Intensity Pro 4K",
+ "name": "Decklink Intensity Pro 4K",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7K70TFBG676-1",
+  "maker": "AMD",
+  "vivado_part": "xc7k70tfbg676-1",
+  "logic": 41000,
+  "logic_unit": "LUT6",
+  "registers": 82000,
+  "block_ram": 135,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 240,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "A15", "dir": "in", "hz": 100000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7k70tfbg676-1",
+  "device": "XC7K70TFBG676-1",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/decklink_intensity_pro_4k.py; nothing tried by us",
+  "pins": "every one of its 28 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/decklink_intensity_pro_4k.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2021 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "decklink-intensity-pro-4k",
+  "chip": "XC7K70TFBG676-1",
+  "note": "Read out of LiteX-Boards, platforms/decklink_intensity_pro_4k.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "pcie_x4.rst_n", "pin": "K21", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "flash.hold", "pin": "A22", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "flash.miso", "pin": "A25", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "flash.mosi", "pin": "B24", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "flash.vpp", "pin": "B22", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "flash_cs_n", "pin": "C23", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.clk_n", "pin": "K5", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.clk_p", "pin": "K6", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.rx_n[0]", "pin": "J3", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.rx_n[1]", "pin": "L3", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.rx_n[2]", "pin": "N3", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.rx_n[3]", "pin": "R3", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.rx_p[0]", "pin": "J4", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.rx_p[1]", "pin": "L4", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.rx_p[2]", "pin": "N4", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.rx_p[3]", "pin": "R4", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.tx_n[0]", "pin": "H1", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.tx_n[1]", "pin": "K1", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.tx_n[2]", "pin": "M1", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.tx_n[3]", "pin": "P1", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.tx_p[0]", "pin": "H2", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.tx_p[1]", "pin": "K2", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.tx_p[2]", "pin": "M2", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "pcie_x4.tx_p[3]", "pin": "P2", "group": "PCIe", "trust": "LiteX-Boards, not tried" },
+   { "net": "debug0", "pin": "A15", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "debug1", "pin": "C14", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "debug2", "pin": "B14", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "debug3", "pin": "A14", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

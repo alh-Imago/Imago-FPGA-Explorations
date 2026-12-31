@@ -1,0 +1,119 @@
+{
+ "man": "3.0",
+ "id": "camlink-4k",
+ "short": "Camlink 4K",
+ "name": "Camlink 4K",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 2.5,
+  "stands": 2.5,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "LFE5U-25F-8BG381C",
+  "maker": "Lattice",
+  "tool_device": "25k",
+  "tool_package": "CABGA381",
+  "logic": 24000,
+  "logic_unit": "LUT4, about",
+  "block_ram": 56,
+  "block_ram_unit": "blocks of 18 Kbit",
+  "multipliers": 28,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "B11", "dir": "in", "hz": 27000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS25" },
+  { "id": "led0", "pin": "A6", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS25" },
+  { "id": "led1", "pin": "A9", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS25" },
+  { "id": "uart_tx", "pin": "A6", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "A9", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "lpf",
+  "up": "PULLMODE=UP",
+  "down": "PULLMODE=DOWN",
+  "io": "LVCMOS25"
+ },
+ "tools": {
+  "build": "yosys synth_ecp5, nextpnr-ecp5 --25k --package CABGA381, ecppack (open)",
+  "device": "LFE5U-25F-8BG381C",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [
+  "Its signals work at several levels: 1.3, 2.5 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/camlink_4k.py; nothing tried by us",
+  "pins": "every one of its 47 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/camlink_4k.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2019 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "camlink-4k",
+  "chip": "LFE5U-25F-8BG381C",
+  "note": "Read out of LiteX-Boards, platforms/camlink_4k.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "ddram.reset_n", "pin": "C5", "group": "reset", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk27", "pin": "B11", "group": "clocks", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "A9", "group": "serial", "level": "LVCMOS25", "also_called": [ "user_led1" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "A6", "group": "serial", "level": "LVCMOS25", "also_called": [ "user_led0" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[0]", "pin": "P2", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[1]", "pin": "L2", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[2]", "pin": "N1", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[3]", "pin": "P1", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[4]", "pin": "N5", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[5]", "pin": "M1", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[6]", "pin": "M3", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[7]", "pin": "N4", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[8]", "pin": "L3", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[9]", "pin": "L1", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[10]", "pin": "P5", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[11]", "pin": "N2", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[12]", "pin": "N3", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.ba[0]", "pin": "C4", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.ba[1]", "pin": "A3", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.ba[2]", "pin": "B4", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.cas_n", "pin": "C3", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.cke", "pin": "E4", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.clk_p", "pin": "A4", "group": "memory", "level": "SSTL135D_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.cs_n", "pin": "B5", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dm[0]", "pin": "J4", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dm[1]", "pin": "H5", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[0]", "pin": "L5", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[1]", "pin": "F1", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[2]", "pin": "K4", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[3]", "pin": "G1", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[4]", "pin": "L4", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[5]", "pin": "H1", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[6]", "pin": "G2", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[7]", "pin": "J3", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[8]", "pin": "D1", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[9]", "pin": "C1", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[10]", "pin": "E2", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[11]", "pin": "C2", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[12]", "pin": "F3", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[13]", "pin": "A2", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[14]", "pin": "E1", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[15]", "pin": "B1", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dqs_p[0]", "pin": "K2", "group": "memory", "level": "SSTL135D_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dqs_p[1]", "pin": "H4", "group": "memory", "level": "SSTL135D_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.odt", "pin": "B3", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.ras_n", "pin": "D3", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.we_n", "pin": "D5", "group": "memory", "level": "SSTL135_I", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

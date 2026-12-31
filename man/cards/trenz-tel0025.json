@@ -1,0 +1,160 @@
+{
+ "man": "3.0",
+ "id": "trenz-tel0025",
+ "short": "Trenz TEL0025",
+ "name": "Trenz TEL0025",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "LFD2NX-40-7BG196I",
+  "maker": "Lattice",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "G1", "dir": "in", "hz": 25000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "A7", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "A8", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "B8", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "B1", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "D2", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "C8", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" }
+ ],
+ "tools": {
+  "build": "not known here",
+  "device": "LFD2NX-40-7BG196I",
+  "load": "openFPGALoader --cable ft2232_b FILE.bit",
+  "note": "the command as the published file has it; not tried"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector x",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "C11", "kind": "io" },
+    { "n": 1, "pin": "E10", "kind": "io" },
+    { "n": 2, "pin": "E9", "kind": "io" },
+    { "n": 3, "pin": "G10", "kind": "io" },
+    { "n": 4, "pin": "F11", "kind": "io" },
+    { "n": 5, "pin": "D11", "kind": "io" },
+    { "n": 6, "pin": "D12", "kind": "io" },
+    { "n": 7, "pin": "E11", "kind": "io" },
+    { "n": 8, "pin": "B10", "kind": "io" },
+    { "n": 9, "pin": "G13", "kind": "io" },
+    { "n": 10, "pin": "G14", "kind": "io" },
+    { "n": 11, "pin": "F13", "kind": "io" },
+    { "n": 12, "pin": "F14", "kind": "io" },
+    { "n": 13, "pin": "E13", "kind": "io" },
+    { "n": 14, "pin": "E14", "kind": "io" },
+    { "n": 15, "pin": "E12", "kind": "io" },
+    { "n": 16, "pin": "D14", "kind": "io" },
+    { "n": 17, "pin": "C14", "kind": "io" },
+    { "n": 18, "pin": "G12", "kind": "io" },
+    { "n": 19, "pin": "F10", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector y",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "D13", "kind": "io" },
+    { "n": 1, "pin": "C13", "kind": "io" },
+    { "n": 2, "pin": "C10", "kind": "io" },
+    { "n": 3, "pin": "C9", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "Its signals work at several levels: 1.2, 1.8, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/trenz_tel0025.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/trenz_tel0025.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2026 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "trenz-tel0025",
+  "chip": "LFD2NX-40-7BG196I",
+  "note": "Read out of LiteX-Boards, platforms/trenz_tel0025.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "rgb_led.b", "pin": "B8", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_led2" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.g", "pin": "A8", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_led1" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.r", "pin": "A7", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_led0" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n", "pin": "C8", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.rst_n", "pin": "L4", "group": "reset", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk25", "pin": "G1", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "D2", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "B1", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.clk_n", "pin": "P6", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.clk_p", "pin": "N6", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.cs_n", "pin": "K4", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[0]", "pin": "M4", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[1]", "pin": "K5", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[2]", "pin": "N4", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[3]", "pin": "K6", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[4]", "pin": "L7", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[5]", "pin": "P7", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[6]", "pin": "N7", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[7]", "pin": "M7", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.rwds", "pin": "N5", "group": "memory", "level": "LVCMOS18H", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.clk", "pin": "B3", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.clk" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "B4", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.cs_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.hold", "pin": "B7", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[3]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "A5", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[1]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "A4", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[0]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.wp", "pin": "A6", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[2]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.cd", "pin": "B14", "group": "SD card", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.clk", "pin": "A10", "group": "SD card", "level": "LVCMOS33", "also_called": [ "spisdcard.clk" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.cmd", "pin": "A12", "group": "SD card", "level": "LVCMOS33", "also_called": [ "spisdcard.mosi" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.data[0]", "pin": "B9", "group": "SD card", "level": "LVCMOS33", "also_called": [ "spisdcard.miso" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.data[1]", "pin": "A9", "group": "SD card", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.data[2]", "pin": "B13", "group": "SD card", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.data[3]", "pin": "B12", "group": "SD card", "level": "LVCMOS33", "also_called": [ "spisdcard.cs_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "csi_i2c0.scl", "pin": "E1", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi_i2c0.sda", "pin": "E2", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi_i2c1.scl", "pin": "G5", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi_i2c1.sda", "pin": "G6", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi0.clk_n", "pin": "N11", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi0.clk_p", "pin": "P11", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi0.data_n[0]", "pin": "N14", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi0.data_n[1]", "pin": "P13", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi0.data_n[2]", "pin": "N10", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi0.data_n[3]", "pin": "N8", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi0.data_p[0]", "pin": "N13", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi0.data_p[1]", "pin": "P12", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi0.data_p[2]", "pin": "P10", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi0.data_p[3]", "pin": "P8", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi1.clk_n", "pin": "N9", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi1.clk_p", "pin": "P9", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi1.data_n[0]", "pin": "L9", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi1.data_n[1]", "pin": "K10", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi1.data_n[2]", "pin": "M13", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi1.data_n[3]", "pin": "L14", "group": "camera", "level": "LVCMOS12H", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi1.data_p[0]", "pin": "M9", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi1.data_p[1]", "pin": "K9", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi1.data_p[2]", "pin": "M14", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi1.data_p[3]", "pin": "L13", "group": "camera", "level": "MIPI_DPHY", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi_gpio0.gpio0", "pin": "J6", "group": "camera", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi_gpio0.gpio1", "pin": "J5", "group": "camera", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi_gpio1.gpio0", "pin": "H5", "group": "camera", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "csi_gpio1.gpio1", "pin": "H6", "group": "camera", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

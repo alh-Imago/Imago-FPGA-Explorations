@@ -1,0 +1,170 @@
+{
+ "man": "3.0",
+ "id": "trenz-te0890",
+ "short": "Trenz TE0890",
+ "name": "Trenz TE0890",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7S25FTGB196-1",
+  "maker": "AMD",
+  "vivado_part": "xc7s25ftgb196-1",
+  "logic": 14600,
+  "logic_unit": "LUT6",
+  "registers": 29200,
+  "block_ram": 45,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 80,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "L5", "dir": "in", "hz": 100000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "D14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "A5", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "A12", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7s25ftgb196-1",
+  "device": "XC7S25FTGB196-1",
+  "load": "openFPGALoader --fpga-part xc7s25csga225 --cable ft2232 FILE.bit",
+  "note": "the command as the published file has it; not tried"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector j1",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "A2", "kind": "io" },
+    { "n": 1, "pin": "C4", "kind": "io" },
+    { "n": 2, "pin": "D4", "kind": "io" },
+    { "n": 3, "pin": "A3", "kind": "io" },
+    { "n": 4, "pin": "B3", "kind": "io" },
+    { "n": 5, "pin": "C5", "kind": "io" },
+    { "n": 6, "pin": "E4", "kind": "io" },
+    { "n": 7, "pin": "C3", "kind": "io" },
+    { "n": 8, "pin": "B2", "kind": "io" },
+    { "n": 9, "pin": "C1", "kind": "io" },
+    { "n": 10, "pin": "D2", "kind": "io" },
+    { "n": 11, "pin": "F1", "kind": "io" },
+    { "n": 12, "pin": "B1", "kind": "io" },
+    { "n": 13, "pin": "D1", "kind": "io" },
+    { "n": 14, "pin": "E2", "kind": "io" },
+    { "n": 15, "pin": "G1", "kind": "io" },
+    { "n": 16, "pin": "F3", "kind": "io" },
+    { "n": 17, "pin": "F4", "kind": "io" },
+    { "n": 18, "pin": "H3", "kind": "io" },
+    { "n": 19, "pin": "J3", "kind": "io" },
+    { "n": 20, "pin": "F2", "kind": "io" },
+    { "n": 21, "pin": "G4", "kind": "io" },
+    { "n": 22, "pin": "H4", "kind": "io" },
+    { "n": 23, "pin": "J4", "kind": "io" },
+    { "n": 24, "pin": "K3", "kind": "io" },
+    { "n": 25, "pin": "L2", "kind": "io" },
+    { "n": 26, "pin": "M2", "kind": "io" },
+    { "n": 27, "pin": "M4", "kind": "io" },
+    { "n": 28, "pin": "K4", "kind": "io" },
+    { "n": 29, "pin": "L3", "kind": "io" },
+    { "n": 30, "pin": "M3", "kind": "io" },
+    { "n": 31, "pin": "M5", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector j2",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "J12", "kind": "io" },
+    { "n": 1, "pin": "M14", "kind": "io" },
+    { "n": 2, "pin": "K12", "kind": "io" },
+    { "n": 3, "pin": "M12", "kind": "io" },
+    { "n": 4, "pin": "J11", "kind": "io" },
+    { "n": 5, "pin": "N14", "kind": "io" },
+    { "n": 6, "pin": "K11", "kind": "io" },
+    { "n": 7, "pin": "M11", "kind": "io" },
+    { "n": 8, "pin": "H13", "kind": "io" },
+    { "n": 9, "pin": "J13", "kind": "io" },
+    { "n": 10, "pin": "L12", "kind": "io" },
+    { "n": 11, "pin": "L14", "kind": "io" },
+    { "n": 12, "pin": "H14", "kind": "io" },
+    { "n": 13, "pin": "J14", "kind": "io" },
+    { "n": 14, "pin": "L13", "kind": "io" },
+    { "n": 15, "pin": "M13", "kind": "io" },
+    { "n": 16, "pin": "F14", "kind": "io" },
+    { "n": 17, "pin": "E12", "kind": "io" },
+    { "n": 18, "pin": "F11", "kind": "io" },
+    { "n": 19, "pin": "H12", "kind": "io" },
+    { "n": 20, "pin": "G14", "kind": "io" },
+    { "n": 21, "pin": "F12", "kind": "io" },
+    { "n": 22, "pin": "G11", "kind": "io" },
+    { "n": 23, "pin": "H11", "kind": "io" },
+    { "n": 24, "pin": "E11", "kind": "io" },
+    { "n": 25, "pin": "C10", "kind": "io" },
+    { "n": 26, "pin": "D12", "kind": "io" },
+    { "n": 27, "pin": "E13", "kind": "io" },
+    { "n": 28, "pin": "C12", "kind": "io" },
+    { "n": 29, "pin": "D10", "kind": "io" },
+    { "n": 30, "pin": "D13", "kind": "io" },
+    { "n": 31, "pin": "F13", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "1 of its 85 pins are not signal pins of this chip in the open tools' table: A8. They can be pins of a fixed use, or a mistake in the published file."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/trenz_te0890.py; nothing tried by us",
+  "pins": "84 of 85 pins are, 1 are not in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/trenz_te0890.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2024 Philip Kirkpatrick <s.philip.kirkpatrick@gmail.com>"
+ ],
+ "signals": {
+  "board": "trenz-te0890",
+  "chip": "XC7S25FTGB196-1",
+  "note": "Read out of LiteX-Boards, platforms/trenz_te0890.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led", "pin": "D14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "cpu_reset_n", "pin": "B10", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.rst_n", "pin": "P3", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100", "pin": "L5", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "A12", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "A5", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.clk", "pin": "N1", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.cs_n", "pin": "P2", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[0]", "pin": "P11", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[1]", "pin": "P12", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[2]", "pin": "N4", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[3]", "pin": "P10", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[4]", "pin": "P5", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[5]", "pin": "N10", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[6]", "pin": "N11", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.dq[7]", "pin": "P13", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hyperram.rwds", "pin": "P4", "group": "memory", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.clk", "pin": "A8", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "C11", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "B12", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "B11", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "man": "3.0",
+ "id": "ice-v-wireless",
+ "short": "Ice V Wireless",
+ "name": "Ice V Wireless",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "iCE40UP5K-SG48",
+  "maker": "Lattice",
+  "tool_device": "up5k",
+  "tool_package": "sg48",
+  "logic": 5280,
+  "logic_unit": "LUT4",
+  "registers": 5280,
+  "block_ram": 30,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 8,
+  "plls": 1,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "35", "dir": "in", "hz": 12000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "39", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "40", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "41", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "12", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "11", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "19", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --up5k --package sg48, icepack (open)",
+  "device": "iCE40UP5K-SG48",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector PMOD1",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "19", "kind": "io" },
+    { "n": 1, "pin": "12", "kind": "io" },
+    { "n": 2, "pin": "11", "kind": "io" },
+    { "n": 3, "pin": "9", "kind": "io" },
+    { "n": 4, "pin": "18", "kind": "io" },
+    { "n": 5, "pin": "21", "kind": "io" },
+    { "n": 6, "pin": "10", "kind": "io" },
+    { "n": 7, "pin": "8", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector PMOD2",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "4", "kind": "io" },
+    { "n": 1, "pin": "48", "kind": "io" },
+    { "n": 2, "pin": "47", "kind": "io" },
+    { "n": 3, "pin": "46", "kind": "io" },
+    { "n": 4, "pin": "3", "kind": "io" },
+    { "n": 5, "pin": "45", "kind": "io" },
+    { "n": 6, "pin": "44", "kind": "io" },
+    { "n": 7, "pin": "2", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector PMOD3",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "42", "kind": "io" },
+    { "n": 1, "pin": "43", "kind": "io" },
+    { "n": 2, "pin": "32", "kind": "io" },
+    { "n": 3, "pin": "13", "kind": "io" },
+    { "n": 4, "pin": "38", "kind": "io" },
+    { "n": 5, "pin": "36", "kind": "io" },
+    { "n": 6, "pin": "31", "kind": "io" },
+    { "n": 7, "pin": "20", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "1 of its 34 pins are not signal pins of this chip in the open tools' table: 8. They can be pins of a fixed use, or a mistake in the published file."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/ice_v_wireless.py; nothing tried by us",
+  "pins": "33 of 34 pins are, 1 are not in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/ice_v_wireless.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2020 Piotr Esden-Tempski <piotr@esden.net>",
+  "Copyright (c) 2021 Sylvain Munaut <tnt@246tNt.com>",
+  "Copyright (c) 2023 Michael Welling <mwelling@ieee.org>"
+ ],
+ "signals": {
+  "board": "ice-v-wireless",
+  "chip": "iCE40UP5K-SG48",
+  "note": "Read out of LiteX-Boards, platforms/ice_v_wireless.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led_n0", "pin": "39", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n1", "pin": "40", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n2", "pin": "41", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n", "pin": "19", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk12", "pin": "35", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "11", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "12", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.clk", "pin": "28", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.clk" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "37", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.cs_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.hold", "pin": "27", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[3]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "23", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[1]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "26", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[0]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.wp", "pin": "25", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[2]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "usb.d_n", "pin": "3", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb.d_p", "pin": "4", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb.pullup", "pin": "45", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

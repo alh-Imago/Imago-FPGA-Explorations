@@ -1,0 +1,130 @@
+{
+ "man": "3.0",
+ "id": "enclustra-mercury-xu5",
+ "short": "Enclustra Mercury XU5",
+ "name": "Enclustra Mercury XU5",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 1.2,
+  "stands": 1.2,
+  "trust": "the commonest level in the published file"
+ },
+ "chip": {
+  "part": "XCZU2EG-SFVC784-1-I",
+  "maker": "AMD",
+  "vivado_part": "xczu2eg-sfvc784-1-i",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "led0", "pin": "H2", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS18" },
+  { "id": "led1", "pin": "P9", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS18" },
+  { "id": "led2", "pin": "K5", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS18" },
+  { "id": "uart_tx", "pin": "AA11", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "AA10", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLTYPE PULLUP",
+  "down": "PULLTYPE PULLDOWN",
+  "io": "LVCMOS12"
+ },
+ "tools": {
+  "build": "Vivado, part xczu2eg-sfvc784-1-i",
+  "device": "XCZU2EG-SFVC784-1-I",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [
+  "Its signals work at several levels: 1.2, 1.8, 3.3 V. Look at each signal's own.",
+  "Its clocks come in as pairs (LVDS and the like): no first project from here."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/enclustra_mercury_xu5.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/enclustra_mercury_xu5.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2020 Antmicro <www.antmicro.com>"
+ ],
+ "signals": {
+  "board": "enclustra-mercury-xu5",
+  "chip": "XCZU2EG-SFVC784-1-I",
+  "note": "Read out of LiteX-Boards, platforms/enclustra_mercury_xu5.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "H2", "group": "lights", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "P9", "group": "lights", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led2", "pin": "K5", "group": "lights", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "cpu_reset", "pin": "N19", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.reset_n", "pin": "G4", "group": "reset", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk27_gtr.n", "pin": "A22", "group": "clocks", "level": "DIFF_SSTL12", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk27_gtr.p", "pin": "A21", "group": "clocks", "level": "DIFF_SSTL12", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100.n", "pin": "AD4", "group": "clocks", "level": "DIFF_SSTL12_DCI", "also_called": [ "clk33" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100.p", "pin": "AD5", "group": "clocks", "level": "DIFF_SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100_gtr.n", "pin": "C22", "group": "clocks", "level": "DIFF_SSTL12", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100_gtr.p", "pin": "C21", "group": "clocks", "level": "DIFF_SSTL12", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "AA10", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "AA11", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[0]", "pin": "AC4", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[1]", "pin": "AC3", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[2]", "pin": "AB4", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[3]", "pin": "AB3", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[4]", "pin": "AB2", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[5]", "pin": "AC2", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[6]", "pin": "AB1", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[7]", "pin": "AC1", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[8]", "pin": "AB5", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[9]", "pin": "AG4", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[10]", "pin": "AH4", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[11]", "pin": "AG3", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[12]", "pin": "AH3", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.a[13]", "pin": "AE3", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.act_n", "pin": "AH2", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.ba[0]", "pin": "AH1", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.ba[1]", "pin": "AF1", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.bg", "pin": "AG1", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.cas_n", "pin": "AE2", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.cke", "pin": "AH6", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.clk_n", "pin": "AD1", "group": "memory", "level": "DIFF_SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.clk_p", "pin": "AD2", "group": "memory", "level": "DIFF_SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.cs_n", "pin": "AH9", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dm[0]", "pin": "AC9", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dm[1]", "pin": "AG9", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[0]", "pin": "AB6", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[1]", "pin": "AC6", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[2]", "pin": "AE9", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[3]", "pin": "AE8", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[4]", "pin": "AB8", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[5]", "pin": "AC8", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[6]", "pin": "AB7", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[7]", "pin": "AC7", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[8]", "pin": "AE5", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[9]", "pin": "AF5", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[10]", "pin": "AF8", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[11]", "pin": "AG8", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[12]", "pin": "AH8", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[13]", "pin": "AH7", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[14]", "pin": "AF7", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dq[15]", "pin": "AF6", "group": "memory", "level": "POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dqs_n[0]", "pin": "AE7", "group": "memory", "level": "DIFF_POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dqs_n[1]", "pin": "AG5", "group": "memory", "level": "DIFF_POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dqs_p[0]", "pin": "AD7", "group": "memory", "level": "DIFF_POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.dqs_p[1]", "pin": "AG6", "group": "memory", "level": "DIFF_POD12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.odt", "pin": "AE4", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.ras_n", "pin": "AF2", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddram.we_n", "pin": "AF3", "group": "memory", "level": "SSTL12_DCI", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c.scl", "pin": "D12", "group": "slow buses", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c.sda", "pin": "C12", "group": "slow buses", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

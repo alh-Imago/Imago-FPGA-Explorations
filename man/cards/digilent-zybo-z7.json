@@ -1,0 +1,227 @@
+{
+ "man": "3.0",
+ "id": "digilent-zybo-z7",
+ "short": "Digilent Zybo Z7",
+ "name": "Digilent Zybo Z7",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7Z020CLG400-1",
+  "maker": "AMD",
+  "vivado_part": "xc7z020clg400-1",
+  "logic": 53200,
+  "logic_unit": "LUT6",
+  "registers": 106400,
+  "block_ram": 140,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 220,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "K17", "dir": "in", "hz": 125000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "M14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "M15", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "G14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led3", "pin": "D18", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "T17", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "Y17", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "K18", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button2", "pin": "P16", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button3", "pin": "K19", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button4", "pin": "Y16", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7z020clg400-1",
+  "device": "XC7Z020CLG400-1",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector pmoda",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "N15", "kind": "io" },
+    { "n": 1, "pin": "L14", "kind": "io" },
+    { "n": 2, "pin": "K16", "kind": "io" },
+    { "n": 3, "pin": "K14", "kind": "io" },
+    { "n": 4, "pin": "N16", "kind": "io" },
+    { "n": 5, "pin": "L15", "kind": "io" },
+    { "n": 6, "pin": "J16", "kind": "io" },
+    { "n": 7, "pin": "J14", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmodc",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "V15", "kind": "io" },
+    { "n": 1, "pin": "W15", "kind": "io" },
+    { "n": 2, "pin": "T11", "kind": "io" },
+    { "n": 3, "pin": "T10", "kind": "io" },
+    { "n": 4, "pin": "W14", "kind": "io" },
+    { "n": 5, "pin": "Y14", "kind": "io" },
+    { "n": 6, "pin": "T12", "kind": "io" },
+    { "n": 7, "pin": "U12", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmodd",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "T14", "kind": "io" },
+    { "n": 1, "pin": "T15", "kind": "io" },
+    { "n": 2, "pin": "P14", "kind": "io" },
+    { "n": 3, "pin": "R14", "kind": "io" },
+    { "n": 4, "pin": "U14", "kind": "io" },
+    { "n": 5, "pin": "U15", "kind": "io" },
+    { "n": 6, "pin": "V17", "kind": "io" },
+    { "n": 7, "pin": "V18", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmode",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "V12", "kind": "io" },
+    { "n": 1, "pin": "W16", "kind": "io" },
+    { "n": 2, "pin": "J15", "kind": "io" },
+    { "n": 3, "pin": "H15", "kind": "io" },
+    { "n": 4, "pin": "V13", "kind": "io" },
+    { "n": 5, "pin": "U17", "kind": "io" },
+    { "n": 6, "pin": "T17", "kind": "io" },
+    { "n": 7, "pin": "Y17", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmodb",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "V8", "kind": "io" },
+    { "n": 1, "pin": "W8", "kind": "io" },
+    { "n": 2, "pin": "U7", "kind": "io" },
+    { "n": 3, "pin": "V7", "kind": "io" },
+    { "n": 4, "pin": "Y7", "kind": "io" },
+    { "n": 5, "pin": "Y6", "kind": "io" },
+    { "n": 6, "pin": "V6", "kind": "io" },
+    { "n": 7, "pin": "W6", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "Its signals work at several levels: 2.5, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/digilent_zybo_z7.py; nothing tried by us",
+  "pins": "every one of its 113 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/digilent_zybo_z7.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2019-2020 Florent Kermarrec <florent@enjoy-digital.fr>",
+  "Copyright (c) 2022 Oliver Szabo <16oliver16@gmail.com>"
+ ],
+ "signals": {
+  "board": "digilent-zybo-z7",
+  "chip": "XC7Z020CLG400-1",
+  "note": "Read out of LiteX-Boards, platforms/digilent_zybo_z7.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "rgb_led0.b", "pin": "M17", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led0.g", "pin": "F17", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led0.r", "pin": "V16", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led1.b", "pin": "Y12", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led1.g", "pin": "T5", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led1.r", "pin": "Y11", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led0", "pin": "M14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "M15", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led2", "pin": "G14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led3", "pin": "D18", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn0", "pin": "K18", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn1", "pin": "P16", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn2", "pin": "K19", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn3", "pin": "Y16", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw0", "pin": "G15", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw1", "pin": "P15", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw2", "pin": "W13", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw3", "pin": "T16", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "eth_phy.rst_n", "pin": "E17", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk125", "pin": "K17", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "Y17", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "T17", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "eth_phy.int_n", "pin": "F16", "group": "network", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in.clk_n", "pin": "U19", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in.clk_p", "pin": "U18", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in.data0_n", "pin": "W20", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in.data0_p", "pin": "V20", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in.data1_n", "pin": "U20", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in.data1_p", "pin": "T20", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in.data2_n", "pin": "P20", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in.data2_p", "pin": "N20", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in.hpd_en", "pin": "W19", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in.scl", "pin": "W18", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in.sda", "pin": "Y19", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_in_cec", "pin": "Y8", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.cec", "pin": "E19", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.clk_n", "pin": "H17", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.clk_p", "pin": "H16", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.data0_n", "pin": "D20", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.data0_p", "pin": "D19", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.data1_n", "pin": "B20", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.data1_p", "pin": "C20", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.data2_n", "pin": "A20", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.data2_p", "pin": "B19", "group": "picture", "level": "TMDS_33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.hdp", "pin": "E18", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.scl", "pin": "G17", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "hdmi_out.sda", "pin": "G18", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_otg.oc", "pin": "U13", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_uart.rx", "pin": "U7", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_uart.tx", "pin": "W8", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "audio_clk", "pin": "R17", "group": "sound", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "audio_i2c.scl", "pin": "N18", "group": "sound", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "audio_i2c.sda", "pin": "N17", "group": "sound", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "audio_i2s.clk", "pin": "R19", "group": "sound", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "audio_i2s.sd_adc", "pin": "R16", "group": "sound", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "audio_i2s.sd_dac", "pin": "R18", "group": "sound", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "audio_i2s.sync", "pin": "T19", "group": "sound", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "audio_i2s.sync_adc", "pin": "Y18", "group": "sound", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "audio_mute", "pin": "P18", "group": "sound", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi_i2c.scl", "pin": "F20", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "mipi_i2c.sda", "pin": "F19", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.clk_n", "pin": "H18", "group": "camera", "level": "LVDS_25", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.clk_p", "pin": "J18", "group": "camera", "level": "LVDS_25", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.data_n[0]", "pin": "M20", "group": "camera", "level": "LVDS_25", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.data_n[1]", "pin": "L17", "group": "camera", "level": "LVDS_25", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.data_p[0]", "pin": "M19", "group": "camera", "level": "LVDS_25", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.data_p[1]", "pin": "L16", "group": "camera", "level": "LVDS_25", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.gpio", "pin": "G20", "group": "camera", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.lp_clk_n", "pin": "J19", "group": "camera", "level": "HSUL_12", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.lp_clk_p", "pin": "H20", "group": "camera", "level": "HSUL_12", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.lp_data_n[0]", "pin": "M18", "group": "camera", "level": "HSUL_12", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.lp_data_n[1]", "pin": "L20", "group": "camera", "level": "HSUL_12", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.lp_data_p[0]", "pin": "L19", "group": "camera", "level": "HSUL_12", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.lp_data_p[1]", "pin": "J20", "group": "camera", "level": "HSUL_12", "trust": "LiteX-Boards, not tried" },
+   { "net": "camera.mclk", "pin": "G19", "group": "camera", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "crypto_sda", "pin": "P19", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "fan.fb_pu", "pin": "Y13", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

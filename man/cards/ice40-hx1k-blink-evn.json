@@ -1,0 +1,146 @@
+{
+ "man": "3.0",
+ "id": "ice40-hx1k-blink-evn",
+ "short": "ICE40 HX1K Blink Evaluation",
+ "name": "ICE40 HX1K Blink Evaluation",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "iCE40HX1K-VQ100",
+  "maker": "Lattice",
+  "tool_device": "hx1k",
+  "tool_package": "vq100",
+  "logic": 1280,
+  "logic_unit": "LUT4",
+  "registers": 1280,
+  "block_ram": 16,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 0,
+  "plls": 1,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "13", "dir": "in", "hz": 3300000, "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led0", "pin": "59", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led1", "pin": "56", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led2", "pin": "53", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led3", "pin": "51", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --hx1k --package vq100, icepack (open)",
+  "device": "iCE40HX1K-VQ100",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector pmod 1",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "10", "kind": "io" },
+    { "n": 2, "pin": "9", "kind": "io" },
+    { "n": 3, "pin": "8", "kind": "io" },
+    { "n": 4, "pin": "7", "kind": "io" },
+    { "n": 7, "pin": "4", "kind": "io" },
+    { "n": 8, "pin": "3", "kind": "io" },
+    { "n": 9, "pin": "2", "kind": "io" },
+    { "n": 10, "pin": "1", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 5",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "40", "kind": "io" },
+    { "n": 2, "pin": "42", "kind": "io" },
+    { "n": 3, "pin": "62", "kind": "io" },
+    { "n": 4, "pin": "64", "kind": "io" },
+    { "n": 7, "pin": "37", "kind": "io" },
+    { "n": 8, "pin": "41", "kind": "io" },
+    { "n": 9, "pin": "63", "kind": "io" },
+    { "n": 10, "pin": "45", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 6",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "25", "kind": "io" },
+    { "n": 2, "pin": "24", "kind": "io" },
+    { "n": 3, "pin": "21", "kind": "io" },
+    { "n": 4, "pin": "20", "kind": "io" },
+    { "n": 7, "pin": "26", "kind": "io" },
+    { "n": 8, "pin": "27", "kind": "io" },
+    { "n": 9, "pin": "28", "kind": "io" },
+    { "n": 10, "pin": "33", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 11",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "49", "kind": "io" },
+    { "n": 2, "pin": "45", "kind": "io" },
+    { "n": 3, "pin": "46", "kind": "io" },
+    { "n": 4, "pin": "48", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 12",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "59", "kind": "io" },
+    { "n": 2, "pin": "56", "kind": "io" },
+    { "n": 3, "pin": "53", "kind": "io" },
+    { "n": 4, "pin": "51", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from Amaranth-Boards, ice40_hx1k_blink_evn.py; nothing tried by us",
+  "pins": "every one of its 36 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/ice40_hx1k_blink_evn.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (C) 2019-2023 Amaranth HDL contributors"
+ ],
+ "signals": {
+  "board": "ice40-hx1k-blink-evn",
+  "chip": "iCE40HX1K-VQ100",
+  "note": "Read out of Amaranth-Boards, ice40_hx1k_blink_evn.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "led0", "pin": "59", "group": "lights", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led1", "pin": "56", "group": "lights", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led2", "pin": "53", "group": "lights", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led3", "pin": "51", "group": "lights", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "clk3p3", "pin": "13", "group": "clocks", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.cipo", "pin": "46", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.dq[1]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.clk", "pin": "48", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.clk" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.copi", "pin": "45", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.dq[0]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.cs", "pin": "49", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.cs" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "touch0", "pin": "60", "group": "other", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "touch1", "pin": "57", "group": "other", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "touch2", "pin": "54", "group": "other", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "touch3", "pin": "52", "group": "other", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" }
+  ]
+ }
+}

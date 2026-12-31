@@ -1,0 +1,232 @@
+{
+ "man": "3.0",
+ "id": "krtkl-snickerdoodle",
+ "short": "Krtkl Snickerdoodle",
+ "name": "Krtkl Snickerdoodle",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7Z010CLG400-1",
+  "maker": "AMD",
+  "vivado_part": "xc7z010clg400-1",
+  "logic": 17600,
+  "logic_unit": "LUT6",
+  "registers": 35200,
+  "block_ram": 60,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 80,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "H16", "dir": "in", "hz": 100000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "G14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "D19", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "D20", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7z010clg400-1",
+  "device": "XC7Z010CLG400-1",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector ja1",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "G14", "kind": "io" },
+    { "n": 4, "pin": "E18", "kind": "io" },
+    { "n": 5, "pin": "D20", "kind": "io" },
+    { "n": 6, "pin": "E19", "kind": "io" },
+    { "n": 7, "pin": "D19", "kind": "io" },
+    { "n": 10, "pin": "F16", "kind": "io" },
+    { "n": 11, "pin": "B20", "kind": "io" },
+    { "n": 12, "pin": "F17", "kind": "io" },
+    { "n": 13, "pin": "C20", "kind": "io" },
+    { "n": 16, "pin": "E17", "kind": "io" },
+    { "n": 17, "pin": "A20", "kind": "io" },
+    { "n": 18, "pin": "D18", "kind": "io" },
+    { "n": 19, "pin": "B19", "kind": "io" },
+    { "n": 22, "pin": "F19", "kind": "io" },
+    { "n": 23, "pin": "G20", "kind": "io" },
+    { "n": 24, "pin": "F20", "kind": "io" },
+    { "n": 25, "pin": "G19", "kind": "io" },
+    { "n": 28, "pin": "J20", "kind": "io" },
+    { "n": 29, "pin": "G18", "kind": "io" },
+    { "n": 30, "pin": "H20", "kind": "io" },
+    { "n": 31, "pin": "G17", "kind": "io" },
+    { "n": 34, "pin": "J18", "kind": "io" },
+    { "n": 35, "pin": "H17", "kind": "io" },
+    { "n": 36, "pin": "H18", "kind": "io" },
+    { "n": 37, "pin": "H16", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector ja2",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "J15", "kind": "io" },
+    { "n": 4, "pin": "L14", "kind": "io" },
+    { "n": 5, "pin": "J16", "kind": "io" },
+    { "n": 6, "pin": "L15", "kind": "io" },
+    { "n": 7, "pin": "K16", "kind": "io" },
+    { "n": 10, "pin": "M14", "kind": "io" },
+    { "n": 11, "pin": "G15", "kind": "io" },
+    { "n": 12, "pin": "M15", "kind": "io" },
+    { "n": 13, "pin": "H15", "kind": "io" },
+    { "n": 16, "pin": "N15", "kind": "io" },
+    { "n": 17, "pin": "J14", "kind": "io" },
+    { "n": 18, "pin": "N16", "kind": "io" },
+    { "n": 19, "pin": "K14", "kind": "io" },
+    { "n": 22, "pin": "L19", "kind": "io" },
+    { "n": 23, "pin": "J19", "kind": "io" },
+    { "n": 24, "pin": "L20", "kind": "io" },
+    { "n": 25, "pin": "K19", "kind": "io" },
+    { "n": 28, "pin": "M17", "kind": "io" },
+    { "n": 29, "pin": "M20", "kind": "io" },
+    { "n": 30, "pin": "M18", "kind": "io" },
+    { "n": 31, "pin": "M19", "kind": "io" },
+    { "n": 34, "pin": "L16", "kind": "io" },
+    { "n": 35, "pin": "K18", "kind": "io" },
+    { "n": 36, "pin": "L17", "kind": "io" },
+    { "n": 37, "pin": "K17", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector jb1",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "T19", "kind": "io" },
+    { "n": 4, "pin": "T11", "kind": "io" },
+    { "n": 5, "pin": "U12", "kind": "io" },
+    { "n": 6, "pin": "T10", "kind": "io" },
+    { "n": 7, "pin": "T12", "kind": "io" },
+    { "n": 10, "pin": "P14", "kind": "io" },
+    { "n": 11, "pin": "W13", "kind": "io" },
+    { "n": 12, "pin": "R14", "kind": "io" },
+    { "n": 13, "pin": "V12", "kind": "io" },
+    { "n": 16, "pin": "U13", "kind": "io" },
+    { "n": 17, "pin": "T15", "kind": "io" },
+    { "n": 18, "pin": "V13", "kind": "io" },
+    { "n": 19, "pin": "T14", "kind": "io" },
+    { "n": 22, "pin": "T16", "kind": "io" },
+    { "n": 23, "pin": "Y17", "kind": "io" },
+    { "n": 24, "pin": "U17", "kind": "io" },
+    { "n": 25, "pin": "Y16", "kind": "io" },
+    { "n": 28, "pin": "W14", "kind": "io" },
+    { "n": 29, "pin": "W15", "kind": "io" },
+    { "n": 30, "pin": "Y14", "kind": "io" },
+    { "n": 31, "pin": "V15", "kind": "io" },
+    { "n": 34, "pin": "U14", "kind": "io" },
+    { "n": 35, "pin": "U19", "kind": "io" },
+    { "n": 36, "pin": "U15", "kind": "io" },
+    { "n": 37, "pin": "U18", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector jb2",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "R19", "kind": "io" },
+    { "n": 4, "pin": "N17", "kind": "io" },
+    { "n": 5, "pin": "P16", "kind": "io" },
+    { "n": 6, "pin": "P18", "kind": "io" },
+    { "n": 7, "pin": "P15", "kind": "io" },
+    { "n": 10, "pin": "T17", "kind": "io" },
+    { "n": 11, "pin": "R17", "kind": "io" },
+    { "n": 12, "pin": "R18", "kind": "io" },
+    { "n": 13, "pin": "R16", "kind": "io" },
+    { "n": 16, "pin": "V17", "kind": "io" },
+    { "n": 17, "pin": "W19", "kind": "io" },
+    { "n": 18, "pin": "V18", "kind": "io" },
+    { "n": 19, "pin": "W18", "kind": "io" },
+    { "n": 22, "pin": "T20", "kind": "io" },
+    { "n": 23, "pin": "W16", "kind": "io" },
+    { "n": 24, "pin": "U20", "kind": "io" },
+    { "n": 25, "pin": "V16", "kind": "io" },
+    { "n": 28, "pin": "V20", "kind": "io" },
+    { "n": 29, "pin": "Y19", "kind": "io" },
+    { "n": 30, "pin": "W20", "kind": "io" },
+    { "n": 31, "pin": "Y18", "kind": "io" },
+    { "n": 34, "pin": "N20", "kind": "io" },
+    { "n": 35, "pin": "P19", "kind": "io" },
+    { "n": 36, "pin": "P20", "kind": "io" },
+    { "n": 37, "pin": "N18", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector jc1",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "V5", "kind": "io" },
+    { "n": 4, "pin": "U7", "kind": "io" },
+    { "n": 5, "pin": "U10", "kind": "io" },
+    { "n": 6, "pin": "V7", "kind": "io" },
+    { "n": 7, "pin": "T9", "kind": "io" },
+    { "n": 10, "pin": "T5", "kind": "io" },
+    { "n": 11, "pin": "Y13", "kind": "io" },
+    { "n": 12, "pin": "U5", "kind": "io" },
+    { "n": 13, "pin": "Y12", "kind": "io" },
+    { "n": 16, "pin": "V11", "kind": "io" },
+    { "n": 17, "pin": "W6", "kind": "io" },
+    { "n": 18, "pin": "V10", "kind": "io" },
+    { "n": 19, "pin": "V6", "kind": "io" },
+    { "n": 22, "pin": "V8", "kind": "io" },
+    { "n": 23, "pin": "Y11", "kind": "io" },
+    { "n": 24, "pin": "W8", "kind": "io" },
+    { "n": 25, "pin": "W11", "kind": "io" },
+    { "n": 28, "pin": "U9", "kind": "io" },
+    { "n": 29, "pin": "W9", "kind": "io" },
+    { "n": 30, "pin": "U8", "kind": "io" },
+    { "n": 31, "pin": "W10", "kind": "io" },
+    { "n": 34, "pin": "Y9", "kind": "io" },
+    { "n": 35, "pin": "Y6", "kind": "io" },
+    { "n": 36, "pin": "Y8", "kind": "io" },
+    { "n": 37, "pin": "Y7", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "25 of its 125 pins are not signal pins of this chip in the open tools' table: T5, T9, U10, U5, U7, U8, U9, V10, V11, V5, V6, V7 .... They can be pins of a fixed use, or a mistake in the published file."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/krtkl_snickerdoodle.py; nothing tried by us",
+  "pins": "100 of 125 pins are, 25 are not in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/krtkl_snickerdoodle.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2021 Derek Mulcahy <derekmulcahy@gmail.com>",
+  "Copyright (c) 2019-2020 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "krtkl-snickerdoodle",
+  "chip": "XC7Z010CLG400-1",
+  "note": "Read out of LiteX-Boards, platforms/krtkl_snickerdoodle.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led", "pin": "G14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100", "pin": "H16", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "D20", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "D19", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

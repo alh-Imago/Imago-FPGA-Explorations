@@ -46,6 +46,9 @@ put_table("ice40up5k-sg48", "ice40up5k-sg48")
 put_nets("icebreaker", "ice40up5k-sg48", ["gen/sources/icebreaker.pcf: the card's own project, https://github.com/icebreaker-fpga/icebreaker-verilog-examples, last version before it moved to Codeberg"], R.read(SRC + "icebreaker.pcf")["nets"],
     [(r"^CLK", "clocks"), (r"^[RT]X", "USB serial"), (r"^(LEDR|LEDG|BTN_N)", "light and button on the card"), (r"^LED_", "three-colour light"), (r"^FLASH", "loading flash"), (r"^P1A", "PMOD 1A"), (r"^P1B", "PMOD 1B"), (r"^P2_", "PMOD 2")], {}, "One pin can have several names: PMOD 2 has a small board with lights and buttons on it, until that is snapped off.",
     {"three-colour light": "pins that can drive a light directly", "loading flash": "holds what the card loads at power-up", "PMOD 2": "with the lights LED1 to LED5 and the buttons BTN1 to BTN3 while the small board is on"})
+sys.path.insert(0, H + "/gen/gather"); from gather_v1 import GROUPS
+OL = json.load(open(SRC + "litex_ours.json"))
+for b, c, seen in (("tang-nano-20k", "gw2ar-18c-qfn88", {p: "seen: runs on the board" for p in "4 69 70 15 16 17 18 19".split()}), ("qmtech-xc7k325t", "xc7k325t-ffg676", {})): put_nets(b, c, [OL[b]["source"]] + OL[b]["copyright"], OL[b]["nets"], GROUPS, {**{n["pin"]: "LiteX-Boards, not tried by us" for n in OL[b]["nets"]}, **seen}, "What LiteX-Boards names on this board. The rows of pins to wire are described apart.")
 def main():
     old = [d + "/" + f for d in ("chips", "nets") if os.path.isdir(H + "/" + d) for f in os.listdir(H + "/" + d)]
     if sys.argv[1:] == ["--check"]:

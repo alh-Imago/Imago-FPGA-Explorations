@@ -1,0 +1,135 @@
+{
+ "man": "3.0",
+ "id": "quicklogic-quickfeather",
+ "short": "Quicklogic Quickfeather",
+ "name": "Quicklogic Quickfeather",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the commonest level in the published file"
+ },
+ "chip": {
+  "part": "ql-eos-s3",
+  "maker": "QuickLogic",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "led0", "pin": "38", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "39", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "34", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "8", "dir": "out", "trust": "LiteX-Boards, not tried (the second source says the same)" },
+  { "id": "uart_rx", "pin": "9", "dir": "in", "trust": "LiteX-Boards, not tried (the second source says the same)" },
+  { "id": "button1", "pin": "62", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" }
+ ],
+ "tools": {
+  "build": "not known here",
+  "device": "ql-eos-s3",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector J2",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "28", "kind": "io" },
+    { "n": 2, "pin": "22", "kind": "io" },
+    { "n": 3, "pin": "21", "kind": "io" },
+    { "n": 4, "pin": "37", "kind": "io" },
+    { "n": 5, "pin": "36", "kind": "io" },
+    { "n": 6, "pin": "42", "kind": "io" },
+    { "n": 7, "pin": "40", "kind": "io" },
+    { "n": 8, "pin": "7", "kind": "io" },
+    { "n": 9, "pin": "2", "kind": "io" },
+    { "n": 10, "pin": "4", "kind": "io" },
+    { "n": 11, "pin": "5", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector J3",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "8", "kind": "io" },
+    { "n": 2, "pin": "9", "kind": "io" },
+    { "n": 3, "pin": "17", "kind": "io" },
+    { "n": 4, "pin": "16", "kind": "io" },
+    { "n": 5, "pin": "20", "kind": "io" },
+    { "n": 6, "pin": "6", "kind": "io" },
+    { "n": 7, "pin": "55", "kind": "io" },
+    { "n": 8, "pin": "31", "kind": "io" },
+    { "n": 9, "pin": "25", "kind": "io" },
+    { "n": 10, "pin": "47", "kind": "io" },
+    { "n": 15, "pin": "41", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector J8",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "27", "kind": "io" },
+    { "n": 1, "pin": "26", "kind": "io" },
+    { "n": 2, "pin": "33", "kind": "io" },
+    { "n": 3, "pin": "32", "kind": "io" },
+    { "n": 4, "pin": "23", "kind": "io" },
+    { "n": 5, "pin": "57", "kind": "io" },
+    { "n": 6, "pin": "56", "kind": "io" },
+    { "n": 7, "pin": "3", "kind": "io" },
+    { "n": 8, "pin": "64", "kind": "io" },
+    { "n": 9, "pin": "62", "kind": "io" },
+    { "n": 10, "pin": "63", "kind": "io" },
+    { "n": 11, "pin": "61", "kind": "io" },
+    { "n": 12, "pin": "59", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/quicklogic_quickfeather.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it; Amaranth-Boards names 22 pins of it, 22 of them are here too",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/quicklogic_quickfeather.py",
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/quickfeather.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2021 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "quicklogic-quickfeather",
+  "chip": "ql-eos-s3",
+  "note": "Read out of LiteX-Boards, platforms/quicklogic_quickfeather.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "rgb_led.b", "pin": "38", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_led0" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.g", "pin": "39", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_led1" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.r", "pin": "34", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_led2" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n", "pin": "62", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "9", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "8", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb.d_n", "pin": "14", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb.d_p", "pin": "10", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c0.scl", "pin": "4", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c0.sda", "pin": "5", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c1.scl", "pin": "22", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c1.sda", "pin": "21", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spi0.clk", "pin": "20", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spi0.cs_n", "pin": "11", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spi0.miso", "pin": "17", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spi0.mosi", "pin": "16", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spi1.clk", "pin": "40", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spi1.cs_n", "pin": "37", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spi1.miso", "pin": "42", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spi1.mosi", "pin": "36", "group": "slow buses", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "swd.clk", "pin": "54", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "swd.io", "pin": "53", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

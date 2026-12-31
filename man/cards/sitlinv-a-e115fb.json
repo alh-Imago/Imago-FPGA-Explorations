@@ -1,0 +1,80 @@
+{
+ "man": "3.0",
+ "id": "sitlinv-a-e115fb",
+ "short": "Sitlinv A E115FB",
+ "name": "Sitlinv A E115FB",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "EP4CE115F23I7",
+  "maker": "Intel",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "AB11", "dir": "in", "hz": 25000000, "trust": "LiteX-Boards, not tried", "level": "3.3-V LVTTL" },
+  { "id": "led0", "pin": "A5", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "3.3-V LVTTL" },
+  { "id": "led1", "pin": "B5", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "3.3-V LVTTL" },
+  { "id": "led2", "pin": "C4", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "3.3-V LVTTL" },
+  { "id": "led3", "pin": "C3", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "3.3-V LVTTL" },
+  { "id": "uart_tx", "pin": "V3", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "AA1", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "T1", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" },
+  { "id": "button2", "pin": "N22", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" }
+ ],
+ "pinfile": {
+  "format": "qsf",
+  "up": "WEAK_PULL_UP_RESISTOR ON",
+  "family": "Cyclone IV E",
+  "io": "3.3-V LVTTL"
+ },
+ "tools": {
+  "build": "Intel Quartus",
+  "device": "EP4CE115F23I7",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [
+  "Its signals work at several levels: 1.8, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/sitlinv_a_e115fb.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/sitlinv_a_e115fb.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2022 Icenowy Zheng <uwu@icenowy.me>"
+ ],
+ "signals": {
+  "board": "sitlinv-a-e115fb",
+  "chip": "EP4CE115F23I7",
+  "note": "Read out of LiteX-Boards, platforms/sitlinv_a_e115fb.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led_n0", "pin": "A5", "group": "lights", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n1", "pin": "B5", "group": "lights", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n2", "pin": "C4", "group": "lights", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n3", "pin": "C3", "group": "lights", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n0", "pin": "T1", "group": "buttons and switches", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n1", "pin": "N22", "group": "buttons and switches", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "cpu_reset_n", "pin": "N21", "group": "reset", "level": "1.8-V", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk25", "pin": "AB11", "group": "clocks", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk27", "pin": "A11", "group": "clocks", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "AA1", "group": "serial", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "V3", "group": "serial", "level": "3.3-V LVTTL", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

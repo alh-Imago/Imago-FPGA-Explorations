@@ -1,0 +1,139 @@
+{
+ "man": "3.0",
+ "id": "brisbanesilicon-brs-100-gw1nr9",
+ "short": "Brisbanesilicon Brs 100 GW1NR9",
+ "name": "Brisbanesilicon Brs 100 GW1NR9",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "GW1NR-LV9QN88PC7/I6",
+  "maker": "Gowin",
+  "tool_family": "GW1N-9C",
+  "logic": 8640,
+  "logic_unit": "LUT4",
+  "block_ram": 26,
+  "block_ram_unit": "blocks of 18 Kbit",
+  "registers": 6480,
+  "multipliers": 20,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "52", "dir": "in", "hz": 27000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "16", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried" },
+  { "id": "led1", "pin": "15", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried" },
+  { "id": "led2", "pin": "14", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried" },
+  { "id": "led3", "pin": "13", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried" },
+  { "id": "led4", "pin": "11", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried" },
+  { "id": "led5", "pin": "10", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_tx", "pin": "17", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "18", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "3", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" },
+  { "id": "button2", "pin": "4", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" }
+ ],
+ "pinfile": {
+  "format": "cst",
+  "clock": "PULL_MODE=NONE",
+  "out": "DRIVE=8",
+  "up": "PULL_MODE=UP",
+  "down": "PULL_MODE=DOWN",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "yosys synth_gowin, nextpnr-himbaechel --vopt family=GW1N-9C, gowin_pack (open)",
+  "device": "GW1NR-LV9QN88PC7/I6",
+  "load": "openFPGALoader --board brs-100-gw1nr9 FILE.fs",
+  "note": "the command as the published file has it; not tried"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector J5",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "25", "kind": "io" },
+    { "n": 1, "pin": "26", "kind": "io" },
+    { "n": 2, "pin": "27", "kind": "io" },
+    { "n": 3, "pin": "28", "kind": "io" },
+    { "n": 4, "pin": "29", "kind": "io" },
+    { "n": 5, "pin": "30", "kind": "io" },
+    { "n": 6, "pin": "33", "kind": "io" },
+    { "n": 7, "pin": "34", "kind": "io" },
+    { "n": 8, "pin": "35", "kind": "io" },
+    { "n": 9, "pin": "36", "kind": "io" },
+    { "n": 10, "pin": "37", "kind": "io" },
+    { "n": 11, "pin": "38", "kind": "io" },
+    { "n": 12, "pin": "39", "kind": "io" },
+    { "n": 13, "pin": "40", "kind": "io" },
+    { "n": 14, "pin": "41", "kind": "io" },
+    { "n": 15, "pin": "42", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector J6",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "77", "kind": "io" },
+    { "n": 1, "pin": "76", "kind": "io" },
+    { "n": 2, "pin": "75", "kind": "io" },
+    { "n": 3, "pin": "74", "kind": "io" },
+    { "n": 4, "pin": "73", "kind": "io" },
+    { "n": 5, "pin": "72", "kind": "io" },
+    { "n": 6, "pin": "71", "kind": "io" },
+    { "n": 7, "pin": "70", "kind": "io" },
+    { "n": 8, "pin": "69", "kind": "io" },
+    { "n": 9, "pin": "68", "kind": "io" },
+    { "n": 10, "pin": "57", "kind": "io" },
+    { "n": 11, "pin": "56", "kind": "io" },
+    { "n": 12, "pin": "55", "kind": "io" },
+    { "n": 13, "pin": "54", "kind": "io" },
+    { "n": 14, "pin": "53", "kind": "io" },
+    { "n": 15, "pin": "51", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/brisbaneSilicon_brs_100_gw1nr9.py; nothing tried by us",
+  "pins": "every one of its 47 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/brisbaneSilicon_brs_100_gw1nr9.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2026 Gwenhael Goavec-Merou <gwenhael.goavec-merou@trabucayre.com>"
+ ],
+ "signals": {
+  "board": "brisbanesilicon-brs-100-gw1nr9",
+  "chip": "GW1NR-LV9QN88PC7/I6",
+  "note": "Read out of LiteX-Boards, platforms/brisbaneSilicon_brs_100_gw1nr9.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led_n0", "pin": "16", "group": "lights", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n1", "pin": "15", "group": "lights", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n2", "pin": "14", "group": "lights", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n3", "pin": "13", "group": "lights", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n4", "pin": "11", "group": "lights", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n5", "pin": "10", "group": "lights", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n0", "pin": "3", "group": "buttons and switches", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n1", "pin": "4", "group": "buttons and switches", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk27", "pin": "52", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "18", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "17", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.clk", "pin": "59", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "60", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "62", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "61", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

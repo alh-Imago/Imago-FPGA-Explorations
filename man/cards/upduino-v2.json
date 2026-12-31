@@ -1,0 +1,120 @@
+{
+ "man": "3.0",
+ "id": "upduino-v2",
+ "short": "Upduino V2",
+ "name": "Upduino V2",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "iCE40UP5K-SG48",
+  "maker": "Lattice",
+  "tool_device": "up5k",
+  "tool_package": "sg48",
+  "logic": 5280,
+  "logic_unit": "LUT4",
+  "registers": 5280,
+  "block_ram": 30,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 8,
+  "plls": 1,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "12", "dir": "in", "hz": 12000000, "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led0", "pin": "39", "dir": "out", "lit": "low", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led1", "pin": "40", "dir": "out", "lit": "low", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led2", "pin": "41", "dir": "out", "lit": "low", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --up5k --package sg48, icepack (open)",
+  "device": "iCE40UP5K-SG48",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector j 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "23", "kind": "io" },
+    { "n": 4, "pin": "25", "kind": "io" },
+    { "n": 5, "pin": "26", "kind": "io" },
+    { "n": 6, "pin": "27", "kind": "io" },
+    { "n": 7, "pin": "32", "kind": "io" },
+    { "n": 8, "pin": "35", "kind": "io" },
+    { "n": 9, "pin": "31", "kind": "io" },
+    { "n": 10, "pin": "37", "kind": "io" },
+    { "n": 11, "pin": "34", "kind": "io" },
+    { "n": 12, "pin": "43", "kind": "io" },
+    { "n": 13, "pin": "36", "kind": "io" },
+    { "n": 14, "pin": "42", "kind": "io" },
+    { "n": 15, "pin": "38", "kind": "io" },
+    { "n": 16, "pin": "28", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector j 1",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "12", "kind": "io" },
+    { "n": 2, "pin": "21", "kind": "io" },
+    { "n": 3, "pin": "13", "kind": "io" },
+    { "n": 4, "pin": "19", "kind": "io" },
+    { "n": 5, "pin": "18", "kind": "io" },
+    { "n": 6, "pin": "11", "kind": "io" },
+    { "n": 7, "pin": "9", "kind": "io" },
+    { "n": 8, "pin": "6", "kind": "io" },
+    { "n": 9, "pin": "44", "kind": "io" },
+    { "n": 10, "pin": "4", "kind": "io" },
+    { "n": 11, "pin": "3", "kind": "io" },
+    { "n": 12, "pin": "48", "kind": "io" },
+    { "n": 13, "pin": "45", "kind": "io" },
+    { "n": 14, "pin": "47", "kind": "io" },
+    { "n": 15, "pin": "46", "kind": "io" },
+    { "n": 16, "pin": "2", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from Amaranth-Boards, upduino_v2.py; nothing tried by us",
+  "pins": "every one of its 37 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/upduino_v2.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (C) 2019-2023 Amaranth HDL contributors"
+ ],
+ "signals": {
+  "board": "upduino-v2",
+  "chip": "iCE40UP5K-SG48",
+  "note": "Read out of Amaranth-Boards, upduino_v2.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "led0", "pin": "39", "group": "lights", "level": "SB_LVCMOS", "also_called": [ "led_g" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "led1", "pin": "40", "group": "lights", "level": "SB_LVCMOS", "also_called": [ "led_b" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "led2", "pin": "41", "group": "lights", "level": "SB_LVCMOS", "also_called": [ "led_r" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "clk12", "pin": "12", "group": "clocks", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.cipo", "pin": "17", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.dq[1]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.clk", "pin": "15", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.clk" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.copi", "pin": "14", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.dq[0]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.cs", "pin": "16", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.cs" ], "trust": "Amaranth-Boards, not tried" }
+  ]
+ }
+}

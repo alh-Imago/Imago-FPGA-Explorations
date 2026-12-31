@@ -1,0 +1,63 @@
+{
+ "man": "3.0",
+ "id": "trenz-tem0006",
+ "short": "Trenz TEM0006",
+ "name": "Trenz TEM0006",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "MPF100T-1FCVG484",
+  "maker": "Microchip",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "A2", "dir": "in", "hz": 12048193, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "A3", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "A7", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "A5", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "A6", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "tools": {
+  "build": "not known here",
+  "device": "MPF100T-1FCVG484",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/trenz_tem0006.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/trenz_tem0006.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "This file is Copyright (c) 2019 Antti Lukats <antti.lukats@gmail.com>",
+  "This file is Copyright (c) 2018-2019 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "trenz-tem0006",
+  "chip": "MPF100T-1FCVG484",
+  "note": "Read out of LiteX-Boards, platforms/trenz_tem0006.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led", "pin": "A3", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn", "pin": "A6", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk12", "pin": "A2", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "A5", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "A7", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

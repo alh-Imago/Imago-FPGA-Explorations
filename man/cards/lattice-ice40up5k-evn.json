@@ -1,0 +1,160 @@
+{
+ "man": "3.0",
+ "id": "lattice-ice40up5k-evn",
+ "short": "Lattice ICE40UP5K Evaluation",
+ "name": "Lattice ICE40UP5K Evaluation",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "iCE40UP5K-SG48",
+  "maker": "Lattice",
+  "tool_device": "up5k",
+  "tool_package": "sg48",
+  "logic": 5280,
+  "logic_unit": "LUT4",
+  "registers": 5280,
+  "block_ram": 30,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 8,
+  "plls": 1,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "35", "dir": "in", "hz": 12000000, "trust": "LiteX-Boards, not tried (the second source says the same)", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "39", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "40", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "41", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "12", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "4", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --up5k --package sg48, icepack (open)",
+  "device": "iCE40UP5K-SG48",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector PMOD",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "16", "kind": "io" },
+    { "n": 1, "pin": "17", "kind": "io" },
+    { "n": 2, "pin": "14", "kind": "io" },
+    { "n": 3, "pin": "15", "kind": "io" },
+    { "n": 4, "pin": "27", "kind": "io" },
+    { "n": 5, "pin": "26", "kind": "io" },
+    { "n": 6, "pin": "32", "kind": "io" },
+    { "n": 7, "pin": "31", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector J52",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "39", "kind": "io" },
+    { "n": 1, "pin": "17", "kind": "io" },
+    { "n": 2, "pin": "40", "kind": "io" },
+    { "n": 3, "pin": "14", "kind": "io" },
+    { "n": 4, "pin": "15", "kind": "io" },
+    { "n": 5, "pin": "41", "kind": "io" },
+    { "n": 6, "pin": "16", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector J2",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "23", "kind": "io" },
+    { "n": 1, "pin": "25", "kind": "io" },
+    { "n": 2, "pin": "26", "kind": "io" },
+    { "n": 3, "pin": "36", "kind": "io" },
+    { "n": 4, "pin": "27", "kind": "io" },
+    { "n": 5, "pin": "42", "kind": "io" },
+    { "n": 6, "pin": "32", "kind": "io" },
+    { "n": 7, "pin": "38", "kind": "io" },
+    { "n": 8, "pin": "31", "kind": "io" },
+    { "n": 9, "pin": "28", "kind": "io" },
+    { "n": 10, "pin": "37", "kind": "io" },
+    { "n": 11, "pin": "35", "kind": "io" },
+    { "n": 12, "pin": "34", "kind": "io" },
+    { "n": 13, "pin": "43", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector J3",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "12", "kind": "io" },
+    { "n": 1, "pin": "4", "kind": "io" },
+    { "n": 2, "pin": "21", "kind": "io" },
+    { "n": 3, "pin": "3", "kind": "io" },
+    { "n": 4, "pin": "13", "kind": "io" },
+    { "n": 5, "pin": "48", "kind": "io" },
+    { "n": 6, "pin": "20", "kind": "io" },
+    { "n": 7, "pin": "45", "kind": "io" },
+    { "n": 8, "pin": "19", "kind": "io" },
+    { "n": 9, "pin": "47", "kind": "io" },
+    { "n": 10, "pin": "18", "kind": "io" },
+    { "n": 11, "pin": "44", "kind": "io" },
+    { "n": 12, "pin": "11", "kind": "io" },
+    { "n": 13, "pin": "46", "kind": "io" },
+    { "n": 14, "pin": "10", "kind": "io" },
+    { "n": 15, "pin": "2", "kind": "io" },
+    { "n": 16, "pin": "9", "kind": "io" },
+    { "n": 17, "pin": "6", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/lattice_ice40up5k_evn.py; nothing tried by us",
+  "pins": "every one of its 39 pins is a pin of this chip in the open tools' table; Amaranth-Boards names 12 pins of it, 12 of them are here too",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/lattice_ice40up5k_evn.py",
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/ice40_up5k_b_evn.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright 2012-2026 LiteX-Hub community"
+ ],
+ "signals": {
+  "board": "lattice-ice40up5k-evn",
+  "chip": "iCE40UP5K-SG48",
+  "note": "Read out of LiteX-Boards, platforms/lattice_ice40up5k_evn.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "rgb_led.b", "pin": "39", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_led_n", "user_ledb_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.g", "pin": "40", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_ledg_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.r", "pin": "41", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_ledr_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw0", "pin": "23", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw1", "pin": "25", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw2", "pin": "34", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw3", "pin": "43", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk12", "pin": "35", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial0.rx", "pin": "4", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial0.tx", "pin": "12", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial1.rx", "pin": "3", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial1.tx", "pin": "21", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.clk", "pin": "15", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "16", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "17", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "14", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "man": "3.0",
+ "id": "icesugar-nano",
+ "short": "iCESugar Nano",
+ "name": "iCESugar Nano",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "iCE40LP1K-CM36",
+  "maker": "Lattice",
+  "tool_device": "lp1k",
+  "tool_package": "cm36",
+  "logic": 1280,
+  "logic_unit": "LUT4",
+  "registers": 1280,
+  "block_ram": 16,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 0,
+  "plls": 1,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "D1", "dir": "in", "hz": 12000000, "trust": "Amaranth-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "B6", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "B3", "dir": "out", "trust": "Amaranth-Boards, not tried" },
+  { "id": "uart_rx", "pin": "A3", "dir": "in", "trust": "Amaranth-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --lp1k --package cm36, icepack (open)",
+  "device": "iCE40LP1K-CM36",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector pmod 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "E2", "kind": "io" },
+    { "n": 2, "pin": "D1", "kind": "io" },
+    { "n": 3, "pin": "B1", "kind": "io" },
+    { "n": 4, "pin": "A1", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 1",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "B3", "kind": "io" },
+    { "n": 2, "pin": "A3", "kind": "io" },
+    { "n": 3, "pin": "B6", "kind": "io" },
+    { "n": 4, "pin": "C5", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmod 2",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "B4", "kind": "io" },
+    { "n": 2, "pin": "B5", "kind": "io" },
+    { "n": 3, "pin": "E1", "kind": "io" },
+    { "n": 4, "pin": "B1", "kind": "io" },
+    { "n": 7, "pin": "C6", "kind": "io" },
+    { "n": 8, "pin": "E3", "kind": "io" },
+    { "n": 9, "pin": "C2", "kind": "io" },
+    { "n": 10, "pin": "A1", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from Amaranth-Boards, icesugar_nano.py; nothing tried by us",
+  "pins": "every one of its 18 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/icesugar_nano.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (C) 2019-2023 Amaranth HDL contributors"
+ ],
+ "signals": {
+  "board": "icesugar-nano",
+  "chip": "iCE40LP1K-CM36",
+  "note": "Read out of Amaranth-Boards, icesugar_nano.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "led", "pin": "B6", "group": "lights", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "clk12", "pin": "D1", "group": "clocks", "level": "LVCMOS33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.rx", "pin": "A3", "group": "serial", "level": "LVTTL33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.tx", "pin": "B3", "group": "serial", "level": "LVTTL33", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.cipo", "pin": "F5", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spi_flash_2x.dq[1]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.clk", "pin": "E5", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spi_flash_2x.clk" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.copi", "pin": "E4", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spi_flash_2x.dq[0]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.cs", "pin": "D5", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spi_flash_2x.cs" ], "trust": "Amaranth-Boards, not tried" }
+  ]
+ }
+}

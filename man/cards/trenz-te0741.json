@@ -1,0 +1,96 @@
+{
+ "man": "3.0",
+ "id": "trenz-te0741",
+ "short": "Trenz TE0741",
+ "name": "Trenz TE0741",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the commonest level in the published file"
+ },
+ "chip": {
+  "part": "XC7K160TFFG676-2",
+  "maker": "AMD",
+  "vivado_part": "xc7k160tffg676-2",
+  "logic": 101400,
+  "logic_unit": "LUT6",
+  "registers": 202800,
+  "block_ram": 325,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 600,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "led0", "pin": "D26", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "E26", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "H21", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "G21", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7k160tffg676-2",
+  "device": "XC7K160TFFG676-2",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector porta",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "H21", "kind": "io" },
+    { "n": 1, "pin": "G21", "kind": "io" },
+    { "n": 2, "pin": "L22", "kind": "io" },
+    { "n": 3, "pin": "K21", "kind": "io" },
+    { "n": 4, "pin": "H23", "kind": "io" },
+    { "n": 5, "pin": "K22", "kind": "io" },
+    { "n": 6, "pin": "J21", "kind": "io" },
+    { "n": 7, "pin": "G24", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "Its signals work at several levels: 2.5, 3.3 V. Look at each signal's own.",
+  "Its clocks come in as pairs (LVDS and the like): no first project from here."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/trenz_te0741.py; nothing tried by us",
+  "pins": "every one of its 14 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/trenz_te0741.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "This file is Copyright (c) 2019 Antti Lukats <antti.lukats@gmail.com>",
+  "This file is Copyright (c) 2015-2019 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "trenz-te0741",
+  "chip": "XC7K160TFFG676-2",
+  "note": "Read out of LiteX-Boards, platforms/trenz_te0741.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "D26", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "E26", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "cpu_reset", "pin": "L23", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100.n", "pin": "E23", "group": "clocks", "level": "LVDS_25", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100.p", "pin": "F22", "group": "clocks", "level": "LVDS_25", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk_en", "pin": "C26", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "G21", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "H21", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "man": "3.0",
+ "id": "microsoft-catapult-v3",
+ "short": "Microsoft Catapult V3",
+ "name": "Microsoft Catapult V3",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 1.8,
+  "stands": 1.8,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "10AXF40GAE",
+  "maker": "Intel",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "AP20", "dir": "in", "hz": 100000000, "trust": "LiteX-Boards, not tried", "level": "1.8 V" },
+  { "id": "led0", "pin": "AM17", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "1.8 V" },
+  { "id": "led1", "pin": "AH18", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "1.8 V" },
+  { "id": "led2", "pin": "AJ18", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "1.8 V" },
+  { "id": "led3", "pin": "AH17", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "1.8 V" },
+  { "id": "led4", "pin": "AJ16", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "1.8 V" },
+  { "id": "led5", "pin": "AK17", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "1.8 V" },
+  { "id": "led6", "pin": "AK16", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "1.8 V" },
+  { "id": "led7", "pin": "AK18", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "1.8 V" },
+  { "id": "led8", "pin": "AL18", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "1.8 V" }
+ ],
+ "pinfile": {
+  "format": "qsf",
+  "up": "WEAK_PULL_UP_RESISTOR ON",
+  "family": "Arria 10",
+  "io": "1.8 V"
+ },
+ "tools": {
+  "build": "Intel Quartus",
+  "device": "10AXF40GAE",
+  "load": "openFPGALoader --cable ft232 FILE.sof",
+  "note": "the command as the published file has it; not tried"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/microsoft_catapult_v3.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/microsoft_catapult_v3.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2022 Icenowy Zheng <uwu@icenowy.me>"
+ ],
+ "signals": {
+  "board": "microsoft-catapult-v3",
+  "chip": "10AXF40GAE",
+  "note": "Read out of LiteX-Boards, platforms/microsoft_catapult_v3.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "AM17", "group": "lights", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "AH18", "group": "lights", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led2", "pin": "AJ18", "group": "lights", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led3", "pin": "AH17", "group": "lights", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led4", "pin": "AJ16", "group": "lights", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led5", "pin": "AK17", "group": "lights", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led6", "pin": "AK16", "group": "lights", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led7", "pin": "AK18", "group": "lights", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led8", "pin": "AL18", "group": "lights", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk100", "pin": "AP20", "group": "clocks", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c0.scl", "pin": "K20", "group": "slow buses", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c0.sda", "pin": "L20", "group": "slow buses", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c1.scl", "pin": "J23", "group": "slow buses", "level": "1.8 V", "trust": "LiteX-Boards, not tried" },
+   { "net": "i2c1.sda", "pin": "K21", "group": "slow buses", "level": "1.8 V", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

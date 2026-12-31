@@ -1,0 +1,143 @@
+{
+ "man": "3.0",
+ "id": "machdyne-kolsch",
+ "short": "Machdyne Kolsch",
+ "name": "Machdyne Kolsch",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": null,
+  "stands": null,
+  "trust": "not said"
+ },
+ "chip": {
+  "part": "CCGM1A1",
+  "maker": "Cologne Chip",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "IO_SB_A8", "dir": "in", "hz": 48000000, "trust": "LiteX-Boards, not tried" },
+  { "id": "led0", "pin": "IO_NB_B4", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_tx", "pin": "IO_WC_A2", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "IO_WC_A0", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "tools": {
+  "build": "not known here",
+  "device": "CCGM1A1",
+  "load": "openFPGALoader --cable dirtyJtag FILE.bit",
+  "note": "the command as the published file has it; not tried"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector PMOD",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "IO_EB_B2", "kind": "io" },
+    { "n": 1, "pin": "IO_EB_A2", "kind": "io" },
+    { "n": 2, "pin": "IO_EB_B3", "kind": "io" },
+    { "n": 3, "pin": "IO_EB_A3", "kind": "io" },
+    { "n": 4, "pin": "IO_EB_A0", "kind": "io" },
+    { "n": 5, "pin": "IO_EB_B0", "kind": "io" },
+    { "n": 6, "pin": "IO_EB_A1", "kind": "io" },
+    { "n": 7, "pin": "IO_EB_B1", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/machdyne_kolsch.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/machdyne_kolsch.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2025 Miodrag Milanovic <mmicko@gmail.com>"
+ ],
+ "signals": {
+  "board": "machdyne-kolsch",
+  "chip": "CCGM1A1",
+  "note": "Read out of LiteX-Boards, platforms/machdyne_kolsch.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led_n", "pin": "IO_NB_B4", "group": "lights", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk48", "pin": "IO_SB_A8", "group": "clocks", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "IO_WC_A0", "group": "serial", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "IO_WC_A2", "group": "serial", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[0]", "pin": "IO_EA_A2", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[1]", "pin": "IO_SB_B2", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[2]", "pin": "IO_SB_B8", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[3]", "pin": "IO_EA_B2", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[4]", "pin": "IO_EA_B0", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[5]", "pin": "IO_EA_A0", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[6]", "pin": "IO_SB_B6", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[7]", "pin": "IO_SB_A3", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[8]", "pin": "IO_EA_A1", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[9]", "pin": "IO_SB_B0", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[10]", "pin": "IO_SB_A2", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[11]", "pin": "IO_SB_A0", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[12]", "pin": "IO_EA_B1", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.ba[0]", "pin": "IO_EA_B4", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.ba[1]", "pin": "IO_SB_B1", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.cas_n", "pin": "IO_SB_B3", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.cke", "pin": "IO_SA_A7", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.cs_n", "pin": "IO_SB_A1", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dm[0]", "pin": "IO_SA_A8", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dm[1]", "pin": "IO_SA_A1", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[0]", "pin": "IO_SA_B5", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[1]", "pin": "IO_SA_B4", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[2]", "pin": "IO_SA_A5", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[3]", "pin": "IO_SB_B7", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[4]", "pin": "IO_SA_B7", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[5]", "pin": "IO_SB_A6", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[6]", "pin": "IO_SA_B6", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[7]", "pin": "IO_SA_B8", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[8]", "pin": "IO_SA_A2", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[9]", "pin": "IO_SA_A4", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[10]", "pin": "IO_SA_B2", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[11]", "pin": "IO_SA_B0", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[12]", "pin": "IO_SA_A0", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[13]", "pin": "IO_SA_B3", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[14]", "pin": "IO_SA_B1", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[15]", "pin": "IO_SA_A3", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.ras_n", "pin": "IO_SB_B5", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.we_n", "pin": "IO_SB_A5", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram_clock", "pin": "IO_SA_A6", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "spisdcard.clk", "pin": "IO_WC_A4", "group": "SD card", "trust": "LiteX-Boards, not tried" },
+   { "net": "spisdcard.cs_n", "pin": "IO_WC_B5", "group": "SD card", "trust": "LiteX-Boards, not tried" },
+   { "net": "spisdcard.miso", "pin": "IO_WC_B3", "group": "SD card", "trust": "LiteX-Boards, not tried" },
+   { "net": "spisdcard.mosi", "pin": "IO_WC_A3", "group": "SD card", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.b[0]", "pin": "IO_NA_A3", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.b[1]", "pin": "IO_NA_A5", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.b[2]", "pin": "IO_NA_A6", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.b[3]", "pin": "IO_NA_A8", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.g[0]", "pin": "IO_NA_B4", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.g[1]", "pin": "IO_NA_A7", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.g[2]", "pin": "IO_NA_B7", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.g[3]", "pin": "IO_NA_B2", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.hsync_n", "pin": "IO_NA_A0", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.r[0]", "pin": "IO_NA_B1", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.r[1]", "pin": "IO_NA_A1", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.r[2]", "pin": "IO_NA_A2", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.r[3]", "pin": "IO_NA_A4", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.vsync_n", "pin": "IO_NA_B0", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_host.dm[0]", "pin": "IO_WB_B7", "group": "USB", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_host.dm[1]", "pin": "IO_WB_B5", "group": "USB", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_host.dp[0]", "pin": "IO_WB_A7", "group": "USB", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_host.dp[1]", "pin": "IO_WB_A5", "group": "USB", "trust": "LiteX-Boards, not tried" },
+   { "net": "audio_pwm.left", "pin": "IO_NB_B0", "group": "sound", "trust": "LiteX-Boards, not tried" },
+   { "net": "audio_pwm.right", "pin": "IO_NB_A0", "group": "sound", "trust": "LiteX-Boards, not tried" },
+   { "net": "video_dac.data[0]", "pin": "IO_EB_A8", "group": "analog", "trust": "LiteX-Boards, not tried" },
+   { "net": "video_dac.data[1]", "pin": "IO_EB_B4", "group": "analog", "trust": "LiteX-Boards, not tried" },
+   { "net": "video_dac.data[2]", "pin": "IO_EB_A4", "group": "analog", "trust": "LiteX-Boards, not tried" },
+   { "net": "video_dac.data[3]", "pin": "IO_EB_B5", "group": "analog", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

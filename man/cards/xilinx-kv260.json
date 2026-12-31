@@ -1,0 +1,77 @@
+{
+ "man": "3.0",
+ "id": "xilinx-kv260",
+ "short": "Xilinx KV260",
+ "name": "Xilinx KV260",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XCK26-SFVC784-2LV-C",
+  "maker": "AMD",
+  "vivado_part": "xck26-sfvc784-2lv-c",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "E12", "dir": "in", "hz": 100000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLTYPE PULLUP",
+  "down": "PULLTYPE PULLDOWN",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xck26-sfvc784-2lv-c",
+  "device": "XCK26-SFVC784-2LV-C",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector pmod0",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "H12", "kind": "io" },
+    { "n": 1, "pin": "E10", "kind": "io" },
+    { "n": 2, "pin": "D10", "kind": "io" },
+    { "n": 3, "pin": "C11", "kind": "io" },
+    { "n": 4, "pin": "B10", "kind": "io" },
+    { "n": 5, "pin": "E12", "kind": "io" },
+    { "n": 6, "pin": "D11", "kind": "io" },
+    { "n": 7, "pin": "B11", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/xilinx_kv260.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/xilinx_kv260.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2022 Ilia Sergachev <ilia@sergachev.ch>"
+ ],
+ "signals": {
+  "board": "xilinx-kv260",
+  "chip": "XCK26-SFVC784-2LV-C",
+  "note": "Read out of LiteX-Boards, platforms/xilinx_kv260.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "fan", "pin": "A12", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "pmod_hda16_cc", "pin": "E12", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

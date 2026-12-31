@@ -1,0 +1,224 @@
+{
+ "man": "3.0",
+ "id": "olimex-gatemate-a1-evb",
+ "short": "Olimex Gatemate A1 Evb",
+ "name": "Olimex Gatemate A1 Evb",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": null,
+  "stands": null,
+  "trust": "not said"
+ },
+ "chip": {
+  "part": "CCGM1A1",
+  "maker": "Cologne Chip",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "IO_SB_A8", "dir": "in", "hz": 10000000, "trust": "LiteX-Boards, not tried" },
+  { "id": "led0", "pin": "IO_SB_B6", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_tx", "pin": "IO_SA_B6", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "IO_SA_A6", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "IO_SB_B7", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" }
+ ],
+ "tools": {
+  "build": "not known here",
+  "device": "CCGM1A1",
+  "load": "openFPGALoader --cable dirtyJtag FILE.bit",
+  "note": "the command as the published file has it; not tried"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector PMOD",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "IO_EA_A4", "kind": "io" },
+    { "n": 1, "pin": "IO_EA_A5", "kind": "io" },
+    { "n": 2, "pin": "IO_EA_A6", "kind": "io" },
+    { "n": 3, "pin": "IO_EA_A7", "kind": "io" },
+    { "n": 4, "pin": "IO_EA_B4", "kind": "io" },
+    { "n": 5, "pin": "IO_EA_B5", "kind": "io" },
+    { "n": 6, "pin": "IO_EA_B6", "kind": "io" },
+    { "n": 7, "pin": "IO_EA_B7", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector UEXT",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 2, "pin": "IO_EA_A0", "kind": "io" },
+    { "n": 3, "pin": "IO_EA_B0", "kind": "io" },
+    { "n": 4, "pin": "IO_EA_A1", "kind": "io" },
+    { "n": 5, "pin": "IO_EA_B1", "kind": "io" },
+    { "n": 6, "pin": "IO_EA_A2", "kind": "io" },
+    { "n": 7, "pin": "IO_EA_B2", "kind": "io" },
+    { "n": 8, "pin": "IO_EA_A3", "kind": "io" },
+    { "n": 9, "pin": "IO_EA_B3", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector bank_na1",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "IO_NA_A0", "kind": "io" },
+    { "n": 4, "pin": "IO_NA_B0", "kind": "io" },
+    { "n": 5, "pin": "IO_NA_A1", "kind": "io" },
+    { "n": 6, "pin": "IO_NA_B1", "kind": "io" },
+    { "n": 7, "pin": "IO_NA_A2", "kind": "io" },
+    { "n": 8, "pin": "IO_NA_B2", "kind": "io" },
+    { "n": 9, "pin": "IO_NA_A3", "kind": "io" },
+    { "n": 10, "pin": "IO_NA_B3", "kind": "io" },
+    { "n": 11, "pin": "IO_NA_A4", "kind": "io" },
+    { "n": 12, "pin": "IO_NA_B4", "kind": "io" },
+    { "n": 13, "pin": "IO_NA_A5", "kind": "io" },
+    { "n": 14, "pin": "IO_NA_B5", "kind": "io" },
+    { "n": 15, "pin": "IO_NA_A6", "kind": "io" },
+    { "n": 16, "pin": "IO_NA_B6", "kind": "io" },
+    { "n": 17, "pin": "IO_NA_A7", "kind": "io" },
+    { "n": 18, "pin": "IO_NA_B7", "kind": "io" },
+    { "n": 19, "pin": "IO_NA_A8", "kind": "io" },
+    { "n": 20, "pin": "IO_NA_B8", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector bank_nb1",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "IO_NB_A0", "kind": "io" },
+    { "n": 4, "pin": "IO_NB_B0", "kind": "io" },
+    { "n": 5, "pin": "IO_NB_A1", "kind": "io" },
+    { "n": 6, "pin": "IO_NB_B1", "kind": "io" },
+    { "n": 7, "pin": "IO_NB_A2", "kind": "io" },
+    { "n": 8, "pin": "IO_NB_B2", "kind": "io" },
+    { "n": 9, "pin": "IO_NB_A3", "kind": "io" },
+    { "n": 10, "pin": "IO_NB_B3", "kind": "io" },
+    { "n": 11, "pin": "IO_NB_A4", "kind": "io" },
+    { "n": 12, "pin": "IO_NB_B4", "kind": "io" },
+    { "n": 13, "pin": "IO_NB_A5", "kind": "io" },
+    { "n": 14, "pin": "IO_NB_B5", "kind": "io" },
+    { "n": 15, "pin": "IO_NB_A6", "kind": "io" },
+    { "n": 16, "pin": "IO_NB_B6", "kind": "io" },
+    { "n": 17, "pin": "IO_NB_A7", "kind": "io" },
+    { "n": 18, "pin": "IO_NB_B7", "kind": "io" },
+    { "n": 19, "pin": "IO_NB_A8", "kind": "io" },
+    { "n": 20, "pin": "IO_NB_B8", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector bank_eb1",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "IO_EB_A8", "kind": "io" },
+    { "n": 4, "pin": "IO_EB_B8", "kind": "io" },
+    { "n": 5, "pin": "IO_EB_A7", "kind": "io" },
+    { "n": 6, "pin": "IO_EB_B7", "kind": "io" },
+    { "n": 7, "pin": "IO_EB_A6", "kind": "io" },
+    { "n": 8, "pin": "IO_EB_B6", "kind": "io" },
+    { "n": 9, "pin": "IO_EB_A5", "kind": "io" },
+    { "n": 10, "pin": "IO_EB_B5", "kind": "io" },
+    { "n": 11, "pin": "IO_EB_A4", "kind": "io" },
+    { "n": 12, "pin": "IO_EB_B4", "kind": "io" },
+    { "n": 13, "pin": "IO_EB_A3", "kind": "io" },
+    { "n": 14, "pin": "IO_EB_B3", "kind": "io" },
+    { "n": 15, "pin": "IO_EB_A2", "kind": "io" },
+    { "n": 16, "pin": "IO_EB_B2", "kind": "io" },
+    { "n": 17, "pin": "IO_EB_A1", "kind": "io" },
+    { "n": 18, "pin": "IO_EB_B1", "kind": "io" },
+    { "n": 19, "pin": "IO_EB_A0", "kind": "io" },
+    { "n": 20, "pin": "IO_EB_B0", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector bank_misc1",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "IO_WA_B5", "kind": "io" },
+    { "n": 4, "pin": "IO_WC_B3", "kind": "io" },
+    { "n": 5, "pin": "IO_EA_A8", "kind": "io" },
+    { "n": 6, "pin": "IO_WC_A3", "kind": "io" },
+    { "n": 7, "pin": "IO_EA_B8", "kind": "io" },
+    { "n": 8, "pin": "IO_WC_B2", "kind": "io" },
+    { "n": 9, "pin": "IO_WB_A8", "kind": "io" },
+    { "n": 10, "pin": "IO_WC_A2", "kind": "io" },
+    { "n": 11, "pin": "IO_WB_B8", "kind": "io" },
+    { "n": 12, "pin": "IO_WC_B1", "kind": "io" },
+    { "n": 13, "pin": "IO_SB_B3", "kind": "io" },
+    { "n": 14, "pin": "IO_WC_A1", "kind": "io" },
+    { "n": 15, "pin": "IO_SB_A3", "kind": "io" },
+    { "n": 16, "pin": "IO_WC_B0", "kind": "io" },
+    { "n": 17, "pin": "IO_SB_B2", "kind": "io" },
+    { "n": 18, "pin": "IO_WC_A0", "kind": "io" },
+    { "n": 19, "pin": "IO_SB_A2", "kind": "io" },
+    { "n": 21, "pin": "IO_SB_B1", "kind": "io" },
+    { "n": 23, "pin": "IO_SB_A1", "kind": "io" },
+    { "n": 25, "pin": "IO_SB_B0", "kind": "io" },
+    { "n": 27, "pin": "IO_SB_A0", "kind": "io" },
+    { "n": 31, "pin": "IO_SB_A8", "kind": "io" },
+    { "n": 32, "pin": "IO_SB_A5", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/olimex_gatemate_a1_evb.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/olimex_gatemate_a1_evb.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2024 Gwenhael Goavec-merou<gwenhael.goavec-merou@trabucayre.com>"
+ ],
+ "signals": {
+  "board": "olimex-gatemate-a1-evb",
+  "chip": "CCGM1A1",
+  "note": "Read out of LiteX-Boards, platforms/olimex_gatemate_a1_evb.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led_n", "pin": "IO_SB_B6", "group": "lights", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n", "pin": "IO_SB_B7", "group": "buttons and switches", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk0", "pin": "IO_SB_A8", "group": "clocks", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "IO_SA_A6", "group": "serial", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "IO_SA_B6", "group": "serial", "trust": "LiteX-Boards, not tried" },
+   { "net": "qpsram.ck", "pin": "IO_WC_B4", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "qpsram.cs_n", "pin": "IO_WC_A4", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "qpsram.data[0]", "pin": "IO_WC_A5", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "qpsram.data[1]", "pin": "IO_WC_B5", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "qpsram.data[2]", "pin": "IO_WC_A6", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "qpsram.data[3]", "pin": "IO_WC_B6", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "qpsram.data[4]", "pin": "IO_WC_A7", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "qpsram.data[5]", "pin": "IO_WC_B7", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "qpsram.data[6]", "pin": "IO_WC_A8", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "qpsram.data[7]", "pin": "IO_WC_B8", "group": "memory", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.clk", "pin": "IO_WA_B8", "group": "loading flash", "also_called": [ "spiflash4x.clk" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "IO_WA_A8", "group": "loading flash", "also_called": [ "spiflash4x.cs_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.hold", "pin": "IO_WA_A6", "group": "loading flash", "also_called": [ "spiflash4x.dq[3]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "IO_WA_A7", "group": "loading flash", "also_called": [ "spiflash4x.dq[1]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "IO_WA_B7", "group": "loading flash", "also_called": [ "spiflash4x.dq[0]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.wp", "pin": "IO_WA_B6", "group": "loading flash", "also_called": [ "spiflash4x.dq[2]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.b[0]", "pin": "IO_WB_B7", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.b[1]", "pin": "IO_WB_A7", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.b[2]", "pin": "IO_WB_B6", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.b[3]", "pin": "IO_WB_A6", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.g[0]", "pin": "IO_WB_B5", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.g[1]", "pin": "IO_WB_A5", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.g[2]", "pin": "IO_WB_B4", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.g[3]", "pin": "IO_WB_A4", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.hsync_n", "pin": "IO_WB_A1", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.r[0]", "pin": "IO_WB_B3", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.r[1]", "pin": "IO_WB_A3", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.r[2]", "pin": "IO_WB_B2", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.r[3]", "pin": "IO_WB_A2", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.vsync_n", "pin": "IO_WB_B1", "group": "picture", "trust": "LiteX-Boards, not tried" },
+   { "net": "ps2.clk", "pin": "IO_WB_A0", "group": "other", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

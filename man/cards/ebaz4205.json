@@ -1,0 +1,77 @@
+{
+ "man": "3.0",
+ "id": "ebaz4205",
+ "short": "EBAZ4205",
+ "name": "EBAZ4205",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7Z010CLG400-1",
+  "maker": "AMD",
+  "vivado_part": "xc7z010clg400-1",
+  "logic": 17600,
+  "logic_unit": "LUT6",
+  "registers": 35200,
+  "block_ram": 60,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 80,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "N18", "dir": "in", "hz": 33333000, "trust": "LiteX-Boards, not tried (the second source says the same)", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "W14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "W13", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "B20", "dir": "out", "trust": "LiteX-Boards, not tried (the second source says the same)" },
+  { "id": "uart_rx", "pin": "B19", "dir": "in", "trust": "LiteX-Boards, not tried (the second source says the same)" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7z010clg400-1",
+  "device": "XC7Z010CLG400-1",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/ebaz4205.py; nothing tried by us",
+  "pins": "every one of its 5 pins is a pin of this chip in the open tools' table; Amaranth-Boards names 5 pins of it, 5 of them are here too",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/ebaz4205.py",
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/ebaz4205.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2019-2020 Florent Kermarrec <florent@enjoy-digital.fr>",
+  "Copyright (c) 2021 Dhiru Kholia <dhiru.kholia@gmail.com>"
+ ],
+ "signals": {
+  "board": "ebaz4205",
+  "chip": "XC7Z010CLG400-1",
+  "note": "Read out of LiteX-Boards, platforms/ebaz4205.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "W14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "W13", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk33_333", "pin": "N18", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "B19", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "B20", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

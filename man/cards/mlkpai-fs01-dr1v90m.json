@@ -1,0 +1,82 @@
+{
+ "man": "3.0",
+ "id": "mlkpai-fs01-dr1v90m",
+ "short": "Mlkpai FS01 DR1V90M",
+ "name": "Mlkpai FS01 DR1V90M",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "DR1V90MEG484",
+  "maker": "Anlogic",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "clock", "pin": "L18", "dir": "in", "hz": 25000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "L21", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "L22", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "M21", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led3", "pin": "M22", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led4", "pin": "N22", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led5", "pin": "P20", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led6", "pin": "P22", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led7", "pin": "P21", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "V18", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "V19", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "U22", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" },
+  { "id": "button2", "pin": "T22", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" },
+  { "id": "button3", "pin": "T21", "dir": "in", "trust": "LiteX-Boards, not tried", "also": "pressed = low" }
+ ],
+ "tools": {
+  "build": "not known here",
+  "device": "DR1V90MEG484",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [],
+ "cautions": [
+  "Its signals work at several levels: 1.8, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/mlkpai_fs01_dr1v90m.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/mlkpai_fs01_dr1v90m.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2025 Junhui Liu <junhui.liu@pigmoral.tech>"
+ ],
+ "signals": {
+  "board": "mlkpai-fs01-dr1v90m",
+  "chip": "DR1V90MEG484",
+  "note": "Read out of LiteX-Boards, platforms/mlkpai_fs01_dr1v90m.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led_n0", "pin": "L21", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n1", "pin": "L22", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n2", "pin": "M21", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n3", "pin": "M22", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n4", "pin": "N22", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n5", "pin": "P20", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n6", "pin": "P22", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led_n7", "pin": "P21", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n0", "pin": "U22", "group": "buttons and switches", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n1", "pin": "T22", "group": "buttons and switches", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn_n2", "pin": "T21", "group": "buttons and switches", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk25", "pin": "L18", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "V19", "group": "serial", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "V18", "group": "serial", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "man": "3.0",
+ "id": "chameleon96",
+ "short": "CHAMELEON96",
+ "name": "CHAMELEON96",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 1.8,
+  "stands": 1.8,
+  "trust": "the commonest level in the published file"
+ },
+ "chip": {
+  "part": "5CSEBA6U19I7",
+  "maker": "Intel",
+  "trust": "the published file names the chip"
+ },
+ "roles": [
+  { "id": "led0", "pin": "Y19", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "2.5 V" },
+  { "id": "led1", "pin": "Y20", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "2.5 V" }
+ ],
+ "pinfile": {
+  "format": "qsf",
+  "up": "WEAK_PULL_UP_RESISTOR ON",
+  "family": "Cyclone V"
+ },
+ "tools": {
+  "build": "Intel Quartus",
+  "device": "5CSEBA6U19I7",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector J 3",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "Y13", "kind": "io" },
+    { "n": 5, "pin": "W14", "kind": "io" },
+    { "n": 7, "pin": "C5", "kind": "io" },
+    { "n": 9, "pin": "C6", "kind": "io" },
+    { "n": 15, "pin": "E5", "kind": "io" },
+    { "n": 17, "pin": "F5", "kind": "io" },
+    { "n": 20, "pin": "A5", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector J 8",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 2, "pin": "V16", "kind": "io" },
+    { "n": 4, "pin": "U17", "kind": "io" },
+    { "n": 8, "pin": "V17", "kind": "io" },
+    { "n": 13, "pin": "U18", "kind": "io" },
+    { "n": 14, "pin": "W12", "kind": "io" },
+    { "n": 15, "pin": "V19", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "Its signals work at several levels: 1.8, 2.5 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from Amaranth-Boards, chameleon96.py; nothing tried by us",
+  "pins": "not held against the chip: no open table for it",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/chameleon96.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (C) 2019-2023 Amaranth HDL contributors"
+ ],
+ "signals": {
+  "board": "chameleon96",
+  "chip": "5CSEBA6U19I7",
+  "note": "Read out of Amaranth-Boards, chameleon96.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "led0", "pin": "Y19", "group": "lights", "level": "2.5 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led1", "pin": "Y20", "group": "lights", "level": "2.5 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "bt_i2s.rxd", "pin": "Y16", "group": "sound", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "bt_i2s.txc", "pin": "AA13", "group": "sound", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "bt_i2s.txd", "pin": "Y15", "group": "sound", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "bt_i2s.txfs", "pin": "AB13", "group": "sound", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988_i2s.mclk", "pin": "V11", "group": "sound", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988_i2s.txc", "pin": "W11", "group": "sound", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988_i2s.txd", "pin": "AA11", "group": "sound", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988_i2s.txfs", "pin": "V9", "group": "sound", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988_i2c.scl", "pin": "U7", "group": "slow buses", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988_i2c.sda", "pin": "U10", "group": "slow buses", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "bt.host_wake", "pin": "AB12", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "bt_uart.cts", "pin": "AB17", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "bt_uart.rts", "pin": "AA16", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "bt_uart.rx", "pin": "AB14", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "bt_uart.tx", "pin": "AA15", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.de", "pin": "Y8", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.hsync", "pin": "V10", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.pclk", "pin": "AB10", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpa[0]", "pin": "W8", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpa[1]", "pin": "W7", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpa[2]", "pin": "V6", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpa[3]", "pin": "V5", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpa[4]", "pin": "U6", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpb[0]", "pin": "AB5", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpb[1]", "pin": "AA5", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpb[2]", "pin": "AA8", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpb[3]", "pin": "AB8", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpb[4]", "pin": "AB9", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpb[5]", "pin": "Y11", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpc[0]", "pin": "W6", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpc[1]", "pin": "Y5", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpc[2]", "pin": "AB7", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpc[3]", "pin": "AA7", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vpc[4]", "pin": "AA6", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "tda19988.vsync", "pin": "V7", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "wifi_4bit.clk", "pin": "AB20", "group": "other", "level": "1.8 V", "also_called": [ "wifi_1bit.clk", "wifi_spi.clk" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "wifi_4bit.cmd", "pin": "AB18", "group": "other", "level": "1.8 V", "also_called": [ "wifi_1bit.cmd", "wifi_spi.copi" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "wifi_4bit.dat[0]", "pin": "Y14", "group": "other", "level": "1.8 V", "also_called": [ "wifi_1bit.dat", "wifi_spi.cipo" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "wifi_4bit.dat[1]", "pin": "AB19", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "wifi_4bit.dat[2]", "pin": "AA18", "group": "other", "level": "1.8 V", "trust": "Amaranth-Boards, not tried" },
+   { "net": "wifi_4bit.dat[3]", "pin": "AB15", "group": "other", "level": "1.8 V", "also_called": [ "wifi_1bit.ecd", "wifi_spi.cs" ], "trust": "Amaranth-Boards, not tried" }
+  ]
+ }
+}

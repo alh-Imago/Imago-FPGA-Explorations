@@ -1,0 +1,136 @@
+{
+ "man": "3.0",
+ "id": "icestick",
+ "short": "iCEstick",
+ "name": "iCEstick",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "iCE40HX1K-TQ144",
+  "maker": "Lattice",
+  "tool_device": "hx1k",
+  "tool_package": "tq144",
+  "logic": 1280,
+  "logic_unit": "LUT4",
+  "registers": 1280,
+  "block_ram": 16,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 0,
+  "plls": 1,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "21", "dir": "in", "hz": 12000000, "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led0", "pin": "99", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led1", "pin": "98", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led2", "pin": "97", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led3", "pin": "96", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "led4", "pin": "95", "dir": "out", "lit": "high", "trust": "Amaranth-Boards, not tried", "level": "SB_LVCMOS" },
+  { "id": "uart_tx", "pin": "8", "dir": "out", "trust": "Amaranth-Boards, not tried" },
+  { "id": "uart_rx", "pin": "9", "dir": "in", "trust": "Amaranth-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --hx1k --package tq144, icepack (open)",
+  "device": "iCE40HX1K-TQ144",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector pmod 0",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "78", "kind": "io" },
+    { "n": 2, "pin": "79", "kind": "io" },
+    { "n": 3, "pin": "80", "kind": "io" },
+    { "n": 4, "pin": "81", "kind": "io" },
+    { "n": 7, "pin": "87", "kind": "io" },
+    { "n": 8, "pin": "88", "kind": "io" },
+    { "n": 9, "pin": "90", "kind": "io" },
+    { "n": 10, "pin": "91", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector j 1",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "112", "kind": "io" },
+    { "n": 4, "pin": "113", "kind": "io" },
+    { "n": 5, "pin": "114", "kind": "io" },
+    { "n": 6, "pin": "115", "kind": "io" },
+    { "n": 7, "pin": "116", "kind": "io" },
+    { "n": 8, "pin": "117", "kind": "io" },
+    { "n": 9, "pin": "118", "kind": "io" },
+    { "n": 10, "pin": "119", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector j 3",
+   "count": "by the numbers of the published file. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "62", "kind": "io" },
+    { "n": 4, "pin": "61", "kind": "io" },
+    { "n": 5, "pin": "60", "kind": "io" },
+    { "n": 6, "pin": "56", "kind": "io" },
+    { "n": 7, "pin": "48", "kind": "io" },
+    { "n": 8, "pin": "47", "kind": "io" },
+    { "n": 9, "pin": "45", "kind": "io" },
+    { "n": 10, "pin": "44", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from Amaranth-Boards, icestick.py; nothing tried by us",
+  "pins": "every one of its 44 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/icestick.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (C) 2019-2023 Amaranth HDL contributors"
+ ],
+ "signals": {
+  "board": "icestick",
+  "chip": "iCE40HX1K-TQ144",
+  "note": "Read out of Amaranth-Boards, icestick.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "led0", "pin": "99", "group": "lights", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led1", "pin": "98", "group": "lights", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led2", "pin": "97", "group": "lights", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led3", "pin": "96", "group": "lights", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "led4", "pin": "95", "group": "lights", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "clk12", "pin": "21", "group": "clocks", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.cts", "pin": "4", "group": "serial", "level": "SB_LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.dcd", "pin": "1", "group": "serial", "level": "SB_LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.dsr", "pin": "2", "group": "serial", "level": "SB_LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.dtr", "pin": "3", "group": "serial", "level": "SB_LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.rts", "pin": "7", "group": "serial", "level": "SB_LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.rx", "pin": "9", "group": "serial", "level": "SB_LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "uart.tx", "pin": "8", "group": "serial", "level": "SB_LVTTL", "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.cipo", "pin": "68", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.dq[1]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.clk", "pin": "70", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.clk" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.copi", "pin": "67", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.dq[0]" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "spi_flash_1x.cs", "pin": "71", "group": "loading flash", "level": "SB_LVCMOS", "also_called": [ "spi_flash_2x.cs" ], "trust": "Amaranth-Boards, not tried" },
+   { "net": "irda.en", "pin": "107", "group": "other", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "irda.rx", "pin": "106", "group": "other", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" },
+   { "net": "irda.tx", "pin": "105", "group": "other", "level": "SB_LVCMOS", "trust": "Amaranth-Boards, not tried" }
+  ]
+ }
+}

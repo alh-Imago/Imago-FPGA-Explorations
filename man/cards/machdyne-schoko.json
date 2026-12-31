@@ -1,0 +1,174 @@
+{
+ "man": "3.0",
+ "id": "machdyne-schoko",
+ "short": "Machdyne Schoko",
+ "name": "Machdyne Schoko",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "LFE5U-45F-6BG256",
+  "maker": "Lattice",
+  "tool_device": "45k",
+  "tool_package": "CABGA256",
+  "logic": 44000,
+  "logic_unit": "LUT4, about",
+  "block_ram": 108,
+  "block_ram_unit": "blocks of 18 Kbit",
+  "multipliers": 72,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "A7", "dir": "in", "hz": 48000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "B1", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "C1", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "D1", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "A3", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "A4", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "lpf",
+  "up": "PULLMODE=UP",
+  "down": "PULLMODE=DOWN",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "yosys synth_ecp5, nextpnr-ecp5 --45k --package CABGA256, ecppack (open)",
+  "device": "LFE5U-45F-6BG256",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector PMODA",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "A2", "kind": "io" },
+    { "n": 1, "pin": "A3", "kind": "io" },
+    { "n": 2, "pin": "A4", "kind": "io" },
+    { "n": 3, "pin": "A5", "kind": "io" },
+    { "n": 4, "pin": "B3", "kind": "io" },
+    { "n": 5, "pin": "B4", "kind": "io" },
+    { "n": 6, "pin": "B5", "kind": "io" },
+    { "n": 7, "pin": "A6", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector PMODB",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "A12", "kind": "io" },
+    { "n": 1, "pin": "A11", "kind": "io" },
+    { "n": 2, "pin": "B11", "kind": "io" },
+    { "n": 3, "pin": "B10", "kind": "io" },
+    { "n": 4, "pin": "A9", "kind": "io" },
+    { "n": 5, "pin": "A10", "kind": "io" },
+    { "n": 6, "pin": "B8", "kind": "io" },
+    { "n": 7, "pin": "B9", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "1 of its 82 pins are not signal pins of this chip in the open tools' table: N9. They can be pins of a fixed use, or a mistake in the published file."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/machdyne_schoko.py; nothing tried by us",
+  "pins": "81 of 82 pins are, 1 are not in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/machdyne_schoko.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2022 Lone Dynamics Corporation <info@lonedynamics.com>"
+ ],
+ "signals": {
+  "board": "machdyne-schoko",
+  "chip": "LFE5U-45F-6BG256",
+  "note": "Read out of LiteX-Boards, platforms/machdyne_schoko.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "rgb_led.b", "pin": "D1", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_led2" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.g", "pin": "C1", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_led1" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.r", "pin": "B1", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_led0" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "clk48", "pin": "A7", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "A4", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "A3", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[0]", "pin": "R14", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[1]", "pin": "M14", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[2]", "pin": "L14", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[3]", "pin": "L13", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[4]", "pin": "G12", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[5]", "pin": "G13", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[6]", "pin": "G14", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[7]", "pin": "G15", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[8]", "pin": "F12", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[9]", "pin": "F13", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[10]", "pin": "T15", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[11]", "pin": "F14", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.a[12]", "pin": "E14", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.ba[0]", "pin": "T14", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.ba[1]", "pin": "T13", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.cas_n", "pin": "K16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.cke", "pin": "F15", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.cs_n", "pin": "G16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dm[0]", "pin": "L16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dm[1]", "pin": "E16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[0]", "pin": "R15", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[1]", "pin": "R16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[2]", "pin": "P16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[3]", "pin": "P15", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[4]", "pin": "N16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[5]", "pin": "N14", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[6]", "pin": "M16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[7]", "pin": "M15", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[8]", "pin": "E15", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[9]", "pin": "D16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[10]", "pin": "D14", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[11]", "pin": "C16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[12]", "pin": "B16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[13]", "pin": "C14", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[14]", "pin": "C15", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.dq[15]", "pin": "B15", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.ras_n", "pin": "J16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram.we_n", "pin": "L15", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdram_clock", "pin": "F16", "group": "memory", "level": "LVTTL33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.clk", "pin": "N9", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "N8", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "T7", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "T8", "group": "loading flash", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.cd", "pin": "A13", "group": "SD card", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.clk", "pin": "D6", "group": "SD card", "level": "LVCMOS33", "also_called": [ "spisdcard.clk" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.cmd", "pin": "C6", "group": "SD card", "level": "LVCMOS33", "also_called": [ "spisdcard.mosi" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.data[0]", "pin": "E6", "group": "SD card", "level": "LVCMOS33", "also_called": [ "spisdcard.miso" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.data[1]", "pin": "B13", "group": "SD card", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.data[2]", "pin": "B12", "group": "SD card", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "sdcard.data[3]", "pin": "B6", "group": "SD card", "level": "LVCMOS33", "also_called": [ "spisdcard.cs_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.b", "pin": "H2", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.g", "pin": "K3", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.hsync", "pin": "J1", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.r", "pin": "J3", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "vga.vsync", "pin": "J2", "group": "picture", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb.d_n", "pin": "R6", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb.d_p", "pin": "T6", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb.pullup", "pin": "R7", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_host.dm[0]", "pin": "A11", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_host.dm[1]", "pin": "B10", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_host.dp[0]", "pin": "A12", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_host.dp[1]", "pin": "B11", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddmi.clk_p", "pin": "R5", "group": "other", "level": "LVCMOS33D", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddmi.data0_p", "pin": "P4", "group": "other", "level": "LVCMOS33D", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddmi.data1_p", "pin": "P1", "group": "other", "level": "LVCMOS33D", "trust": "LiteX-Boards, not tried" },
+   { "net": "ddmi.data2_p", "pin": "N1", "group": "other", "level": "LVCMOS33D", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

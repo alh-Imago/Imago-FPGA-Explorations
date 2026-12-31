@@ -1,0 +1,177 @@
+{
+ "man": "3.0",
+ "id": "lattice-ecp5-evn",
+ "short": "Lattice ECP5 Evaluation",
+ "name": "Lattice ECP5 Evaluation",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "LFE5UM5G-85F-8BG381",
+  "maker": "Lattice",
+  "tool_device": "um5g-85k",
+  "tool_package": "CABGA381",
+  "logic": 84000,
+  "logic_unit": "LUT4, about",
+  "block_ram": 208,
+  "block_ram_unit": "blocks of 18 Kbit",
+  "multipliers": 156,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "A10", "dir": "in", "hz": 12000000, "trust": "LiteX-Boards, not tried (the second source says the same)", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "A13", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS25" },
+  { "id": "led1", "pin": "A12", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS25" },
+  { "id": "led2", "pin": "B19", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS25" },
+  { "id": "led3", "pin": "A18", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS25" },
+  { "id": "led4", "pin": "B18", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS25" },
+  { "id": "led5", "pin": "C17", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS25" },
+  { "id": "led6", "pin": "A17", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS25" },
+  { "id": "led7", "pin": "B17", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS25" },
+  { "id": "uart_tx", "pin": "P3", "dir": "out", "trust": "LiteX-Boards, not tried (the second source says the same)" },
+  { "id": "uart_rx", "pin": "P2", "dir": "in", "trust": "LiteX-Boards, not tried (the second source says the same)" }
+ ],
+ "pinfile": {
+  "format": "lpf",
+  "up": "PULLMODE=UP",
+  "down": "PULLMODE=DOWN",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "yosys synth_ecp5, nextpnr-ecp5 --um5g-85k --package CABGA381, ecppack (open)",
+  "device": "LFE5UM5G-85F-8BG381",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector RASP",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 3, "pin": "T17", "kind": "io" },
+    { "n": 5, "pin": "U16", "kind": "io" },
+    { "n": 7, "pin": "U17", "kind": "io" },
+    { "n": 8, "pin": "P18", "kind": "io" },
+    { "n": 10, "pin": "N20", "kind": "io" },
+    { "n": 11, "pin": "N19", "kind": "io" },
+    { "n": 12, "pin": "T16", "kind": "io" },
+    { "n": 13, "pin": "M18", "kind": "io" },
+    { "n": 15, "pin": "N17", "kind": "io" },
+    { "n": 16, "pin": "P17", "kind": "io" },
+    { "n": 18, "pin": "M17", "kind": "io" },
+    { "n": 19, "pin": "U20", "kind": "io" },
+    { "n": 21, "pin": "T19", "kind": "io" },
+    { "n": 22, "pin": "N18", "kind": "io" },
+    { "n": 23, "pin": "R20", "kind": "io" },
+    { "n": 24, "pin": "U19", "kind": "io" },
+    { "n": 26, "pin": "R18", "kind": "io" },
+    { "n": 27, "pin": "L18", "kind": "io" },
+    { "n": 28, "pin": "L17", "kind": "io" },
+    { "n": 29, "pin": "U18", "kind": "io" },
+    { "n": 31, "pin": "T18", "kind": "io" },
+    { "n": 32, "pin": "T20", "kind": "io" },
+    { "n": 33, "pin": "P20", "kind": "io" },
+    { "n": 35, "pin": "R17", "kind": "io" },
+    { "n": 36, "pin": "P19", "kind": "io" },
+    { "n": 37, "pin": "N16", "kind": "io" },
+    { "n": 38, "pin": "P16", "kind": "io" },
+    { "n": 40, "pin": "R16", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector PMOD",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 1, "pin": "C6", "kind": "io" },
+    { "n": 2, "pin": "C7", "kind": "io" },
+    { "n": 3, "pin": "E8", "kind": "io" },
+    { "n": 4, "pin": "D8", "kind": "io" },
+    { "n": 7, "pin": "C8", "kind": "io" },
+    { "n": 8, "pin": "B8", "kind": "io" },
+    { "n": 9, "pin": "A7", "kind": "io" },
+    { "n": 10, "pin": "A8", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [
+  "20 of its 84 pins are not signal pins of this chip in the open tools' table: W13, W14, W17, W18, W20, W4, W5, W8, W9, Y11, Y12, Y14 .... They can be pins of a fixed use, or a mistake in the published file.",
+  "Its signals work at several levels: 2.5, 3.3 V. Look at each signal's own."
+ ],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/lattice_ecp5_evn.py; nothing tried by us",
+  "pins": "64 of 84 pins are, 20 are not in the open tools' table; Amaranth-Boards names 48 pins of it, 47 of them are here too",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/lattice_ecp5_evn.py",
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/ecp5_5g_evn.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2019 Arnaud Durand <arnaud.durand@unifr.ch>"
+ ],
+ "signals": {
+  "board": "lattice-ecp5-evn",
+  "chip": "LFE5UM5G-85F-8BG381",
+  "note": "Read out of LiteX-Boards, platforms/lattice_ecp5_evn.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "A13", "group": "lights", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "A12", "group": "lights", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led2", "pin": "B19", "group": "lights", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led3", "pin": "A18", "group": "lights", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led4", "pin": "B18", "group": "lights", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led5", "pin": "C17", "group": "lights", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led6", "pin": "A17", "group": "lights", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led7", "pin": "B17", "group": "lights", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "button_1", "pin": "P4", "group": "buttons and switches", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_dip_btn1", "pin": "J1", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_dip_btn2", "pin": "H1", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_dip_btn3", "pin": "K1", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_dip_btn4", "pin": "E15", "group": "buttons and switches", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_dip_btn5", "pin": "D16", "group": "buttons and switches", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_dip_btn6", "pin": "B16", "group": "buttons and switches", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_dip_btn7", "pin": "C16", "group": "buttons and switches", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_dip_btn8", "pin": "A16", "group": "buttons and switches", "level": "LVCMOS25", "trust": "LiteX-Boards, not tried" },
+   { "net": "rst_n", "pin": "G2", "group": "reset", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk12", "pin": "A10", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk200.n", "pin": "W20", "group": "clocks", "level": "LVDS", "also_called": [ "serdes_clk1.n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "clk200.p", "pin": "Y19", "group": "clocks", "level": "LVDS", "also_called": [ "serdes_clk1.p" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "ext_clk50", "pin": "B11", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "ext_clk50_en", "pin": "C11", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "P2", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "P3", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "R2", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.cs_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.hold", "pin": "W1", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[3]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "V2", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[1]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "W2", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[0]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.wp", "pin": "Y2", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[2]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes0.rx_n", "pin": "Y6", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes0.rx_p", "pin": "Y5", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes0.tx_n", "pin": "W5", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes0.tx_p", "pin": "W4", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes1.rx_n", "pin": "Y8", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes1.rx_p", "pin": "Y7", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes1.tx_n", "pin": "W9", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes1.tx_p", "pin": "W8", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes2.rx_n", "pin": "Y15", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes2.rx_p", "pin": "Y14", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes2.tx_n", "pin": "W14", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes2.tx_p", "pin": "W13", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes3.rx_n", "pin": "Y17", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes3.rx_p", "pin": "Y16", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes3.tx_n", "pin": "W18", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes3.tx_p", "pin": "W17", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes_clk0.n", "pin": "Y12", "group": "fast links", "trust": "LiteX-Boards, not tried" },
+   { "net": "serdes_clk0.p", "pin": "Y11", "group": "fast links", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

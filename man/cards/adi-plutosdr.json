@@ -1,0 +1,81 @@
+{
+ "man": "3.0",
+ "id": "adi-plutosdr",
+ "short": "ADI Plutosdr",
+ "name": "ADI Plutosdr",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 1.8,
+  "stands": 1.8,
+  "trust": "the commonest level in the published file"
+ },
+ "chip": {
+  "part": "XC7Z010CLG225-1",
+  "maker": "AMD",
+  "vivado_part": "xc7z010clg225-1",
+  "logic": 17600,
+  "logic_unit": "LUT6",
+  "registers": 35200,
+  "block_ram": 60,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 80,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS18"
+ },
+ "tools": {
+  "build": "Vivado, part xc7z010clg225-1",
+  "device": "XC7Z010CLG225-1",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector PL_GPIO",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "K13", "kind": "io" },
+    { "n": 1, "pin": "M12", "kind": "io" },
+    { "n": 2, "pin": "R10", "kind": "io" },
+    { "n": 3, "pin": "N14", "kind": "io" },
+    { "n": 4, "pin": "M14", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/adi_plutosdr.py; nothing tried by us",
+  "pins": "every one of its 5 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/adi_plutosdr.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2022 Florent Kermarrec <florent@enjoy-digital.fr>"
+ ],
+ "signals": {
+  "board": "adi-plutosdr",
+  "chip": "XC7Z010CLG225-1",
+  "note": "Read out of LiteX-Boards, platforms/adi_plutosdr.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "gpio0", "pin": "K13", "group": "other", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "gpio1", "pin": "M12", "group": "other", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "gpio2", "pin": "R10", "group": "other", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "gpio3", "pin": "N14", "group": "other", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" },
+   { "net": "gpio4", "pin": "M14", "group": "other", "level": "LVCMOS18", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

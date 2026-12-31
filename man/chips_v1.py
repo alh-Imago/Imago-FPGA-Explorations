@@ -17,12 +17,15 @@ class Board:
         s.b = b; s.id = b["id"]; f = b.get("chip", {}).get("file"); s.chip = C.get(f); s.pins = {p["pin"]: p for p in s.chip["pins"]} if s.chip else {}; s.nets = N.get(b["id"], {}); s.at = {}
         for n in s.nets.get("nets", []): s.at.setdefault(n["pin"], []).append((n["net"], n["group"], n.get("level", ""), n["trust"]))
         for r in b.get("roles", []):
-            if bare(r["pin"]) not in s.at: s.at.setdefault(bare(r["pin"]), []).append((r["id"], "on the board", b["io"]["volts"] and "%.1f V" % b["io"]["volts"], r["trust"]))
+            if bare(r["pin"]) not in s.at: s.at.setdefault(bare(r["pin"]), []).append((r["id"], "on the board", "%.1f V" % b["io"]["volts"] if b["io"]["volts"] else "", r["trust"]))
         for r in b.get("rows", []):
             for p in r["pins"]:
-                if p["kind"] in M.GIVES + M.TAKES: s.at.setdefault(p["pin"], []).append((M.where(r, p) + (": " + p["also"] if p.get("also") else ""), "pins to wire", "%.1f V" % b["io"]["volts"], p.get("seen", b.get("trust", {}).get("rows", ""))[:60]))
+                if p["kind"] in M.GIVES + M.TAKES: s.at.setdefault(p["pin"], []).append((M.where(r, p) + (": " + p["also"] if p.get("also") else ""), "pins to wire", "%.1f V" % b["io"]["volts"] if b["io"]["volts"] else "", p.get("seen", b.get("trust", {}).get("rows", ""))[:60]))
     def unknown(s): return [p for p in s.pins.values() if p["kind"] in ("io", "clock-io") and p["pin"] not in s.at]
 def boards(): C, N = load("chips"), load("nets"); return {k: Board(b, C, N) for k, b in M.things().items() if b["kind"] == "fpga board"}
+def one(name):
+    """a board by its name, ours, the user's own or a gathered one"""
+    b = M.card(name, {k: v for k, v in M.things().items() if v["kind"] == "fpga board"}); return Board(b, load("chips"), {b["id"]: b["signals"]} if "signals" in b else load("nets"))
 def pair_of(s, pin):
     """the other half of a pair, or None"""
     p = s.pins.get(pin, {}); q = p.get("pair")
@@ -66,7 +69,7 @@ def main(a):
         for k, s in B.items():
             if not s.pins: print("%s  (%s): its pins are not here yet; %d signals known" % (s.b["chip"]["part"], s.b["name"], len(s.nets.get("nets", []))))
         return 0
-    s = B[M.pick(a[0], {k: x.b for k, x in B.items()})["id"]]
+    s = one(a[0])
     if len(a) == 1:
         print("%s, chip %s" % (s.b["name"], s.b["chip"]["part"])); n = s.nets.get("nets", []); G = list(dict.fromkeys(x["group"] for x in n)); say = s.nets.get("groups", {})
         for g in G: L = [x for x in n if x["group"] == g]; print("  %-32s %3d signals%s%s" % (g, len(L), "" if any(not x["trust"].startswith("seen") for x in L) else ", seen working", "   " + say[g] if g in say else ""))
@@ -74,7 +77,7 @@ def main(a):
         if w: print("  %-32s %3d" % ("pins to wire", len(w)))
         if r and not n: print("  on the board: " + ", ".join(r))
         if s.pins: t = [p for p in s.pins.values() if p["kind"] in ("io", "clock-io")]; print("  Of the chip's %d signal pins %d are joined to nothing we know of (chips_v1.py %s unknown)" % (len(t), len(s.unknown()), a[0]))
-        else: print("  The pins of this chip are not here yet: see man/README.md, 'A chip that is not here'")
+        else: print("  The pins of this chip are not here: python3 man/add_v1.py chip %s" % s.b["chip"].get("vivado_part", s.b["chip"]["part"]))
         if s.nets.get("note"): print("  " + s.nets["note"])
         return 0
     w = bare(a[1].upper())

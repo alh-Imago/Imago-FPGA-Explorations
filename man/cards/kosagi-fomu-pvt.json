@@ -1,0 +1,96 @@
+{
+ "man": "3.0",
+ "id": "kosagi-fomu-pvt",
+ "short": "Kosagi Fomu Pvt",
+ "name": "Kosagi Fomu Pvt",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "iCE40UP5K-UWG30",
+  "maker": "Lattice",
+  "tool_device": "up5k",
+  "tool_package": "uwg30",
+  "logic": 5280,
+  "logic_unit": "LUT4",
+  "registers": 5280,
+  "block_ram": 30,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 8,
+  "plls": 1,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "F4", "dir": "in", "hz": 48000000, "trust": "LiteX-Boards, not tried (the second source says the same)", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "A5", "dir": "out", "lit": "low", "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --up5k --package uwg30, icepack (open)",
+  "device": "iCE40UP5K-UWG30",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector touch_pins",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "E4", "kind": "io" },
+    { "n": 1, "pin": "D5", "kind": "io" },
+    { "n": 2, "pin": "E5", "kind": "io" },
+    { "n": 3, "pin": "F5", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/kosagi_fomu_pvt.py; nothing tried by us",
+  "pins": "every one of its 17 pins is a pin of this chip in the open tools' table; Amaranth-Boards names 15 pins of it, 15 of them are here too",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/kosagi_fomu_pvt.py",
+  "https://github.com/amaranth-lang/amaranth-boards/blob/f270d210e36b0787d62db77176c7b0e8032178d3/amaranth_boards/fomu_pvt.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2019 Tom Keddie <git@bronwenandtom.com>"
+ ],
+ "signals": {
+  "board": "kosagi-fomu-pvt",
+  "chip": "iCE40UP5K-UWG30",
+  "note": "Read out of LiteX-Boards, platforms/kosagi_fomu_pvt.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "rgb_led.b", "pin": "C5", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.g", "pin": "A5", "group": "lights", "level": "LVCMOS33", "also_called": [ "user_led_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "rgb_led.r", "pin": "B5", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk48", "pin": "F4", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.clk", "pin": "D1", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.clk" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.cs_n", "pin": "C1", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.cs_n" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.hold", "pin": "B1", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[3]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.miso", "pin": "E1", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[1]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.mosi", "pin": "F1", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[0]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "spiflash.wp", "pin": "F2", "group": "loading flash", "level": "LVCMOS33", "also_called": [ "spiflash4x.dq[2]" ], "trust": "LiteX-Boards, not tried" },
+   { "net": "usb.d_n", "pin": "A2", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb.d_p", "pin": "A1", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb.pullup", "pin": "A4", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_touch_n0", "pin": "E4", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_touch_n1", "pin": "D5", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_touch_n2", "pin": "E5", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_touch_n3", "pin": "F5", "group": "other", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}

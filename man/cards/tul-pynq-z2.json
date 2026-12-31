@@ -1,0 +1,120 @@
+{
+ "man": "3.0",
+ "id": "tul-pynq-z2",
+ "short": "Tul Pynq Z2",
+ "name": "Tul Pynq Z2",
+ "kind": "fpga board",
+ "have": "gathered from the net, 31 Dec 2026",
+ "gathered": true,
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "the level of its clock in the published file"
+ },
+ "chip": {
+  "part": "XC7Z020CLG400-1",
+  "maker": "AMD",
+  "vivado_part": "xc7z020clg400-1",
+  "logic": 53200,
+  "logic_unit": "LUT6",
+  "registers": 106400,
+  "block_ram": 140,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 220,
+  "trust": "the published file names the chip; sizes: man/gen/sources"
+ },
+ "roles": [
+  { "id": "clock", "pin": "H16", "dir": "in", "hz": 125000000, "trust": "LiteX-Boards, not tried", "level": "LVCMOS33" },
+  { "id": "led0", "pin": "R14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led1", "pin": "P14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led2", "pin": "N16", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "led3", "pin": "M14", "dir": "out", "lit": "high", "trust": "LiteX-Boards, not tried; which level lights it is not said, high is taken", "level": "LVCMOS33" },
+  { "id": "uart_tx", "pin": "T14", "dir": "out", "trust": "LiteX-Boards, not tried" },
+  { "id": "uart_rx", "pin": "U12", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button1", "pin": "D19", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button2", "pin": "D20", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button3", "pin": "L20", "dir": "in", "trust": "LiteX-Boards, not tried" },
+  { "id": "button4", "pin": "L19", "dir": "in", "trust": "LiteX-Boards, not tried" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true",
+  "io": "LVCMOS33"
+ },
+ "tools": {
+  "build": "Vivado, part xc7z020clg400-1",
+  "device": "XC7Z020CLG400-1",
+  "load": "not known here"
+ },
+ "hold": "not described",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "connector pmoda",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "Y18", "kind": "io" },
+    { "n": 1, "pin": "Y19", "kind": "io" },
+    { "n": 2, "pin": "Y16", "kind": "io" },
+    { "n": 3, "pin": "Y17", "kind": "io" },
+    { "n": 4, "pin": "U18", "kind": "io" },
+    { "n": 5, "pin": "U19", "kind": "io" },
+    { "n": 6, "pin": "W18", "kind": "io" },
+    { "n": 7, "pin": "W19", "kind": "io" }
+   ]
+  },
+  {
+   "name": "connector pmodb",
+   "count": "by the numbers of the published file, which begin at 0. Which hole that is, only the card's papers say",
+   "pins": [
+    { "n": 0, "pin": "W14", "kind": "io" },
+    { "n": 1, "pin": "Y14", "kind": "io" },
+    { "n": 2, "pin": "T11", "kind": "io" },
+    { "n": 3, "pin": "T10", "kind": "io" },
+    { "n": 4, "pin": "V16", "kind": "io" },
+    { "n": 5, "pin": "W16", "kind": "io" },
+    { "n": 6, "pin": "V12", "kind": "io" },
+    { "n": 7, "pin": "W13", "kind": "io" }
+   ]
+  }
+ ],
+ "cautions": [],
+ "trust": {
+  "rows": "from LiteX-Boards, platforms/tul_pynq_z2.py; nothing tried by us",
+  "pins": "every one of its 29 pins is a pin of this chip in the open tools' table",
+  "places_seen": "none"
+ },
+ "sources": [
+  "https://github.com/litex-hub/litex-boards/blob/a32bc4da10e4eaf23ca2434d95d466533dfa0131/litex_boards/platforms/tul_pynq_z2.py"
+ ],
+ "licence": "BSD-2-Clause, man/cards/LICENCES.md",
+ "copyright": [
+  "Copyright (c) 2021 Martin Troiber <martin.troiber@gmail.com>"
+ ],
+ "signals": {
+  "board": "tul-pynq-z2",
+  "chip": "XC7Z020CLG400-1",
+  "note": "Read out of LiteX-Boards, platforms/tul_pynq_z2.py.",
+  "groups": {},
+  "sources": [],
+  "nets": [
+   { "net": "user_led0", "pin": "R14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led1", "pin": "P14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led2", "pin": "N16", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_led3", "pin": "M14", "group": "lights", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn0", "pin": "D19", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn1", "pin": "D20", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn2", "pin": "L20", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_btn3", "pin": "L19", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw0", "pin": "M20", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "user_sw1", "pin": "M19", "group": "buttons and switches", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "clk125", "pin": "H16", "group": "clocks", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.rx", "pin": "U12", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "serial.tx", "pin": "T14", "group": "serial", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_uart.rx", "pin": "T11", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" },
+   { "net": "usb_uart.tx", "pin": "Y14", "group": "USB", "level": "LVCMOS33", "trust": "LiteX-Boards, not tried" }
+  ]
+ }
+}
