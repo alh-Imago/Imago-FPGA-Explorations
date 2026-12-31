@@ -1,0 +1,7 @@
+Tang on /dev/ttyUSB2, ESP32 on /dev/ttyUSB3; watching for 30 s
+rw1, 2026-12-31 09:45, 30 s
+wire in:  301 frames, 271 good, 30 refused (check sum wrong 30)
+wire out: 270 sentences, each as the bytes that came in say
+translation, from the end of a frame to the first byte of its sentence: 1.11 to 1.19 microseconds
+the ESP32 counted: 261 sent good, 261 back right, 0 wrong, 0 missing
+REAL WIRE rw1 PASS

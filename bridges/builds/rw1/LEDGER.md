@@ -25,3 +25,9 @@ ESP32 and Tang Nano 20K, both on USB, three jumper wires, Alan's bench. `card/RE
 **Before that, three things in the way.** First run (09:29): the ESP32 said nothing on its USB port; at the next look it was sending. Second run (09:35): it sent, but the Tang got no byte. With IO16 joined to IO17 on the ESP32 its count moved, so its pins were right and the Tang's end was not. The Tang has no pin numbers printed; the README gave numbers only. With the places counted from the HDMI end it worked. That table is now in the README.
 
 Open: the undisturbed test of 30 s (`card/run_rw1_v1.sh`), whose result would be the PASS. A long run, long wires and RS-485 have not been tried.
+
+### rw1-3 (31 Dec 2026): the undisturbed test, PASS
+
+`card/RESULT_card_2026-12-31.txt`, 30 s, wires left alone; closes the open point of rw1-2. 301 frames: 271 good, the 30 damaged ones refused. 270 sentences, all right (the last good frame's was still on its way when the test ended). The ESP32 counted 261 sent and 261 back right, 0 wrong, 0 missing; its count runs from its first to its last line of the test, so it is a little shorter. Translation 1.11 to 1.19 microseconds.
+
+Still not tried: a long run, long wires, RS-485.
