@@ -93,7 +93,7 @@ def ports():
         while p != "/" and not t:
             if os.path.exists(p + "/idVendor"): t = " ".join(open(p + "/" + q).read().strip() for q in ("idVendor", "idProduct", "manufacturer", "product") if os.path.exists(p + "/" + q))
             p = os.path.dirname(p)
-        r.append((d, t, "esp" if t.lower().startswith(("10c4", "1a86")) else "tang" if t.lower().startswith("0403") or "sipeed" in t.lower() else ""))
+        r.append((d, t, "esp" if t.lower().startswith(("10c4", "1a86")) else "tang" if t.lower().startswith("0403 6010") or "sipeed" in t.lower() else "kintex" if t.lower().startswith("0403 6014") else ""))
     return r
 def main(a):
     opt = {}; show = "--show" in a; a = [x for x in a if x != "--show"]
@@ -102,7 +102,7 @@ def main(a):
     P = ports(); what = a[0] if a else "live"
     if what not in ("live", "test", "bytes", "ports"): print(__doc__); return 2
     if what == "bytes" and not show: print("the sentences say where you are; to see them all the same: bytes --show"); return 2
-    if what == "ports": print("\n".join("%-14s %-6s %s" % (d, k or "?", t) for d, t, k in P) or "no serial ports"); return 0
+    if what == "ports": print("\n".join("%-14s %-24s %s" % (d, {"esp": "ESP32", "tang": "Tang", "kintex": "cable of the Kintex card"}.get(k, "?") + (" <- this one" if d == next((x for x, _, q in reversed(P) if q == "tang"), 0) else ""), t) for d, t, k in P) or "no serial ports"); return 0
     tang = opt.get("--port") or next((d for d, t, k in reversed(P) if k == "tang"), None); esp = opt.get("--esp") or next((d for d, t, k in P if k == "esp"), None)       # the Tang shows two ports; the second is the FPGA's
     if not tang: print("the Tang's port was not found. Is it plugged in? These are there:"); main(["ports"]); return 2
     secs = float(a[1]) if what == "test" and len(a) > 1 else 30; print("Tang on %s, ESP32 on %s%s" % (tang, esp or "no port of this PC (not needed)", "; watching for %d s" % secs if what == "test" else "; Ctrl-C ends"), flush=True)

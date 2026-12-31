@@ -2,6 +2,8 @@
 
 ### rw3-1 (31 Dec 2026): the Tang reads a GPS receiver; built and simulated, not yet run on the boards
 
+The monitor tells the Tang (USB 0403:6010) from the programming cable of the Kintex card (0403:6014, same maker) and names the ports with `ports`.
+
 Module: GY-NEO6MV2 with a NEO-6M, ordered by Alan, expected 6 January. New: `rtl/wf_gps_rx_v1.v` (reader), the top, the sketch that plays a GPS, the PC's monitor, `card/gps_nmea_v1.py` (what the reader must say, worked out on its own). Unchanged: `rw1_monitor_v1`, `board_uart_rx`, `board_uart_tx`.
 
 - **Built** with the open tools: 3,328 of 20,736 LUT4 (16 %), highest clock 126 MHz against the 27 used.
