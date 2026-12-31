@@ -1,0 +1,29 @@
+42 s together: 332 sentences good, 4 refused, 282 words, 33 fixes, farthest 94 m             right
+   last byte to first word 0.11 to 1.89 microseconds; channels [0, 1, 2, 3, 4, 5, 6, 7]
+the sender's clock 2 % fast                                                                  right
+the sender's clock 2 % slow                                                                  right
+noticed: the wire is off                                                                     right
+      nothing came in on the wire. GPS TX to Tang pin 72, GND to GND, 3.3 V to VCC?; the ESP32 sent 104 sentences, here 0; none of the damaged sentences was refused
+noticed: the wire is off from 8.3 to 10.6 s                                                  right
+      1 seconds without anything on the wire; a GPS talks every second
+noticed: the signal is upside down                                                           right
+      something came in, but no good sentence. Another speed than 9600 baud?; the ESP32 sent 104 sentences, here 0; none of the damaged sentences was refused
+noticed: the GPS talks at 4800 baud                                                          right
+      something came in, but no good sentence. Another speed than 9600 baud?; the ESP32 sent 104 sentences, here 0; none of the damaged sentences was refused
+noticed: the GPS talks at 38400 baud                                                         right
+      something came in, but no good sentence. Another speed than 9600 baud?; the ESP32 sent 104 sentences, here 0; none of the damaged sentences was refused
+wire off and on again: no wrong reading, fixes go on after it                                right
+disturbances on the wire: 50 sentences refused, 311 good, no wrong reading                   right
+noticed: a sentence with a wrong check sum is let through                                    right
+      the Tang says refused, wrong format, wanted something else
+noticed: west is taken for east                                                              right
+      the Tang says a wrong word on channel 1, wanted something else; the Tang says word 3, the text on the wire does not; the Tang says word 7, the text on the wire does not; the Tang says a wrong word on 
+noticed: minutes are taken for hundredths of a degree                                        right
+      the Tang says a wrong word on channel 0, wanted something else; the Tang says word 1, the text on the wire does not; the Tang says word 3, the text on the wire does not; the Tang says word 7, the text
+noticed: positions are given without a fix                                                   right
+      the Tang says word 0, the text on the wire does not; the Tang says word 1, the text on the wire does not; the Tang says word 0, the text on the wire does not; the Tang says word 1, the text on the wir
+noticed: the words of every sentence but the first of a second are late                      right
+      1 things the Tang should have said did not come; the Tang says word 5, the text on the wire does not; 2 things the Tang should have said did not come; 2 things the Tang should have said did not come; 
+noticed: the ESP32 forgets to damage sentences                                               right
+      none of the damaged sentences was refused
+GPS rw3, SIMULATION PASS

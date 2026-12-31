@@ -1,0 +1,26 @@
+made up                                               20000 sentences,  61010 words, good 19985, refused 5 15: right
+made up, all longitudes                                4000 sentences,   9920 words, good 2137, refused 5 1863: right
+edge cases                                               22 sentences,     26 words, good 7, refused 2 9, refused 5 6: right
+one bit turned over (kept: no $ * or control sign)     9590 sentences,      0 words, refused 1 9438, refused 2 152: right
+recorded: processed_2021_26_06_10_08/NMEA_GNGSA.txt    1638 sentences,      0 words, good 1638: right
+recorded: processed_2021_26_06_10_08/NMEA_GPGGA.txt    1638 sentences,   9828 words, good 1638: right
+recorded: processed_2021_26_06_10_08/NMEA_GPGLL.txt    1638 sentences,      0 words, good 1638: right
+recorded: processed_2021_26_06_10_08/NMEA_GPGSA.txt    1638 sentences,      0 words, good 1638: right
+recorded: processed_2021_26_06_10_08/NMEA_GPGSV.txt    4914 sentences,      0 words, good 4914: right
+recorded: processed_2021_26_06_10_08/NMEA_GPRMC.txt    1638 sentences,   3276 words, good 1638: right
+recorded: processed_2021_26_06_10_08/NMEA_GPVTG.txt    1638 sentences,      0 words, good 1638: right
+recorded: processed_2021_26_06_10_58/NMEA_GNGSA.txt     996 sentences,      0 words, good 996: right
+recorded: processed_2021_26_06_10_58/NMEA_GPGGA.txt     997 sentences,   5978 words, good 997: right
+recorded: processed_2021_26_06_10_58/NMEA_GPGLL.txt     997 sentences,      0 words, good 997: right
+recorded: processed_2021_26_06_10_58/NMEA_GPGSA.txt     996 sentences,      0 words, good 996: right
+recorded: processed_2021_26_06_10_58/NMEA_GPGSV.txt    2952 sentences,      0 words, good 2952: right
+recorded: processed_2021_26_06_10_58/NMEA_GPRMC.txt     997 sentences,   1992 words, good 997: right
+recorded: processed_2021_26_06_10_58/NMEA_GPVTG.txt     997 sentences,      0 words, good 997: right
+recorded: processed_2021_27_06_8_10/NMEA_GNGSA.txt     4101 sentences,      0 words, good 4101: right
+recorded: processed_2021_27_06_8_10/NMEA_GPGGA.txt     4101 sentences,  24606 words, good 4101: right
+recorded: processed_2021_27_06_8_10/NMEA_GPGLL.txt     4101 sentences,      0 words, good 4101: right
+recorded: processed_2021_27_06_8_10/NMEA_GPGSA.txt     4101 sentences,      0 words, good 4101: right
+recorded: processed_2021_27_06_8_10/NMEA_GPGSV.txt     9513 sentences,      0 words, good 9513: right
+recorded: processed_2021_27_06_8_10/NMEA_GPRMC.txt     4101 sentences,   8202 words, good 4101: right
+recorded: processed_2021_27_06_8_10/NMEA_GPVTG.txt     4101 sentences,      0 words, good 4101: right
+GPS READER PASS
