@@ -30,6 +30,8 @@ and the Vivado and card routines. This repository holds the applications built o
 | [**Explorable memory in the wirefab chip**](explorable-memory/builds/xmem6/README.md) | wirefab, S-Core and a memory searched by sensor, value or time, in one chip | passed on the Kintex card |
 | [**Explorable memory with an SD card**](explorable-memory/builds/xmem4/README.md) | 6,590 readings a second logged for ten minutes, none lost | passed on the Tang Nano 20K |
 
+**Which board is on which port?** `python3 tools/ports_v1.py` names everything plugged in; `watch` behind it says what comes and goes.
+
 In all bridge tests the PC plays the outside lines over JTAG; no outside wire has been connected yet. The bridges are joined to the wirefab, also on the card: [the plan](bridges/docs/PLAN_JOIN_v1.md).
 
 ## Layout
