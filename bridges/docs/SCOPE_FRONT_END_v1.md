@@ -46,10 +46,10 @@ First on the PC, as a program that opens the pages, as the live page does now. T
 
 ## Order of work
 
-1. Sizes of the blocks on the Tang and on the Kintex card, measured, into `man/`.
+1. Sizes of the blocks on the Tang and on the Kintex card, measured, into `man/`. **Done 31 Dec: `python3 man/costs_v1.py`, log man-3.**
 2. The generator for real lines on the Tang: from a description that says what rw4 is, a folder that passes on the board as rw4 did. **This is the proof that the front end builds something true.**
 3. Page 1 as a form on top of it.
 4. Page 2 for the Tang; the way in; the simple page.
 5. The Kintex card as second target, with wirefabs, S-Core and memory: its generator and page exist. It has no free pins, so its lines stay played by the PC until there is a board with pins.
 
-What decides for wirefab or no wirefab: on the Tang the smallest useful grid does not fit beside the lines, so the Tang gets direct joins as in rw4. The form offers S-Core, memory and splitter only where they fit.
+What decides for wirefab or no wirefab: on the Tang the first builds get direct joins as in rw4. (Corrected 31 Dec: here it said that the smallest useful grid does not fit beside the lines. Measured, it does by size: 8 x 4 cells with 6 ends take 49 % of the Tang, the whole of rw4 21 %. Such a design has not been placed or run. 8 x 8 with 19 ends takes 87 %, too much.) The form offers S-Core, memory and splitter only where they fit.

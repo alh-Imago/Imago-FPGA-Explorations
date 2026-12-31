@@ -1,0 +1,32 @@
+{
+ "note": "written by man/gen/score_costs_v1.py from the core project, s-core/builds_measured_v1.json",
+ "commit": "47f8160",
+ "chip": "Kintex-7 480T, Vivado, 50 MHz, timing met",
+ "rule": {
+  "logic": { "base": 81, "block": 5242, "slice": 878, "more_unit": 1385, "more_unit_slice": 87, "worst_percent": 2.4 },
+  "registers": { "base": 1276, "block": 3331, "slice": 616, "more_unit": 362, "more_unit_slice": -4, "worst_percent": 1.1 }
+ },
+ "rule_reads": "base + blocks x (block + slices x slice + (units - 1) x (more_unit + slices x more_unit_slice))",
+ "builds": [
+  { "build": "hr8s32u32n1i1024", "blocks": 8, "slices": 32, "lanes": 32, "units": 1, "logic": 265289, "registers": 185269, "multipliers": 40, "block_ram": null, "minutes": 83, "on_card": true },
+  { "build": "hs8s32u32n1i1024", "blocks": 8, "slices": 32, "lanes": 32, "units": 1, "logic": 266375, "registers": 185348, "multipliers": 40, "block_ram": null, "minutes": 105, "on_card": true },
+  { "build": "hs4s8u16n1i1024", "blocks": 4, "slices": 8, "lanes": 16, "units": 1, "logic": 48111, "registers": 34319, "multipliers": 16, "block_ram": null, "minutes": 21, "on_card": true },
+  { "build": "hs2s16u16n1i1024", "blocks": 2, "slices": 16, "lanes": 16, "units": 1, "logic": 38116, "registers": 27718, "multipliers": 10, "block_ram": null, "minutes": 15, "on_card": true },
+  { "build": "hs2s8u16n1i1024", "blocks": 2, "slices": 8, "lanes": 16, "units": 1, "logic": 24551, "registers": 17875, "multipliers": 8, "block_ram": null, "minutes": 10, "on_card": true },
+  { "build": "hs2s32u16n1i1024", "blocks": 2, "slices": 32, "lanes": 16, "units": 1, "logic": 67122, "registers": 47419, "multipliers": 10, "block_ram": null, "minutes": 36, "on_card": true },
+  { "build": "hs3s16u16n1i1024", "blocks": 3, "slices": 16, "lanes": 16, "units": 1, "logic": 56927, "registers": 40877, "multipliers": 15, "block_ram": null, "minutes": 28, "on_card": true },
+  { "build": "hs2s16u32n1i1024", "blocks": 2, "slices": 16, "lanes": 32, "units": 1, "logic": 39181, "registers": 27732, "multipliers": 10, "block_ram": null, "minutes": 15, "on_card": true },
+  { "build": "hs3s8u32n1i1024", "blocks": 3, "slices": 8, "lanes": 32, "units": 1, "logic": 37622, "registers": 26107, "multipliers": 12, "block_ram": null, "minutes": 21, "on_card": true },
+  { "build": "hs5s8u32n1i1024", "blocks": 5, "slices": 8, "lanes": 32, "units": 1, "logic": 62936, "registers": 42574, "multipliers": 20, "block_ram": null, "minutes": 23, "on_card": true },
+  { "build": "hs2s24u32n1i1024", "blocks": 2, "slices": 24, "lanes": 32, "units": 1, "logic": 53505, "registers": 37543, "multipliers": 10, "block_ram": null, "minutes": 21, "on_card": true },
+  { "build": "ht2s8u32n1i1024", "blocks": 2, "slices": 8, "lanes": 32, "units": 1, "logic": 24704, "registers": 17767, "multipliers": 8, "block_ram": null, "minutes": 17, "on_card": true },
+  { "build": "ht2s24u32n1i1024", "blocks": 2, "slices": 24, "lanes": 32, "units": 1, "logic": 52833, "registers": 37506, "multipliers": 10, "block_ram": null, "minutes": 26, "on_card": true },
+  { "build": "ht2s24u32n2i1024", "blocks": 2, "slices": 24, "lanes": 32, "units": 2, "logic": 59678, "registers": 38066, "multipliers": 10, "block_ram": null, "minutes": 40, "on_card": true },
+  { "build": "ht2s8u32n2i1024", "blocks": 2, "slices": 8, "lanes": 32, "units": 2, "logic": 28514, "registers": 18349, "multipliers": 8, "block_ram": null, "minutes": 14, "on_card": true },
+  { "build": "ht4s8u32n1i1024", "blocks": 4, "slices": 8, "lanes": 32, "units": 1, "logic": 48409, "registers": 34103, "multipliers": 16, "block_ram": null, "minutes": 18, "on_card": true },
+  { "build": "ht4s8u32n2i1024", "blocks": 4, "slices": 8, "lanes": 32, "units": 2, "logic": 57113, "registers": 35259, "multipliers": 16, "block_ram": null, "minutes": 30, "on_card": true },
+  { "build": "ht4s8u32n2i1024d4096", "blocks": 4, "slices": 8, "lanes": 32, "units": 2, "logic": 58092, "registers": 35831, "multipliers": 16, "block_ram": 132.5, "minutes": 28, "on_card": true },
+  { "build": "ht8s8u32n2i1024d4096", "blocks": 8, "slices": 8, "lanes": 32, "units": 2, "logic": 115028, "registers": 70254, "multipliers": 32, "block_ram": 200.5, "minutes": 44, "on_card": true },
+  { "build": "ht4s8u32n2i1024d8192", "blocks": 4, "slices": 8, "lanes": 32, "units": 2, "logic": 57737, "registers": 35973, "multipliers": 16, "block_ram": 148.5, "minutes": 20, "on_card": false }
+ ]
+}

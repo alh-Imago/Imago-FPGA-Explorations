@@ -23,3 +23,22 @@ Alan sent the core project's generators and pointed out that ESP32 boards come i
 - **The printed wiring** fits a terminal now, and each warning names its board. The first form, as Alan's paste showed, was hard to read.
 
 Test: `RESULT_2026-12-31.txt`, PASS, with the same pin files as before, line for line.
+
+### man-3 (31 Dec 2026): how much each building block takes; does a list of them fit
+
+Alan: "measuring block sizes and then the generator", with bridge units, pairs, the split, wirefabs from 4 x 4 to 32 x 32, larger S-Cores and function cells. First step of `bridges/docs/SCOPE_FRONT_END_v1.md`.
+
+- **`gen/measure_blocks_v1.py`** puts each of 49 blocks alone through the open synthesis (yosys 0.33) for the Tang and the 7 series: lines, bridges in and out, joins of 2 to 8 lines, queues, splitter, tables, monitors, 12 wirefabs of 4 x 4 to 16 x 16. **`gen/score_costs_v1.py`** takes the S-Core's sizes from 20 Vivado builds of the core project. **`costs_v1.py`** adds up a list and says whether it fits.
+- **The first figures were wrong and did not match the board builds** (rw4: 3,460 against 4,292). Two causes. yosys, when it writes the file for the placer, uses no block RAM on its own; my run let it, so the monitor's queue went there. And the placer counts carry cells and small RAMs higher than I did. With both put right rw1 to rw4 come within 3 %, registers exactly.
+- **32 x 32 is not possible as one wirefab** (a cell's number is one byte: 256 cells). Four joined 16 x 16 would take 62 % of the Kintex card, 90 % of the QMTECH 325T. Never built.
+- **The rule for wirefabs foretold the 16 x 16 before it was measured:** 45,291 against 46,055 on the Kintex.
+- **A sentence of the scope was wrong:** that the smallest useful wirefab does not fit on the Tang beside the lines. By size it does (8 x 4: 49 %, all of rw4: 21 %). Not placed, not run.
+- **Small RAM is dear on the Tang:** the table of names 7,706 against 2,400 on the Kintex, a line-out buffer of 16 places 5,208 against 3,223. The generator should pick the smallest that will do.
+
+Not covered: timing; placing of anything but rw1 to rw4; the Arria; "choices in the working" (how a block does its job), which is the step after the generator. Test: `test_costs_v1.py`, PASS.
+
+### man-4 (31 Dec 2026): the original MAN files brought across
+
+Alan: the original files in the core project's `docs/man` need to be ported into this repository, then a task to expand them. They are in `original/`, unchanged, with their generators; `test_original_v1.py` compares fingerprints and runs all three generators, which write the same files again (three lines name where yosys is installed). The core project keeps its copy, its assembler reads it there.
+
+**Next task: expand.** What the originals hold and `boards/` does not yet: the cost of each flex cell on the Tang; the DSP primitives an assembler may use; places of block RAM, DSP and clock blocks on the chip; the SDRAM inside the Tang; the Kintex card's DDR3 pins; the Arria's PCIe pins; how each card is built, as data. What neither holds: HDMI, LCD, sound and colour light of the Tang pin by pin; block RAM and registers of the Kintex from a source instead of worked out from percentages; anything measured on the Arria.

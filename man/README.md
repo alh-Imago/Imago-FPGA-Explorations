@@ -2,7 +2,7 @@
 
 What a board is and where things are on it: chip and sizes, clock, lights and serial pins inside, the pins on its edges **and how to count to them**, what must not be joined to what, and how sure each of these is. A design asks for "the clock" or "led0"; which pin that is, stands here. So one design can be built for several boards, and a wiring can be checked before a wire is fitted.
 
-The idea and the name are those of the core project's MAN files (`docs/man` in Imago-Unicell, ledger #19/#23 on), which made its builds independent of the card. Those stay as they are and are still what the assembler there reads. These here take their chip facts from them and add what was missing: places to count to, modules, controllers and wiring.
+The idea and the name are those of the core project's MAN files (`docs/man` in Imago-Unicell, ledger #19/#23 on), which made its builds independent of the card. Those are kept unchanged in [`original/`](original/PORTED.md); the assembler there reads its own copy. These here take their chip facts from them and add what was missing: places to count to, modules, controllers and wiring.
 
     python3 man/man_v1.py                       what there is
     python3 man/man_v1.py show tang             a board, every pin
@@ -14,6 +14,9 @@ The idea and the name are those of the core project's MAN files (`docs/man` in I
     python3 man/man_v1.py header kintex         clock, polarity of the lights and sizes for the Verilog
     python3 man/man_v1.py check                 looks through everything
     python3 man/test_man_v1.py                  the test, half a minute
+    python3 man/costs_v1.py                     how much each building block takes, Tang and Kintex
+    python3 man/costs_v1.py fit tang modbus_in gps_in 2xuart_rx monitor_rw4
+                                                whether a list of blocks fits on a board
 
 | file | what | how sure |
 |---|---|---|
@@ -24,11 +27,39 @@ The idea and the name are those of the core project's MAN files (`docs/man` in I
 | `boards/qmtech-xc7k325t.json` | QMTECH 325T, not bought | from its manual only |
 | `boards/esp32-sunfounder-extension.json` | the extension board of the SunFounder kit; no IO16 and IO17 on it | labels from photographs |
 | `modules/sp3485-breakout.json`, `modules/gy-neo6mv2.json` | RS-485 and GPS modules, ordered | from listings, not seen |
+| `costs/blocks.json`, `costs/s-core.json` | sizes of the blocks | see below |
+| `original/` | the MAN files and generators of the core project, unchanged ([`PORTED.md`](original/PORTED.md)) | as they say themselves |
 | `plans/*.json` | wirings: rw1 to rw4, two of them also with the real modules; `blink` for any board | rw1 to rw4 have run |
 
 ## What is refused
 
 A supply or ground to a signal pin, two outputs together, a pin that can not do what is asked, too high or too low a voltage, two wires in one pin, a module without power, boards without a common ground, a wire to where the design has nothing. It can only know what the files say: **it does not see the bench.**
+
+## What fits
+
+Every block was measured alone, by the open synthesis, for the Tang and for the 7 series (Kintex); the S-Core's sizes are those of the 20 builds Vivado made for the card. In percent of the chip:
+
+| | Tang | Kintex card | QMTECH 325T |
+|---|---|---|---|
+| all of rw4: Modbus and GPS in, joined, report to the PC | 21 | 0.6 | 0.8 |
+| wirefab 4 x 4, 6 ends | 36 | 2 | 3 |
+| wirefab 8 x 4, 6 ends | 49 | 3 | 4 |
+| wirefab 8 x 8, 19 ends | **87** | 5 | 8 |
+| wirefab 16 x 8, 19 ends | no | 9 | 12 |
+| wirefab 16 x 16, 19 ends | no | 15 | 23 |
+| four of those joined, 1,024 cells, as many as 32 x 32 | no | 62 | **90** |
+| S-Core 2 blocks x 8 slices, 2 units (the one in use) | no | 10 | 14 |
+| S-Core 4 x 16 | no | 26 | 38 |
+| S-Core 8 x 32, the largest built | no | 89 | no |
+
+- **32 x 32 as one wirefab is not possible now:** the number of a cell is one byte, so 256 cells (16 x 16) is the most. Joined wirefabs get there; four at once have not been built, two have.
+- **Rules, for sizes in between.** Wirefab, logic on the Kintex: 2,350 + 158 x cells + 141 x ends + 267 x function cells. On the Tang: 3,610 + 170 x cells + 178 x ends + 307 x function cells. S-Core on the Kintex: 81 + blocks x (5,242 + 878 x slices), a second unit a block + 1,385 + 87 x slices.
+- **How good they are** (`test_costs_v1.py`): rw1 to rw4 within 3 % of what was placed on the Tang; blocks added up within 4 % on the Tang and 12 % on the Kintex; each wirefab worked out from the others within 3 %; wfstk4 with its two wirefabs, S-Core and memory 3 % above Vivado.
+- **What they do not say:** whether the design keeps its timing, and whether it can be placed when the chip is nearly full. Above 80 % the tool warns; that is the core project's ceiling, a choice. S-Core 8 x 32 did run at 89 %.
+- Wirefabs on the Tang are measured by synthesis only; the present ones have never been placed or run there. The present S-Core does not exist for the Tang.
+- For the Arria nothing is measured.
+
+New block: a line in `gen/measure_blocks_v1.py`, then run it. The small ones take seconds, a 16 x 16 wirefab 13 minutes.
 
 ## Where the files come from
 

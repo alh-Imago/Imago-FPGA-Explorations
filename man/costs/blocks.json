@@ -1,0 +1,324 @@
+{
+ "note": "written by man/gen/measure_blocks_v1.py: yosys, each block alone, synthesis only",
+ "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+ "blocks": {
+  "uart_rx": {
+   "what": "serial line, in",
+   "group": "line",
+   "tang": { "logic": 51, "registers": 40, "block_ram": 0, "multipliers": 0.0, "seconds": 0 },
+   "xc7": { "logic": 29, "registers": 40, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "uart_tx": {
+   "what": "serial line, out",
+   "group": "line",
+   "tang": { "logic": 61, "registers": 30, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 54, "registers": 30, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "uart_tx_line": {
+   "what": "serial line out with pauses (picker)",
+   "group": "line",
+   "tang": { "logic": 59, "registers": 30, "block_ram": 0, "multipliers": 0.0, "seconds": 0 },
+   "xc7": { "logic": 32, "registers": 30, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "modbus_in": {
+   "what": "Modbus answers -> words",
+   "group": "in",
+   "tang": { "logic": 404, "registers": 252, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 146, "registers": 252, "block_ram": 0.0, "multipliers": 0, "seconds": 4 }
+  },
+  "modbus_ask": {
+   "what": "Modbus master: requests, with the talk line",
+   "group": "in",
+   "tang": { "logic": 208, "registers": 84, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 150, "registers": 84, "block_ram": 0.0, "multipliers": 0, "seconds": 4 }
+  },
+  "gps_in": {
+   "what": "standard GPS text -> words",
+   "group": "in",
+   "tang": { "logic": 1877, "registers": 782, "block_ram": 0, "multipliers": 0.0, "seconds": 3 },
+   "xc7": { "logic": 837, "registers": 782, "block_ram": 0.0, "multipliers": 8, "seconds": 8 }
+  },
+  "in_modbus_v1": {
+   "what": "Modbus in, with a table that can be changed",
+   "group": "in",
+   "tang": { "logic": 252, "registers": 130, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 187, "registers": 124, "block_ram": 0.0, "multipliers": 0, "seconds": 4 }
+  },
+  "in_nmea_v1": {
+   "what": "NMEA $PSNS in",
+   "group": "in",
+   "tang": { "logic": 439, "registers": 109, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 195, "registers": 109, "block_ram": 0.0, "multipliers": 1, "seconds": 4 }
+  },
+  "in_can_v1": {
+   "what": "CAN fields in",
+   "group": "in",
+   "tang": { "logic": 629, "registers": 382, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
+   "xc7": { "logic": 546, "registers": 358, "block_ram": 0.0, "multipliers": 0, "seconds": 5 }
+  },
+  "nmea_out": {
+   "what": "words -> NMEA text",
+   "group": "out",
+   "tang": { "logic": 420, "registers": 137, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 202, "registers": 137, "block_ram": 0.0, "multipliers": 0, "seconds": 4 }
+  },
+  "modbus_out": {
+   "what": "words -> Modbus answers",
+   "group": "out",
+   "tang": { "logic": 225, "registers": 177, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 118, "registers": 177, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "can_out": {
+   "what": "words -> CAN fields",
+   "group": "out",
+   "tang": { "logic": 237, "registers": 183, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 191, "registers": 183, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "two_in": {
+   "what": "two sources -> one stream, 16 can wait",
+   "group": "join",
+   "tang": { "logic": 142, "registers": 74, "block_ram": 0, "multipliers": 0.0, "seconds": 0 },
+   "xc7": { "logic": 67, "registers": 26, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "merge_2": {
+   "what": "2 lines -> one stream, in turn",
+   "group": "join",
+   "tang": { "logic": 140, "registers": 132, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 68, "registers": 108, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "merge_3": {
+   "what": "3 lines -> one stream, in turn",
+   "group": "join",
+   "tang": { "logic": 208, "registers": 178, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 73, "registers": 142, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "merge_4": {
+   "what": "4 lines -> one stream, in turn",
+   "group": "join",
+   "tang": { "logic": 237, "registers": 223, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 84, "registers": 175, "block_ram": 0.0, "multipliers": 0, "seconds": 4 }
+  },
+  "merge_8": {
+   "what": "8 lines -> one stream, in turn",
+   "group": "join",
+   "tang": { "logic": 304, "registers": 227, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 100, "registers": 179, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "keep_newest_2": {
+   "what": "buffer of a line out: 2 places, keeps the newest of a channel",
+   "group": "join",
+   "tang": { "logic": 1663, "registers": 840, "block_ram": 0, "multipliers": 0.0, "seconds": 5 },
+   "xc7": { "logic": 840, "registers": 768, "block_ram": 0.0, "multipliers": 0, "seconds": 8 }
+  },
+  "keep_newest_4": {
+   "what": "buffer of a line out: 4 places, keeps the newest of a channel",
+   "group": "join",
+   "tang": { "logic": 2212, "registers": 984, "block_ram": 0, "multipliers": 0.0, "seconds": 6 },
+   "xc7": { "logic": 1083, "registers": 912, "block_ram": 0.0, "multipliers": 0, "seconds": 9 }
+  },
+  "keep_newest_8": {
+   "what": "buffer of a line out: 8 places, keeps the newest of a channel",
+   "group": "join",
+   "tang": { "logic": 3194, "registers": 1272, "block_ram": 0, "multipliers": 0.0, "seconds": 9 },
+   "xc7": { "logic": 1755, "registers": 1200, "block_ram": 0.0, "multipliers": 0, "seconds": 11 }
+  },
+  "keep_newest_16": {
+   "what": "buffer of a line out: 16 places, keeps the newest of a channel",
+   "group": "join",
+   "tang": { "logic": 5208, "registers": 1848, "block_ram": 0, "multipliers": 0.0, "seconds": 19 },
+   "xc7": { "logic": 3223, "registers": 1776, "block_ram": 0.0, "multipliers": 0, "seconds": 17 }
+  },
+  "queue_8": {
+   "what": "queue of 8 words between two parts",
+   "group": "join",
+   "tang": { "logic": 93, "registers": 61, "block_ram": 0, "multipliers": 0.0, "seconds": 0 },
+   "xc7": { "logic": 38, "registers": 13, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "queue_16": {
+   "what": "queue of 16 words between two parts",
+   "group": "join",
+   "tang": { "logic": 100, "registers": 64, "block_ram": 0, "multipliers": 0.0, "seconds": 0 },
+   "xc7": { "logic": 37, "registers": 16, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "queue_32": {
+   "what": "queue of 32 words between two parts",
+   "group": "join",
+   "tang": { "logic": 203, "registers": 115, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 39, "registers": 19, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "queue_64": {
+   "what": "queue of 64 words between two parts",
+   "group": "join",
+   "tang": { "logic": 373, "registers": 214, "block_ram": 0, "multipliers": 0.0, "seconds": 0 },
+   "xc7": { "logic": 63, "registers": 22, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "split_4": {
+   "what": "splitter: a word goes on under other names too; the search, 4 lines",
+   "group": "split",
+   "tang": { "logic": 89, "registers": 38, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 65, "registers": 38, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "split_table_4": {
+   "what": "its table of 4 lines, can be changed while running",
+   "group": "split",
+   "tang": { "logic": 576, "registers": 68, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
+   "xc7": { "logic": 409, "registers": 68, "block_ram": 0.0, "multipliers": 1, "seconds": 4 }
+  },
+  "split_8": {
+   "what": "splitter: a word goes on under other names too; the search, 8 lines",
+   "group": "split",
+   "tang": { "logic": 144, "registers": 38, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 89, "registers": 38, "block_ram": 0.0, "multipliers": 0, "seconds": 3 }
+  },
+  "split_table_8": {
+   "what": "its table of 8 lines, can be changed while running",
+   "group": "split",
+   "tang": { "logic": 832, "registers": 136, "block_ram": 0, "multipliers": 0.0, "seconds": 3 },
+   "xc7": { "logic": 761, "registers": 136, "block_ram": 0.0, "multipliers": 1, "seconds": 6 }
+  },
+  "split_16": {
+   "what": "splitter: a word goes on under other names too; the search, 16 lines",
+   "group": "split",
+   "tang": { "logic": 246, "registers": 38, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 143, "registers": 38, "block_ram": 0.0, "multipliers": 0, "seconds": 4 }
+  },
+  "split_table_16": {
+   "what": "its table of 16 lines, can be changed while running",
+   "group": "split",
+   "tang": { "logic": 1385, "registers": 272, "block_ram": 0, "multipliers": 0.0, "seconds": 5 },
+   "xc7": { "logic": 958, "registers": 272, "block_ram": 0.0, "multipliers": 1, "seconds": 7 }
+  },
+  "id_front": {
+   "what": "names of a wirefab: front of the table",
+   "group": "wirefab",
+   "tang": { "logic": 431, "registers": 176, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 212, "registers": 179, "block_ram": 0.0, "multipliers": 0, "seconds": 4 }
+  },
+  "id_table": {
+   "what": "names of a wirefab: table",
+   "group": "wirefab",
+   "tang": { "logic": 7706, "registers": 2048, "block_ram": 0, "multipliers": 0.0, "seconds": 14 },
+   "xc7": { "logic": 2400, "registers": 2048, "block_ram": 0.0, "multipliers": 0, "seconds": 7 }
+  },
+  "score_port": {
+   "what": "S-Core on an out of a wirefab: queue and way back",
+   "group": "s-core",
+   "tang": { "logic": 293, "registers": 262, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 177, "registers": 168, "block_ram": 0.0, "multipliers": 0, "seconds": 4 }
+  },
+  "monitor_rw1": {
+   "what": "report to the PC over USB, as in build rw1",
+   "group": "monitor",
+   "tang": { "logic": 1183, "registers": 752, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 400, "registers": 320, "block_ram": 0.0, "multipliers": 0, "seconds": 4 }
+  },
+  "monitor_rw2": {
+   "what": "report to the PC over USB, as in build rw2",
+   "group": "monitor",
+   "tang": { "logic": 1195, "registers": 757, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 413, "registers": 325, "block_ram": 0.0, "multipliers": 0, "seconds": 4 }
+  },
+  "monitor_rw4": {
+   "what": "report to the PC over USB, as in build rw4",
+   "group": "monitor",
+   "tang": { "logic": 1221, "registers": 870, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 436, "registers": 462, "block_ram": 0.0, "multipliers": 0, "seconds": 5 }
+  },
+  "whole_rw1": {
+   "what": "the whole of build rw1",
+   "group": "whole",
+   "tang": { "logic": 2426, "registers": 1276, "block_ram": 0, "multipliers": 0.0, "seconds": 4 },
+   "xc7": { "logic": 912, "registers": 802, "block_ram": 0.0, "multipliers": 0, "seconds": 7 }
+  },
+  "whole_rw2": {
+   "what": "the whole of build rw2",
+   "group": "whole",
+   "tang": { "logic": 2207, "registers": 1233, "block_ram": 0, "multipliers": 0.0, "seconds": 3 },
+   "xc7": { "logic": 846, "registers": 801, "block_ram": 0.0, "multipliers": 0, "seconds": 6 }
+  },
+  "whole_rw3": {
+   "what": "the whole of build rw3",
+   "group": "whole",
+   "tang": { "logic": 3386, "registers": 1685, "block_ram": 0, "multipliers": 0.0, "seconds": 6 },
+   "xc7": { "logic": 1270, "registers": 1253, "block_ram": 0.0, "multipliers": 8, "seconds": 10 }
+  },
+  "whole_rw4": {
+   "what": "the whole of build rw4",
+   "group": "whole",
+   "tang": { "logic": 4335, "registers": 2256, "block_ram": 0, "multipliers": 0.0, "seconds": 8 },
+   "xc7": { "logic": 1690, "registers": 1800, "block_ram": 0.0, "multipliers": 8, "seconds": 14 }
+  },
+  "wirefab_4x4_k6": {
+   "what": "wirefab of 4 x 4 cells, 6 ends, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 7377, "registers": 2419, "block_ram": 18, "multipliers": 0.0, "seconds": 44 },
+   "xc7": { "logic": 5810, "registers": 2418, "block_ram": 9.0, "multipliers": 0, "seconds": 51 }
+  },
+  "wirefab_4x4_k8": {
+   "what": "wirefab of 4 x 4 cells, 8 ends, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 7812, "registers": 2468, "block_ram": 18, "multipliers": 0.0, "seconds": 47 },
+   "xc7": { "logic": 5950, "registers": 2467, "block_ram": 9.0, "multipliers": 0, "seconds": 53 }
+  },
+  "wirefab_8x4_k6": {
+   "what": "wirefab of 8 x 4 cells, 6 ends, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 10132, "registers": 3098, "block_ram": 18, "multipliers": 0.0, "seconds": 74 },
+   "xc7": { "logic": 8288, "registers": 3097, "block_ram": 9.0, "multipliers": 0, "seconds": 84 }
+  },
+  "wirefab_8x4_k19": {
+   "what": "wirefab of 8 x 4 cells, 19 ends, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 12296, "registers": 3412, "block_ram": 18, "multipliers": 0.0, "seconds": 89 },
+   "xc7": { "logic": 10118, "registers": 3411, "block_ram": 9.0, "multipliers": 0, "seconds": 94 }
+  },
+  "wirefab_8x8_k6": {
+   "what": "wirefab of 8 x 8 cells, 6 ends, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 15402, "registers": 4442, "block_ram": 18, "multipliers": 0.0, "seconds": 137 },
+   "xc7": { "logic": 13053, "registers": 4441, "block_ram": 9.0, "multipliers": 0, "seconds": 158 }
+  },
+  "wirefab_8x8_k19": {
+   "what": "wirefab of 8 x 8 cells, 19 ends, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 18009, "registers": 4768, "block_ram": 18, "multipliers": 0.0, "seconds": 161 },
+   "xc7": { "logic": 15365, "registers": 4767, "block_ram": 9.0, "multipliers": 0, "seconds": 170 }
+  },
+  "wirefab_8x8_k32": {
+   "what": "wirefab of 8 x 8 cells, 32 ends, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 20175, "registers": 5092, "block_ram": 18, "multipliers": 0.0, "seconds": 203 },
+   "xc7": { "logic": 16827, "registers": 5091, "block_ram": 9.0, "multipliers": 0, "seconds": 176 }
+  },
+  "wirefab_8x8_k19_c4": {
+   "what": "wirefab of 8 x 8 cells, 19 ends, 4 function cells, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 19214, "registers": 4962, "block_ram": 18, "multipliers": 0.0, "seconds": 191 },
+   "xc7": { "logic": 16358, "registers": 4961, "block_ram": 9.0, "multipliers": 0, "seconds": 181 }
+  },
+  "wirefab_8x8_k19_c8": {
+   "what": "wirefab of 8 x 8 cells, 19 ends, 8 function cells, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 20305, "registers": 5153, "block_ram": 18, "multipliers": 0.0, "seconds": 190 },
+   "xc7": { "logic": 17331, "registers": 5152, "block_ram": 9.0, "multipliers": 0, "seconds": 187 }
+  },
+  "wirefab_16x8_k19": {
+   "what": "wirefab of 16 x 8 cells, 19 ends, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 28735, "registers": 7460, "block_ram": 18, "multipliers": 0.0, "seconds": 316 },
+   "xc7": { "logic": 25435, "registers": 7459, "block_ram": 9.0, "multipliers": 0, "seconds": 373 }
+  },
+  "wirefab_16x8_k19_c8": {
+   "what": "wirefab of 16 x 8 cells, 19 ends, 8 function cells, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 31073, "registers": 7845, "block_ram": 18, "multipliers": 0.0, "seconds": 358 },
+   "xc7": { "logic": 27222, "registers": 7844, "block_ram": 9.0, "multipliers": 0, "seconds": 355 }
+  },
+  "wirefab_16x16_k19": {
+   "what": "wirefab of 16 x 16 cells, 19 ends, with a live way in and out",
+   "group": "wirefab",
+   "tang": { "logic": 50740, "registers": 12843, "block_ram": 18, "multipliers": 0.0, "seconds": 789 },
+   "xc7": { "logic": 46055, "registers": 12842, "block_ram": 9.0, "multipliers": 0, "seconds": 766 }
+  }
+ }
+}

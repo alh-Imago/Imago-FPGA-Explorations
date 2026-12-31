@@ -33,9 +33,11 @@ and the Vivado and card routines. This repository holds the applications built o
 
 **What is where on a board?** [`man/`](man/README.md) holds the boards, modules and wirings: `python3 man/man_v1.py wires rw4` says how to wire a build and what to look out for.
 
+**Does it fit?** `python3 man/costs_v1.py` has the size of every building block on the Tang and the Kintex; `python3 man/costs_v1.py fit tang modbus_in gps_in 2xuart_rx monitor_rw4` adds up a list.
+
 **Which board is on which port?** `python3 tools/ports_v1.py` names everything plugged in; `watch` behind it says what comes and goes.
 
-In all bridge tests the PC plays the outside lines over JTAG; no outside wire has been connected yet. The bridges are joined to the wirefab, also on the card: [the plan](bridges/docs/PLAN_JOIN_v1.md).
+In the tests on the Kintex card the PC plays the outside lines over JTAG. Real wires so far: between the Tang and an ESP32 (rw1 to rw4). The bridges are joined to the wirefab, also on the card: [the plan](bridges/docs/PLAN_JOIN_v1.md).
 
 ## Layout
 
