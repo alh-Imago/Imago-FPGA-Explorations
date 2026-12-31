@@ -1,0 +1,7 @@
+Tang on /dev/ttyUSB2, ESP32 on /dev/ttyUSB3; watching for 30 s
+rw3, 2026-12-31 11:54, 30 s, the GPS played by the ESP32
+237 good sentences (GGA 27, GLL 30, GSA 30, GSV 90, RMC 30, VTG 30), 3 refused (check sum wrong 3); 222 words
+from the last byte of a sentence to its first word: 0.11 to 1.89 microseconds
+27 fixes, the farthest 87 m from the first; 9 satellites at the end
+the ESP32 counted: 232 sentences, 3 damaged
+GPS rw3 PASS

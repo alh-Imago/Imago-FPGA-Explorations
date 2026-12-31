@@ -17,3 +17,11 @@ Module: GY-NEO6MV2 with a NEO-6M, ordered by Alan, expected 6 January. New: `rtl
 **The position is hidden** in everything the monitor writes unless `--show` is given, as results of this work are passed on and kept in a public place.
 
 Not known until the module is here: whether it sends just what its papers say, and how long the first fix takes. The sketch was compiled against a stand-in, not by the Arduino IDE.
+
+### rw3-2 (31 Dec 2026): on the boards with the ESP32 as GPS, PASS
+
+`card/RESULT_esp32_as_gps_2026-12-31.txt`, 30 s on two wires: 240 sentences, 237 good, the 3 damaged ones refused, 222 words, all as the text on the wire says. 27 fixes across zero longitude. 0.11 to 1.89 microseconds from the last byte of a sentence to its first word, as simulated. The ESP32's count (232) runs from its first to its last line of the test.
+
+Before that the Tang could not be loaded ("no device found"); see the README, "Plug in the Tang first".
+
+**Not proved by this:** the real module. The sentences came from our own sketch.
