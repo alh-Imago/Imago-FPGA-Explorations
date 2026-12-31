@@ -22,7 +22,7 @@ def pick(name, D):
     return D[m[0]]
 def places(d, pin): return [(r, p) for r in d["rows"] for p in r["pins"] if p["pin"] == str(pin)]
 def nth(n): return "%d%s" % (n, "th" if n % 100 in (11, 12, 13) else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
-def where(r, p): return p["pin"] if r["count"].startswith("by name") else "%s, %s %s" % (r["name"], nth(p["n"]), r["count"]) if r["count"].startswith("up") else "%s, pin %d" % (r["name"], p["n"])
+def where(r, p): return p["pin"] if r["count"].startswith("by name") else "%s, %s %s" % (r["name"], nth(p["n"]), r["count"]) if r["count"].split()[0] in ("up", "down") else "%s, pin %d" % (r["name"], p["n"])
 class Plan:
     """a plan with every wire end found; .bad = why it must not be wired, .mind = what to look out for"""
     def __init__(s, plan, T=None):
@@ -86,14 +86,19 @@ class Plan:
         elif s.B[ka]["io"]["volts"] > s.B[kb]["io"]["stands"]: no("it gives %.1f V, the other stands %.1f V" % (s.B[ka]["io"]["volts"], s.B[kb]["io"]["stands"]))
         elif s.B[ka]["io"]["volts"] < 0.7 * s.B[kb]["io"]["volts"]: no("it gives only %.1f V to a board of %.1f V" % (s.B[ka]["io"]["volts"], s.B[kb]["io"]["volts"]))
         for (k, r, p), q in ((a, b), (b, a)):
-            if p["kind"] in GIVES and p.get("also"): s.mind.append("%s %s is also used on its board: %s" % (s.names[k], p["pin"], p["also"]))
+            if p["kind"] in GIVES and p.get("also") and not r["count"].startswith("by name"): s.mind.append("%s %s is also used on its board: %s" % (s.names[k], p["pin"], p["also"]))
             if p["kind"] in GIVES + TAKES and not r["count"].startswith("by name"):
                 for z in r["pins"]:
                     if abs(z["n"] - p["n"]) == (2 if "pin" in where(r, z)[-7:] else 1) and z["kind"] == "supply out": s.mind.append("%s: right beside %s stands %.1f V (%s)" % (s.names[k], p["pin"], z["volts"], where(r, z)))
     def text(s):
-        o = ["%s: %s" % (s.plan["name"], s.plan["what"]), ""] + ["  %s: %s" % (s.names[k], d["hold"]) for k, d in s.B.items()] + [""]
-        for n, a, b in s.W: o.append("  %-18s %-22s %-48s ->  %-22s %s" % (n, "%s %s" % (s.names[a[0]], a[2]["pin"]), where(*a[1:]), "%s %s" % (s.names[b[0]], b[2]["pin"]), where(*b[1:])))
-        c = [x for d in s.B.values() for x in d.get("cautions", [])]; o += [""] + ["  mind: " + x for x in dict.fromkeys(s.mind + c)] + ["  DO NOT WIRE THIS: " + x for x in s.bad]; return "\n".join(o)
+        """the wiring as a table: how to hold and count once for each board, then short places"""
+        short = lambda r, p: "" if r["count"].startswith("by name") else "%s %s" % (r["name"].replace("-hand row", ""), nth(p["n"]))
+        o = ["%s: %s" % (s.plan["name"], s.plan["what"]), ""]
+        for k, d in s.B.items():
+            c = {r["count"] for r in d["rows"]}; o.append("  %s: hold it with the %s; %s" % (s.names[k], d["hold"], "count %s" % c.pop() if len(c) == 1 and list(c)[0].split()[0] in ("up", "down") else "go by the names") if not d["hold"].startswith("names") else "  %s: %s" % (s.names[k], d["hold"]))
+        R = [("WIRE", "FROM", "PIN", "PLACE", "", "TO", "PIN", "PLACE")] + [(n, s.names[a[0]], a[2]["pin"], short(*a[1:]), "->", s.names[b[0]], b[2]["pin"], short(*b[1:])) for n, a, b in s.W]; w = [max(len(x[i]) for x in R) for i in range(8)]
+        o += [""] + [("  " + "  ".join(x[i].ljust(w[i]) for i in range(8))).rstrip() for x in R] + ["", "  Look out:"] + ["  - " + x for x in dict.fromkeys(s.mind)]
+        o += list(dict.fromkeys("  - %s: %s" % (d["short"], x) for d in s.B.values() for x in d.get("cautions", []))) + ["  DO NOT WIRE THIS: " + x for x in s.bad]; return "\n".join(o)
     def board(s):
         F = [k for k, d in s.B.items() if d["kind"] == "fpga board"]
         if len(F) != 1: raise SystemExit("the plan has %d FPGA boards; one is wanted" % len(F))
@@ -130,14 +135,14 @@ def header(d):
     k = role(d, "clock"); L = [r for r in d.get("roles", []) if r["id"].startswith("led")]
     return "\n".join(["// board.vh for %s, written by man_v1.py" % d["name"], "`define CLOCK_HZ %d" % k["hz"], "`define LED_ON 1'b%d" % (L[0]["lit"] == "high"), "`define LED_COUNT %d" % len(L), "// logic: %d %s" % (d["chip"]["logic"], d["chip"]["logic_unit"])])
 def show(d, only=False):
-    c = d.get("chip"); o = ["%s   (have it: %s)" % (d["name"], d["have"])]
+    c = d.get("chip"); o = ["%s   (have it: %s)" % (d["name"], d["have"])] + (["  WHICH ONE: " + d["variant"]] if "variant" in d else [])
     if c: o.append("  chip %s: %s %s%s%s" % (c["part"], format(c.get("logic", 0), ",") if c.get("logic") else "", c.get("logic_unit", ""), ", %s registers" % format(c["registers"], ",") if "registers" in c else "", ", block RAM %s %s" % (c["block_ram"], c["block_ram_unit"]) if "block_ram" in c else ""))
     o += ["  clock on pin %s: %g MHz" % (x["pin"], x["hz"] / 1e6) for x in d.get("roles", []) if "hz" in x] + ["  inside: " + ", ".join("%s %s" % (x["id"], x["pin"]) + ("?" if x["trust"].startswith("NOT") else "") for x in d.get("roles", []) if "hz" not in x)] * (len(d.get("roles", [])) > 1) + ["  signals: %.1f V, stands %.1f V   (%s)" % (d["io"]["volts"], d["io"]["stands"], d["io"]["trust"])] + ["  USB %s: %s" % (u["id"], u["what"]) for u in d.get("usb", [])] + ["  hold it: " + d["hold"]]
     for r in d["rows"]:
         o.append("  %s, %s" % (r["name"], r["count"]))
         for p in r["pins"]:
             if only and (p["kind"] != "io" or "also" in p): continue
-            o.append("    %3d  %-6s %-14s %s" % (p["n"], p["pin"], p["kind"] + (" %.1f V" % p["volts"] if "volts" in p else ""), "; ".join(x for x in (p.get("also"), "worked in " + p["seen"] if p.get("seen") else None) if x)))
+            o.append("    %3d  %-6s %-14s %s" % (p["n"], p["pin"], p["kind"] + (" %.1f V" % p["volts"] if "volts" in p else ""), "; ".join(x for x in (p.get("chip") and "%s, bank %s%s" % (p["chip"], p["bank"], ", " + p["special"] if p.get("special") else ""), p.get("also"), "worked in " + p["seen"] if p.get("seen") else None) if x)))
     return "\n".join(o + ["  mind: " + x for x in d["cautions"]] + ["  how sure, pins: " + d["trust"]["rows"]])
 def check():
     """every file whole, every plan sound. Returns the list of what is wrong"""
@@ -148,7 +153,7 @@ def check():
         n = [p["n"] for x in d["rows"] for p in x["pins"]]; names = [p["pin"] for x in d["rows"] for p in x["pins"] if p["kind"] not in ("ground", "supply out", "bank supply")]
         for x in d["rows"]:
             m = [p["n"] for p in x["pins"]]
-            if x["count"].startswith("up") and m != list(range(1, len(m) + 1)): r.append("%s, %s: the places are not 1 to %d" % (i, x["name"], len(m)))
+            if x["count"].split()[0] in ("up", "down") and m != list(range(1, len(m) + 1)): r.append("%s, %s: the places are not 1 to %d" % (i, x["name"], len(m)))
             for p in x["pins"]:
                 if p["kind"].startswith("supply") and "volts" not in p: r.append("%s %s: a supply without volts" % (i, p["pin"]))
         for x in set(names):

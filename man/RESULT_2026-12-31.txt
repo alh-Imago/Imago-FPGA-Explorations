@@ -1,4 +1,4 @@
-every file whole, every plan sound: 7 boards and modules, 7 plans                                    right
+every file whole, every plan sound: 8 boards and modules, 7 plans                                    right
 rw1: the pin file is, line for line, the one that ran on the Tang (18 lines)                         right
 rw2: the pin file is, line for line, the one that ran on the Tang (20 lines)                         right
 rw2-rs485: the pin file is, line for line, the one that ran on the Tang (20 lines)                   right
@@ -11,8 +11,9 @@ rw3: the ESP32's sketch uses the pins of the plan                               
 rw4: the ESP32's sketch uses the pins of the plan                                                    right
 rw2 with modules: the talk line of the sketch is IO21                                                right
 rw4: the places are those Alan counted to on the board: ESP32 7, 9, 8 and 19, Tang 3, 4, 8 and 6     right
-Tang: all 34 signal pins have the name that the chip's own table gives                               right
-Tang: the pins inside (clock, USB serial, lights, buttons) are in that table too                     right
+the files are as the generator writes them, the Tang's chip facts read from the table of its chip    right
+ESP32: board and extension board say the same of what each pin can do                                right
+ESP32: every file says which variant it is for                                                       right
 Tang against the core MAN: sizes, clock, serial, lights                                              right
 Kintex card against the core MAN: logic, clock, lights                                               right
 Kintex card: the pin file is, line for line, the one all wirefab builds on the card use              right

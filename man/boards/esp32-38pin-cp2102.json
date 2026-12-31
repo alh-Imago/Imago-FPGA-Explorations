@@ -1,12 +1,14 @@
 {
- "man": "2.0",
- "id": "esp32-devkit-38",
+ "man": "2.1",
+ "id": "esp32-38pin-cp2102",
  "short": "ESP32",
- "name": "ESP32 development board, 38 pins, ESP-WROOM-32 with CP2102",
+ "name": "ESP32 board, 38 pins, ESP-WROOM-32, CP2102 (Alan's)",
+ "family": "esp32 classic",
+ "variant": "THIS ONE ONLY: 19 pins a side, micro-USB, square CP2102 chip, EN button left of the USB socket and IO0 (BOOT) right of it. ESP32 boards with 30 or 36 pins, or with an S2, S3, C3 or C6 chip, have other pins in other places: they need a file of their own",
  "kind": "controller",
  "have": "yes",
  "usb": [
-  { "id": "10c4:ea60", "what": "serial port and loading" }
+  { "id": "10c4:ea60", "what": "serial port and loading (says which USB chip it has, not which ESP32 board it is)" }
  ],
  "io": {
   "volts": 3.3,
@@ -17,7 +19,7 @@
   "part": "ESP32 (WROOM-32 module)",
   "maker": "Espressif",
   "cores": 2,
-  "trust": "printed on the module"
+  "trust": "printed on the module in the picture; the kit's papers say WROOM-32E, the same family"
  },
  "serial_ports": "Serial = USB. Serial1 and Serial2 can go to any free pin",
  "tools": {
@@ -36,7 +38,7 @@
     { "n": 3, "pin": "IO8", "kind": "not free", "also": "joined to the module's own flash: leave free" },
     { "n": 4, "pin": "IO15", "kind": "io, with care", "also": "looked at when it starts" },
     { "n": 5, "pin": "IO2", "kind": "io, with care", "also": "looked at when it starts" },
-    { "n": 6, "pin": "IO0", "kind": "io, with care", "also": "decides at power-up how it starts; BOOT button" },
+    { "n": 6, "pin": "IO0", "kind": "io, with care", "also": "decides at power-up how it starts: low = waits for a program; BOOT button" },
     { "n": 7, "pin": "IO4", "kind": "io", "seen": "rw4 (out)" },
     { "n": 8, "pin": "IO16", "kind": "io", "seen": "rw1, rw2, rw4 (in)" },
     { "n": 9, "pin": "IO17", "kind": "io", "seen": "rw1 to rw4 (out)" },
@@ -62,7 +64,7 @@
     { "n": 4, "pin": "IO9", "kind": "not free", "also": "joined to the module's own flash: leave free" },
     { "n": 5, "pin": "IO13", "kind": "io" },
     { "n": 6, "pin": "GND", "kind": "ground" },
-    { "n": 7, "pin": "IO12", "kind": "io, with care", "also": "looked at when it starts: high here can stop it from starting" },
+    { "n": 7, "pin": "IO12", "kind": "io, with care", "also": "looked at when it starts: high here stops it from starting (its flash is a 3.3 V one)" },
     { "n": 8, "pin": "IO14", "kind": "io" },
     { "n": 9, "pin": "IO27", "kind": "io" },
     { "n": 10, "pin": "IO26", "kind": "io" },

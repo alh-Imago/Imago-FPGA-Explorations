@@ -1,5 +1,5 @@
 {
- "man": "2.0",
+ "man": "2.1",
  "id": "arria10-mustang-f100",
  "short": "Arria card",
  "name": "IEI Mustang-F100-A10, Arria 10 GX 660",
@@ -11,6 +11,7 @@
   "stands": 1.8,
   "trust": "NOT KNOWN: the build files of the core repository set no level; 1.8 V is only the careful guess"
  },
+ "jtag_idcode": "0x02E250DD",
  "chip": {
   "part": "10AX066H2F34E2SG",
   "maker": "Intel",

@@ -1,5 +1,5 @@
 {
- "man": "2.0",
+ "man": "2.1",
  "id": "kintex7-ypcb00338",
  "short": "Kintex card",
  "name": "YPCB-00338 card, Kintex-7 480T",
@@ -11,7 +11,7 @@
  "io": {
   "volts": 1.8,
   "stands": 1.8,
-  "trust": "clock and LEDs are LVCMOS18 in the build files that run"
+  "trust": "clock and lights are LVCMOS18 in the build files that run"
  },
  "chip": {
   "part": "XC7K480T-FFG1156",
@@ -25,10 +25,11 @@
   "trust": "logic: core MAN. Registers and block RAM worked out from the percentages of Vivado's report of build wfstk4 (46,073 = 7.71 %, 117 = 12.25 %)"
  },
  "roles": [
-  { "id": "clock", "pin": "AA28", "dir": "in", "hz": 50000000, "trust": "seen" },
-  { "id": "led0", "pin": "P30", "dir": "out", "lit": "high", "trust": "seen" },
-  { "id": "led1", "pin": "M30", "dir": "out", "lit": "high", "trust": "seen" },
-  { "id": "led2", "pin": "N30", "dir": "out", "lit": "high", "trust": "seen" }
+  { "id": "clock", "pin": "AA28", "dir": "in", "hz": 50000000, "trust": "seen; measured 49.9989 MHz over JTAG (core ledger #1242)" },
+  { "id": "led0", "pin": "P30", "dir": "out", "lit": "high", "also": "red", "trust": "seen; lit = high shown on 19 Oct (#1254)" },
+  { "id": "led1", "pin": "M30", "dir": "out", "lit": "high", "also": "green", "trust": "seen; lit = high shown on 19 Oct (#1254)" },
+  { "id": "led2", "pin": "N30", "dir": "out", "lit": "high", "also": "yellow", "trust": "seen; lit = high shown on 19 Oct (#1254)" },
+  { "id": "button1", "pin": "R28", "dir": "in", "also": "reset", "trust": "NOT PROVED: from an old board file, never used" }
  ],
  "pinfile": {
   "format": "xdc",
@@ -44,7 +45,13 @@
  "hold": "no pins to wire",
  "numbers_printed": false,
  "rows": [],
- "cautions": [ "No free pins: only JTAG and PCIe. No outside line can be joined to it." ],
+ "jtag_idcode": "0x23751093",
+ "cautions": [
+  "No free pins: only JTAG and PCIe. No outside line can be joined to it.",
+  "Load into SRAM only, never the card's flash; never a design that missed its timing.",
+  "A steady green light is there without any design: probably power.",
+  "The speed grade (-1) has not been read from the chip."
+ ],
  "trust": {
   "rows": "Alan, 19 Oct and Dec 2026",
   "places_seen": "none"

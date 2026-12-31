@@ -3,7 +3,7 @@
  "what": "the Tang asks Modbus units, no modules",
  "boards": {
   "T": "tang-nano-20k",
-  "E": "esp32-devkit-38"
+  "E": "esp32-38pin-cp2102"
  },
  "wires": [
   { "id": "answers", "from": "E:IO17", "to": "T:72" },

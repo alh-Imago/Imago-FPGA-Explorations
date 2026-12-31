@@ -1,0 +1,70 @@
+{
+ "man": "2.1",
+ "id": "esp32-sunfounder-extension",
+ "short": "Extension board",
+ "name": "SunFounder ESP32 camera extension board (screw terminals)",
+ "kind": "controller",
+ "family": "esp32 classic",
+ "variant": "the board of the SunFounder kit into which an ESP32 board is plugged",
+ "have": "yes (kit, core ledger Oct 2026)",
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "kit papers"
+ },
+ "hold": "as in the photographs of 8 Oct 2026; the names are printed at the terminals",
+ "numbers_printed": true,
+ "rows": [
+  {
+   "name": "left block",
+   "count": "down from the top",
+   "pins": [
+    { "n": 1, "pin": "IO36", "kind": "in only", "printed": "I36", "also": "can only listen" },
+    { "n": 2, "pin": "IO39", "kind": "in only", "printed": "I39", "also": "can only listen" },
+    { "n": 3, "pin": "IO34", "kind": "in only", "printed": "I34", "also": "can only listen" },
+    { "n": 4, "pin": "IO35", "kind": "in only", "printed": "I35", "also": "can only listen" },
+    { "n": 5, "pin": "IO32", "kind": "io" },
+    { "n": 6, "pin": "IO33", "kind": "io" },
+    { "n": 7, "pin": "IO25", "kind": "io" },
+    { "n": 8, "pin": "IO26", "kind": "io" },
+    { "n": 9, "pin": "IO27", "kind": "io" },
+    { "n": 10, "pin": "IO14", "kind": "io", "also": "SD card slot of this board, if used" },
+    { "n": 11, "pin": "IO12", "kind": "io, with care", "also": "looked at when it starts: high here stops it from starting (its flash is a 3.3 V one); SD card slot of this board, if used" },
+    { "n": 12, "pin": "IO13", "kind": "io", "also": "SD card slot of this board, if used" },
+    { "n": 13, "pin": "GND", "kind": "ground" },
+    { "n": 14, "pin": "5V", "kind": "supply out", "volts": 5.0 }
+   ]
+  },
+  {
+   "name": "right block",
+   "count": "down from the top",
+   "pins": [
+    { "n": 1, "pin": "IO23", "kind": "io" },
+    { "n": 2, "pin": "IO22", "kind": "io" },
+    { "n": 3, "pin": "IO1", "kind": "not free", "printed": "TXD", "also": "USB serial, out" },
+    { "n": 4, "pin": "IO3", "kind": "not free", "printed": "RXD", "also": "USB serial, in" },
+    { "n": 5, "pin": "IO21", "kind": "io" },
+    { "n": 6, "pin": "IO19", "kind": "io" },
+    { "n": 7, "pin": "IO18", "kind": "io" },
+    { "n": 8, "pin": "IO5", "kind": "io, with care", "also": "looked at when it starts" },
+    { "n": 9, "pin": "IO4", "kind": "io", "also": "SD card slot of this board, if used" },
+    { "n": 10, "pin": "IO0", "kind": "io, with care", "also": "decides at power-up how it starts: low = waits for a program; BOOT button" },
+    { "n": 11, "pin": "IO2", "kind": "io, with care", "also": "looked at when it starts; SD card slot of this board, if used" },
+    { "n": 12, "pin": "IO15", "kind": "io, with care", "also": "looked at when it starts; SD card slot of this board, if used" },
+    { "n": 13, "pin": "GND", "kind": "ground" },
+    { "n": 14, "pin": "3V3", "kind": "supply out", "volts": 3.3 }
+   ]
+  }
+ ],
+ "cautions": [
+  "It has NO terminals for IO16 and IO17, which builds rw1 to rw4 use.",
+  "5 V is the last terminal of the left block: never to a signal pin.",
+  "Its camera socket and SD slot can use some of these pins too: not checked."
+ ],
+ "trust": {
+  "rows": "labels read from three photographs by Alan (core MAN 1.2)",
+  "places_seen": "none"
+ },
+ "sources": [ "core repository: tools/man_gen/gen_tang_nano_20k_man_v2.py", "https://docs.sunfounder.com/projects/esp32-starter-kit/en/latest/" ]
+}
