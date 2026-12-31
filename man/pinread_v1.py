@@ -47,6 +47,10 @@ def amd_package(t):
         if len(c) == 8 and re.fullmatch(r"[A-Z]{1,2}\d+", c[0]): P.append(dict(pin=c[0], name=c[1], bank=c[3] if c[3] != "NA" else "", **amd_name(c[1])))
     n = re.search(r"Total Number of Pins,\s*(\d+)", t)
     return dict(what="chip", form="AMD package file", part=m[1], pins=P, whole=bool(n) and int(n[1]) == len(P))
+def vivado(t):
+    """what blank_vivado.tcl (add_v1.py) writes: imago-pins,PART then has,THING,NUMBER and pin,PIN,NAME,BANK lines, end,NUMBER OF PINS"""
+    L = [l.split(",") for l in t.splitlines()]; P = [dict(pin=l[1], name=l[2], bank=l[3], **amd_name(l[2])) for l in L if l[0] == "pin"]; end = [int(l[1]) for l in L if l[0] == "end"]
+    return dict(what="chip", form="blank project, Vivado", part=L[0][1], pins=P, has={l[1]: int(l[2]) for l in L if l[0] == "has"}, whole=end == [len(P)] and len({p["pin"] for p in P}) == len(P))
 def prjxray(t, part):
     P = [];
     for l in t.splitlines()[1:]:
@@ -85,6 +89,7 @@ def nets(t, ext):
 def read(path):
     t = open(path, encoding="utf-8", errors="replace").read(); e = os.path.splitext(path)[1].lower()
     if "ASSIGNED TO AN:" in t: return quartus(t)
+    if t.startswith("imago-pins,"): return vivado(t)
     if t.lstrip().startswith("Device/Package"): return amd_package(t)
     if t.startswith("pin,bank,site,tile,pin_function"): return prjxray(t, os.path.basename(path).split(".pins")[0] if ".pins" in path else os.path.basename(os.path.dirname(os.path.abspath(path))))
     if e in (".xml", ".prj", ".ucf", ".xdc", ".cst", ".qsf"): return nets(t, e)

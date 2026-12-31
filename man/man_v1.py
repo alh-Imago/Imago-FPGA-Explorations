@@ -11,9 +11,10 @@
     python3 man_v1.py check               looks through everything
 A plan that would do harm is refused. A name can be shortened as long as only one fits."""
 import glob, json, os, sys
-H = os.path.dirname(os.path.abspath(__file__)); GIVES = ("io", "io, with care", "out only"); TAKES = ("io", "io, with care", "in only")
+H = os.path.dirname(os.path.abspath(__file__)); OWN = os.environ.get("IMAGO_OWN", H + "/own")       # own: cards the user added (add_v1.py)
+GIVES = ("io", "io, with care", "out only"); TAKES = ("io", "io, with care", "in only")
 def load(p): return json.load(open(p))
-def things(): return {d["id"]: d for d in map(load, sorted(glob.glob(H + "/boards/*.json")) + sorted(glob.glob(H + "/modules/*.json")))}
+def things(): return {d["id"]: d for d in map(load, sorted(glob.glob(H + "/boards/*.json")) + sorted(glob.glob(H + "/modules/*.json")) + sorted(glob.glob(OWN + "/boards/*.json")))}
 def plans(): return {os.path.basename(p)[:-5]: load(p) for p in sorted(glob.glob(H + "/plans/*.json"))}
 def pick(name, D):
     if name in D: return D[name]
@@ -133,7 +134,7 @@ def pinfile(d, ports, name):
     return "\n".join(["%s %s for %s, written by man_v1.py from man/boards/%s.json" % (head, name, d["name"], d["id"])] + ["%s NOT SURE: %s" % (head, x) for x in unsure] + o + end), bad
 def header(d):
     k = role(d, "clock"); L = [r for r in d.get("roles", []) if r["id"].startswith("led")]
-    return "\n".join(["// board.vh for %s, written by man_v1.py" % d["name"], "`define CLOCK_HZ %d" % k["hz"], "`define LED_ON 1'b%d" % (L[0]["lit"] == "high"), "`define LED_COUNT %d" % len(L), "// logic: %d %s" % (d["chip"]["logic"], d["chip"]["logic_unit"])])
+    return "\n".join(["// board.vh for %s, written by man_v1.py" % d["name"], "`define CLOCK_HZ %d" % k["hz"], "`define LED_ON 1'b%d" % (L[0]["lit"] == "high"), "`define LED_COUNT %d" % len(L), "// logic: %s %s" % (d["chip"].get("logic", "not known"), d["chip"].get("logic_unit", ""))])
 def show(d, only=False):
     c = d.get("chip"); o = ["%s   (have it: %s)" % (d["name"], d["have"])] + (["  WHICH ONE: " + d["variant"]] if "variant" in d else [])
     if c: o.append("  chip %s: %s %s%s%s" % (c["part"], format(c.get("logic", 0), ",") if c.get("logic") else "", c.get("logic_unit", ""), ", %s registers" % format(c["registers"], ",") if "registers" in c else "", ", block RAM %s %s" % (c["block_ram"], c["block_ram_unit"]) if "block_ram" in c else ""))

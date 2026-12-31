@@ -18,6 +18,27 @@ The idea and the name are those of the core project's MAN files (`docs/man` in I
     python3 man/costs_v1.py fit tang modbus_in gps_in 2xuart_rx monitor_rw4
                                                 whether a list of blocks fits on a board
 
+    python3 man/chips_v1.py                     the chips on these boards, and what each has
+    python3 man/chips_v1.py kintex              what the chip on a board is joined to, in groups
+    python3 man/chips_v1.py kintex AA28         one pin: what the chip says of it, what the board does with it
+    python3 man/add_v1.py                       puts a card of your own in
+
+## A card of your own
+
+Nobody can write down every card there is. What is here is a beginning; any other card you put in yourself, in two steps.
+
+**1. The chip.** `python3 man/add_v1.py chip xc7a35tcpg236-1`, with the name as the maker's tool writes it. If the open tools have a table of it (many AMD 7-series and Gowin chips), that is all. If not, the program writes a **blank project** for Vivado or Quartus. With that tool on the PC it runs it too and reads the pin file that comes out; else it says what to run and where. You can also give it a pin file you have, `add_v1.py file my.pin`: Quartus writes one with every build. The blank project is only for its pin file: never load it into a card.
+
+**2. The card.** Most cards come with a file that says which signal is on which pin (`.xdc`, `.qsf`, `.cst`, `.ucf`):
+
+    python3 man/add_v1.py card "My board" --chip xc7a35tcpg236-1 --pins master.xdc --clock clk 100 --led led[0] high --led led[1] high
+
+It is held against the chip before it is taken: signals on pins the chip does not have, a clock where none can come in, two levels in one bank, two signals on one pin. Then `chips_v1.py`, `man_v1.py target my-board blink` and the rest know it like ours. Which level lights a lamp and how fast the clock is, only the card's papers say: the program asks for it and does not guess.
+
+Yours are kept in `man/own`, apart from ours, and a `git pull` does not touch them. To pass a card on, send its files from there.
+
+**Not tried with the real tools:** the blank projects for Vivado and Quartus. Reading what they write is tested with files made for the test. `python3 man/add_v1.py blank xc7k480tffg1156-1` on a PC with Vivado tries it on a chip whose pins are known, and compares.
+
 | file | what | how sure |
 |---|---|---|
 | `boards/tang-nano-20k.json` | Tang Nano 20K, all 40 places | names against the chip's table; places 2, 3, 4, 6, 8 of the right-hand row have been wired |
@@ -26,6 +47,9 @@ The idea and the name are those of the core project's MAN files (`docs/man` in I
 | `boards/arria10-mustang-f100.json` | the Arria card | clock runs; lights not proved, level of its pins not known |
 | `boards/qmtech-xc7k325t.json` | QMTECH 325T, not bought | from its manual only |
 | `boards/esp32-sunfounder-extension.json` | the extension board of the SunFounder kit; no IO16 and IO17 on it | labels from photographs |
+| `chips/*.json` | every signal pin of the chips on the Tang, the Kintex card and the QMTECH board, and what each chip has | read from the open tools' tables; no supply and ground pins in them. The Arria's is missing |
+| `nets/kintex7-ypcb00338.json` | the 328 signals of the Kintex card: memory, flash, PCIe, clocks, temperature sensor | the maker's files; clock and lights have run, the rest is not tried but fits the chip in every check |
+| `nets/arria10-mustang-f100.json` | clock, PCIe and loading pins of the Arria card | core project; clock and PCIe have run |
 | `modules/sp3485-breakout.json`, `modules/gy-neo6mv2.json` | RS-485 and GPS modules, ordered | from listings, not seen |
 | `costs/blocks.json`, `costs/s-core.json` | sizes of the blocks | see below |
 | `original/` | the MAN files and generators of the core project, unchanged ([`PORTED.md`](original/PORTED.md)) | as they say themselves |

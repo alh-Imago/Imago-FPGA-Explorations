@@ -33,7 +33,7 @@ and the Vivado and card routines. This repository holds the applications built o
 
 **From a description to a board:** [`front/`](front/README.md) writes the whole folder for one or two real lines on the Tang (Modbus, GPS), from Verilog to wiring. The first has passed on the board.
 
-**What is where on a board?** [`man/`](man/README.md) holds the boards, modules and wirings: `python3 man/man_v1.py wires rw4` says how to wire a build and what to look out for.
+**What is where on a board?** [`man/`](man/README.md) holds the boards, modules and wirings: `python3 man/man_v1.py wires rw4` says how to wire a build and what to look out for. Another card? `python3 man/add_v1.py` puts it in.
 
 **Does it fit?** `python3 man/costs_v1.py` has the size of every building block on the Tang and the Kintex; `python3 man/costs_v1.py fit tang modbus_in gps_in 2xuart_rx monitor_rw4` adds up a list.
 

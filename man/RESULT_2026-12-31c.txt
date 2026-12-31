@@ -1,0 +1,187 @@
+31 Dec 2026
+== test_chips_v1.py
+  ok    chips and nets are as this script writes them 
+  ok    boards, signals and chips fit together 
+figures of the chips, against others' figures
+  ok    Kintex 480T: slices, logic and multipliers are those of the core project's MAN 
+  ok        registers and block RAM give the percentages Vivado printed for wfstk4 
+  ok    325T: block RAM is what the board's manual says (16,020 Kbit) 
+  ok    Tang: as in the core project's MAN 
+the Kintex card: two sources that know nothing of each other
+  ok    45 signals of the flash 
+  ok        each address line is on the chip's pin for that address 
+  ok        each data line on the pin for that bit 
+  ok    39 signals that go as a pair: each is on a pair of the chip (part of 'fit together') 
+  ok    18 strobes of the memory are on the pins made for strobes 
+  ok    memory 0: the .ucf and the .prj say the same of all 117 signals 
+  ok    memory 1: the .ucf and the .prj say the same of all 117 signals 
+QMTECH, header JP5, typed from a drawing
+  ok    each odd pin and the even one beside it are a pair of the chip, all in bank 12 
+readers of pin files
+  ok    Quartus: kinds of pins; whole 
+  ok        a pin the tool chose by itself is told from one the design asked for 
+  ok        the excerpt kept in original/ is seen to be one 
+  ok    AMD package file: kinds of pins; whole 
+  ok        a pin short: seen 
+  ok    .xdc in both ways of writing 
+  ok    .cst of rw4 
+  ok    .qsf 
+  ok    refused: b.xml: a pin without name or place: <pin index="1" name="a" locatio 
+  ok    refused: b.txt: a form that is not known here 
+  ok    refused: b.xdc: no signal with a pin in it 
+planted faults
+  ok    noticed: a pin the chip does not have 
+          kintex7-ypcb00338: LM73_ALERT is joined to pin AZ99, which the chip does not have
+  ok    noticed: two signals on a pin 
+          kintex7-ypcb00338: pin N24 has two signals: IIC_SCL_LM73, LM73_ALERT
+  ok    noticed: a pair torn apart 
+          kintex7-ypcb00338: default_200mhz_clk1_p and default_200mhz_clk1_n are on AH27 and N29, which are no pair
+  ok    noticed: a clock on a pin that takes none 
+          kintex7-ypcb00338: the clock default_50mhz_clk0 comes in on AA25, which can not take one
+  ok    noticed: a PCIe lane on an ordinary pin 
+          kintex7-ypcb00338: pcie_tx0_p on pin N29, which is a io pin
+  ok    noticed: two levels in one bank 
+          kintex7-ypcb00338: bank 15 has two levels: LVCMOS18, LVCMOS33
+  ok    noticed: a pin typed wrong in a row to wire 
+          qmtech-xc7k325t: JP5, odd pins, pin 7 is joined to pin AD27, which the chip does not have
+  ok    noticed: the Tang's clock a pin off 
+          tang-nano-20k: the clock clock comes in on 55, which can not take one
+PASS
+== test_add_v1.py
+the chip, from the open tools
+  ok    a 7-series chip (table given by the test) 
+  ok    one that has no table: says so 
+  ok    taken out again 
+  ok    another speed of a chip we have: the same pins, not fetched again 
+  ok    a Gowin chip, with its sizes 
+  ok    refused: a Gowin name that is not whole 
+  ok    refused: a name that is none 
+the chip, from a blank project
+  ok    no Vivado on this PC: the project is written, and what to do is said 
+  ok    Vivado (played) is run by itself, its pins are stored 
+  ok    Quartus (played): pins, and sizes from its summary 
+  ok        what the blank design did with a pin is not taken for a fact of the chip 
+  ok    the tool fails: its last words are shown 
+  ok    refused: an excerpt 
+  ok    refused: a csv that was cut off 
+  ok    refused: a card's file given as a chip 
+  ok    compare: a file that agrees 
+  ok        and one that does not 
+  ok    blank, for a chip that is here: compared, not stored twice 
+the card
+  ok    from the .xdc that comes with it 
+  ok        a design for any board gets its pin file for this one 
+  ok        and its header 
+  ok        and can be shown 
+  ok        it can be looked at like ours 
+  ok        and is checked with ours 
+  ok        sizes from the data sheet reach the card 
+  ok    refused: a size of something else 
+  ok    refused: a chip that is not there 
+  ok    refused: the wrong chip for the file 
+  ok    refused: a clock that is not in the file 
+  ok    refused: no number of MHz 
+  ok    refused: which level lights it: not said 
+  ok    refused: two signals on a pin 
+  ok    refused: a clock on a pin that takes none 
+  ok    refused: two levels in a bank 
+  ok    refused: the name of one of ours 
+  ok    refused: no clock 
+  ok    refused: a chip that a card still uses 
+  ok    the card taken out, with its signals 
+  ok    refused: something that is not there 
+  ok    nothing of ours was touched 
+PASS
+== test_man_v1.py
+every file whole, every plan sound: 8 boards and modules, 7 plans                                    right
+rw1: the pin file is, line for line, the one that ran on the Tang (18 lines)                         right
+rw2: the pin file is, line for line, the one that ran on the Tang (20 lines)                         right
+rw2-rs485: the pin file is, line for line, the one that ran on the Tang (20 lines)                   right
+rw3: the pin file is, line for line, the one that ran on the Tang (16 lines)                         right
+rw3-gps: the pin file is, line for line, the one that ran on the Tang (16 lines)                     right
+rw4: the pin file is, line for line, the one that ran on the Tang (22 lines)                         right
+rw1: the ESP32's sketch uses the pins of the plan                                                    right
+rw2: the ESP32's sketch uses the pins of the plan                                                    right
+rw3: the ESP32's sketch uses the pins of the plan                                                    right
+rw4: the ESP32's sketch uses the pins of the plan                                                    right
+rw2 with modules: the talk line of the sketch is IO21                                                right
+rw4: the places are those Alan counted to on the board: ESP32 7, 9, 8 and 19, Tang 3, 4, 8 and 6     right
+the files are as the generator writes them, the Tang's chip facts read from the table of its chip    right
+ESP32: board and extension board say the same of what each pin can do                                right
+ESP32: every file says which variant it is for                                                       right
+Tang against the core MAN: sizes, clock, serial, lights                                              right
+Kintex card against the core MAN: logic, clock, lights                                               right
+Kintex card: the pin file is, line for line, the one all wirefab builds on the card use              right
+Arria card against the core MAN: logic, clock                                                        right
+QMTECH: 42 signals and 50 places on JP5                                                              right
+refused: the ESP32's 5 V to a signal pin of the Tang                                                 right
+      'GPS text', ESP32 5V to Tang 71: a supply to a pin for signals, or two supplies together
+refused: a signal to the Tang's 3.3 V pin (one place beside 72)                                      right
+      'Modbus answers', ESP32 IO17 to Tang 3V3: a supply to a pin for signals, or two supplies together
+refused: ground to the 3.3 V pin                                                                     right
+      'ground', ESP32 GND to Tang 3V3: ground to something that is not ground; the grounds of the boards are not all joined
+refused: no ground between the boards                                                                right
+      the grounds of the boards are not all joined
+refused: two wires into one pin                                                                      right
+      Tang pin 72 is used 2 times: GPS text, Modbus answers
+refused: a pin of the ESP32 that its own memory uses (IO6)                                           right
+      'GPS text', ESP32 IO6 to Tang 71: that pin is not free: joined to the module's own flash: leave free
+refused: a pin that can only listen is to talk (IO34)                                                right
+      'GPS text', ESP32 IO34 to Tang 71: ESP32 IO34 can not give a signal (in only)
+refused: the module's output to the Tang's output side: TX-O and RX-I changed over                   right
+      'came in', module at the Tang RX-I to Tang 72: module at the Tang RX-I can not give a signal (in only); 'to go out', Tang 86 to module at the Tang TX-O: module at the Tang TX-O can not take 
+refused: 5 V to a module that is to get 3.3 V                                                        right
+      'supply', Tang 5V to module at the Tang 3-5V: 5.0 V where 3.3 V are wanted
+refused: a module without power                                                                      right
+      GPS module gets no power on VCC
+refused: a wire to a pin where the design has nothing                                                right
+      wire 'GPS text' goes to Tang pin 76, but no signal of the design is there
+refused: a pin that is not there                                                                     right
+      Tang has no pin '99'
+refused: two ports of the design on one pin                                                          right
+      signals LINE_IN and MORE on the same pin T:72
+refused: two boards' supplies joined                                                                 right
+      'new', ESP32 3V3 to Tang 3V3: a supply to a pin for signals, or two supplies together
+refused: 3.3 V signals into a board that stands 1.8 V                                                right
+      'GPS text', ESP32 IO4 to Tang 71: it gives 3.3 V, the other stands 1.8 V; 'Modbus answers', ESP32 IO17 to Tang 72: it gives 3.3 V, the other stands 1.8 V; 'Modbus requests', Tang 86 to ESP32
+refused: rw4 for the Kintex card, which has no pins                                                  right
+one design for Sipeed Tang Nano 20K:                                    27 MHz, LED on = 0           right
+   and placed and routed for the Tang with that pin file                                             right
+one design for YPCB-00338 card, Kintex-7 480T:                          50 MHz, LED on = 1           right
+one design for IEI Mustang-F100-A10, Arria 10 GX 660:                  100 MHz, LED on = 0           right
+one design for QMTECH XC7K325T development board:                       50 MHz, LED on = 0           right
+MAN FILES PASS
+== test_original_v1.py
+  ok    23 files unchanged
+  ok    none added, none missing
+  ok    the same as in the core project
+  ok    gen_tang_nano_20k_man.py writes its file again (but for where yosys is installed)
+  ok    gen_tang_nano_20k_man_v2.py writes its file again (but for where yosys is installed)
+  ok    gen_kintex7_ypcb00338_man_v1.py writes its file again (but for where yosys is installed)
+PASS
+== test_costs_v1.py
+whole designs, measured the same way as the blocks, against the placed ones (Tang)
+  ok    rw1: 2426 logic against 2457 (-1.3 %), 1276 registers against 1276
+  ok    rw2: 2207 logic against 2202 (+0.2 %), 1233 registers against 1233
+  ok    rw3: 3386 logic against 3328 (+1.7 %), 1685 registers against 1685
+  ok    rw4: 4335 logic against 4292 (+1.0 %), 2256 registers against 2256
+sum of the blocks and the share for what holds them together, against the whole
+  ok    tang rw1: blocks 2058, with the share 2458, whole 2426 (+1.3 %)
+  ok    tang rw2: blocks 1858, with the share 2258, whole 2207 (+2.3 %)
+  ok    tang rw3: blocks 3111, with the share 3511, whole 3386 (+3.7 %)
+  ok    tang rw4: blocks 3954, with the share 4354, whole 4335 (+0.4 %)
+  ok    xc7  rw1: blocks 777, with the share 927, whole 912 (+1.6 %)
+  ok    xc7  rw2: blocks 738, with the share 888, whole 846 (+5.0 %)
+  ok    xc7  rw3: blocks 1266, with the share 1416, whole 1270 (+11.5 %)
+  ok    xc7  rw4: blocks 1694, with the share 1844, whole 1690 (+9.1 %)
+wirefabs: each one left out and worked out from the others
+  ok    tang: 12 wirefabs, worst +1.6 % (8x4, k19, c0)
+  ok    xc7: 12 wirefabs, worst +3.0 % (8x8, k6, c0)
+the largest build so far, wfstk4: two wirefabs, S-Core, memory, tables, on the Kintex (Vivado: 73,374 LUTs)
+  ok    blocks 75875 (+3 %)
+what is refused
+  ok    wirefab:32x32: wirefab:32x32: one wirefab has at most 256 cells (16x16), a cell's number is one byte. Tak
+  ok    wirefab:4x4k19: wirefab:4x4k19: 16 cells are not enough for 4 sources, 19 ends and 0 functions
+  ok    s-core:2x8: s-core: the present one has never been built for the Tang. Its dispatcher alone, one block
+  ok    nonsense: 'nonsense': no such block. There are: uart_rx, uart_tx, uart_tx_line, modbus_in, modbus_as
+PASS

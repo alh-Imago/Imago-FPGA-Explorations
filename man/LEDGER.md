@@ -44,3 +44,18 @@ Alan: the original files in the core project's `docs/man` need to be ported into
 **Next task: expand.** What the originals hold and `boards/` does not yet: the cost of each flex cell on the Tang; the DSP primitives an assembler may use; places of block RAM, DSP and clock blocks on the chip; the SDRAM inside the Tang; the Kintex card's DDR3 pins; the Arria's PCIe pins; how each card is built, as data. What neither holds: HDMI, LCD, sound and colour light of the Tang pin by pin; block RAM and registers of the Kintex from a source instead of worked out from percentages; anything measured on the Arria.
 
 **A way in for the expansion (Alan, 31 Dec): the pin file of an empty project.** The maker's own tool, run on an empty design for the chip, writes a file with every pin; it can be read into the database instead of typing. That helped before: `original/docs/man/mustang-f100-a10-v3.pin.txt` is such a file, from Quartus. To be written: a reader for each maker's form (Quartus `.pin`, Vivado's pin report), so that a new board begins with a chip whose pins are all there, and only what the board does with them has to be added.
+
+*Corrected the same day (man-5): that file is an excerpt; the supply and ground pins were left out of it, as it says itself. It can not serve as the whole pin file.*
+
+### man-5 (31 Dec 2026): the expansion, first part: chips pin by pin, and cards a user puts in
+
+Alan: the pin file of a blank project is a common feature of the makers' tools; and a user can not be expected to wait for us to gather every card, so let users make their own and store them.
+
+- **Chips are now files of their own** (`chips/`): every signal pin with bank, what it can do, its pair. Tang from the open tools' table; both Kintex chips from the open Kintex tools' database (openXC7/prjxray-db, CC0), so nothing had to be run or typed. A board points to its chip.
+- **What a card joins to its chip** (`nets/`): the Kintex card's 328 signals out of the maker's board file and memory files, which had been in the core project unread as a whole. 106 of its 400 signal pins are in none of our files. That is not the same as free.
+- **They bear each other out.** All 25 address and 16 data lines of the flash sit on the chip's pins for just that address and bit; every pair on a pair; the 18 memory strobes on strobe pins; two forms of the memory files agree on 234 signals. The rows of the QMTECH header, typed from a drawing this morning, are 21 pairs of the chip side by side. Registers and block RAM of the Kintex, until now worked out from percentages, are read, and are the same.
+- **New to know:** the Kintex card has a temperature sensor (LM73) on two wires, and its maker's file brings two slow wires (I2C) to the PCIe edge. Those are the only signals besides PCIe that lead out of it, as far as the files say. Not tried; what lies between is not known.
+- **`add_v1.py`**: chip from the open tables, or from a blank project, or from a pin file; then the card from the constraint file that comes with it. Kept in `own/`, checked against the chip before it is taken. Tried over the net with two Artix-7; a GW1NR-9 from the installed table.
+- **A slip caught:** the first form of the reader left out the 45 flash pins without a word, because the maker's file writes them with a space more. It now refuses a file with a pin it can not read.
+
+Tests: `test_chips_v1.py`, `test_add_v1.py`, PASS. **Not tried: the blank projects with the real Vivado and Quartus**, which are not here; stand-ins write what they would. Next parts: the Arria's whole pin file; a form for all this (page 1); the remaining items of man-4.

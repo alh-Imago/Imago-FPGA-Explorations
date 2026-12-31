@@ -9,7 +9,7 @@
     python3 man/chips_v1.py check              holds boards, signals and chips against each other"""
 import glob, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import man_v1 as M
-def load(d): return {os.path.basename(p)[:-5]: json.load(open(p)) for p in sorted(glob.glob(H + "/%s/*.json" % d))}
+def load(d): return {os.path.basename(p)[:-5]: json.load(open(p)) for p in sorted(glob.glob(H + "/%s/*.json" % d)) + sorted(glob.glob(M.OWN + "/%s/*.json" % d))}
 def bare(p): return p[4:] if p.startswith("PIN_") else p
 class Board:
     """a board with its chip's pins and everything joined to them; .at[pin] = [(signal, group, level, how sure)]"""
@@ -61,7 +61,7 @@ def main(a):
     if a == ["check"]: bad, note = check(B); print("\n".join(["  - " + x for x in bad] + ["  not looked at: " + x for x in note])); print("CHIPS AND BOARDS %s" % ("DO NOT FIT" if bad else "FIT")); return bool(bad)
     if not a:
         for k, c in load("chips").items():
-            h = c["has"]; kinds = {}; [kinds.__setitem__(p["kind"], kinds.get(p["kind"], 0) + 1) for p in c["pins"]]; print("%s  (%s)" % (c["part"], ", ".join(s.b["name"] for s in B.values() if s.chip and s.chip["id"] == k) or "on none of our boards")); print("    %s %s, %s registers, %s %s, %s multipliers%s" % (format(h["logic"], ","), h["logic_unit"], format(h["registers"], ","), h["block_ram"], h["block_ram_unit"], h["multipliers"], "".join(", %d %s" % (h[x], x.replace("_", " ")) for x in ("clock_managers", "plls", "transceivers", "pcie_blocks") if x in h))); print("    pins: " + ", ".join("%d %s" % (n, x) for x, n in kinds.items()))
+            h = c["has"]; kinds = {}; [kinds.__setitem__(p["kind"], kinds.get(p["kind"], 0) + 1) for p in c["pins"]]; print("%s  (%s)" % (c["part"], ", ".join(s.b["name"] for s in B.values() if s.chip and s.chip["id"] == k) or "on none of our boards")); num = lambda x: format(h[x], ",") if x in h else "?"; print("    %s %s, %s registers, %s %s, %s multipliers%s" % (num("logic"), h.get("logic_unit", "cells"), num("registers"), num("block_ram"), h.get("block_ram_unit", "blocks of RAM"), num("multipliers"), "".join(", %d %s" % (h[x], x.replace("_", " ")) for x in ("clock_managers", "plls", "transceivers", "pcie_blocks") if x in h))); print("    pins: " + ", ".join("%d %s" % (n, x) for x, n in kinds.items()))
         for k, s in B.items():
             if not s.pins: print("%s  (%s): its pins are not here yet; %d signals known" % (s.b["chip"]["part"], s.b["name"], len(s.nets.get("nets", []))))
         return 0
