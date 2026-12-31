@@ -224,6 +224,18 @@
    "tang": { "logic": 1221, "registers": 870, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
    "xc7": { "logic": 436, "registers": 462, "block_ram": 0.0, "multipliers": 0, "seconds": 5 }
   },
+  "modbus_line": {
+   "what": "one Modbus line, whole: asks for 4 readings in turn (front)",
+   "group": "in",
+   "tang": { "logic": 734, "registers": 455, "block_ram": 0, "multipliers": 0.0, "seconds": 3 },
+   "xc7": { "logic": 406, "registers": 455, "block_ram": 0.0, "multipliers": 0, "seconds": 7 }
+  },
+  "report": {
+   "what": "report to the PC over USB, one or two lines (front)",
+   "group": "monitor",
+   "tang": { "logic": 1340, "registers": 936, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
+   "xc7": { "logic": 488, "registers": 529, "block_ram": 0.0, "multipliers": 0, "seconds": 7 }
+  },
   "whole_rw1": {
    "what": "the whole of build rw1",
    "group": "whole",

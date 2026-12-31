@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""watch_v1.py: watches a design made by gen_lines_v1.py, over the board's USB serial line. Linux, no extra packages. It reads design.json beside it: names, units, decimal places can be changed there without a new build.
+    python3 watch_v1.py                live view until Ctrl-C: every reading by its name, once a second
+    python3 watch_v1.py test [SECONDS] watches (30 s if not given), says PASS or FAIL and writes result.txt
+    python3 watch_v1.py ports          which serial port is what
+  --show                shows WHERE YOU ARE (GPS). Without it only the distance from the first fix. result.txt never has the position
+  --port /dev/ttyUSBx   the board's port      --esp /dev/ttyUSBy   the port of the ESP32 that plays the devices (not needed)
+What the board says is compared with the bytes on the lines, worked out here again on its own."""
+import json, os, re, select, sys, time
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import rw3_monitor_v1 as GP; from rw3_monitor_v1 import ports
+class Port(GP.Port):
+    def __init__(s, dev, baud=None):
+        super().__init__(dev)
+        if baud: import termios; a = termios.tcgetattr(s.fd); a[4] = a[5] = getattr(termios, "B%d" % baud); termios.tcsetattr(s.fd, termios.TCSANOW, a); termios.tcflush(s.fd, termios.TCIOFLUSH)
+WHY = {1: "check sum wrong", 2: "wrong format", 3: "unknown unit", 4: "cut short", 5: "value over 24 bits", 6: "not what was asked for"}
+REFUSAL = {1: "it does not know this function", 2: "it has no such register", 3: "it does not take this number of registers", 4: "it has a fault", 6: "it is busy"}
+def crc(b):
+    c = 0xFFFF
+    for x in b:
+        c ^= x
+        for _ in range(8): c = c >> 1 ^ 0xA001 if c & 1 else c >> 1
+    return c
+def signed(v): v &= 0xFFFFFF; return v - (v >> 23 << 24)
+class Modbus:
+    """one Modbus line: takes what the board says of it. .n counts, .bad lists what is not right"""
+    def __init__(s, spec): s.L = spec["readings"]; s.rate = 1000 / spec["every_ms"]; s.n = dict(asked=0, good=0, refused=0, none=0, stray=0); s.bad = []; s.o = s.b = b""; s.q = None; s.last = None; s.d = []; s.first = True; s.val = {}; s.told = {}; s.per = [0] * len(s.L); s.c = None; s.drop0 = None; s.ask = [bytes([r["address"], r["function"]]) + r["register"].to_bytes(2, "big") + bytes([0, r["registers"]]) for r in s.L]
+    def wrong(s, t): s.bad.append(t)
+    def name(s, i): return "%s (unit %d)" % (s.L[i]["name"], s.L[i]["address"])
+    def answer(s):
+        """the good answer to the last request in the bytes since then, or None"""
+        r = s.L[s.q]; n = 5 + 2 * r["registers"]
+        for i in range(len(s.b) - n + 1):
+            f = s.b[i:i + n]
+            if f[0] == r["address"] and f[1] == r["function"] and f[2] == n - 5 and crc(f) == 0: s.clean = i == 0; return f
+    def end(s, kind, v):
+        if s.q is None:
+            if not s.first: s.wrong("the board says %s without having asked" % kind)
+            return
+        f = s.answer(); q = s.q; s.q = None; r = s.L[q]
+        if kind == "W":
+            s.n["good"] += 1; s.per[q] += 1; s.n["stray"] += len(s.b) - 5 - 2 * r["registers"]
+            if f is None or r["channel"] << 28 | 2 << 25 | int.from_bytes(f[3:-2], "big", signed=True) & 0xFFFFFF != v: s.wrong("%s: the board says %08X, the bytes on the line do not" % (s.name(q), v))
+            s.val[q] = (signed(v), time.monotonic())
+        elif kind == "X":
+            s.n["refused"] += 1
+            if f is not None and v != 5: s.wrong("a good answer of %s was refused" % s.name(q))
+            if v != 1: s.told[q] = "refused: " + WHY.get(v, str(v))
+        else:
+            s.n["none"] += 1; s.n["stray"] += len(s.b)
+            if f is not None and s.clean: s.wrong("a good answer of %s was not taken" % s.name(q))       # with a disturbance right before it, it can not be told from a damaged one
+            if v != q: s.wrong("no answer to reading %d, but %d was asked" % (v, q))
+            for i in range(len(s.b) - 4):
+                e = s.b[i:i + 5]
+                if e[0] == r["address"] and e[1] == r["function"] | 128 and crc(e) == 0: s.told[q] = "the unit answers, but says no: " + REFUSAL.get(e[2], "code %d" % e[2])
+    def line(s, k, v):
+        if k == "B": s.b += bytes([v])
+        elif k == "T":
+            s.o += bytes([v])
+            if s.first:                                                            # started in the middle of a request: look for the first whole one
+                s.o = s.o[-8:]
+                if len(s.o) < 8 or crc(s.o) or s.o[:6] not in s.ask: return
+            if len(s.o) == 8:
+                o, s.o = s.o, b""
+                if not s.first and s.q is not None: s.wrong("%s was asked, and nothing more was said of it" % s.name(s.q))
+                if o[:6] not in s.ask or crc(o): s.wrong("request %s" % o.hex(" ")); s.q = None; return
+                q = s.ask.index(o[:6])
+                if s.last is not None and q != (s.last + 1) % len(s.L): s.wrong("%s asked after %s" % (s.name(q), s.name(s.last)))
+                s.q = s.last = q; s.b = b""; s.first = False; s.n["asked"] += 1
+        elif k == "X":
+            if v in (1, 5, 6): s.end("X", v)                                       # 2, 3, 4: noise before an answer; counted as stray bytes
+        elif k in "WN": s.end(k, v)
+        elif k == "D": s.d.append(v)
+        elif k == "C":
+            if s.drop0 is not None and v & 0xFFFF != s.drop0: s.wrong("%d readings were not taken in time" % ((v & 0xFFFF) - s.drop0))
+            s.c = v; s.drop0 = v & 0xFFFF
+    def verdict(s, esp):
+        r = list(s.bad); n = s.n
+        if not n["asked"]: r.append("the board asked nobody")
+        if not n["good"]: r.append("no good answer came." + ("" if esp is None else " The ESP32 hears the board, so look at the way back" if esp[1][0] > esp[0][0] else " The ESP32 does not hear the board"))
+        for i, k in enumerate(s.per):
+            if not k and (n["good"] or i in s.told): r.append("no good answer to %s%s" % (s.name(i), ": " + s.told[i] if i in s.told else ""))
+        if esp:
+            a, b = esp
+            for i, k, t in ((0, "asked", "requests heard"), (1, "good", "good answers"), (2, "refused", "damaged answers"), (3, "none", "silences")):
+                if abs((b[i] - a[i]) - n[k]) > max((22, 2.2 * s.rate) if i < 2 else (4, 2 + 0.2 * s.rate)): r.append("%s: the ESP32 counted %d, here %d" % (t, b[i] - a[i], n[k]))
+            if n["good"] > 20 and not n["refused"]: r.append("none of the damaged answers was refused")
+        elif n["good"] and n["refused"] + n["none"] > 2 + n["asked"] // 50: r.append("%d refused and %d without an answer, of %d" % (n["refused"], n["none"], n["asked"]))
+        return r
+class Watch:
+    def __init__(s, D):
+        s.D = D; s.J = []; s.odd = []; s.at = None; s.heard = None; s.lost0 = None; s.esp = {}
+        for l in D["lines"]: s.J.append(Modbus(l) if l["protocol"] == "modbus" else GP.Watch())
+        s.own = {r["channel"]: i for i, l in enumerate(D["lines"]) if l["protocol"] == "modbus" for r in l["readings"]}; s.gps = next((i for i, l in enumerate(D["lines"]) if l["protocol"] == "gps"), None)
+    def line(s, t):
+        t = t.strip()
+        if not re.fullmatch(r"[BT][01][0-9A-F]{2}|[XN][01][0-9A-F]|D[01][0-9A-F]{4}|C[01][0-9A-F]{16}|W[0-9A-F]{8}|S[0-9A-F]{16}", t): return
+        k = t[0]; s.at = time.monotonic()
+        if k == "W":
+            v = int(t[1:], 16); kind = v >> 25 & 7
+            if kind == 2 and v >> 28 in s.own: s.J[s.own[v >> 28]].line("W", v)
+            elif kind == 3 and s.gps is not None: s.J[s.gps].line(t)
+            else: s.odd.append("a reading of no line: %08X" % v)
+        elif k == "S":
+            join, lost, s.heard = int(t[1:5], 16), int(t[5:9], 16), t[9:]
+            if s.lost0:
+                if join != s.lost0[0]: s.odd.append("%d readings found no room where the lines join" % (join - s.lost0[0]))
+                if lost != s.lost0[1]: s.odd.append("%d reports of the board lost" % (lost - s.lost0[1]))
+            s.lost0 = (join, lost)
+        else:
+            i = int(t[1])
+            if i >= len(s.J): return
+            if i != s.gps: s.J[i].line(k, int(t[2:], 16))
+            elif k in "BX": s.J[i].line(k + t[2:])
+            elif k == "C": s.J[i].line("C" + t[2:10] + t[14:18] + "0000")
+    def esp32(s, t):
+        m = re.search(r"(?:line (\d): )?heard (\d+) requests; answered (\d+), damaged (\d+), kept silent (\d+)", t); q = None
+        if m: i = int(m[1]) if m[1] else next((i for i in range(len(s.J)) if i != s.gps), None); q = tuple(map(int, m.groups()[1:]))
+        else: q = GP.espline(t); i = s.gps
+        if q and i is not None: a = s.esp.setdefault(i, [q, q]); a[1] = q
+    def other(s): return s.heard is not None and s.heard != s.D["id"]
+    def now(s, show=False):
+        """every reading by name; one that has not come for a while says so, with its age"""
+        o = []; t = time.monotonic()
+        for i, (l, j) in enumerate(zip(s.D["lines"], s.J)):
+            if i == s.gps:
+                g = j.v
+                if g.get(4, 0) < 100: o.append("GPS: no fix")
+                else: n, e = j.metres(g.get(0, 0), g.get(1, 0)); o.append("GPS: %d satellites, %s%.0f m north %.0f m east of the first, %.1f km/h" % (g[4] % 100, "%.5f %.5f, " % (g.get(0, 0) / 1e5, g.get(1, 0) / 1e5) if show else "", n, e, g.get(2, 0) * 1.852 / 1000))
+            else:
+                for q, r in enumerate(l["readings"]):
+                    if q not in j.val: o.append("%s: nothing yet" % r["name"]); continue
+                    v, at = j.val[q]; v += 65536 if v < 0 and not r.get("signed", True) and r["registers"] == 1 else 0; age = t - at; k = r.get("places", 0)
+                    o.append("%s %.*f%s%s" % (r["name"], k, v / 10 ** k, " " + r["unit"] if r.get("unit") else "", " (OLD: %.0f s)" % age if age > max(2, 3.5 * l["every_ms"] * len(l["readings"]) / 1000) else ""))
+        return " | ".join(o)
+    def verdict(s):
+        if s.at is None: return ["nothing was heard from the board. Is it loaded, and is this its port?"]
+        if s.other(): return ["the board holds another design (%s, this one is %s): build and load this one" % (s.heard, s.D["id"])]
+        if s.heard is None: return ["the board did not say which design it holds"]
+        r = list(s.odd)
+        for i, (l, j) in enumerate(zip(s.D["lines"], s.J)): e = s.esp.get(i); e = e if e and e[1] != e[0] else None; r += ["%s: %s" % (l["name"], x.replace("Tang pin 72", "pin %s" % l["pins"]["in"])) for x in j.verdict(e)]
+        return r
+    def report(s, secs):
+        R = s.verdict(); L = ["%s (%s), %s, %.0f s%s" % (s.D["name"], s.D["id"], time.strftime("%Y-%m-%d %H:%M"), secs, ", devices played by the ESP32" if s.esp else "")]; nofix = False
+        for i, (l, j) in enumerate(zip(s.D["lines"], s.J)):
+            n = j.n
+            if i == s.gps: L.append("%s: %d good sentences, %d refused; %d fixes, the farthest %.0f m from the first" % (l["name"], n["good"], n["refused"], n["fixes"], j.far)); nofix = not n["fixes"]
+            else:
+                L.append("%s: asked %d times: %d good answers, %d refused, %d without an answer; %d stray bytes" % (l["name"], n["asked"], n["good"], n["refused"], n["none"], n["stray"]))
+                if j.d: L.append("    from the end of a request to its good answer: %.1f to %.1f ms" % (min(j.d) / 1000, max(j.d) / 1000))
+        L += ["  - " + x for x in R[:10]] + ["%s %s" % (s.D["name"], "FAIL" if R else "PASS, BUT THE GPS HAS NO FIX YET" if nofix else "PASS")]; return L, bool(R)
+def main(a):
+    opt = {}; show = "--show" in a; a = [x for x in a if x != "--show"]
+    for k in ("--port", "--esp"):
+        if k in a: i = a.index(k); opt[k] = a[i + 1]; del a[i:i + 2]
+    what = a[0] if a else "live"
+    if what not in ("live", "test", "ports"): print(__doc__); return 2
+    if what == "ports": return GP.main(["ports"])
+    D = json.load(open(H + "/design.json")); P = ports(); dev = opt.get("--port") or next((d for d, t, k in reversed(P) if k == "tang"), None); esp = opt.get("--esp") or next((d for d, t, k in P if k == "esp"), None)
+    if not dev: print("the board's port was not found. Is it plugged in? These are there:"); GP.main(["ports"]); return 2
+    secs = float(a[1]) if what == "test" and len(a) > 1 else 30; print("board on %s, ESP32 on %s%s" % (dev, esp or "no port of this PC (not needed)", "; watching for %d s" % secs if what == "test" else "; Ctrl-C ends"), flush=True)
+    try: T = Port(dev, D["report_baud"])
+    except OSError as e: print("%s can not be opened: %s" % (dev, e.strerror)); return 2
+    E = None
+    if esp:
+        try: E = Port(esp)
+        except OSError as e: print("%s can not be opened (%s); going on without it" % (esp, e.strerror))
+        else:                                                                       # on many boards opening the port starts the ESP32 again: time for that
+            t = time.monotonic() + 2.5
+            while time.monotonic() < t: E.lines(); T.lines(); time.sleep(0.05)
+    w = Watch(D); t0 = time.monotonic(); told = 0; step = 5 if what == "test" else 1
+    try:
+        while what != "test" or time.monotonic() - t0 < secs:
+            select.select([T.fd] + ([E.fd] if E else []), [], [], 0.2); [w.line(x) for x in T.lines()]; [w.esp32(x) for x in (E.lines() if E else ())]
+            if time.monotonic() - t0 > told + step:
+                told += step
+                if w.at is None: print("   nothing from the board yet. Loaded? (python3 watch_v1.py ports)", flush=True)
+                elif w.other(): print("   the board holds another design: load this one", flush=True)
+                elif what == "test": print("  %2d s: %s" % (told, "; ".join("%s %d good, %d refused" % (l["name"], j.n["good"], j.n["refused"]) for l, j in zip(D["lines"], w.J)) + "; %d not right" % (len(w.odd) + sum(len(j.bad) for j in w.J))), flush=True)
+                else: print(w.now(show), flush=True)
+    except KeyboardInterrupt: print()
+    L, bad = w.report(time.monotonic() - t0); print("\n".join(L))
+    if what == "test": open(H + "/result.txt", "w").write("\n".join(L) + "\n")
+    return bad
+if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

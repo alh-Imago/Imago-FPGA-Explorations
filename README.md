@@ -31,6 +31,8 @@ and the Vivado and card routines. This repository holds the applications built o
 | [**Explorable memory in the wirefab chip**](explorable-memory/builds/xmem6/README.md) | wirefab, S-Core and a memory searched by sensor, value or time, in one chip | passed on the Kintex card |
 | [**Explorable memory with an SD card**](explorable-memory/builds/xmem4/README.md) | 6,590 readings a second logged for ten minutes, none lost | passed on the Tang Nano 20K |
 
+**From a description to a board:** [`front/`](front/README.md) writes the whole folder for one or two real lines on the Tang (Modbus, GPS), from Verilog to wiring. Simulated; board test pending.
+
 **What is where on a board?** [`man/`](man/README.md) holds the boards, modules and wirings: `python3 man/man_v1.py wires rw4` says how to wire a build and what to look out for.
 
 **Does it fit?** `python3 man/costs_v1.py` has the size of every building block on the Tang and the Kintex; `python3 man/costs_v1.py fit tang modbus_in gps_in 2xuart_rx monitor_rw4` adds up a list.

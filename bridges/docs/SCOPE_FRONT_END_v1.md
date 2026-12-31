@@ -47,7 +47,7 @@ First on the PC, as a program that opens the pages, as the live page does now. T
 ## Order of work
 
 1. Sizes of the blocks on the Tang and on the Kintex card, measured, into `man/`. **Done 31 Dec: `python3 man/costs_v1.py`, log man-3.**
-2. The generator for real lines on the Tang: from a description that says what rw4 is, a folder that passes on the board as rw4 did. **This is the proof that the front end builds something true.**
+2. The generator for real lines on the Tang: from a description that says what rw4 is, a folder that passes on the board as rw4 did. **This is the proof that the front end builds something true.** Made 31 Dec, in [`front/`](../../front/README.md); simulated and placed, not on the board yet.
 3. Page 1 as a form on top of it.
 4. Page 2 for the Tang; the way in; the simple page.
 5. The Kintex card as second target, with wirefabs, S-Core and memory: its generator and page exist. It has no free pins, so its lines stay played by the PC until there is a board with pins.

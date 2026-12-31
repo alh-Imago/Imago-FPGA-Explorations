@@ -1,0 +1,18 @@
+{
+ "name": "two_modbus",
+ "what": "two Modbus lines of different speed side by side",
+ "board": "tang-nano-20k",
+ "lines": [
+  { "name": "hall", "protocol": "modbus", "baud": 38400, "every_ms": 50, "late_ms": 35,
+    "readings": [
+     { "name": "hall_power", "address": 5, "function": 4, "register": 12, "registers": 2 },
+     { "name": "hall_volts", "address": 5, "function": 4, "register": 0, "registers": 1, "places": 1, "unit": "V" },
+     { "name": "door_count", "address": 9, "function": 3, "register": 7, "registers": 1 }
+    ] },
+  { "name": "yard", "protocol": "modbus", "baud": 4800,
+    "readings": [
+     { "name": "yard_level", "address": 5, "function": 3, "register": 2, "registers": 2 },
+     { "name": "yard_flow", "address": 6, "function": 3, "register": 2, "registers": 1 }
+    ] }
+ ]
+}

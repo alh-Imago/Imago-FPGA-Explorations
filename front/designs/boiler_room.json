@@ -1,0 +1,14 @@
+{
+ "name": "boiler_room",
+ "what": "one Modbus line at 9600 baud, several readings of a unit, pins left to the generator",
+ "board": "tang-nano-20k",
+ "lines": [
+  { "name": "boiler", "protocol": "modbus", "baud": 9600,
+    "readings": [
+     { "name": "pressure", "address": 1, "function": 3, "register": 0, "registers": 1, "places": 2, "unit": "bar" },
+     { "name": "temperature", "address": 1, "function": 3, "register": 1, "registers": 1, "places": 1, "unit": "C" },
+     { "name": "gas_used", "address": 1, "function": 4, "register": 256, "registers": 2, "unit": "l" },
+     { "name": "pump_hours", "address": 16, "function": 3, "register": 40, "registers": 1, "signed": false, "unit": "h" }
+    ] }
+ ]
+}

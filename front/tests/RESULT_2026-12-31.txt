@@ -1,0 +1,82 @@
+31 Dec 2026, test_front_v1.py 14 --build
+refused: a board without pins                                                                                right
+refused: a board that is not there                                                                           right
+refused: three lines                                                                                         right
+refused: two GPS                                                                                             right
+refused: a protocol that is not made                                                                         right
+refused: unit 17                                                                                             right
+refused: no address                                                                                          right
+refused: function 6                                                                                          right
+refused: true as a register                                                                                  right
+refused: two readings of one name                                                                            right
+refused: a reading twice                                                                                     right
+refused: a misspelt key                                                                                      right
+refused: a name that is no name                                                                              right
+refused: asked too often                                                                                     right
+refused: no time for the answer                                                                              right
+refused: 300 baud                                                                                            right
+refused: a pin that does not exist                                                                           right
+refused: one pin twice                                                                                       right
+refused: a supply pin                                                                                        right
+refused: 17 readings                                                                                         right
+refused: one channel twice                                                                                   right
+refused: no lines                                                                                            right
+refused: two lines of text in 'what'                                                                         right
+refused: two registers, unsigned                                                                             right
+the pin file made from rw4's description is rw4's, but for the names and the way the lights are written      right
+made twice, the same design; another name for a reading asks for no new build of the inside                  right
+a folder it did not make is not touched                                                                      right
+two_lines: meters 223 good, 27 refused, 29 silent; gps 222 good, 2 refused, 21 fixes                         right
+   unit_1 553 | unit_2 1664 | unit_3 -1226 | unit_4 -152 | GPS: 9 satellites, 1 m north 50 m east of the first, 22.5 km/h
+boiler_room: boiler 111 good, 13 refused, 15 silent                                                          right
+   pressure -7.42 bar | temperature 36.9 C | gas_used 1480 l | pump_hours 64089 h
+two_modbus: hall 221 good, 27 refused, 31 silent; yard 100 good, 12 refused, 14 silent                       right
+   hall_power 1404 | hall_volts -148.6 V | door_count -375 | yard_level -411 | yard_flow 737
+only_gps: gps 111 good, 1 refused, 8 fixes                                                                   right
+   GPS: 7 satellites, 1 m north 50 m east of the first, 22.5 km/h
+one_meter: modbus 185 good, 23 refused, 25 silent                                                            right
+   modbus_1 -1418
+slow_and_gps: modbus 65 good, 8 refused, 8 silent; gps_2 111 good, 1 refused, 8 fixes                        right
+   r1 -1778 | r2 -704 | r3 444 | r4 1518 | r5 -1409 | r6 -261 | r7 850 | r8 1961 | r9 -929 | r10 145 | r11 1293 | r12 -1597 | r13 -486 | GPS: 7 satellites, 1 m north 50 m ea
+the judges of rw4 say the same of it: 223 good, 21 fixes                                                     right
+with the sketch of rw4 as it was, still in the ESP32: meters 111 good, 13 refused, 15 silent; gps 111 good, 1 refused, 8 fixes right
+the ESP32's clock 2 % fast                                                                                   right
+the ESP32's clock 2 % slow                                                                                   right
+noticed: the wire into line 0 is off                                                                         right
+      meters: no good answer came. The ESP32 hears the board, so look at the way back; meters: good answers: the ESP32 counted 104, here 0; meters: damaged answers: the ESP32 counted 13, here 0; meters: silences: the
+   the GPS does not care                                                                                     right
+noticed: the GPS wire is off                                                                                 right
+      gps: nothing came in on the wire. GPS TX to pin 71, GND to GND, 3.3 V to VCC?; gps: the ESP32 sent 104 sentences, here 0; gps: none of the damaged sentences was refused
+   Modbus does not care                                                                                      right
+noticed: the two wires are changed over                                                                      right
+      meters: no good answer came. The ESP32 hears the board, so look at the way back; meters: good answers: the ESP32 counted 104, here 0; meters: damaged answers: the ESP32 counted 13, here 0; meters: silences: the
+disturbances on line 0: meters 110 good, 13 refused, 16 silent; gps 111 good, 1 refused, 8 fixes; no wrong reading, the other line does not care right
+disturbances on line 1: meters 111 good, 13 refused, 15 silent; gps 102 good, 21 refused, 6 fixes; no wrong reading, the other line does not care right
+noticed: line 0 off for 3 s                                                                                  right
+      meters: silences: the ESP32 counted 13, here 43
+   it goes on by itself: meters 86 good, 10 refused, 43 silent; gps 111 good, 1 refused, 8 fixes             right
+a reading that has not come for a minute is shown as old                                                     right
+another design in the board is noticed                                                                       right
+a folder's own design.json, made again, is the same design                                                   right
+watch_v1.py on a port: it hears 99 good answers                                                              right
+noticed: the channel of the unit instead of the reading's                                                    right
+      a reading of no line: F4000535; a reading of no line: F400055A; a reading of no line: F400057F; a reading of no line: F40005A4; a reading of no line: F40005EE; a reading of no line: F4000613; a reading of no li
+noticed: the wrong register is asked                                                                         right
+      boiler: pressure (unit 1) asked after pressure (unit 1); boiler: pressure (unit 1): the board says 14FFF855, the bytes on the line do not; boiler: request 01 04 00 00 00 02 71 cb; boiler: the board says N witho
+noticed: any unit's answer is taken                                                                          right
+      boiler: a good answer of temperature (unit 1) was refused; boiler: a good answer of gas_used (unit 1) was refused; boiler: a good answer of pump_hours (unit 16) was refused; boiler: a good answer of temperature
+noticed: a word of the second line is lost when the first has one                                            right
+      gps: the Tang says a wrong word on channel 4, wanted something else; gps: the Tang says word 4, the text on the wire does not; gps: the Tang says word 4, the text on the wire does not; gps: the Tang says word 4
+noticed: the second line's words are never taken                                                             right
+      yard: yard_flow (unit 6) was asked, and nothing more was said of it; yard: yard_level (unit 5) was asked, and nothing more was said of it; yard: yard_flow (unit 6) was asked, and nothing more was said of it; ya
+noticed: the silence is still counted in 16 bits (9600 baud)                                                 right
+      boiler: a good answer of gas_used (unit 1) was not taken; boiler: a good answer of pump_hours (unit 16) was not taken; boiler: a good answer of temperature (unit 1) was not taken; boiler: a good answer of gas_u
+noticed: the last reading is never asked                                                                     right
+      hall: hall_power (unit 5) asked after hall_volts (unit 5); hall: hall_power (unit 5) asked after hall_volts (unit 5); hall: hall_power (unit 5) asked after hall_volts (unit 5); hall: hall_power (unit 5) asked a
+placed for the Tang: two_lines: 4417 logic cells (estimate 4544, +3 %), 86.42 MHz                            right
+placed for the Tang: boiler_room: 2468 logic cells (estimate 2616, +6 %), 71.45 MHz                          right
+placed for the Tang: two_modbus: 3430 logic cells (estimate 3350, -2 %), 48.72 MHz                           right
+placed for the Tang: only_gps: 3487 logic cells (estimate 3810, +9 %), 86.57 MHz                             right
+placed for the Tang: one_meter: 2446 logic cells (estimate 2616, +7 %), 71.94 MHz                            right
+placed for the Tang: slow_and_gps: 4439 logic cells (estimate 4544, +2 %), 87.15 MHz                         right
+FRONT, GENERATOR PASS
