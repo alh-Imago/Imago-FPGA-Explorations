@@ -3,3 +3,4 @@ vivado_out_*/
 *.jou
 __pycache__/
 *_results.txt
+bridges/builds/rw3/build/out/
