@@ -1,0 +1,33 @@
+{
+ "man": "3.0",
+ "board": "arria10-mustang-f100",
+ "chip": "10ax066h2-f34 (not here yet)",
+ "note": "The two lights of the older file are left out: Quartus put them there by itself. The lanes of PCIe are known by bank only.",
+ "groups": {},
+ "sources": [
+  "original/docs/man/mustang-f100-a10.man.json"
+ ],
+ "nets": [
+  {"net": "CLK_100M", "pin": "E23", "group": "clocks", "trust": "seen: runs on the card"},
+  {"net": "pcie_npor", "pin": "AC5", "group": "PCIe", "trust": "seen: as above"},
+  {"net": "pcie_perst_n", "pin": "AE16", "group": "PCIe", "trust": "seen: as above"},
+  {"net": "pcie_refclk_n", "pin": "AB27", "group": "PCIe", "level": "CML", "trust": "seen: PCIe link trained, 12 July 2026"},
+  {"net": "pcie_refclk_p", "pin": "AB28", "group": "PCIe", "level": "CML", "trust": "seen: PCIe link trained, 12 July 2026"},
+  {"net": "CONF_DONE", "pin": "AM12", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "DCLK", "pin": "AJ10", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "MSEL0", "pin": "AG15", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "MSEL1", "pin": "AG13", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "MSEL2", "pin": "AG12", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "jtag_ntrst", "pin": "AL11", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "jtag_tck", "pin": "AH12", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "jtag_tdi", "pin": "AH13", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "jtag_tdo", "pin": "AJ12", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "jtag_tms", "pin": "AL10", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "nCE", "pin": "AF14", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "nCONFIG", "pin": "AF13", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "nCSO0", "pin": "AN10", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "nCSO1", "pin": "AM10", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "nCSO2", "pin": "AP10", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"},
+  {"net": "nSTATUS", "pin": "AM11", "group": "loading (fixed by the chip)", "trust": "maker's file, not tried"}
+ ]
+}

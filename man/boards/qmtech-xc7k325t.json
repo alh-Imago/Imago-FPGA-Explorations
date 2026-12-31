@@ -12,15 +12,17 @@
   "trust": "maker's manual V01"
  },
  "chip": {
-  "part": "XC7K325T-1FFG676C",
+  "part": "XC7K325T-FFG676",
+  "file": "xc7k325t-ffg676",
   "maker": "AMD",
   "logic": 203800,
   "logic_unit": "LUT6",
   "registers": 407600,
   "block_ram": 445,
   "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 840,
   "ram_on_board": "256 MB DDR3 (needs a controller)",
-  "trust": "block RAM: manual (16,020 Kbit). Logic and registers: AMD's published figures, not read again here"
+  "trust": "read from the open tools' table, man/chips/xc7k325t-ffg676.json"
  },
  "roles": [
   { "id": "clock", "pin": "F22", "dir": "in", "hz": 50000000, "trust": "maker's manual" },

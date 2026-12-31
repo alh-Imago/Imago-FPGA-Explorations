@@ -15,6 +15,7 @@
  },
  "chip": {
   "part": "XC7K480T-FFG1156",
+  "file": "xc7k480t-ffg1156",
   "maker": "AMD",
   "logic": 298600,
   "logic_unit": "LUT6",
@@ -22,7 +23,7 @@
   "block_ram": 955,
   "block_ram_unit": "tiles of 36 Kbit",
   "multipliers": 1920,
-  "trust": "logic: core MAN. Registers and block RAM worked out from the percentages of Vivado's report of build wfstk4 (46,073 = 7.71 %, 117 = 12.25 %)"
+  "trust": "read from the open tools' table, man/chips/xc7k480t-ffg1156.json"
  },
  "roles": [
   { "id": "clock", "pin": "AA28", "dir": "in", "hz": 50000000, "trust": "seen; measured 49.9989 MHz over JTAG (core ledger #1242)" },
@@ -47,7 +48,7 @@
  "rows": [],
  "jtag_idcode": "0x23751093",
  "cautions": [
-  "No free pins: only JTAG and PCIe. No outside line can be joined to it.",
+  "No pins to wire: only JTAG and PCIe. Which pin of the chip goes where: chips_v1.py kintex",
   "Load into SRAM only, never the card's flash; never a design that missed its timing.",
   "A steady green light is there without any design: probably power.",
   "The speed grade (-1) has not been read from the chip."
