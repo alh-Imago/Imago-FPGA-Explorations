@@ -1,0 +1,47 @@
+no modules, three wires: asked 299, good 240, refused 29, silent 30, stray bytes 0     right
+   request to answer 8.6 to 10.6 ms
+RS-485, idle line shows rest: asked 299, good 240, refused 29, silent 30, stray bytes 0 right
+   request to answer 8.6 to 10.6 ms
+RS-485, idle line shows the opposite: asked 299, good 240, refused 29, silent 30, stray bytes 269 right
+   request to answer 8.6 to 10.6 ms
+RS-485, idle line shows noise: asked 299, good 240, refused 29, silent 30, stray bytes 2530 right
+   request to answer 8.6 to 10.6 ms
+noise, and the ESP32's clock +2 % off                                                  right
+noise, and the ESP32's clock -2 % off                                                  right
+fault: the pair is off                                                                 right
+      no good answer came. The ESP32 does not hear the Tang: pin 86 to RX-I, pin 53 to RTS, A to A and B to B, the ESP32's TX-O to IO16; requests heard: the ESP32 counted 0, here 99; silences: the ESP32 counted 0, here 99
+fault: A and B changed over at one end                                                 right
+      no good answer came. The ESP32 does not hear the Tang: pin 86 to RX-I, pin 53 to RTS, A to A and B to B, the ESP32's TX-O to IO16; requests heard: the ESP32 counted 0, here 99; silences: the ESP32 counted 0, here 99
+fault: the Tang's RTS wire is off                                                      right
+      no good answer came. The ESP32 does not hear the Tang: pin 86 to RX-I, pin 53 to RTS, A to A and B to B, the ESP32's TX-O to IO16; requests heard: the ESP32 counted 0, here 99; silences: the ESP32 counted 0, here 99
+fault: the ESP32's RTS wire is off                                                     right
+      no good answer came. The ESP32 hears the Tang, so look at the way back: ESP32 IO17 and IO21, the Tang's TX-O to pin 72, and that the Tang's RTS goes low; good answers: the ESP32 counted 64, here 0; damaged answers: the ESP32 count
+fault: the wire TX-O to the Tang is off                                                right
+      no good answer came. The ESP32 hears the Tang, so look at the way back: ESP32 IO17 and IO21, the Tang's TX-O to pin 72, and that the Tang's RTS goes low; good answers: the ESP32 counted 64, here 0; damaged answers: the ESP32 count
+fault: the Tang's module always talks                                                  right
+      no good answer came. The ESP32 hears the Tang, so look at the way back: ESP32 IO17 and IO21, the Tang's TX-O to pin 72, and that the Tang's RTS goes low; good answers: the ESP32 counted 64, here 0; damaged answers: the ESP32 count
+fault: TX-O and RX-I changed over at the Tang                                          right
+      no good answer came. The ESP32 does not hear the Tang: pin 86 to RX-I, pin 53 to RTS, A to A and B to B, the ESP32's TX-O to IO16; requests heard: the ESP32 counted 0, here 99; silences: the ESP32 counted 0, here 99
+fault: the ESP32 has no power                                                          right
+      no good answer came. Is the ESP32 running? See the README, 'No answer'; the ESP32 said nothing on its port
+fault: a damaged answer is let through                                                 right
+      the Tang says 14FFFCD1, the bytes on the line do not; the Tang says 340005C9, the bytes on the line do not; the Tang says 14FFFD8A, the bytes on the line do not; the Tang says 34000682, the bytes on the line do not; the Tang says 
+fault: an answer is taken from any unit, and unit 2 answers as unit 3                  right
+      refused as 'not what was asked for'; refused as 'not what was asked for'; refused as 'not what was asked for'; refused as 'not what was asked for'; refused as 'not what was asked for'; refused as 'not what was asked for'; refused 
+fault: the lowest bit of the value is lost                                             right
+      the Tang says 14FFFC86, the bytes on the line do not; the Tang says 34000534, the bytes on the line do not; the Tang says 24000102, the bytes on the line do not; the Tang says 3400057E, the bytes on the line do not; the Tang says 
+fault: the request's check sum misses a byte                                           right
+      the Tang asked nobody; no good answer came. The ESP32 does not hear the Tang: pin 86 to RX-I, pin 53 to RTS, A to A and B to B, the ESP32's TX-O to IO16
+fault: unit 3 is never asked                                                           right
+      unit 4 asked after unit 2; unit 4 asked after unit 2; unit 4 asked after unit 2; unit 4 asked after unit 2; unit 4 asked after unit 2; unit 4 asked after unit 2; unit 4 asked after unit 2; unit 4 asked after unit 2; unit 4 asked a
+fault: the Tang lets the line go one byte early                                        right
+      no good answer came. The ESP32 does not hear the Tang: pin 86 to RX-I, pin 53 to RTS, A to A and B to B, the ESP32's TX-O to IO16; requests heard: the ESP32 counted 0, here 99; silences: the ESP32 counted 0, here 99
+fault: the Tang does not wait before its first byte, idle line noisy                   right
+      83 of 99 requests without an answer; one in ten is meant to be; requests heard: the ESP32 counted 13, here 99; silences: the ESP32 counted 2, here 83
+fault: the ESP32 does not wait before its first byte, idle line noisy                  right
+      a good answer of unit 3 was not taken; a good answer of unit 4 was not taken; a good answer of unit 2 was not taken; a good answer of unit 3 was not taken; a good answer of unit 1 was not taken; a good answer of unit 3 was not tak
+fault: the ESP32 does not let the line go                                              right
+      no good answer from unit 2; no good answer from unit 3; no good answer from unit 4; none of the damaged answers was refused; 98 of 99 requests without an answer; one in ten is meant to be; requests heard: the ESP32 counted 0, here
+fault: the ESP32 answers 70 ms late                                                    right
+      no good answer came. The ESP32 hears the Tang, so look at the way back: ESP32 IO17 and IO21, the Tang's TX-O to pin 72, and that the Tang's RTS goes low; good answers: the ESP32 counted 64, here 0; damaged answers: the ESP32 count
+RS-485 LINE rw2, SIMULATION PASS

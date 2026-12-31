@@ -63,6 +63,7 @@ If the platform exists, the box is not what is new. What may be new is what runs
 
 1. One real wire, into the **Tang Nano 20K**. The Kintex card has no free pins, only JTAG and PCIe (`gps-chain/builds/wfsens5/LEDGER.md`). A generated bridge, without a wirefab, with a monitor for the PC takes 11 % of the Tang. An ESP32 can play the device, with a sketch of its own. **Made: [`rw1`](../builds/rw1/README.md)**, board PASS (31 Dec).
 2. One daughter board, for ordinary pin headers, so that it fits the Tang now and another board later. A real wire to the full design needs a board with pins; the option noted is the QMTECH 325T above.
+   **RS-485: [`rw2`](../builds/rw2/README.md)**, simulated, boards pending; two SP3485 modules ordered. Also ordered (31 Dec): a NEO-6M GPS module (a real NMEA source), a Bluetooth OBD2 adapter (car data), a PCA9685 16-channel PWM board (no plan yet).
 3. The designer front end, with "small box" as a target; how small a design can get.
 4. Then a bought board.
 5. A board of our own only if 1 to 4 show a need for it.

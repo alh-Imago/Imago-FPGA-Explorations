@@ -13,6 +13,7 @@ and the Vivado and card routines. This repository holds the applications built o
 
 | what | in short | state |
 |---|---|---|
+| [**The Tang asks, over RS-485**](bridges/builds/rw2/README.md) | the Tang Nano 20K asks four Modbus units on a two-wire line; an ESP32 plays them | simulated, boards pending |
 | [**First real wires**](bridges/builds/rw1/README.md) | an ESP32 sends Modbus on a wire, the Tang Nano 20K sends the readings back as text on another | **board PASS** |
 | [**One reading to several places**](wirefab-stack/builds/wfstk4/README.md) | a splitter at the entrance of the wirefabs, with a table that can be changed while the chip runs | passed on the Kintex card |
 | [**S-Core and explorable memory in joined wirefabs**](wirefab-stack/builds/wfstk3/README.md) | readings take a detour through the S-Core and go on to their line; a memory hears everything that passes | passed on the Kintex card |
@@ -67,6 +68,7 @@ Dates are 2026. "Started" is the first ledger entry of that item, "Updated" the 
 | [`wirefab-stack/builds/wfstk2`](wirefab-stack/builds/wfstk2/LEDGER.md) | 29 Dec | 30 Dec | on the card (Kintex), PASS | wfstk1 with the lines of the picker (generator v3), merge v2 | three lines in, three out, two wirefabs: 13 parts 0 wrong, WNS +4.591, WHS +0.024 |
 | [`wirefab-stack/builds/wfstk3`](wirefab-stack/builds/wfstk3/LEDGER.md) | 30 Dec | 30 Dec | on the card (Kintex), PASS | wfstk2 with an S-Core and an explorable memory | 16 parts 0 wrong, a rush of 120 words among them, WNS +2.908, WHS +0.051; two places at the entrance kept for answers |
 | [`wirefab-stack/builds/wfstk4`](wirefab-stack/builds/wfstk4/LEDGER.md) | 30 Dec | 30 Dec | on the card (Kintex), PASS | wfstk3 with a splitter and a queue of their own for answers | 17 parts 0 wrong; 73,374 LUTs (24.57 %) |
+| [`bridges/builds/rw2`](bridges/builds/rw2/LEDGER.md) | 31 Dec | 31 Dec | simulated, boards pending (Tang Nano 20K, ESP32, two SP3485) | Modbus master on RS-485 | 10 % of the Tang; 299 requests, 0 wrong in simulation, also with a noisy idle line |
 | [`bridges/builds/rw1`](bridges/builds/rw1/LEDGER.md) | 31 Dec | 31 Dec | **board PASS** (Tang Nano 20K, ESP32) | Modbus in, text out, on real wires | 11 % of the Tang; 301 frames, 271 good, 30 damaged refused, 0 wrong; 1.11 to 1.19 µs to translate |
 | [`bridges`](bridges/LEDGER.md) | 28 Dec | 29 Dec | scopes and plans; builds below | none | translation bridges: strip an outside protocol to the 32-bit word on the way in, rebuild one on the way out |
 | [`bridges/builds/brg1`](bridges/builds/brg1/LEDGER.md) | 28 Dec | 28 Dec | on the card (Kintex), PASS | IN half v2, OUT half v1 | Modbus in, 32-bit word, Modbus out, no wirefab yet: good frames byte for byte the same, damaged ones refused and reported; WNS +12.410, WHS +0.056; about 150 and 120 LUTs (estimate) |
