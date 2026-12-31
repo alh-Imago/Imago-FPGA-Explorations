@@ -37,7 +37,7 @@ It is held against the chip before it is taken: signals on pins the chip does no
 
 Yours are kept in `man/own`, apart from ours, and a `git pull` does not touch them. To pass a card on, send its files from there.
 
-**Not tried with the real tools:** the blank projects for Vivado and Quartus. Reading what they write is tested with files made for the test. `python3 man/add_v1.py blank xc7k480tffg1156-1` on a PC with Vivado tries it on a chip whose pins are known, and compares.
+**Tried with the real tool:** the blank project for Vivado (2026.2, Alan's PC, 31 Dec): `add_v1.py blank xc7k480tffg1156-1` wrote all 1,156 pins, and none of the 562 known from the open tools differed. **Not tried:** the one for Quartus; reading what it writes is tested with files made for the test.
 
 | file | what | how sure |
 |---|---|---|
