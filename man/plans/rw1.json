@@ -1,0 +1,24 @@
+{
+ "name": "rw1",
+ "what": "ESP32 sends Modbus, the Tang sends text back",
+ "boards": {
+  "T": "tang-nano-20k",
+  "E": "esp32-devkit-38"
+ },
+ "wires": [
+  { "id": "Modbus from the ESP32", "from": "E:IO17", "to": "T:72" },
+  { "id": "text back", "from": "T:86", "to": "E:IO16" },
+  { "id": "ground", "from": "E:GND", "to": "T:GND" }
+ ],
+ "ports": [
+  [ "BOARD_CLK", "clock" ],
+  [ "UART_TX", "uart_tx" ],
+  [ "LINE_IN", "T:72", "in", "up" ],
+  [ "LINE_OUT", "T:86", "out" ],
+  [ "LED0_N", "led0" ],
+  [ "LED1_N", "led1" ],
+  [ "LED2_N", "led2" ],
+  [ "LED3_N", "led3" ],
+  [ "LED4_N", "led4" ]
+ ]
+}

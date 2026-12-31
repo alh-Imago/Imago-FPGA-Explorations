@@ -1,0 +1,113 @@
+{
+ "man": "2.0",
+ "id": "qmtech-xc7k325t",
+ "short": "QMTECH 325T",
+ "name": "QMTECH XC7K325T development board",
+ "kind": "fpga board",
+ "have": "no (looked at, 31 Dec 2026)",
+ "usb": [],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "maker's manual V01"
+ },
+ "chip": {
+  "part": "XC7K325T-1FFG676C",
+  "maker": "AMD",
+  "logic": 203800,
+  "logic_unit": "LUT6",
+  "registers": 407600,
+  "block_ram": 445,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "ram_on_board": "256 MB DDR3 (needs a controller)",
+  "trust": "block RAM: manual (16,020 Kbit). Logic and registers: AMD's published figures, not read again here"
+ },
+ "roles": [
+  { "id": "clock", "pin": "F22", "dir": "in", "hz": 50000000, "trust": "maker's manual" },
+  { "id": "led0", "pin": "R26", "dir": "out", "lit": "low", "trust": "maker's drawing" },
+  { "id": "led1", "pin": "P26", "dir": "out", "lit": "low", "trust": "maker's drawing" },
+  { "id": "led2", "pin": "N26", "dir": "out", "lit": "low", "trust": "maker's drawing" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "io": "LVCMOS33",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true"
+ },
+ "tools": {
+  "build": "Vivado, part xc7k325tffg676-1",
+  "load": "JTAG, 6 pins, 3.3 V: 1 supply, 2 GND, 3 TCK, 4 TDO, 5 TDI, 6 TMS"
+ },
+ "hold": "pins numbered as in the manual's drawing: odd on one side, even on the other",
+ "numbers_printed": "not known",
+ "rows": [
+  {
+   "name": "JP5, odd pins",
+   "count": "1 to 49",
+   "pins": [
+    { "n": 1, "pin": "GND", "kind": "ground" },
+    { "n": 3, "pin": "VCCO", "kind": "bank supply", "volts": 3.3, "also": "supply of bank 12, 3.3 V as delivered" },
+    { "n": 5, "pin": "AD21", "kind": "io" },
+    { "n": 7, "pin": "AE22", "kind": "io" },
+    { "n": 9, "pin": "AE23", "kind": "io" },
+    { "n": 11, "pin": "V21", "kind": "io" },
+    { "n": 13, "pin": "Y22", "kind": "io" },
+    { "n": 15, "pin": "AF24", "kind": "io" },
+    { "n": 17, "pin": "AB21", "kind": "io" },
+    { "n": 19, "pin": "AB22", "kind": "io" },
+    { "n": 21, "pin": "AD23", "kind": "io" },
+    { "n": 23, "pin": "AC23", "kind": "io" },
+    { "n": 25, "pin": "AD25", "kind": "io" },
+    { "n": 27, "pin": "AA23", "kind": "io" },
+    { "n": 29, "pin": "AA25", "kind": "io" },
+    { "n": 31, "pin": "Y23", "kind": "io" },
+    { "n": 33, "pin": "AD26", "kind": "io" },
+    { "n": 35, "pin": "AB26", "kind": "io" },
+    { "n": 37, "pin": "W23", "kind": "io" },
+    { "n": 39, "pin": "Y25", "kind": "io" },
+    { "n": 41, "pin": "W25", "kind": "io" },
+    { "n": 43, "pin": "V23", "kind": "io" },
+    { "n": 45, "pin": "U24", "kind": "io" },
+    { "n": 47, "pin": "GND", "kind": "ground" },
+    { "n": 49, "pin": "5V", "kind": "supply out", "volts": 5.0 }
+   ]
+  },
+  {
+   "name": "JP5, even pins",
+   "count": "2 to 50",
+   "pins": [
+    { "n": 2, "pin": "GND", "kind": "ground" },
+    { "n": 4, "pin": "VCCO", "kind": "bank supply", "volts": 3.3, "also": "supply of bank 12, 3.3 V as delivered" },
+    { "n": 6, "pin": "AE21", "kind": "io" },
+    { "n": 8, "pin": "AF22", "kind": "io" },
+    { "n": 10, "pin": "AF23", "kind": "io" },
+    { "n": 12, "pin": "W21", "kind": "io" },
+    { "n": 14, "pin": "AA22", "kind": "io" },
+    { "n": 16, "pin": "AF25", "kind": "io" },
+    { "n": 18, "pin": "AC21", "kind": "io" },
+    { "n": 20, "pin": "AC22", "kind": "io" },
+    { "n": 22, "pin": "AD24", "kind": "io" },
+    { "n": 24, "pin": "AC24", "kind": "io" },
+    { "n": 26, "pin": "AE25", "kind": "io" },
+    { "n": 28, "pin": "AB24", "kind": "io" },
+    { "n": 30, "pin": "AB25", "kind": "io" },
+    { "n": 32, "pin": "AA24", "kind": "io" },
+    { "n": 34, "pin": "AE26", "kind": "io" },
+    { "n": 36, "pin": "AC26", "kind": "io" },
+    { "n": 38, "pin": "W24", "kind": "io" },
+    { "n": 40, "pin": "Y26", "kind": "io" },
+    { "n": 42, "pin": "W26", "kind": "io" },
+    { "n": 44, "pin": "V24", "kind": "io" },
+    { "n": 46, "pin": "U25", "kind": "io" },
+    { "n": 48, "pin": "GND", "kind": "ground" },
+    { "n": 50, "pin": "5V", "kind": "supply out", "volts": 5.0 }
+   ]
+  }
+ ],
+ "cautions": [ "JP5 pins 49 and 50 are 5 V, right beside signals.", "Where pin 1 of JP5 is on the board: not known here. Find it before wiring." ],
+ "trust": {
+  "rows": "read from the drawing in the manual, figure 2-9; nothing tried",
+  "places_seen": "none"
+ },
+ "sources": [ "QMTECH XC7K325T Development Board User Manual V01 (25 Mar 2024)", "https://www.aliexpress.com/item/1005006765717166.html" ]
+}

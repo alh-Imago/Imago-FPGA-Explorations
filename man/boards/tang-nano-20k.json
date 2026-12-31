@@ -1,0 +1,124 @@
+{
+ "man": "2.0",
+ "id": "tang-nano-20k",
+ "short": "Tang",
+ "name": "Sipeed Tang Nano 20K",
+ "kind": "fpga board",
+ "have": "yes",
+ "usb": [
+  { "id": "0403:6010", "what": "loading port (first), serial port (second)" }
+ ],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "maker's picture: every bank on the rows at 3.3 V"
+ },
+ "chip": {
+  "part": "GW2AR-LV18QN88C8/I7",
+  "maker": "Gowin",
+  "logic": 20736,
+  "logic_unit": "LUT4",
+  "registers": 15552,
+  "block_ram": 46,
+  "block_ram_unit": "blocks of 18 Kbit",
+  "multipliers": 48,
+  "ram_in_chip": "8 MB SDRAM",
+  "trust": "chip table (Apicula), by way of the core repository's docs/man/tang-nano-20k.man.json"
+ },
+ "roles": [
+  { "id": "clock", "pin": "4", "dir": "in", "hz": 27000000, "trust": "seen" },
+  { "id": "uart_tx", "pin": "69", "dir": "out", "also": "to the PC over USB", "trust": "seen" },
+  { "id": "uart_rx", "pin": "70", "dir": "in", "also": "from the PC over USB", "trust": "seen" },
+  { "id": "led0", "pin": "15", "dir": "out", "lit": "low", "trust": "seen" },
+  { "id": "led1", "pin": "16", "dir": "out", "lit": "low", "trust": "seen" },
+  { "id": "led2", "pin": "17", "dir": "out", "lit": "low", "trust": "seen" },
+  { "id": "led3", "pin": "18", "dir": "out", "lit": "low", "trust": "seen" },
+  { "id": "led4", "pin": "19", "dir": "out", "lit": "low", "trust": "seen" },
+  { "id": "led5", "pin": "20", "dir": "out", "lit": "low", "trust": "seen" },
+  { "id": "button1", "pin": "88", "dir": "in", "trust": "maker; as a reset it held the design (core ledger #896)" },
+  { "id": "button2", "pin": "87", "dir": "in", "trust": "maker" }
+ ],
+ "pinfile": {
+  "format": "cst",
+  "io": "LVCMOS33",
+  "clock": "PULL_MODE=NONE",
+  "out": "DRIVE=8",
+  "up": "PULL_MODE=UP",
+  "down": "PULL_MODE=DOWN"
+ },
+ "tools": {
+  "build": "yosys synth_gowin, nextpnr-himbaechel, gowin_pack (open)",
+  "device": "GW2AR-LV18QN88C8/I7",
+  "load": "openFPGALoader -b tangnano20k FILE.fs",
+  "note": "into SRAM: gone when the power goes"
+ },
+ "hold": "chip side towards you, USB-C at the top, HDMI at the bottom",
+ "numbers_printed": false,
+ "rows": [
+  {
+   "name": "right-hand row",
+   "count": "up from the HDMI end",
+   "pins": [
+    { "n": 1, "pin": "52", "kind": "io", "chip": "IOR39A", "also": "HDMI: EDID data" },
+    { "n": 2, "pin": "53", "kind": "io", "chip": "IOR38B", "also": "HDMI: EDID clock", "seen": "C1 tests, Oct (out)" },
+    { "n": 3, "pin": "71", "kind": "io", "chip": "IOT44A", "seen": "rw4 (in)" },
+    { "n": 4, "pin": "72", "kind": "io", "chip": "IOT40B", "seen": "rw1 to rw4 (in)" },
+    { "n": 5, "pin": "3V3", "kind": "supply out", "take": "first", "volts": 3.3 },
+    { "n": 6, "pin": "GND", "kind": "ground", "take": "first" },
+    { "n": 7, "pin": "79", "kind": "io", "chip": "IOT27B", "also": "colour LED (WS2812) data" },
+    { "n": 8, "pin": "86", "kind": "io", "chip": "IOT4A", "seen": "rw1, rw2, rw4 (out)" },
+    { "n": 9, "pin": "49", "kind": "io", "chip": "IOR49A", "also": "LCD backlight" },
+    { "n": 10, "pin": "55", "kind": "io", "chip": "IOR36B", "also": "audio I2S LRCK" },
+    { "n": 11, "pin": "48", "kind": "io", "chip": "IOR49B", "also": "LCD DE" },
+    { "n": 12, "pin": "51", "kind": "io", "chip": "IOR45A", "also": "audio amplifier on" },
+    { "n": 13, "pin": "54", "kind": "io", "chip": "IOR38A", "also": "audio I2S data" },
+    { "n": 14, "pin": "56", "kind": "io", "chip": "IOR36A", "also": "audio I2S clock" },
+    { "n": 15, "pin": "41", "kind": "io", "chip": "IOB43A", "also": "LCD R4" },
+    { "n": 16, "pin": "42", "kind": "io", "chip": "IOB42B", "also": "LCD R3" },
+    { "n": 17, "pin": "80", "kind": "io", "chip": "IOT27A", "also": "SD card D2" },
+    { "n": 18, "pin": "76", "kind": "io", "chip": "IOT30B" },
+    { "n": 19, "pin": "GND", "kind": "ground" },
+    { "n": 20, "pin": "5V", "kind": "supply out", "volts": 5.0 }
+   ]
+  },
+  {
+   "name": "left-hand row",
+   "count": "up from the HDMI end",
+   "pins": [
+    { "n": 1, "pin": "GND", "kind": "ground" },
+    { "n": 2, "pin": "3V3", "kind": "supply out", "volts": 3.3 },
+    { "n": 3, "pin": "18", "kind": "io", "chip": "IOL49B", "also": "LED3" },
+    { "n": 4, "pin": "19", "kind": "io", "chip": "IOL51A", "also": "LED4" },
+    { "n": 5, "pin": "20", "kind": "io", "chip": "IOL51B", "also": "LED5" },
+    { "n": 6, "pin": "17", "kind": "io", "chip": "IOL49A", "also": "LED2" },
+    { "n": 7, "pin": "31", "kind": "io", "chip": "IOB18A", "also": "LCD B3" },
+    { "n": 8, "pin": "30", "kind": "io", "chip": "IOB14B", "also": "LCD B4" },
+    { "n": 9, "pin": "29", "kind": "io", "chip": "IOB14A", "also": "LCD B5" },
+    { "n": 10, "pin": "26", "kind": "io", "chip": "IOB6B", "also": "LCD VS" },
+    { "n": 11, "pin": "25", "kind": "io", "chip": "IOB6A", "also": "LCD HS" },
+    { "n": 12, "pin": "28", "kind": "io", "chip": "IOB8B", "also": "LCD B6" },
+    { "n": 13, "pin": "27", "kind": "io", "chip": "IOB8A", "also": "LCD B7" },
+    { "n": 14, "pin": "16", "kind": "io", "chip": "IOL47B", "also": "LED1" },
+    { "n": 15, "pin": "15", "kind": "io", "chip": "IOL47A", "also": "LED0" },
+    { "n": 16, "pin": "77", "kind": "io", "chip": "IOT30A", "also": "LCD clock" },
+    { "n": 17, "pin": "85", "kind": "io", "chip": "IOT4B", "also": "SD card D1" },
+    { "n": 18, "pin": "75", "kind": "io", "chip": "IOT34A" },
+    { "n": 19, "pin": "74", "kind": "io", "chip": "IOT34B" },
+    { "n": 20, "pin": "73", "kind": "io", "chip": "IOT40A" }
+   ]
+  }
+ ],
+ "cautions": [
+  "Plug it in before a board that drives its pins; unplug that board first (31 Dec: 'no device found' until this was done; cause likely, not proved).",
+  "The 5th pin of the right-hand row is 3.3 V, between two that are used often.",
+  "The top pin of the right-hand row is 5 V: never to a signal pin."
+ ],
+ "trust": {
+  "rows": "read from Sipeed's picture (31 Dec 2026); each number and name checked against the chip table. One differs: pin 31 is IOB29A in the picture, IOB18A in the table. The table is used, as the tools go by it",
+  "places_seen": "right-hand row 3, 4, 6 and 8: found by counting and proved by builds rw1 to rw4 on the board"
+ },
+ "sources": [
+  "https://wiki.sipeed.com/hardware/zh/tang/tang-nano-20k/assets/nano_20k/tang_nano_20k_pinlabel.png",
+  "core repository: docs/man/tang-nano-20k.man.json (MAN 1.2)"
+ ]
+}

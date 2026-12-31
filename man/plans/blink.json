@@ -1,0 +1,17 @@
+{
+ "name": "blink",
+ "what": "the same design for every board: lights count the seconds",
+ "boards": {},
+ "wires": [],
+ "ports": [
+  [ "CLK", "clock" ],
+  [
+   "LED[0]",
+   "led0"
+  ],
+  [
+   "LED[1]",
+   "led1"
+  ]
+ ]
+}

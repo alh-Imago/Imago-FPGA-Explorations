@@ -1,0 +1,27 @@
+{
+ "name": "rw4",
+ "what": "Modbus units and GPS at once, the ESP32 plays both",
+ "boards": {
+  "T": "tang-nano-20k",
+  "E": "esp32-devkit-38"
+ },
+ "wires": [
+  { "id": "GPS text", "from": "E:IO4", "to": "T:71" },
+  { "id": "Modbus answers", "from": "E:IO17", "to": "T:72" },
+  { "id": "Modbus requests", "from": "T:86", "to": "E:IO16" },
+  { "id": "ground", "from": "E:GND", "to": "T:GND" }
+ ],
+ "ports": [
+  [ "BOARD_CLK", "clock" ],
+  [ "UART_TX", "uart_tx" ],
+  [ "LINE_IN", "T:72", "in", "up" ],
+  [ "GPS_IN", "T:71", "in", "up" ],
+  [ "LINE_OUT", "T:86", "out" ],
+  [ "LINE_DE", "T:53", "out", "down" ],
+  [ "LED0_N", "led0" ],
+  [ "LED1_N", "led1" ],
+  [ "LED2_N", "led2" ],
+  [ "LED3_N", "led3" ],
+  [ "LED4_N", "led4" ]
+ ]
+}

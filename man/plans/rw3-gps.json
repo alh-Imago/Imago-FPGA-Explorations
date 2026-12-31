@@ -1,0 +1,23 @@
+{
+ "name": "rw3 with the GPS module",
+ "what": "a real GPS receiver",
+ "boards": {
+  "T": "tang-nano-20k",
+  "G": "gy-neo6mv2"
+ },
+ "wires": [
+  { "id": "GPS text", "from": "G:TX", "to": "T:72" },
+  { "id": "supply", "from": "T:3V3", "to": "G:VCC" },
+  { "id": "ground", "from": "T:GND", "to": "G:GND" }
+ ],
+ "ports": [
+  [ "BOARD_CLK", "clock" ],
+  [ "UART_TX", "uart_tx" ],
+  [ "LINE_IN", "T:72", "in", "up" ],
+  [ "LED0_N", "led0" ],
+  [ "LED1_N", "led1" ],
+  [ "LED2_N", "led2" ],
+  [ "LED3_N", "led3" ],
+  [ "LED4_N", "led4" ]
+ ]
+}

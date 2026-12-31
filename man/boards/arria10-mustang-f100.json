@@ -1,0 +1,48 @@
+{
+ "man": "2.0",
+ "id": "arria10-mustang-f100",
+ "short": "Arria card",
+ "name": "IEI Mustang-F100-A10, Arria 10 GX 660",
+ "kind": "fpga board",
+ "have": "yes (core project)",
+ "usb": [],
+ "io": {
+  "volts": 1.8,
+  "stands": 1.8,
+  "trust": "NOT KNOWN: the build files of the core repository set no level; 1.8 V is only the careful guess"
+ },
+ "chip": {
+  "part": "10AX066H2F34E2SG",
+  "maker": "Intel",
+  "logic": 251680,
+  "logic_unit": "ALM",
+  "block_ram": 2131,
+  "block_ram_unit": "blocks of 20 Kbit",
+  "multipliers": 1687,
+  "trust": "core MAN; block RAM worked out from its 43,642,880 bits"
+ },
+ "roles": [
+  { "id": "clock", "pin": "PIN_E23", "dir": "in", "hz": 100000000, "trust": "seen" },
+  { "id": "led0", "pin": "PIN_AE7", "dir": "out", "lit": "low", "trust": "NOT PROVED: placed there by Quartus itself once, not known to be lights on the board" },
+  { "id": "led1", "pin": "PIN_AH2", "dir": "out", "lit": "low", "trust": "NOT PROVED: placed there by Quartus itself once, not known to be lights on the board" }
+ ],
+ "pinfile": {
+  "format": "qsf",
+  "family": "Arria 10",
+  "up": "WEAK_PULL_UP_RESISTOR ON"
+ },
+ "tools": {
+  "build": "Intel Quartus",
+  "device": "10AX066H2F34E2SG",
+  "load": "USB Blaster (JTAG)"
+ },
+ "hold": "no pins to wire",
+ "numbers_printed": false,
+ "rows": [],
+ "cautions": [ "No free pins known here: no outside line can be joined to it." ],
+ "trust": {
+  "rows": "none known",
+  "places_seen": "none"
+ },
+ "sources": [ "core repository: docs/man/mustang-f100-a10.man.json (MAN 1.0)" ]
+}

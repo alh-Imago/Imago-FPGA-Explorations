@@ -13,3 +13,7 @@ The builder is to be scoped only after the parts it would build from have run.
 ## Beside it: the small box (Alan, 30 Dec 2026)
 
 A small box with an FPGA, an ESP32 and daughter boards as a home for these designs: [scope](SMALL_BOX_v1.md). Nothing built. Its first step, **one real wire, into the Tang Nano 20K** (the Kintex card has no free pins), is proposed as the next piece of work, before step 4.
+
+## Before the designer front end: the MAN files (Alan, 31 Dec 2026)
+
+The form needs to know the boards: sizes, clock, pins, places, what must not be joined. That is now in [`man/`](../../man/README.md), for any target. First target of the front end: the Tang, so that a form filled in for rw4 gives a build that passes as rw4 did (proposed, not yet confirmed by Alan).

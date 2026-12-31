@@ -1,0 +1,53 @@
+{
+ "man": "2.0",
+ "id": "kintex7-ypcb00338",
+ "short": "Kintex card",
+ "name": "YPCB-00338 card, Kintex-7 480T",
+ "kind": "fpga board",
+ "have": "yes",
+ "usb": [
+  { "id": "0403:6014", "what": "the programming cable (JTAG), not the card itself" }
+ ],
+ "io": {
+  "volts": 1.8,
+  "stands": 1.8,
+  "trust": "clock and LEDs are LVCMOS18 in the build files that run"
+ },
+ "chip": {
+  "part": "XC7K480T-FFG1156",
+  "maker": "AMD",
+  "logic": 298600,
+  "logic_unit": "LUT6",
+  "registers": 597200,
+  "block_ram": 955,
+  "block_ram_unit": "tiles of 36 Kbit",
+  "multipliers": 1920,
+  "trust": "logic: core MAN. Registers and block RAM worked out from the percentages of Vivado's report of build wfstk4 (46,073 = 7.71 %, 117 = 12.25 %)"
+ },
+ "roles": [
+  { "id": "clock", "pin": "AA28", "dir": "in", "hz": 50000000, "trust": "seen" },
+  { "id": "led0", "pin": "P30", "dir": "out", "lit": "high", "trust": "seen" },
+  { "id": "led1", "pin": "M30", "dir": "out", "lit": "high", "trust": "seen" },
+  { "id": "led2", "pin": "N30", "dir": "out", "lit": "high", "trust": "seen" }
+ ],
+ "pinfile": {
+  "format": "xdc",
+  "io": "LVCMOS18",
+  "up": "PULLUP true",
+  "down": "PULLDOWN true"
+ },
+ "tools": {
+  "build": "Vivado, part xc7k480tffg1156-1",
+  "load": "openFPGALoader -c ft232 FILE.bit",
+  "note": "SRAM only, never the flash; never a design that missed its timing"
+ },
+ "hold": "no pins to wire",
+ "numbers_printed": false,
+ "rows": [],
+ "cautions": [ "No free pins: only JTAG and PCIe. No outside line can be joined to it." ],
+ "trust": {
+  "rows": "Alan, 19 Oct and Dec 2026",
+  "places_seen": "none"
+ },
+ "sources": [ "core repository: docs/man/kintex7-ypcb00338.man.json (MAN 1.0)" ]
+}

@@ -1,0 +1,22 @@
+{
+ "name": "rw3",
+ "what": "the ESP32 plays a GPS receiver",
+ "boards": {
+  "T": "tang-nano-20k",
+  "E": "esp32-devkit-38"
+ },
+ "wires": [
+  { "id": "GPS text", "from": "E:IO17", "to": "T:72" },
+  { "id": "ground", "from": "E:GND", "to": "T:GND" }
+ ],
+ "ports": [
+  [ "BOARD_CLK", "clock" ],
+  [ "UART_TX", "uart_tx" ],
+  [ "LINE_IN", "T:72", "in", "up" ],
+  [ "LED0_N", "led0" ],
+  [ "LED1_N", "led1" ],
+  [ "LED2_N", "led2" ],
+  [ "LED3_N", "led3" ],
+  [ "LED4_N", "led4" ]
+ ]
+}

@@ -1,0 +1,57 @@
+every file whole, every plan sound: 7 boards and modules, 7 plans                                    right
+rw1: the pin file is, line for line, the one that ran on the Tang (18 lines)                         right
+rw2: the pin file is, line for line, the one that ran on the Tang (20 lines)                         right
+rw2-rs485: the pin file is, line for line, the one that ran on the Tang (20 lines)                   right
+rw3: the pin file is, line for line, the one that ran on the Tang (16 lines)                         right
+rw3-gps: the pin file is, line for line, the one that ran on the Tang (16 lines)                     right
+rw4: the pin file is, line for line, the one that ran on the Tang (22 lines)                         right
+rw1: the ESP32's sketch uses the pins of the plan                                                    right
+rw2: the ESP32's sketch uses the pins of the plan                                                    right
+rw3: the ESP32's sketch uses the pins of the plan                                                    right
+rw4: the ESP32's sketch uses the pins of the plan                                                    right
+rw2 with modules: the talk line of the sketch is IO21                                                right
+rw4: the places are those Alan counted to on the board: ESP32 7, 9, 8 and 19, Tang 3, 4, 8 and 6     right
+Tang: all 34 signal pins have the name that the chip's own table gives                               right
+Tang: the pins inside (clock, USB serial, lights, buttons) are in that table too                     right
+Tang against the core MAN: sizes, clock, serial, lights                                              right
+Kintex card against the core MAN: logic, clock, lights                                               right
+Kintex card: the pin file is, line for line, the one all wirefab builds on the card use              right
+Arria card against the core MAN: logic, clock                                                        right
+QMTECH: 42 signals and 50 places on JP5                                                              right
+refused: the ESP32's 5 V to a signal pin of the Tang                                                 right
+      'GPS text', ESP32 5V to Tang 71: a supply to a pin for signals, or two supplies together
+refused: a signal to the Tang's 3.3 V pin (one place beside 72)                                      right
+      'Modbus answers', ESP32 IO17 to Tang 3V3: a supply to a pin for signals, or two supplies together
+refused: ground to the 3.3 V pin                                                                     right
+      'ground', ESP32 GND to Tang 3V3: ground to something that is not ground; the grounds of the boards are not all joined
+refused: no ground between the boards                                                                right
+      the grounds of the boards are not all joined
+refused: two wires into one pin                                                                      right
+      Tang pin 72 is used 2 times: GPS text, Modbus answers
+refused: a pin of the ESP32 that its own memory uses (IO6)                                           right
+      'GPS text', ESP32 IO6 to Tang 71: that pin is not free: joined to the module's own flash: leave free
+refused: a pin that can only listen is to talk (IO34)                                                right
+      'GPS text', ESP32 IO34 to Tang 71: ESP32 IO34 can not give a signal (in only)
+refused: the module's output to the Tang's output side: TX-O and RX-I changed over                   right
+      'came in', module at the Tang RX-I to Tang 72: module at the Tang RX-I can not give a signal (in only); 'to go out', Tang 86 to module at the Tang TX-O: module at the Tang TX-O can not take 
+refused: 5 V to a module that is to get 3.3 V                                                        right
+      'supply', Tang 5V to module at the Tang 3-5V: 5.0 V where 3.3 V are wanted
+refused: a module without power                                                                      right
+      GPS module gets no power on VCC
+refused: a wire to a pin where the design has nothing                                                right
+      wire 'GPS text' goes to Tang pin 76, but no signal of the design is there
+refused: a pin that is not there                                                                     right
+      Tang has no pin '99'
+refused: two ports of the design on one pin                                                          right
+      signals LINE_IN and MORE on the same pin T:72
+refused: two boards' supplies joined                                                                 right
+      'new', ESP32 3V3 to Tang 3V3: a supply to a pin for signals, or two supplies together
+refused: 3.3 V signals into a board that stands 1.8 V                                                right
+      'GPS text', ESP32 IO4 to Tang 71: it gives 3.3 V, the other stands 1.8 V; 'Modbus answers', ESP32 IO17 to Tang 72: it gives 3.3 V, the other stands 1.8 V; 'Modbus requests', Tang 86 to ESP32
+refused: rw4 for the Kintex card, which has no pins                                                  right
+one design for Sipeed Tang Nano 20K:                                    27 MHz, LED on = 0           right
+   and placed and routed for the Tang with that pin file                                             right
+one design for YPCB-00338 card, Kintex-7 480T:                          50 MHz, LED on = 1           right
+one design for IEI Mustang-F100-A10, Arria 10 GX 660:                  100 MHz, LED on = 0           right
+one design for QMTECH XC7K325T development board:                       50 MHz, LED on = 0           right
+MAN FILES PASS

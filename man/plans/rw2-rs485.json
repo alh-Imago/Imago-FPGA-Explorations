@@ -1,0 +1,41 @@
+{
+ "name": "rw2 with RS-485 modules",
+ "what": "the Tang asks Modbus units over a two-wire line",
+ "boards": {
+  "T": "tang-nano-20k",
+  "E": "esp32-devkit-38",
+  "M": "sp3485-breakout",
+  "N": "sp3485-breakout"
+ },
+ "names": {
+  "M": "module at the Tang",
+  "N": "module at the ESP32"
+ },
+ "wires": [
+  { "id": "talk", "from": "T:53", "to": "M:RTS" },
+  { "id": "came in", "from": "M:TX-O", "to": "T:72" },
+  { "id": "supply", "from": "T:3V3", "to": "M:3-5V" },
+  { "id": "ground", "from": "T:GND", "to": "M:GND" },
+  { "id": "to go out", "from": "T:86", "to": "M:RX-I" },
+  { "id": "pair A", "from": "M:A", "to": "N:A" },
+  { "id": "pair B", "from": "M:B", "to": "N:B" },
+  { "id": "pair ground", "from": "M:G", "to": "N:G" },
+  { "id": "talk", "from": "E:IO21", "to": "N:RTS" },
+  { "id": "came in", "from": "N:TX-O", "to": "E:IO16" },
+  { "id": "supply", "from": "E:3V3", "to": "N:3-5V" },
+  { "id": "ground", "from": "E:GND", "to": "N:GND" },
+  { "id": "to go out", "from": "E:IO17", "to": "N:RX-I" }
+ ],
+ "ports": [
+  [ "BOARD_CLK", "clock" ],
+  [ "UART_TX", "uart_tx" ],
+  [ "LINE_IN", "T:72", "in", "up" ],
+  [ "LINE_OUT", "T:86", "out" ],
+  [ "LINE_DE", "T:53", "out", "down" ],
+  [ "LED0_N", "led0" ],
+  [ "LED1_N", "led1" ],
+  [ "LED2_N", "led2" ],
+  [ "LED3_N", "led3" ],
+  [ "LED4_N", "led4" ]
+ ]
+}

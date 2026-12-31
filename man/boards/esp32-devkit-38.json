@@ -1,0 +1,90 @@
+{
+ "man": "2.0",
+ "id": "esp32-devkit-38",
+ "short": "ESP32",
+ "name": "ESP32 development board, 38 pins, ESP-WROOM-32 with CP2102",
+ "kind": "controller",
+ "have": "yes",
+ "usb": [
+  { "id": "10c4:ea60", "what": "serial port and loading" }
+ ],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "general knowledge of the chip"
+ },
+ "chip": {
+  "part": "ESP32 (WROOM-32 module)",
+  "maker": "Espressif",
+  "cores": 2,
+  "trust": "printed on the module"
+ },
+ "serial_ports": "Serial = USB. Serial1 and Serial2 can go to any free pin",
+ "tools": {
+  "build": "Arduino IDE, board 'ESP32 Dev Module'",
+  "load": "Arduino IDE; hold BOOT (IO0) if it stays at 'Connecting'"
+ },
+ "hold": "metal can towards you, USB socket at the bottom",
+ "numbers_printed": false,
+ "rows": [
+  {
+   "name": "right-hand row",
+   "count": "up from the USB end",
+   "pins": [
+    { "n": 1, "pin": "IO6", "kind": "not free", "also": "joined to the module's own flash: leave free" },
+    { "n": 2, "pin": "IO7", "kind": "not free", "also": "joined to the module's own flash: leave free" },
+    { "n": 3, "pin": "IO8", "kind": "not free", "also": "joined to the module's own flash: leave free" },
+    { "n": 4, "pin": "IO15", "kind": "io, with care", "also": "looked at when it starts" },
+    { "n": 5, "pin": "IO2", "kind": "io, with care", "also": "looked at when it starts" },
+    { "n": 6, "pin": "IO0", "kind": "io, with care", "also": "decides at power-up how it starts; BOOT button" },
+    { "n": 7, "pin": "IO4", "kind": "io", "seen": "rw4 (out)" },
+    { "n": 8, "pin": "IO16", "kind": "io", "seen": "rw1, rw2, rw4 (in)" },
+    { "n": 9, "pin": "IO17", "kind": "io", "seen": "rw1 to rw4 (out)" },
+    { "n": 10, "pin": "IO5", "kind": "io, with care", "also": "looked at when it starts" },
+    { "n": 11, "pin": "IO18", "kind": "io" },
+    { "n": 12, "pin": "IO19", "kind": "io" },
+    { "n": 13, "pin": "GND", "kind": "ground" },
+    { "n": 14, "pin": "IO21", "kind": "io", "seen": "C1 tests, Oct (in)" },
+    { "n": 15, "pin": "IO3", "kind": "not free", "also": "USB serial, in" },
+    { "n": 16, "pin": "IO1", "kind": "not free", "also": "USB serial, out" },
+    { "n": 17, "pin": "IO22", "kind": "io" },
+    { "n": 18, "pin": "IO23", "kind": "io" },
+    { "n": 19, "pin": "GND", "kind": "ground", "take": "first", "also": "the corner, easy to find" }
+   ]
+  },
+  {
+   "name": "left-hand row",
+   "count": "up from the USB end",
+   "pins": [
+    { "n": 1, "pin": "5V", "kind": "supply out", "volts": 5.0 },
+    { "n": 2, "pin": "IO11", "kind": "not free", "also": "joined to the module's own flash: leave free" },
+    { "n": 3, "pin": "IO10", "kind": "not free", "also": "joined to the module's own flash: leave free" },
+    { "n": 4, "pin": "IO9", "kind": "not free", "also": "joined to the module's own flash: leave free" },
+    { "n": 5, "pin": "IO13", "kind": "io" },
+    { "n": 6, "pin": "GND", "kind": "ground" },
+    { "n": 7, "pin": "IO12", "kind": "io, with care", "also": "looked at when it starts: high here can stop it from starting" },
+    { "n": 8, "pin": "IO14", "kind": "io" },
+    { "n": 9, "pin": "IO27", "kind": "io" },
+    { "n": 10, "pin": "IO26", "kind": "io" },
+    { "n": 11, "pin": "IO25", "kind": "io" },
+    { "n": 12, "pin": "IO33", "kind": "io" },
+    { "n": 13, "pin": "IO32", "kind": "io" },
+    { "n": 14, "pin": "IO35", "kind": "in only", "also": "can only listen" },
+    { "n": 15, "pin": "IO34", "kind": "in only", "also": "can only listen" },
+    { "n": 16, "pin": "IO39", "kind": "in only", "also": "can only listen" },
+    { "n": 17, "pin": "IO36", "kind": "in only", "also": "can only listen" },
+    { "n": 18, "pin": "EN", "kind": "reset", "also": "low = reset" },
+    { "n": 19, "pin": "3V3", "kind": "supply out", "volts": 3.3 }
+   ]
+  }
+ ],
+ "cautions": [
+  "The bottom left pin is 5 V: never to a signal pin.",
+  "IO17, IO16 and IO4 stand next to each other (9th, 8th, 7th of the right-hand row); the pin below IO4 is IO0, which decides how the board starts."
+ ],
+ "trust": {
+  "rows": "read from the picture Alan sent of his board (31 Dec 2026); what the pins can not do is general knowledge of the chip, in part also in that picture",
+  "places_seen": "right-hand row 7, 8, 9 and the top GND: proved by builds rw1 to rw4"
+ },
+ "sources": [ "picture sent by Alan, 31 Dec 2026" ]
+}

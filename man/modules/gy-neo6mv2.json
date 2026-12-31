@@ -1,0 +1,39 @@
+{
+ "man": "2.0",
+ "id": "gy-neo6mv2",
+ "short": "GPS module",
+ "name": "GY-NEO6MV2 GPS module with u-blox NEO-6M",
+ "kind": "module",
+ "have": "ordered 31 Dec 2026",
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "written by others about this module; not measured"
+ },
+ "serial": {
+  "baud": 9600,
+  "format": "8N1",
+  "speaks": "NMEA text, once a second",
+  "trust": "written by others; not seen"
+ },
+ "hold": "names are printed on the board",
+ "numbers_printed": true,
+ "rows": [
+  {
+   "name": "pins",
+   "count": "by name; the order can differ",
+   "pins": [
+    { "n": 1, "pin": "VCC", "kind": "supply in", "volts": 3.3, "also": "3.3 V is enough by the listing (3 to 5 V)" },
+    { "n": 2, "pin": "RX", "kind": "in only", "also": "leave free" },
+    { "n": 3, "pin": "TX", "kind": "out only" },
+    { "n": 4, "pin": "GND", "kind": "ground" }
+   ]
+  }
+ ],
+ "cautions": [ "The antenna needs sky; the first fix can take many minutes.", "What it sends says where you are." ],
+ "trust": {
+  "rows": "names from the listing and from descriptions; the module has not been seen",
+  "places_seen": "none"
+ },
+ "sources": [ "Amazon listing B0DSZXR67Y" ]
+}

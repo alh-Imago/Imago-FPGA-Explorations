@@ -1,0 +1,47 @@
+{
+ "man": "2.0",
+ "id": "sp3485-breakout",
+ "short": "RS-485 module",
+ "name": "SP3485 RS-485 breakout (DollaTek, after SparkFun BOB-10124)",
+ "kind": "module",
+ "have": "ordered 31 Dec 2026, two",
+ "io": {
+  "volts": 3.3,
+  "stands": 5.0,
+  "trust": "listing: works at 3.3 V, inputs stand 5 V logic"
+ },
+ "hold": "names are printed on the back",
+ "numbers_printed": true,
+ "rows": [
+  {
+   "name": "to the board",
+   "count": "by name",
+   "pins": [
+    { "n": 1, "pin": "3-5V", "kind": "supply in", "volts": 3.3, "also": "give it 3.3 V here: with 5 V its TX-O would be too high for our boards" },
+    { "n": 2, "pin": "RX-I", "kind": "in only", "also": "what is to go out on the pair" },
+    { "n": 3, "pin": "TX-O", "kind": "out only", "also": "what came in on the pair; let go while it talks" },
+    { "n": 4, "pin": "RTS", "kind": "in only", "also": "high = talk, low = listen" },
+    { "n": 5, "pin": "GND", "kind": "ground" }
+   ]
+  },
+  {
+   "name": "the pair",
+   "count": "by name",
+   "pins": [
+    { "n": 1, "pin": "A", "kind": "line" },
+    { "n": 2, "pin": "B", "kind": "line" },
+    { "n": 3, "pin": "G", "kind": "ground" }
+   ]
+  }
+ ],
+ "cautions": [
+  "TX-O is an OUTPUT of the module: it goes to the pin that listens.",
+  "If nothing comes, change A and B over at one end.",
+  "An end resistor is fitted (marked 221 in the listing's picture)."
+ ],
+ "trust": {
+  "rows": "read from the pictures of the listing; the module has not been seen",
+  "places_seen": "none"
+ },
+ "sources": [ "Amazon listing, picture sent by Alan 31 Dec 2026", "https://www.sparkfun.com/products/10124" ]
+}
