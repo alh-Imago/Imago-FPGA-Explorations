@@ -12,7 +12,7 @@ In [`rw1`](../rw1/README.md) the ESP32 talked all the time on a wire of its own.
 
 ## Try it first without the modules
 
-Fits the wires of rw1 exactly: ESP32 IO17 to Tang 72, IO16 to Tang 86, GND to GND. Nothing to change on the bench. It proves the asking and answering; the pair is proved only with the modules.
+Fits the wires of rw1 exactly: ESP32 IO17 to Tang 72, IO16 to Tang 86, GND to GND. Nothing to change on the bench. It proves the asking and answering; the pair is proved only with the modules. **PASS, 31 Dec.**
 
 ## With the modules
 

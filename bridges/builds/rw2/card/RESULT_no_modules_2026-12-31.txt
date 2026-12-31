@@ -1,0 +1,6 @@
+Three wires, NO RS-485 modules. Tang on /dev/ttyUSB2, ESP32 on /dev/ttyUSB3; watching for 30 s
+rw2, 2026-12-31 10:23, 30 s
+asked 300 times: 240 good answers, 30 refused, 30 without an answer; 0 stray bytes
+from the end of a request to its good answer: 7.7 to 9.8 ms
+the ESP32 counted: 290 requests heard, 232 answered, 29 damaged, 29 kept silent
+RS-485 LINE rw2 PASS

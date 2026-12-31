@@ -10,3 +10,9 @@ Modules: DollaTek SP3485, two, ordered by Alan, expected 6 January. New: `rtl/wf
 - **Noticed:** eight wiring mistakes and ten planted faults, among them leaving out the 3 ms rest at either end on a noisy line. That rest is needed: without it at the Tang 83 of 99 requests went without an answer.
 
 The modules are a model from what is known of the SP3485 (receiver let go while it talks, undefined level on an idle pair with an end resistor); the real ones have not been measured. The sketch was compiled against a stand-in, not by the Arduino IDE. That the Tang's 3.3 V pin can feed a module was not checked against its datasheet; the need is estimated at some tens of mA while it talks.
+
+### rw2-2 (31 Dec 2026): on the boards without the modules, PASS
+
+`card/RESULT_no_modules_2026-12-31.txt`: Tang Nano 20K and ESP32 on the three wires of rw1, 30 s. 300 requests: 240 good answers, the 30 damaged ones refused, 30 silences, nothing wrong, no stray byte. The ESP32 counted 290 requests with the same shares; its count runs from its first to its last line of the test. From the end of a request to its good answer 7.7 to 9.8 ms (simulated: 8.6 to 10.6).
+
+This proves the asking, the answering, the refusing and the going on after a silence. **It does not prove RS-485:** the last line of the monitor says "RS-485 LINE" in any case, but there was no pair, no switching between talking and listening that mattered, and no undefined idle level. That waits for the modules.
