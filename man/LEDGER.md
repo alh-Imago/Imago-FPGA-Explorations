@@ -65,3 +65,14 @@ Tests: `test_chips_v1.py`, `test_add_v1.py`, PASS. **Not tried: the blank projec
 ### man-6 (31 Dec 2026): the blank project with the real Vivado, PASS
 
 `add_v1.py blank xc7k480tffg1156-1` on Alan's PC, Vivado 2026.2: 1,156 pins in its file, as many as the package has (FFG1156); 562 in the database; **0 differ**. Only in Vivado's file: 359 ground, 218 supply, 12 config, 4 analog, 1 transceiver, which the open tools' table leaves out. So two things are shown at once: the way for a user with Vivado works, and the pins taken from the open tools are the maker's own. The card was not touched. Not tried yet: Quartus.
+
+### man-7 (31 Dec 2026): Lattice and Gowin too; the whole card on one page, with a first project
+
+Alan: it should be the same for Gowin and the iCEBreaker; and the database should hold not just a pin file but a full description of the unit, enough for a user to build for their card: a useful tool in itself.
+
+- **`opentables_v1.py`**: pins out of the open tools' tables for four families. All 40 pin tables of the iCE40 chips are here (icestorm, ISC licence), so they need no net; ECP5 and AMD 7 series are fetched; Gowin from the installed Apicula.
+- **The iCEBreaker is one of our cards now** (core project: "already in hand"). Its clock comes in on one of the chip's clock pins, and all 39 signal pins are named by the card's own file.
+- **`kit_v1.py`**: a page with all that is known of a card, and a folder that builds for it.
+- **Found on the way:** the iCEBreaker and the Tang show the same USB number (0403:6010). `tools/ports_v1.py` and the front end's program now tell them apart by the name USB gives ("iCEBreaker", general knowledge, not seen here). One printed Gowin name can stand for two versions of a chip, whose designs do not load into each other; the program asks which. On Lattice and Gowin chips a clock may come in on an ordinary pin, so there it is a remark, no refusal.
+
+Tests: `test_add_v1.py` builds and places the first project for the Tang, the iCEBreaker, an HX8K and a GW1NR-9 with the real open tools. **No kit has been loaded into a card yet**, and those for Vivado and Quartus have not been run. The older sizes page is unchanged: blocks are measured for the Tang and the 7 series only, so the iCEBreaker's page has no "what fits".

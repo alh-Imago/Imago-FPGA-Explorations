@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """pinread_v1.py FILE [--json]: reads the pin files the makers' tools write, and says what is in them. Two kinds:
   a CHIP, every pin of it:   Quartus .pin (of any finished build, an empty one too)   AMD's package file (xc...pkg.txt)   package_pins.csv of the open Xilinx tools
-  a BOARD, pin and signal:   .xdc  .ucf  .cst  .qsf  MIG .prj  part0_pins.xml of a Vivado board file
+  a BOARD, pin and signal:   .xdc  .ucf  .cst  .qsf  .pcf  .lpf  MIG .prj  part0_pins.xml of a Vivado board file
 A chip gives {"part", "pins": [{"pin", "name", "kind", "bank", ...}]}, a board {"nets": [{"net", "pin", "level", ...}]}.
 kind: io (for signals)  clock-io (a signal pin that can take a clock)  config  transceiver  analog  supply  ground  none (no connection)"""
 import json, os, re, sys
@@ -77,6 +77,23 @@ def nets(t, ext):
             for k, v in q.items():
                 if k == "PACKAGE_PIN": at(n)["pin"] = v
                 elif k == "IOSTANDARD": at(n)["level"] = v
+    elif ext == ".pcf":                                                                  # one pin under several names is common here: the first is the name, the others are kept beside it
+        pins = {}
+        for l in t.splitlines():
+            w = l.split("#")[0].split()
+            if not w or w[0] != "set_io": continue
+            q = []; k = 1
+            while k < len(w):
+                if w[k] in ("-pullup", "-pullup_resistor", "-io_std", "--pullup"): k += 2; continue
+                if not w[k].startswith("-"): q.append(w[k])
+                k += 1
+            if len(q) != 2: raise Unread("a line that is not understood: " + l.strip()[:80])
+            if q[1] in pins and pins[q[1]] != q[0]: at(pins[q[1]]).setdefault("also_called", []).append(q[0])
+            else: pins[q[1]] = q[0]; at(q[0])["pin"] = q[1]
+    elif ext == ".lpf":
+        t = re.sub(r"(?m)(#|//).*$", "", t)
+        for n, p in re.findall(r'LOCATE\s+COMP\s+"([^"]+)"\s+SITE\s+"([^"]+)"', t, re.I): at(n)["pin"] = p
+        for n, a in re.findall(r'IOBUF\s+PORT\s+"([^"]+)"\s+([^;]*);', t, re.I): l = re.search(r"IO_TYPE\s*=\s*(\w+)", a, re.I); l and at(n).update(level=l[1])
     elif ext == ".cst":
         for n, p in re.findall(r'IO_LOC\s+"([^"]+)"\s+([\w,]+)\s*;', t): at(n)["pin"] = p
         for n, a in re.findall(r'IO_PORT\s+"([^"]+)"\s+([^;]*);', t): l = re.search(r"IO_TYPE=(\w+)", a); l and at(n).update(level=l[1])
@@ -92,7 +109,7 @@ def read(path):
     if t.startswith("imago-pins,"): return vivado(t)
     if t.lstrip().startswith("Device/Package"): return amd_package(t)
     if t.startswith("pin,bank,site,tile,pin_function"): return prjxray(t, os.path.basename(path).split(".pins")[0] if ".pins" in path else os.path.basename(os.path.dirname(os.path.abspath(path))))
-    if e in (".xml", ".prj", ".ucf", ".xdc", ".cst", ".qsf"): return nets(t, e)
+    if e in (".xml", ".prj", ".ucf", ".xdc", ".cst", ".qsf", ".pcf", ".lpf"): return nets(t, e)
     raise Unread("a form that is not known here")
 def main(a):
     js = "--json" in a; a = [x for x in a if x != "--json"]

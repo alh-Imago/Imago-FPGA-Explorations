@@ -5,7 +5,7 @@
     python3 man/chips_v1.py kintex AA28        one pin: what the chip says of it, what the board does with it
     python3 man/chips_v1.py kintex "PCIe"      one group of signals (or part of a signal's name)
     python3 man/chips_v1.py kintex unknown     signal pins that no file of ours says anything about, by bank
-    python3 man/chips_v1.py kintex xdc GPIO_LED     the pin file lines for a group or signals (cst, xdc or qsf, as the board wants)
+    python3 man/chips_v1.py kintex xdc GPIO_LED     the pin file lines for a group or signals (cst, xdc, qsf, pcf or lpf, as the board wants)
     python3 man/chips_v1.py check              holds boards, signals and chips against each other"""
 import glob, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import man_v1 as M
@@ -35,12 +35,13 @@ def check(B=None):
     bad = []; note = []
     for k, s in (B or boards()).items():
         if not s.pins: note.append("%s: no pins of its chip here" % k); continue
+        clock = next((bare(r["pin"]) for r in s.b.get("roles", []) if r["id"] == "clock"), None)
         for pin, L in s.at.items():
             if pin not in s.pins: bad.append("%s: %s is joined to pin %s, which the chip does not have" % (k, L[0][0], pin)); continue
             p = s.pins[pin]; gt = p["kind"] == "transceiver"
             for net, g, lev, t in L:
                 if gt != bool(re.match(r"pcie_(mgt|tx|rx)", net)): bad.append("%s: %s on pin %s, which is a %s pin" % (k, net, pin, p["kind"]))
-                if (re.search(r"clk[012]?(_p)?$|^clock", net) and not re.search(r"flash|mgt|sd_|clock_[bcd]", net)) and p["kind"] != "clock-io": bad.append("%s: the clock %s comes in on %s, which can not take one" % (k, net, pin))
+                if (g == "clocks" or net == "clock" or pin == clock) and p["kind"] != "clock-io": (bad if s.chip["maker"] == "AMD" else note).append("%s: the clock %s comes in on %s, which %s" % (k, net, pin, "can not take one" if s.chip["maker"] == "AMD" else "is no clock pin: it can be used, but the way in is slower and less even"))
             if len({n for n, g, *_ in L if g != "pins to wire"}) > 1: bad.append("%s: pin %s has two signals: %s" % (k, pin, ", ".join(x[0] for x in L)))
         W = {n["net"]: n["pin"] for n in s.nets.get("nets", [])}
         for n, pin in W.items():
@@ -58,7 +59,7 @@ def pick(s, what):
     return L
 def main(a):
     B = boards()
-    if a == ["check"]: bad, note = check(B); print("\n".join(["  - " + x for x in bad] + ["  not looked at: " + x for x in note])); print("CHIPS AND BOARDS %s" % ("DO NOT FIT" if bad else "FIT")); return bool(bad)
+    if a == ["check"]: bad, note = check(B); print("\n".join(["  - " + x for x in bad] + ["  mind: " + x for x in note])); print("CHIPS AND BOARDS %s" % ("DO NOT FIT" if bad else "FIT")); return bool(bad)
     if not a:
         for k, c in load("chips").items():
             h = c["has"]; kinds = {}; [kinds.__setitem__(p["kind"], kinds.get(p["kind"], 0) + 1) for p in c["pins"]]; print("%s  (%s)" % (c["part"], ", ".join(s.b["name"] for s in B.values() if s.chip and s.chip["id"] == k) or "on none of our boards")); num = lambda x: format(h[x], ",") if x in h else "?"; print("    %s %s, %s registers, %s %s, %s multipliers%s" % (num("logic"), h.get("logic_unit", "cells"), num("registers"), num("block_ram"), h.get("block_ram_unit", "blocks of RAM"), num("multipliers"), "".join(", %d %s" % (h[x], x.replace("_", " ")) for x in ("clock_managers", "plls", "transceivers", "pcie_blocks") if x in h))); print("    pins: " + ", ".join("%d %s" % (n, x) for x, n in kinds.items()))
@@ -81,12 +82,12 @@ def main(a):
         p = s.pins.get(w); print("%s pin %s" % (s.b["short"], w)); print("  the chip:  " + ("%s, bank %s, %s%s%s" % (p["name"], p["bank"], p["kind"], "; can also be " + p["also"] if p.get("also") else "", "; pair with " + pair_of(s, w) if pair_of(s, w) else "") if p else "not here")); print("  the board: " + ("\n             ".join("%s [%s] %s (%s)" % x for x in s.at[w]) if w in s.at else "nothing we know of. That is not the same as free")); return 0
     if a[1] == "unknown":
         v = {}; [v.setdefault(p["bank"], []).append(p["pin"]) for p in s.unknown()]; print("Signal pins of %s that none of our files says anything about. NOT the same as free: the board may use them." % s.b["name"]); [print("  bank %-4s %3d: %s" % (k, len(L), " ".join(L))) for k, L in v.items()]; return 0
-    if a[1] in ("xdc", "cst", "qsf") and len(a) > 2:
+    if a[1] in ("xdc", "cst", "qsf", "pcf", "lpf") and len(a) > 2:
         f = s.b["pinfile"]; L = pick(s, a[2])
         if f["format"] != a[1]: raise SystemExit("%s wants a .%s file" % (s.b["name"], f["format"]))
         for x in L:
             q = "[get_ports {%s}]" % x["net"]; t = "# " + x["trust"] if a[1] != "cst" else "// " + x["trust"]
-            print("\n".join([t] + (["set_property PACKAGE_PIN %s %s" % (x["pin"], q)] + (["set_property IOSTANDARD %s %s" % (x["level"], q)] if x.get("level") else []) if a[1] == "xdc" else ['IO_LOC "%s" %s;' % (x["net"], x["pin"])] if a[1] == "cst" else ["set_location_assignment PIN_%s -to %s" % (x["pin"], x["net"])])))
+            print("\n".join([t] + (["set_property PACKAGE_PIN %s %s" % (x["pin"], q)] + (["set_property IOSTANDARD %s %s" % (x["level"], q)] if x.get("level") else []) if a[1] == "xdc" else ['IO_LOC "%s" %s;' % (x["net"], x["pin"])] if a[1] == "cst" else ["set_io %s %s" % (x["net"], x["pin"])] if a[1] == "pcf" else ['LOCATE COMP "%s" SITE "%s";' % (x["net"], x["pin"])] if a[1] == "lpf" else ["set_location_assignment PIN_%s -to %s" % (x["pin"], x["net"])])))
         return 0
     for x in pick(s, a[1]): p = s.pins.get(x["pin"], {}); print("  %-26s %-6s %-10s %-26s %s" % (x["net"], x["pin"], x.get("level", ""), p.get("name", ""), x["trust"]))
     return 0

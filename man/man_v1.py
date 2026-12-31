@@ -18,7 +18,9 @@ def things(): return {d["id"]: d for d in map(load, sorted(glob.glob(H + "/board
 def plans(): return {os.path.basename(p)[:-5]: load(p) for p in sorted(glob.glob(H + "/plans/*.json"))}
 def pick(name, D):
     if name in D: return D[name]
-    n = name.lower(); m = [k for k in D if k.lower().startswith(n) or str(D[k].get("short", "")).lower().startswith(n)] or [k for k in D if n in k.lower() or n in str(D[k].get("short", "")).lower()]
+    n = name.lower(); x = [k for k in D if str(D[k].get("short", "")).lower() == n]
+    if len(x) == 1: return D[x[0]]
+    m = [k for k in D if k.lower().startswith(n) or str(D[k].get("short", "")).lower().startswith(n)] or [k for k in D if n in k.lower() or n in str(D[k].get("short", "")).lower()]
     if len(m) != 1: raise SystemExit("'%s': %s" % (name, "which one? " + ", ".join(m) if m else "not there. There are: " + ", ".join(D)))
     return D[m[0]]
 def places(d, pin): return [(r, p) for r in d["rows"] for p in r["pins"] if p["pin"] == str(pin)]
@@ -109,7 +111,7 @@ def pinfile(d, ports, name):
     """the pin file for board d. A port is [name in the Verilog, role of the board or 'board:pin', direction, pull]. The design names what it wants; which pin that is stands in the MAN file"""
     f = d.get("pinfile")
     if not f: raise SystemExit("%s is no board to build for" % d["name"])
-    o = []; bad = []; seen = {}; unsure = []; head = {"cst": "//", "xdc": "#", "qsf": "#"}[f["format"]]; end = []
+    o = []; bad = []; seen = {}; unsure = []; head = {"cst": "//"}.get(f["format"], "#"); end = []
     for p in ports:
         n, at, way, pull = (list(p) + [None, None])[:4]; r = None
         if ":" in at:
@@ -123,6 +125,8 @@ def pinfile(d, ports, name):
         if pin in seen: bad.append("%s and %s on the same pin %s" % (seen[pin], n, pin))
         seen[pin] = n; clk = bool(r and "hz" in r)
         if f["format"] == "cst": o += ['IO_LOC "%s" %s;' % (n, pin), 'IO_PORT "%s" %s;' % (n, " ".join(["IO_TYPE=" + f["io"]] + ([f["clock"]] if clk else [f["out"]] if way == "out" else []) + ([f[pull]] if pull else [])))]
+        elif f["format"] == "pcf": o.append(" ".join(["set_io"] + ([f[pull]] if pull and pull in f else []) + [n, pin])); clk and end.append("set_frequency %s %g" % (n, r["hz"] / 1e6))
+        elif f["format"] == "lpf": o += ['LOCATE COMP "%s" SITE "%s";' % (n, pin), 'IOBUF PORT "%s" %s;' % (n, " ".join(["IO_TYPE=" + f["io"]] + ([f[pull]] if pull else [])))]; clk and end.append('FREQUENCY PORT "%s" %g MHZ;' % (n, r["hz"] / 1e6))
         elif f["format"] == "xdc":
             q = "[get_ports {%s}]" % n; o += ["set_property PACKAGE_PIN %s %s" % (pin, q), "set_property IOSTANDARD %s %s" % (f["io"], q)] + (["set_property %s %s" % (f[pull], q)] if pull else [])
             if clk: end.append("create_clock -period %.3f -name %s %s" % (1e9 / r["hz"], n, q))
@@ -130,7 +134,7 @@ def pinfile(d, ports, name):
             o.append("set_location_assignment %s -to %s" % (pin, n))
             if pull == "up": o.append("set_instance_assignment -name %s -to %s" % (f["up"], n))
             if clk: end.append("# for the .sdc file: create_clock -period %.3f -name %s [get_ports %s]" % (1e9 / r["hz"], n, n))
-    if f["format"] == "qsf": o = ['set_global_assignment -name FAMILY "%s"' % f["family"], "set_global_assignment -name DEVICE " + d["tools"]["device"]] + o
+    if f["format"] == "qsf": o = ['set_global_assignment -name FAMILY "%s"' % f["family"]] * (f.get("family", "?") != "?") + ["set_global_assignment -name DEVICE " + d["tools"]["device"]] + o
     return "\n".join(["%s %s for %s, written by man_v1.py from man/boards/%s.json" % (head, name, d["name"], d["id"])] + ["%s NOT SURE: %s" % (head, x) for x in unsure] + o + end), bad
 def header(d):
     k = role(d, "clock"); L = [r for r in d.get("roles", []) if r["id"].startswith("led")]
@@ -160,8 +164,8 @@ def check():
         for x in set(names):
             if names.count(x) > 1: r.append("%s: pin %s stands there twice" % (i, x))
         for u in d.get("usb", []):
-            if u["id"] in ids: r.append("USB %s: %s and %s" % (u["id"], ids[u["id"]], i))
-            ids[u["id"]] = i
+            if u["id"] in ids and u.get("says") == ids[u["id"]][1]: r.append("USB %s: %s and %s, and nothing tells them apart" % (u["id"], ids[u["id"]][0], i))
+            ids[u["id"]] = (i, u.get("says"))
     for n, p in plans().items():
         q = Plan(p, T); r += ["plan %s: %s" % (n, x) for x in q.bad]
         if p["boards"] and not q.bad: r += ["plan %s: %s" % (n, x) for x in pinfile(q.board(), p["ports"], n)[1]]

@@ -3,6 +3,7 @@
  "id": "gw2ar-18c-qfn88",
  "part": "GW2AR-LV18QN88C8/I7",
  "maker": "Gowin",
+ "tool_family": "GW2A-18C",
  "has": {
   "logic": 20736,
   "logic_unit": "LUT4",

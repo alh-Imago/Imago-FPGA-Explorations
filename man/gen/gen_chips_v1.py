@@ -3,7 +3,7 @@
   Tang: the chip table of the open tools (pip install apycula msgpack)    Kintex: gen/sources, from the open Kintex tools    nets: the makers' board files in original/
 Do not edit what it writes. A new chip or board: a line at the end."""
 import json, lzma, os, re, sys
-H = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + "/.."); O = H + "/original/docs/man/"; SRC = H + "/gen/sources/"; sys.path.insert(0, H); import pinread_v1 as R; OUT = {}
+H = os.path.normpath(os.path.dirname(os.path.abspath(__file__)) + "/.."); O = H + "/original/docs/man/"; SRC = H + "/gen/sources/"; sys.path.insert(0, H); import opentables_v1 as T, pinread_v1 as R; OUT = {}
 def put(path, d, key):
     """one pin a line"""
     L = d.pop(key); t = json.dumps(d, indent=1, ensure_ascii=False)[:-2] + ',\n "%s": [\n' % key + ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in L) + "\n ]\n}\n"; json.loads(t); OUT[path] = t
@@ -21,14 +21,16 @@ def put_gowin(id, table, chip, package, part):
         if q: o["pair"] = q
         if s: o["also"] = s
         P.append(o)
-    put("chips/%s.json" % id, dict(man="3.0", id=id, part=part, maker="Gowin", has=dict(logic=n("M") * 32, logic_unit="LUT4", registers=n("M") * 24, block_ram=n("B"), block_ram_unit="blocks of 18 Kbit", multipliers=n("D") * 4, plls=2),
+    put("chips/%s.json" % id, dict(man="3.0", id=id, part=part, maker="Gowin", tool_family=table, has=dict(logic=n("M") * 32, logic_unit="LUT4", registers=n("M") * 24, block_ram=n("B"), block_ram_unit="blocks of 18 Kbit", multipliers=n("D") * 4, plls=2),
         missing="%d signal pins; supply and ground pins are not in the table" % len(P), source="Apicula, table %s, chip %s, package %s; the two PLLs from the core project's MAN" % (table, chip, package), pins=sorted(P, key=order)), "pins")
+def put_table(id, part):
+    d = T.find(part, None); P = sorted(d.pop("pins"), key=order); h = d.pop("has"); put("chips/%s.json" % id, dict(man="3.0", id=id, **{k: d[k] for k in d if k not in ("missing", "source")}, has=h, missing=d["missing"], source=d["source"], pins=P), "pins")
 def group(n, rules):
     return next((g for r, g in rules if re.search(r, n)), "other")
 def put_nets(board, chip, sources, nets, rules, seen={}, note="", say={}):
     L = []
     for n in nets:
-        g = group(n["net"], rules); L.append(dict(net=n["net"], pin=n["pin"], group=g, **({"level": n["level"]} if n.get("level") else {}), trust=seen.get(n["pin"], "maker's file, not tried")))
+        g = group(n["net"], rules); L.append(dict(net=n["net"], pin=n["pin"], group=g, **({"level": n["level"]} if n.get("level") else {}), **({"also_called": n["also_called"]} if n.get("also_called") else {}), trust=seen.get(n["pin"], "maker's file, not tried")))
     L.sort(key=lambda x: ([g for r, g in rules].index(x["group"]) if x["group"] != "other" else 99, [int(y) if y.isdigit() else y for y in re.split(r"(\d+)", x["net"])]))
     put("nets/%s.json" % board, dict(man="3.0", board=board, chip=chip, note=note, groups=say, sources=sources, nets=L), "nets")
 put_x("xc7k480t-ffg1156", "xc7k480tffg1156-1", "XC7K480T-FFG1156"); put_x("xc7k325t-ffg676", "xc7k325tffg676-1", "XC7K325T-FFG676"); put_gowin("gw2ar-18c-qfn88", "GW2A-18C", "GW2AR-18C", "QFN88", "GW2AR-LV18QN88C8/I7")
@@ -40,6 +42,10 @@ put_nets("kintex7-ypcb00338", "xc7k480t-ffg1156", ["original/docs/man/kintex7-yp
 A = json.load(open(O + "mustang-f100-a10.man.json"))["board"]; p = lambda s: s.replace("PIN_", ""); pc = A["pcie"]
 put_nets("arria10-mustang-f100", "10ax066h2-f34 (not here yet)", ["original/docs/man/mustang-f100-a10.man.json"], [dict(net="CLK_100M", pin=p(A["clock"]["CLK_100M"]["pin"]))] + [dict(net="pcie_refclk_p", pin=p(pc["refclk"]["pin_p"]), level="CML"), dict(net="pcie_refclk_n", pin=p(pc["refclk"]["pin_n"]), level="CML"), dict(net="pcie_npor", pin=p(pc["reset"]["npor"])), dict(net="pcie_perst_n", pin=p(pc["reset"]["perst_n"]))] + [dict(net="jtag_" + k, pin=p(v)) for k, v in A["jtag"]["device_pins"].items() if k != "note"] + [dict(net=k, pin=p(v)) for k, v in A["configuration"]["pins"].items()],
     [(r"^CLK", "clocks"), (r"^pcie", "PCIe"), (r"^jtag", "loading (fixed by the chip)"), (r"MSEL|CONF|nC|DCLK|nSTAT|AS_", "loading (fixed by the chip)")], {"E23": "seen: runs on the card", "AB28": "seen: PCIe link trained, 12 July 2026", "AB27": "seen: PCIe link trained, 12 July 2026", "AC5": "seen: as above", "AE16": "seen: as above"}, "The two lights of the older file are left out: Quartus put them there by itself. The lanes of PCIe are known by bank only.")
+put_table("ice40up5k-sg48", "ice40up5k-sg48")
+put_nets("icebreaker", "ice40up5k-sg48", ["gen/sources/icebreaker.pcf: the card's own project, https://github.com/icebreaker-fpga/icebreaker-verilog-examples, last version before it moved to Codeberg"], R.read(SRC + "icebreaker.pcf")["nets"],
+    [(r"^CLK", "clocks"), (r"^[RT]X", "USB serial"), (r"^(LEDR|LEDG|BTN_N)", "light and button on the card"), (r"^LED_", "three-colour light"), (r"^FLASH", "loading flash"), (r"^P1A", "PMOD 1A"), (r"^P1B", "PMOD 1B"), (r"^P2_", "PMOD 2")], {}, "One pin can have several names: PMOD 2 has a small board with lights and buttons on it, until that is snapped off.",
+    {"three-colour light": "pins that can drive a light directly", "loading flash": "holds what the card loads at power-up", "PMOD 2": "with the lights LED1 to LED5 and the buttons BTN1 to BTN3 while the small board is on"})
 def main():
     old = [d + "/" + f for d in ("chips", "nets") if os.path.isdir(H + "/" + d) for f in os.listdir(H + "/" + d)]
     if sys.argv[1:] == ["--check"]:

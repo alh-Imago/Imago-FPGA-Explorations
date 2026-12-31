@@ -22,14 +22,15 @@ The idea and the name are those of the core project's MAN files (`docs/man` in I
     python3 man/chips_v1.py kintex              what the chip on a board is joined to, in groups
     python3 man/chips_v1.py kintex AA28         one pin: what the chip says of it, what the board does with it
     python3 man/add_v1.py                       puts a card of your own in
+    python3 man/kit_v1.py tang                  the card on one page, and a first project that builds for it
 
 ## A card of your own
 
 Nobody can write down every card there is. What is here is a beginning; any other card you put in yourself, in two steps.
 
-**1. The chip.** `python3 man/add_v1.py chip xc7a35tcpg236-1`, with the name as the maker's tool writes it. If the open tools have a table of it (many AMD 7-series and Gowin chips), that is all. If not, the program writes a **blank project** for Vivado or Quartus. With that tool on the PC (it looks in the path and in the usual folders, also on other drives; `VIVADO=/.../Vivado` says it by hand) it runs it too and reads the pin file that comes out; else it says what to run and where. You can also give it a pin file you have, `add_v1.py file my.pin`: Quartus writes one with every build. The blank project is only for its pin file: never load it into a card.
+**1. The chip.** `python3 man/add_v1.py chip xc7a35tcpg236-1`, with the name as the maker's tool writes it. If the open tools have a table of it (Lattice iCE40 and ECP5, Gowin, many AMD 7-series), that is all. If not, the program writes a **blank project** for Vivado or Quartus. With that tool on the PC (it looks in the path and in the usual folders, also on other drives; `VIVADO=/.../Vivado` says it by hand) it runs it too and reads the pin file that comes out; else it says what to run and where. You can also give it a pin file you have, `add_v1.py file my.pin`: Quartus writes one with every build. The blank project is only for its pin file: never load it into a card.
 
-**2. The card.** Most cards come with a file that says which signal is on which pin (`.xdc`, `.qsf`, `.cst`, `.ucf`):
+**2. The card.** Most cards come with a file that says which signal is on which pin (`.xdc`, `.qsf`, `.cst`, `.ucf`, `.pcf`, `.lpf`):
 
     python3 man/add_v1.py card "My board" --chip xc7a35tcpg236-1 --pins master.xdc --clock clk 100 --led led[0] high --led led[1] high
 
@@ -38,6 +39,21 @@ It is held against the chip before it is taken: signals on pins the chip does no
 Yours are kept in `man/own`, apart from ours, and a `git pull` does not touch them. To pass a card on, send its files from there.
 
 **Tried with the real tool:** the blank project for Vivado (2026.2, Alan's PC, 31 Dec): `add_v1.py blank xc7k480tffg1156-1` wrote all 1,156 pins, and none of the 562 known from the open tools differed. **Not tried:** the one for Quartus; reading what it writes is tested with files made for the test.
+
+## The whole card, and a first project
+
+`python3 man/kit_v1.py CARD` writes a folder, for our cards and for yours:
+
+- **`SHEET.html`**: everything known of the card on one page. What the chip has, clocks, lights, supply and levels, every pin with its place, every signal, what fits in it, how to build and load, what to look out for, and how sure each of that is. What is not known stands there as not known.
+- **`board.vh`, `signals.*`**: clock and lights for your Verilog; the pin file lines of every signal, each switched off, to take from.
+- **`blink.*`, `build.sh`, `load.sh`**: a first project, the lights count the seconds. It is a check too: if it runs, clock, lights, pin file and tools are right.
+
+| maker | builds with | first project |
+|---|---|---|
+| Gowin | open tools | built and placed here for the Tang and a GW1NR-9; not loaded |
+| Lattice iCE40, ECP5 | open tools | built and placed here for the iCEBreaker, an HX8K and a 25F; the last step (icepack, ecppack) not run, not loaded |
+| AMD 7 series | Vivado | written, not run |
+| Intel | Quartus | written, not run |
 
 | file | what | how sure |
 |---|---|---|
@@ -50,6 +66,7 @@ Yours are kept in `man/own`, apart from ours, and a `git pull` does not touch th
 | `chips/*.json` | every signal pin of the chips on the Tang, the Kintex card and the QMTECH board, and what each chip has | read from the open tools' tables; no supply and ground pins in them. The Arria's is missing |
 | `nets/kintex7-ypcb00338.json` | the 328 signals of the Kintex card: memory, flash, PCIe, clocks, temperature sensor | the maker's files; clock and lights have run, the rest is not tried but fits the chip in every check |
 | `nets/arria10-mustang-f100.json` | clock, PCIe and loading pins of the Arria card | core project; clock and PCIe have run |
+| `boards/icebreaker.json`, `nets/icebreaker.json` | the iCEBreaker (Lattice iCE40UP5K), 39 signal pins, three PMOD sockets | pins from the card's own pin file; nothing tried from here |
 | `modules/sp3485-breakout.json`, `modules/gy-neo6mv2.json` | RS-485 and GPS modules, ordered | from listings, not seen |
 | `costs/blocks.json`, `costs/s-core.json` | sizes of the blocks | see below |
 | `original/` | the MAN files and generators of the core project, unchanged ([`PORTED.md`](original/PORTED.md)) | as they say themselves |

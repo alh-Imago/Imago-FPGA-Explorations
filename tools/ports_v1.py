@@ -14,7 +14,7 @@ def look(dev="/dev", sys_="/sys/class/tty"):
             part = part or rd("bInterfaceNumber")
             if rd("idVendor"): n = {q: rd(q) for q in ("idVendor", "idProduct", "manufacturer", "product", "serial")}; break
             p = os.path.dirname(p)
-        i = "%s:%s" % (n.get("idVendor", "?"), n.get("idProduct", "?")); what = KNOWN.get(i, "not known to this tool")
+        i = "%s:%s" % (n.get("idVendor", "?"), n.get("idProduct", "?")); what = "iCEBreaker" if "icebreaker" in n.get("product", "").lower() else KNOWN.get(i, "not known to this tool")
         if i == "0403:6010": what += ", serial port (use this one)" if part == "01" else ", loading port"
         L.append((d, what, i, " ".join(x for x in (n.get("manufacturer"), n.get("product")) if x)))
     return L

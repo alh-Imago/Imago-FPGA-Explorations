@@ -43,7 +43,7 @@ D = tempfile.mkdtemp(prefix="man_")
 def yosys(c): return subprocess.run(["yosys", "-q", "-p", c], capture_output=True, text=True, cwd=D)
 if shutil.which("yosys") and shutil.which("iverilog"):
     shutil.copy(H + "/demo/blink_v1.v", D)
-    for i, syn in (("tang-nano-20k", "synth_gowin -json x.json"), ("kintex7-ypcb00338", "synth_xilinx -family xc7"), ("arria10-mustang-f100", "synth"), ("qmtech-xc7k325t", "synth_xilinx -family xc7")):
+    for i, syn in (("tang-nano-20k", "synth_gowin -json x.json"), ("kintex7-ypcb00338", "synth_xilinx -family xc7"), ("arria10-mustang-f100", "synth"), ("qmtech-xc7k325t", "synth_xilinx -family xc7"), ("icebreaker", "synth_ice40 -json x.json")):
         d = T[i]; open(D + "/board.vh", "w").write(M.header(d)); y = yosys("read_verilog blink_v1.v; hierarchy -check -top blink_v1; " + syn); hz = M.role(d, "clock")["hz"]; on = M.role(d, "led0")["lit"] == "high"
         open(D + "/t.v", "w").write("module t; reg c = 0; wire [1:0] l; blink_v1 b (c, l); integer k; initial begin #1; if (l !== %s) $display(\"BAD\"); b.t = %d; #1 c = 1; #1 c = 0; #1; if (l[0] !== %s) $display(\"BAD\"); $finish; end endmodule" % ("2'b00" if on else "2'b11", hz - 1, "1'b1" if on else "1'b0"))
         v = subprocess.run("iverilog -g2012 -o a t.v blink_v1.v && ./a", shell=True, capture_output=True, text=True, cwd=D); t, b = M.pinfile(d, L["blink"]["ports"], "blink"); ck("one design for %-55s %3d MHz, LED on = %d" % (d["name"] + ":", hz // 1000000, on), y.returncode == 0 and not b and v.returncode == 0 and "BAD" not in v.stdout, y.stderr + v.stdout + v.stderr)

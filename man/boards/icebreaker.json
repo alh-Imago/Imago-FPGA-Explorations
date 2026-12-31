@@ -1,0 +1,109 @@
+{
+ "man": "3.0",
+ "id": "icebreaker",
+ "short": "iCEBreaker",
+ "name": "iCEBreaker, Lattice iCE40UP5K",
+ "kind": "fpga board",
+ "have": "yes (core project: 'already in hand')",
+ "usb": [
+  { "id": "0403:6010", "what": "loading and serial port. The Tang shows the same number; the name USB gives is what tells them apart", "says": "iCEBreaker" }
+ ],
+ "io": {
+  "volts": 3.3,
+  "stands": 3.3,
+  "trust": "general knowledge of the card, not measured"
+ },
+ "chip": {
+  "part": "iCE40UP5K-SG48",
+  "file": "ice40up5k-sg48",
+  "maker": "Lattice",
+  "logic": 5280,
+  "logic_unit": "LUT4",
+  "registers": 5280,
+  "block_ram": 30,
+  "block_ram_unit": "blocks of 4 Kbit",
+  "multipliers": 8,
+  "trust": "read from the open tools' table, man/chips/ice40up5k-sg48.json"
+ },
+ "roles": [
+  { "id": "clock", "pin": "35", "dir": "in", "hz": 12000000, "trust": "the card's own pin file" },
+  { "id": "uart_tx", "pin": "9", "dir": "out", "also": "to the PC over USB", "trust": "the card's own pin file" },
+  { "id": "uart_rx", "pin": "6", "dir": "in", "also": "from the PC over USB", "trust": "the card's own pin file" },
+  { "id": "led0", "pin": "11", "dir": "out", "lit": "low", "also": "red", "trust": "the card's own pin file" },
+  { "id": "led1", "pin": "37", "dir": "out", "lit": "low", "also": "green", "trust": "the card's own pin file" },
+  { "id": "button1", "pin": "10", "dir": "in", "also": "pressed = low", "trust": "the card's own pin file" }
+ ],
+ "pinfile": {
+  "format": "pcf",
+  "up": "-pullup yes"
+ },
+ "tools": {
+  "build": "yosys synth_ice40, nextpnr-ice40 --up5k --package sg48, icepack (open)",
+  "load": "iceprog FILE.bin",
+  "note": "writes the card's flash: it is still there after the power was off"
+ },
+ "hold": "go by the names printed at the sockets",
+ "numbers_printed": "names of the sockets, as far as known",
+ "rows": [
+  {
+   "name": "PMOD 1A",
+   "count": "as PMOD sockets are numbered: 1 to 6 and 7 to 12, 1 beside the square pad",
+   "pins": [
+    { "n": 1, "pin": "4", "kind": "io" },
+    { "n": 2, "pin": "2", "kind": "io" },
+    { "n": 3, "pin": "47", "kind": "io" },
+    { "n": 4, "pin": "45", "kind": "io" },
+    { "n": 5, "pin": "GND", "kind": "ground" },
+    { "n": 6, "pin": "3V3", "kind": "supply out", "volts": 3.3 },
+    { "n": 7, "pin": "3", "kind": "io" },
+    { "n": 8, "pin": "48", "kind": "io" },
+    { "n": 9, "pin": "46", "kind": "io" },
+    { "n": 10, "pin": "44", "kind": "io" },
+    { "n": 11, "pin": "GND", "kind": "ground" },
+    { "n": 12, "pin": "3V3", "kind": "supply out", "volts": 3.3 }
+   ]
+  },
+  {
+   "name": "PMOD 1B",
+   "count": "as PMOD sockets are numbered: 1 to 6 and 7 to 12, 1 beside the square pad",
+   "pins": [
+    { "n": 1, "pin": "43", "kind": "io" },
+    { "n": 2, "pin": "38", "kind": "io" },
+    { "n": 3, "pin": "34", "kind": "io" },
+    { "n": 4, "pin": "31", "kind": "io" },
+    { "n": 5, "pin": "GND", "kind": "ground" },
+    { "n": 6, "pin": "3V3", "kind": "supply out", "volts": 3.3 },
+    { "n": 7, "pin": "42", "kind": "io" },
+    { "n": 8, "pin": "36", "kind": "io" },
+    { "n": 9, "pin": "32", "kind": "io" },
+    { "n": 10, "pin": "28", "kind": "io" },
+    { "n": 11, "pin": "GND", "kind": "ground" },
+    { "n": 12, "pin": "3V3", "kind": "supply out", "volts": 3.3 }
+   ]
+  },
+  {
+   "name": "PMOD 2",
+   "count": "as PMOD sockets are numbered: 1 to 6 and 7 to 12, 1 beside the square pad",
+   "pins": [
+    { "n": 1, "pin": "27", "kind": "io", "also": "light LED2 of the small board" },
+    { "n": 2, "pin": "25", "kind": "io", "also": "light LED3 of the small board" },
+    { "n": 3, "pin": "21", "kind": "io", "also": "light LED5 of the small board" },
+    { "n": 4, "pin": "19", "kind": "io", "also": "button BTN2 of the small board" },
+    { "n": 5, "pin": "GND", "kind": "ground" },
+    { "n": 6, "pin": "3V3", "kind": "supply out", "volts": 3.3 },
+    { "n": 7, "pin": "26", "kind": "io", "also": "light LED1 of the small board" },
+    { "n": 8, "pin": "23", "kind": "io", "also": "light LED4 of the small board" },
+    { "n": 9, "pin": "20", "kind": "io", "also": "button BTN1 of the small board" },
+    { "n": 10, "pin": "18", "kind": "io", "also": "button BTN3 of the small board" },
+    { "n": 11, "pin": "GND", "kind": "ground" },
+    { "n": 12, "pin": "3V3", "kind": "supply out", "volts": 3.3 }
+   ]
+  }
+ ],
+ "cautions": [ "Pins 6 and 12 of each PMOD socket are 3.3 V, right beside ground.", "Small: 5,280 logic cells, a quarter of the Tang." ],
+ "trust": {
+  "rows": "pins: the card's own pin file; which hole of a socket is which: the PMOD numbering, not looked at on the card",
+  "places_seen": "none in this repository"
+ },
+ "sources": [ "man/gen/sources/icebreaker.pcf", "core repository: archeology/shared/docs/hardware/HARDWARE_SETUP.md" ]
+}

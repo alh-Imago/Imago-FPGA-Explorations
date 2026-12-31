@@ -35,7 +35,7 @@ planted faults
   ok    noticed: two signals on a pin 
           kintex7-ypcb00338: pin N24 has two signals: IIC_SCL_LM73, LM73_ALERT
   ok    noticed: a pair torn apart 
-          kintex7-ypcb00338: default_200mhz_clk1_p and default_200mhz_clk1_n are on AH27 and N29, which are no pair
+          kintex7-ypcb00338: the clock default_200mhz_clk1_n comes in on N29, which can not take one
   ok    noticed: a clock on a pin that takes none 
           kintex7-ypcb00338: the clock default_50mhz_clk0 comes in on AA25, which can not take one
   ok    noticed: a PCIe lane on an ordinary pin 
@@ -44,8 +44,8 @@ planted faults
           kintex7-ypcb00338: bank 15 has two levels: LVCMOS18, LVCMOS33
   ok    noticed: a pin typed wrong in a row to wire 
           qmtech-xc7k325t: JP5, odd pins, pin 7 is joined to pin AD27, which the chip does not have
-  ok    noticed: the Tang's clock a pin off 
-          tang-nano-20k: the clock clock comes in on 55, which can not take one
+  ok    noticed: the Tang's clock on a pin the chip does not have 
+          tang-nano-20k: clock is joined to pin 58, which the chip does not have
 PASS
 == test_add_v1.py
 the chip, from the open tools
@@ -53,9 +53,14 @@ the chip, from the open tools
   ok    one that has no table: says so 
   ok    taken out again 
   ok    another speed of a chip we have: the same pins, not fetched again 
+  ok    refused: a Gowin name that is on two versions of the chip 
   ok    a Gowin chip, with its sizes 
   ok    refused: a Gowin name that is not whole 
   ok    refused: a name that is none 
+  ok    a Lattice iCE40, no net needed 
+  ok        the iCEBreaker's: is here 
+  ok    refused: a package it is not made in 
+  ok    a Lattice ECP5 (table given by the test) 
 the chip, from a blank project
   ok    no Vivado on this PC: the project is written, and what to do is said 
   ok    Vivado (played) is run by itself, its pins are stored 
@@ -68,6 +73,7 @@ the chip, from a blank project
   ok    compare: a file that agrees 
   ok        and one that does not 
   ok    blank, for a chip that is here: compared, not stored twice 
+  ok    Vivado on another drive and not in the path: found, its settings read 
 the card
   ok    from the .xdc that comes with it 
   ok        a design for any board gets its pin file for this one 
@@ -87,13 +93,25 @@ the card
   ok    refused: two levels in a bank 
   ok    refused: the name of one of ours 
   ok    refused: no clock 
+cards of the other makers, and their kits
+  ok    iCE40 card from a .pcf, a pin under two names 
+  ok    iCE40: built, placed, timing met 
+  ok    Gowin card from a .cst 
+  ok    Gowin: built, placed, timing met 
+  ok    a user's card does not take the short name of one of ours 
+  ok    kits of our cards; the Arria card has no proven light, so no first project 
+  ok    Kintex: no bitstream without its timing; loads into SRAM 
+  ok        all 328 signals, each switched off 
+  ok    the Tang's sheet has every pin of its rows 
+  ok    Tang: built, placed, timing met 
+  ok    iCEBreaker: built, placed, timing met 
   ok    refused: a chip that a card still uses 
   ok    the card taken out, with its signals 
   ok    refused: something that is not there 
   ok    nothing of ours was touched 
 PASS
 == test_man_v1.py
-every file whole, every plan sound: 8 boards and modules, 7 plans                                    right
+every file whole, every plan sound: 9 boards and modules, 7 plans                                    right
 rw1: the pin file is, line for line, the one that ran on the Tang (18 lines)                         right
 rw2: the pin file is, line for line, the one that ran on the Tang (20 lines)                         right
 rw2-rs485: the pin file is, line for line, the one that ran on the Tang (20 lines)                   right
@@ -150,6 +168,7 @@ one design for Sipeed Tang Nano 20K:                                    27 MHz, 
 one design for YPCB-00338 card, Kintex-7 480T:                          50 MHz, LED on = 1           right
 one design for IEI Mustang-F100-A10, Arria 10 GX 660:                  100 MHz, LED on = 0           right
 one design for QMTECH XC7K325T development board:                       50 MHz, LED on = 0           right
+one design for iCEBreaker, Lattice iCE40UP5K:                           12 MHz, LED on = 0           right
 MAN FILES PASS
 == test_original_v1.py
   ok    23 files unchanged

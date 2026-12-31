@@ -41,6 +41,7 @@
  "tools": {
   "build": "Vivado, part xc7k480tffg1156-1",
   "load": "openFPGALoader -c ft232 FILE.bit",
+  "load_with": "nix shell nixpkgs#openfpgaloader -c",
   "note": "SRAM only, never the flash; never a design that missed its timing"
  },
  "hold": "no pins to wire",

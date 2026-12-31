@@ -155,7 +155,8 @@ def main(a):
     what = a[0] if a else "live"
     if what not in ("live", "test", "ports"): print(__doc__); return 2
     if what == "ports": return GP.main(["ports"])
-    D = json.load(open(H + "/design.json")); P = ports(); dev = opt.get("--port") or next((d for d, t, k in reversed(P) if k == "tang"), None); esp = opt.get("--esp") or next((d for d, t, k in P if k == "esp"), None)
+    D = json.load(open(H + "/design.json")); P = [(d, t, "" if "icebreaker" in t.lower() else k) for d, t, k in ports()];     # it shows the same USB number as the Tang
+    dev = opt.get("--port") or next((d for d, t, k in reversed(P) if k == "tang"), None); esp = opt.get("--esp") or next((d for d, t, k in P if k == "esp"), None)
     if not dev: print("the board's port was not found. Is it plugged in? These are there:"); GP.main(["ports"]); return 2
     secs = float(a[1]) if what == "test" and len(a) > 1 else 30; print("board on %s, ESP32 on %s%s" % (dev, esp or "no port of this PC (not needed)", "; watching for %d s" % secs if what == "test" else "; Ctrl-C ends"), flush=True)
     try: T = Port(dev, D["report_baud"])
