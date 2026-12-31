@@ -17,3 +17,5 @@ A small box with an FPGA, an ESP32 and daughter boards as a home for these desig
 ## Before the designer front end: the MAN files (Alan, 31 Dec 2026)
 
 The form needs to know the boards: sizes, clock, pins, places, what must not be joined. That is now in [`man/`](../../man/README.md), for any target. First target of the front end: the Tang, so that a form filled in for rw4 gives a build that passes as rw4 did (proposed, not yet confirmed by Alan).
+
+**The front end, in Alan's shape (31 Dec): [scope](SCOPE_FRONT_END_v1.md).** Page 1: board, questions, Verilog, build, load. Page 2: live values, meaning, log, test, a simple page, and a way in for the user's own page.
