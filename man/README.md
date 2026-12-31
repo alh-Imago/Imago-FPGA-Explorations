@@ -27,7 +27,7 @@ The idea and the name are those of the core project's MAN files (`docs/man` in I
 
 Nobody can write down every card there is. What is here is a beginning; any other card you put in yourself, in two steps.
 
-**1. The chip.** `python3 man/add_v1.py chip xc7a35tcpg236-1`, with the name as the maker's tool writes it. If the open tools have a table of it (many AMD 7-series and Gowin chips), that is all. If not, the program writes a **blank project** for Vivado or Quartus. With that tool on the PC it runs it too and reads the pin file that comes out; else it says what to run and where. You can also give it a pin file you have, `add_v1.py file my.pin`: Quartus writes one with every build. The blank project is only for its pin file: never load it into a card.
+**1. The chip.** `python3 man/add_v1.py chip xc7a35tcpg236-1`, with the name as the maker's tool writes it. If the open tools have a table of it (many AMD 7-series and Gowin chips), that is all. If not, the program writes a **blank project** for Vivado or Quartus. With that tool on the PC (it looks in the path and in the usual folders, also on other drives; `VIVADO=/.../Vivado` says it by hand) it runs it too and reads the pin file that comes out; else it says what to run and where. You can also give it a pin file you have, `add_v1.py file my.pin`: Quartus writes one with every build. The blank project is only for its pin file: never load it into a card.
 
 **2. The card.** Most cards come with a file that says which signal is on which pin (`.xdc`, `.qsf`, `.cst`, `.ucf`):
 

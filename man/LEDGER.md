@@ -59,3 +59,5 @@ Alan: the pin file of a blank project is a common feature of the makers' tools; 
 - **A slip caught:** the first form of the reader left out the 45 flash pins without a word, because the maker's file writes them with a space more. It now refuses a file with a pin it can not read.
 
 Tests: `test_chips_v1.py`, `test_add_v1.py`, PASS. **Not tried: the blank projects with the real Vivado and Quartus**, which are not here; stand-ins write what they would. Next parts: the Arria's whole pin file; a form for all this (page 1); the remaining items of man-4.
+
+*Later that day:* on Alan's PC the program did not find Vivado, which is on another drive and not in the path. The search that `bridges/picker/builder_v1.py` has had since 30 Dec was missing here; now it is the same, and `settings64.sh` is read first.

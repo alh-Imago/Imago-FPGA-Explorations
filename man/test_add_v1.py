@@ -2,7 +2,7 @@
 """test_add_v1.py: a user adds a card of their own. Everything in a folder of its own, nothing in man/ is touched. Vivado and Quartus are played by small scripts that write what those would write: the real ones have to be tried."""
 import io, json, os, re, stat, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); T = tempfile.mkdtemp(prefix="own_"); os.environ["IMAGO_OWN"] = T + "/own"; sys.path.insert(0, H); import add_v1 as A, chips_v1 as C, man_v1 as M, pinread_v1 as R
-bad = 0; E = dict(os.environ)
+bad = 0; os.environ["TOOLS_AT"] = T + "/disk/*/Vivado"; E = dict(os.environ)
 def ck(ok, t, more=""): global bad; bad += not ok; print("  %-5s %s %s" % ("ok" if ok else "WRONG", t, "" if ok else str(more)[:500]), flush=True)
 def cli(*a, path=None): r = subprocess.run([sys.executable, H + "/add_v1.py", *a], capture_output=True, text=True, env=dict(E, **({"PATH": path + ":" + E["PATH"]} if path else {}))); return r.returncode, r.stdout + r.stderr
 def no(t, word, *a): c, o = cli(*a); ck(c == 1 and word in o and "Traceback" not in o, "refused: " + t, o)
@@ -17,7 +17,7 @@ c, o = cli("remove", id); ck(not c and id not in C.load("chips"), "taken out aga
 c, o = cli("chip", "xc7k480tffg1156-3"); ck(not c and "here already" in o, "another speed of a chip we have: the same pins, not fetched again", o)
 c, o = cli("chip", "GW1NR-LV9QN88PC6/I5"); d = C.load("chips").get("gw1nr-lv9qn88pc6-i5"); ck(not c and d and len(d["pins"]) == 71 and d["maker"] == "Gowin" and d["has"]["logic"] == 8640 and d["has"]["registers"] == 6480, "a Gowin chip, with its sizes", o); no("a Gowin name that is not whole", "whole", "chip", "GW1N-9"); no("a name that is none", "no name", "chip", "x;rm")
 print("the chip, from a blank project")
-c, o = cli("chip", "xcku040-ffva1156-2-e"); b = T + "/own/blank/xcku040-ffva1156-2-e/"; s = open(b + "blank_vivado.tcl").read(); ck(c == 1 and "blank_vivado.tcl" in o and "link_design -part xcku040-ffva1156-2-e" in s and "write_bitstream" not in s, "no Vivado on this PC: the project is written, and what to do is said", o)
+c, o = cli("chip", "xcku040-ffva1156-2-e"); b = T + "/own/blank/xcku040-ffva1156-2-e/"; s = open(b + "blank_vivado.tcl").read(); ck(c == 1 and "not mounted" in o and "blank_vivado.tcl" in o and "link_design -part xcku040-ffva1156-2-e" in s and "write_bitstream" not in s, "no Vivado on this PC: the project is written, and what to do is said", o)
 src = C.load("chips")["xc7k325t-ffg676"]["pins"]; csv = "imago-pins,xczz1-ffg676-1\nhas,slices_l,100\nhas,slices_m,50\nhas,block_ram,7\n" + "".join("pin,%s,%s,%s\n" % (p["pin"], p["name"], p["bank"]) for p in src) + "pin,AZ1,GND,\npin,AZ2,VCCO_12,12\nend,444\n"
 w("viv/vivado", "#!/bin/sh\ncp %s pins.csv\n" % w("v.csv", csv), True); c, o = cli("chip", "xczz1-ffg676-1", path=T + "/viv"); d = C.load("chips").get("xczz1-ffg676-1"); ck(not c and d and len(d["pins"]) == 444 and d["has"]["block_ram"] == 7 and "logic" not in d["has"], "Vivado (played) is run by itself, its pins are stored", o)
 rows = "".join("%-28s : %-9s :        :                   :         : 2%s        :\n" % ("GND*", "%s%d" % (l, n), l) for l in "ABCD" for n in range(1, 9)); pin = 'CHIP  "blank"  ASSIGNED TO AN: 10AXTEST\n\nPin Name/Usage : Location : Dir. : I/O Standard : Voltage : I/O Bank : User Assignment\n-----\n' + rows + "GND : E1 : gnd : : : :\nVCCIO2A : E2 : power : : 1.8V : 2A :\nclk : E3 : input : 1.8 V : : 2A : N\nnCE : E4 : : : : CSS :\n"
@@ -28,6 +28,7 @@ no("an excerpt", "not a whole pin file", "file", H + "/original/docs/man/mustang
 k = C.load("chips")["xc7k480t-ffg1156"]; f = "imago-pins,xc7k480tffg1156-1\nhas,slices_l,47500\nhas,slices_m,27150\nhas,block_ram,955\n" + "".join("pin,%s,%s,%s\n" % (p["pin"], p["name"], p["bank"]) for p in k["pins"]) + "pin,A1,GND,\nend,563\n"
 c, o = cli("compare", w("k.csv", f)); ck(not c and "0 differ" in o and "1 ground" in o, "compare: a file that agrees", o); c, o = cli("compare", w("k2.csv", f.replace("IO_L13P_T2_MRCC_14", "IO_L13N_T2_MRCC_14").replace("ram,955", "ram,900"))); ck(c == 1 and "2 differ" in o and "AA28" in o, "    and one that does not", o)
 w("vk/vivado", "#!/bin/sh\ncp %s pins.csv\n" % (T + "/k.csv"), True); c, o = cli("blank", "xc7k480tffg1156-1", path=T + "/vk"); ck(not c and "0 differ" in o and "xc7k480tffg1156-1" not in C.load("chips"), "blank, for a chip that is here: compared, not stored twice", o)
+w("disk/2026.2/Vivado/settings64.sh", "# only for bash\nif [[ 1 == 1 ]]; then export PATH=%s:$PATH; fi\n" % (T + "/disk/2026.2/Vivado/bin")); w("disk/2026.2/Vivado/bin/vivado", "#!/bin/sh\ncp %s pins.csv\n" % (T + "/k.csv"), True); c, o = cli("blank", "xc7k480tffg1156-1"); ck(not c and "0 differ" in o and "/disk/2026.2/Vivado" in o, "Vivado on another drive and not in the path: found, its settings read", o)
 print("the card"); A.from_xray("xc7k325tffg676-2", get); X = """## master file of a card
 set_property -dict { PACKAGE_PIN F22 IOSTANDARD LVCMOS33 } [get_ports { clk }]; #IO_L12P
 set_property -dict { PACKAGE_PIN R26 IOSTANDARD LVCMOS33 } [get_ports { led[0] }]

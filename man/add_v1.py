@@ -97,14 +97,24 @@ execute_module -tool map
 execute_module -tool fit
 project_close
 '''
+VIVADO_AT = "/media/*/*/Xilinx/*/Vivado /media/*/Xilinx/*/Vivado /mnt/*/Xilinx/*/Vivado /opt/Xilinx/*/Vivado /tools/Xilinx/*/Vivado ~/Xilinx/*/Vivado /media/*/*/Xilinx/Vivado/* /opt/Xilinx/Vivado/* /tools/Xilinx/Vivado/* ~/Xilinx/Vivado/*"
+QUARTUS_AT = "/media/*/*/*/*/quartus/bin /opt/*/*/quartus/bin ~/*/*/quartus/bin"
+def tool_at(q):
+    """how the maker's tool is called on this PC: (what stands before the command, where it was found), or None. As vivado() in bridges/picker/builder_v1.py. VIVADO=.../Vivado or QUARTUS=.../quartus/bin say it by hand"""
+    n = "quartus_sh" if q else "vivado"; hand = os.environ.get("QUARTUS" if q else "VIVADO")
+    if not hand and shutil.which(n): return [], shutil.which(n)
+    for p in [hand] if hand else sorted((x for g in os.environ.get("TOOLS_AT", QUARTUS_AT if q else VIVADO_AT).split() for x in glob.glob(os.path.expanduser(g))), reverse=True):   # the newest first
+        if q and os.path.exists(p + "/quartus_sh"): return ["env", "PATH=%s:%s" % (p, os.environ["PATH"])], p
+        if not q and os.path.exists(p + "/settings64.sh"): return ["bash", "-c", 'source "$0" >/dev/null 2>&1; exec "$@"', p + "/settings64.sh"], p      # settings64.sh needs bash
+    return None
 def blank(part, run=True):
     q = not re.match(r"xc", part, re.I); d = M.OWN + "/blank/" + slug(part); os.makedirs(d, exist_ok=True); name = "blank_quartus.tcl" if q else "blank_vivado.tcl"; open(d + "/" + name, "w").write((QUARTUS if q else VIVADO).replace("%PART%", part))
     if q: open(d + "/blank.v", "w").write("// nothing to do: one input, one register, one output, so that Quartus has something to place\nmodule blank (input wire a, input wire c, output reg b); always @(posedge c) b <= a; endmodule\n")
-    out = d + ("/output_files/blank.pin" if q else "/pins.csv"); tool = shutil.which("quartus_sh" if q else "vivado"); cmd = ["quartus_sh", "-t", name] if q else ["vivado", "-mode", "batch", "-source", name]
+    out = d + ("/output_files/blank.pin" if q else "/pins.csv"); tool = tool_at(q); cmd = ["quartus_sh", "-t", name] if q else ["vivado", "-mode", "batch", "-source", name]
     if os.path.exists(out): os.remove(out)
-    say = "a blank project is in  %s\n  On the PC with %s:  cd there and run  %s\n  then:  python3 man/add_v1.py file %s" % (os.path.relpath(d), "Quartus" if q else "Vivado", " ".join(cmd), os.path.relpath(out))
-    if not (tool and run): raise No("%s%s" % ("" if tool else "%s is not on this PC (or not in its path). " % cmd[0], say))
-    print("running %s on a blank project, some minutes" % cmd[0], flush=True); r = subprocess.run(cmd, cwd=d, capture_output=True, text=True)
+    say = "a blank project is in  %s\n  On the PC with %s:  cd there and run  %s\n  then:  python3 man/add_v1.py %s %s" % (os.path.relpath(d), "Quartus" if q else "Vivado", " ".join(cmd), "compare" if here(part) else "file", os.path.relpath(out))
+    if not (tool and run): raise No("%s%s" % ("" if tool else "%s was not found on this PC. Is it on a drive that is not mounted? Open that drive once in the file manager and try again, or say where it is: %s python3 man/add_v1.py ...\n  Else: " % (cmd[0], "QUARTUS=/.../quartus/bin" if q else "VIVADO=/.../Vivado"), say))
+    print("running %s on a blank project, some minutes (%s)" % (cmd[0], tool[1]), flush=True); r = subprocess.run(tool[0] + cmd, cwd=d, capture_output=True, text=True)
     if not os.path.exists(out): raise No("%s did not write the pin file. Its last words:\n%s\n%s" % (cmd[0], "\n".join((r.stdout + r.stderr).strip().splitlines()[-8:]), say))
     return from_file(out, part) if not here(part) else compare(out)
 def amounts(d, path):
