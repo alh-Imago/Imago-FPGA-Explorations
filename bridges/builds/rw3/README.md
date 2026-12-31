@@ -24,6 +24,10 @@ All USB cables out. Tang: chip towards you, HDMI at the bottom, the **right-hand
 
 The module's RX stays free: nothing is sent to it. Clip on the antenna, flat side (ceramic) to the sky, outside or at a window. **The first fix can take many minutes.**
 
+**ESP32 (the 38-pin board with ESP-WROOM-32 and CP2102), USB socket at the bottom, right-hand row, counted up from the USB end:** IO16 is the 8th, **IO17 the 9th**, IO21 the 14th. GND: the top right corner. Bottom left is 5 V: keep off it. Check: IO17 stands between 5 (above) and 16 (below).
+
+**Plug in the Tang first, then the ESP32; take out the ESP32 first.** On 31 Dec the Tang's FPGA did not answer the loader ("no device found", the lights of its stored demo running all the same). With both boards unplugged and the Tang plugged in first it worked again. The cause is not proved. A likely one: an ESP32 that is on feeds a Tang that is off through the signal wire, so that the Tang does not start cleanly. It is not the numbers of the ports: the loader does not use them. Which board is on which port: `python3 tools/ports_v1.py` at the root.
+
 ## Run
 
     cd ~/Imago-FPGA-Explorations/bridges/builds/rw3

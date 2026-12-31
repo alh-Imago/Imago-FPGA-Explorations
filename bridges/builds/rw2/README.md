@@ -36,6 +36,10 @@ Two SP3485 modules (3.3 V). **Not tried yet.** All USB cables out while wiring. 
 
 Between the modules: A to A, B to B, G to G. The names on the module are its own: TX-O goes **out** of it, to the pin that listens. Load both boards before joining A and B: before that, their RTS pins are not under control.
 
+**ESP32 (the 38-pin board with ESP-WROOM-32 and CP2102), USB socket at the bottom, right-hand row, counted up from the USB end:** IO16 is the 8th, **IO17 the 9th**, IO21 the 14th. GND: the top right corner. Bottom left is 5 V: keep off it. Check: IO17 stands between 5 (above) and 16 (below).
+
+**Plug in the Tang first, then the ESP32; take out the ESP32 first.** On 31 Dec the Tang's FPGA did not answer the loader ("no device found", the lights of its stored demo running all the same). With both boards unplugged and the Tang plugged in first it worked again. The cause is not proved. A likely one: an ESP32 that is on feeds a Tang that is off through the signal wire, so that the Tang does not start cleanly. It is not the numbers of the ports: the loader does not use them. Which board is on which port: `python3 tools/ports_v1.py` at the root.
+
 ## Run
 
     # ESP32: Arduino IDE, esp32/rw2_modbus_units_v1/rw2_modbus_units_v1.ino, "ESP32 Dev Module", upload, close the Serial Monitor
