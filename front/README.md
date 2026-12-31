@@ -8,7 +8,7 @@ You write down which lines there are and what to read on them. The program makes
     sh front/made/two_lines/run.sh                                  loads into SRAM, tests for 30 seconds
     python3 front/made/two_lines/watch_v1.py                        live view
 
-**What it can do now:** the Tang Nano 20K, one or two lines, each either Modbus RTU (the board asks) or a GPS (one of them). No wirefab, no S-Core, nothing sent out but the questions. Status of the board test: [`LEDGER.md`](LEDGER.md).
+**What it can do now:** the Tang Nano 20K, one or two lines, each either Modbus RTU (the board asks) or a GPS (one of them). No wirefab, no S-Core, nothing sent out but the questions. `two_lines` has passed on the board (31 Dec); the others are simulated and placed. Log: [`LEDGER.md`](LEDGER.md).
 
 | design | what |
 |---|---|

@@ -1,0 +1,7 @@
+Alan's PC and Tang Nano 20K, ESP32 with the sketch of rw4 as it was, wires of rw4 (31 Dec 2026)
+LUT4 4417/20736 (21%)  DFF 2320/15552 (14%)  BSRAM 0/46   86.42 MHz (PASS at 27.00 MHz)
+two_lines (6895395F), 2026-12-31 17:25, 30 s, devices played by the ESP32
+meters: asked 300 times: 240 good answers, 30 refused, 30 without an answer; 0 stray bytes
+    from the end of a request to its good answer: 7.7 to 9.8 ms
+gps: 236 good sentences, 3 refused; 27 fixes, the farthest 81 m from the first
+two_lines PASS
