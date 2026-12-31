@@ -36,15 +36,33 @@ Boards of this kind exist. Seen on 30 Dec, none ordered or tried; prices as show
 | board | what is on it | to note |
 |---|---|---|
 | ULX3S | ECP5 (12F to 85F), place for an ESP32, SD card, 32 MB SDRAM, 56 pins; open hardware | nearest to the idea. Lattice, so other tools. The offer seen (£91.99) did not name the FPGA size and showed £3,012.79 for delivery |
-| QMTECH Kintex-7 325T | DDR3 | £99.99, delivery not shown. Same family as the card. To check: pins, programming, whether the Vivado licence covers it. No ESP32 |
+| QMTECH Kintex-7 325T | DDR3, 42 signal pins, place for a Raspberry Pi CM4 | £100.19 and £7.62 delivery (31 Dec). Same family as the card. Read closer: see below. No ESP32 |
 | A7-Lite, Artix-7 | 35T, 100T or 200T | £109.19, size at that price not checked; only the 200T takes the full design |
+
+### QMTECH XC7K325T: the option for the full design on real wires
+
+A bench board, not the small box. **Not ordered, nothing tried.** From the maker's manual V01 (25 Mar 2024) and the [shop page](https://www.aliexpress.com/item/1005006765717166.html), 31 Dec 2026:
+
+| | |
+|---|---|
+| chip | XC7K325T-1FFG676C; `wfstk4` takes by the count about 36 % of the LUTs and 26 % of the block RAM |
+| pins | 50-pin header JP5: 42 signals of bank 12, at 3.3 V as delivered. Pins 1, 2, 47, 48 ground; 3, 4 the bank's supply; **49, 50 carry 5 V, which the FPGA pins do not stand** |
+| clock | 50 MHz on F22, as fast as the card's |
+| memory | 256 MB DDR3; needs a controller in the design |
+| programming | JTAG, 6 pins, 3.3 V: 1 supply, 2 ground, 3 TCK, 4 TDO, 5 TDI, 6 TMS. No programmer on the board |
+| PC link | no USB serial link described; JTAG, as with the card |
+| power | 6 V, 2 A, round plug 5.5 x 2.1 mm |
+| Pi CM4 (not included) | 28 GPIO to the FPGA. HDMI, network, USB and the TF slot belong to the Pi, not to the FPGA. The manual says to leave jumper JP6 open with a CM4 |
+| tools | AMD's table for Vivado 2026.1 lists all Kintex-7 in the free Basic tier |
+
+To ask the seller: are the three 12-pin sockets connected to the FPGA, at 3.3 V (the manual does not mention them); is there a schematic. To do for a move: part name, pin file, a build that meets timing, card test again.
 
 If the platform exists, the box is not what is new. What may be new is what runs on it: protocols from a form, several lines at once without a PC, filtering on the way, a memory of all that passed, a page that shows it. **No proper search for others who do this has been made.** It belongs before any spending or any talk with funders.
 
 ## Order of work
 
 1. One real wire, into the **Tang Nano 20K**. The Kintex card has no free pins, only JTAG and PCIe (`gps-chain/builds/wfsens5/LEDGER.md`). A generated bridge, without a wirefab, with a monitor for the PC takes 11 % of the Tang. An ESP32 can play the device, with a sketch of its own. **Made: [`rw1`](../builds/rw1/README.md)**, simulated, boards pending.
-2. One daughter board, for ordinary pin headers, so that it fits the Tang now and another board later. A real wire to the full design needs a board with pins.
+2. One daughter board, for ordinary pin headers, so that it fits the Tang now and another board later. A real wire to the full design needs a board with pins; the option noted is the QMTECH 325T above.
 3. The designer front end, with "small box" as a target; how small a design can get.
 4. Then a bought board.
 5. A board of our own only if 1 to 4 show a need for it.
