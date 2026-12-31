@@ -13,7 +13,7 @@ and the Vivado and card routines. This repository holds the applications built o
 
 | what | in short | state |
 |---|---|---|
-| [**Two lines at once**](bridges/builds/rw4/README.md) | the Tang Nano 20K asks Modbus units and listens to a GPS at the same time; one stream of readings | simulated, boards pending |
+| [**Two lines at once**](bridges/builds/rw4/README.md) | the Tang Nano 20K asks Modbus units and listens to a GPS at the same time; one stream of readings | **board PASS** (ESP32 plays both) |
 | [**A real GPS receiver**](bridges/builds/rw3/README.md) | the Tang Nano 20K reads an ordinary GPS module; an ESP32 can play it | PASS with the ESP32 as GPS; real module pending |
 | [**The Tang asks, over RS-485**](bridges/builds/rw2/README.md) | the Tang Nano 20K asks four Modbus units on a two-wire line; an ESP32 plays them | PASS without the modules; RS-485 pair pending |
 | [**First real wires**](bridges/builds/rw1/README.md) | an ESP32 sends Modbus on a wire, the Tang Nano 20K sends the readings back as text on another | **board PASS** |
@@ -72,7 +72,7 @@ Dates are 2026. "Started" is the first ledger entry of that item, "Updated" the 
 | [`wirefab-stack/builds/wfstk2`](wirefab-stack/builds/wfstk2/LEDGER.md) | 29 Dec | 30 Dec | on the card (Kintex), PASS | wfstk1 with the lines of the picker (generator v3), merge v2 | three lines in, three out, two wirefabs: 13 parts 0 wrong, WNS +4.591, WHS +0.024 |
 | [`wirefab-stack/builds/wfstk3`](wirefab-stack/builds/wfstk3/LEDGER.md) | 30 Dec | 30 Dec | on the card (Kintex), PASS | wfstk2 with an S-Core and an explorable memory | 16 parts 0 wrong, a rush of 120 words among them, WNS +2.908, WHS +0.051; two places at the entrance kept for answers |
 | [`wirefab-stack/builds/wfstk4`](wirefab-stack/builds/wfstk4/LEDGER.md) | 30 Dec | 30 Dec | on the card (Kintex), PASS | wfstk3 with a splitter and a queue of their own for answers | 17 parts 0 wrong; 73,374 LUTs (24.57 %) |
-| [`bridges/builds/rw4`](bridges/builds/rw4/LEDGER.md) | 31 Dec | 31 Dec | simulated, boards pending (Tang Nano 20K, ESP32) | Modbus and GPS at once, one stream | 20 % of the Tang; trouble on one line does not touch the other |
+| [`bridges/builds/rw4`](bridges/builds/rw4/LEDGER.md) | 31 Dec | 31 Dec | **board PASS** (Tang Nano 20K, ESP32 plays both) | Modbus and GPS at once, one stream | 20 % of the Tang; 463 readings in 30 s, 0 wrong |
 | [`bridges/builds/rw3`](bridges/builds/rw3/LEDGER.md) | 31 Dec | 31 Dec | PASS with the ESP32 as GPS; real module pending (Tang Nano 20K, NEO-6M) | reads a GPS receiver | 16 % of the Tang; 57,793 recorded sentences read right in simulation |
 | [`bridges/builds/rw2`](bridges/builds/rw2/LEDGER.md) | 31 Dec | 31 Dec | PASS on the boards without modules; RS-485 pair pending (Tang Nano 20K, ESP32, two SP3485) | Modbus master on RS-485 | 10 % of the Tang; 300 requests, 0 wrong; with a noisy idle line in simulation only |
 | [`bridges/builds/rw1`](bridges/builds/rw1/LEDGER.md) | 31 Dec | 31 Dec | **board PASS** (Tang Nano 20K, ESP32) | Modbus in, text out, on real wires | 11 % of the Tang; 301 frames, 271 good, 30 damaged refused, 0 wrong; 1.11 to 1.19 µs to translate |

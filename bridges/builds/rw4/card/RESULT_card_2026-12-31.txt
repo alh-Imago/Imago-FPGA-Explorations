@@ -1,0 +1,8 @@
+Tang on /dev/ttyUSB2, ESP32 on /dev/ttyUSB3; watching for 30 s
+rw4, 2026-12-31 12:34, 30 s, played by the ESP32: Modbus and GPS
+Modbus: asked 301 times: 241 good answers, 30 refused, 30 without an answer
+GPS:    237 good sentences, 3 refused; 27 fixes, the farthest 112 m from the first
+together: 463 readings in one stream
+the ESP32 counted: 300 requests heard, 240 answered, 30 damaged, 30 kept silent
+                   240 sentences, 3 damaged
+TWO LINES rw4 PASS

@@ -13,3 +13,11 @@ New: `rtl/wf_two_in_v1.v` (joins two sources of words), `rtl/rw4_monitor_v1.v`, 
 **The test with all together missed one fault at first:** a reading lost when both come at the same moment. That is too rare on these lines for a run of 14 s; hence the test of the joining alone, which notices it.
 
 **What the simulation does not show:** the sketch gives the ESP32 room for a second of GPS sentences (`setTxBufferSize`), so that writing them does not hold up the Modbus answers. A planted fault shows that this matters; that the call works on the real chip is for the board to show.
+
+### rw4-2 (31 Dec 2026): on the boards, the ESP32 playing both, PASS
+
+`card/RESULT_card_2026-12-31.txt`, 30 s, four wires: Modbus 301 asked, 241 good, 30 damaged refused, 30 silent; GPS 237 good sentences, the 3 damaged refused, 27 fixes; 463 readings in one stream, nothing wrong. The ESP32 kept up with its Modbus answers while it wrote the GPS text, which the simulation could not show.
+
+The first run (12:26) had no GPS wire yet: FAIL, nothing came in on it, and Modbus ran without a fault beside it (240 good of 300 asked). So a missing line not touching the other has been seen on the boards too, in one direction.
+
+Not proved: the real modules.
