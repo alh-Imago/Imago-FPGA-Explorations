@@ -1,0 +1,38 @@
+the page is there                                                                                right
+without the secret nothing is told or started                                                    right
+another website is refused, by its name and by its origin                                        right
+not reachable from the network                                                                   right
+280 cards, 80 of them can take lines, each of the others says why                                right
+every card opens, and its data sheet                                                             right
+every one that can take lines answers for a design                                               right
+paths that are not there, or lead out                                                            right
+a design is checked: size, wires, folder                                                         right
+said, not broken: nothing                                                                        right
+said, not broken: a number for a name                                                            right
+said, not broken: a name that leads out of the folder                                            right
+said, not broken: a card that is none                                                            right
+said, not broken: lines that are none                                                            right
+said, not broken: a register that is missing                                                     right
+load and test before the build are refused                                                       right
+a port that is no port is refused                                                                right
+the folder is made                                                                               right
+the build begins; a second job is refused meanwhile                                              right
+stopped when asked, with all it had started                                                      right
+built: Max frequency for clock 'clk': 73.40 MHz (PASS at 27.00 MHz)                              right
+another name for a reading: the build still holds, the folder is written again                   right
+loaded, by the command of the card                                                               right
+the test runs, and says when there is no board to hear                                           right
+another register: must be built again, loading is refused                                        right
+a folder it did not make is not touched                                                          right
+a card that keeps what is loaded says so                                                         right
+browser: a name is made fit: heat_pump                                                           right
+browser: it fits, and the wiring is there                                                        right
+browser: a wrong address is said beside the line and in the panel                                right
+browser: load is off before the build                                                            right
+browser: Built: it fits and is in time (heat_pump, 2 min 5 s)                                    right
+browser: the form is still filled after loading the page again                                   right
+browser: the name goes with it                                                                   right
+browser: an example opens                                                                        right
+browser: on a narrow screen nothing sticks out                                                   right
+browser: no errors                                                                               right
+FRONT, PAGE 1 PASS

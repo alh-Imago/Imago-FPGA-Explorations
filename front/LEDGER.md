@@ -19,3 +19,20 @@ Not in it: parity, unit addresses above 16, floating point registers, other prot
 ### front-2 (31 Dec 2026): on the board, PASS
 
 Alan made, built, loaded and ran `designs/two_lines.json` on his PC: 300 asked, 240 good, 30 refused, 30 silent, 236 good GPS sentences, nothing not right (`tests/RESULT_board_2026-12-31.txt`). Same Modbus counts as rw4 made by hand; same size and speed as placed here. With that the proof asked for in the scope is given: from a description to a design that runs. The other designs have not been on the board.
+
+### front-3 (31 Dec 2026): page 1, and the generator for other cards
+
+Alan: "start on the first page". Step 3 of the scope. **Not yet used on Alan's PC, nothing of it on a board.**
+
+- **`page_v1.py`, `page_v1.html`**: card, lines, wiring, build and load in one page, served on 127.0.0.1 only. It is a face on the generator and holds no rules of its own: every remark comes from the generator, so page and command line say the same.
+- **`gen_lines_v2.py`** takes every card of the MAN files with a clock, a light, a serial line and pins to wire at 3.3 V. For the Tang it writes the same logic as v1 (compared line by line for the three example designs). A clock above 30 MHz is halved. The number of the design no longer changes with names.
+- **`watch_v2.py`** finds the port by the card's USB number and name.
+
+Tried: the page by its addresses and in Chrome, with a real build for the Tang and a stand-in for the loader (`tests/test_page_v1.py`, PASS). Simulated at 12 (halved to 6 with two lines), 50 and 100 MHz besides the Tang's 27. Two designs made for 80 cards: 29 cards built and placed with both, 44 written for Vivado or Quartus and **not built**, 5 too small, 2 without enough pins (`CARDS.md`). For Lattice the last step, packing, was played by a stand-in: the tools are not here.
+
+**What the sweep found, and is right now:**
+- A halved clock, or one from an ordinary pin, did not get onto the clock net of Gowin chips by itself; the placer refused it for hold time. Now it goes through a clock buffer. On the Tang Mega 138K the open tools offer none: that card is refused.
+- On GW1N-4 and GW5A-25 the open tools have no small memories. They become registers there, and a line takes 4,600 cells where 2,450 are usual. The estimate said "should fit" for a chip where it does not; now it says that it does not know.
+- iCE40 UltraPlus (iCEBreaker) reached 11.85 MHz with two lines where 12 are needed. There two lines now run at half the clock.
+
+One slip in the page found by its test: a refused serial port still left a folder behind.

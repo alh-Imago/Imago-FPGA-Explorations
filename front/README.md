@@ -1,14 +1,29 @@
-# From a description to a board
+# The front end: from a form to a board
 
-You write down which lines there are and what to read on them. The program makes a folder: Verilog, pin file, build script, wiring, a sketch for an ESP32 that plays the devices, and a program that shows every reading by its name. Step 2 of the [front end](../bridges/docs/SCOPE_FRONT_END_v1.md); the form comes on top of it.
+You say which card you have, which lines come in and what to read on them. The program makes a folder: Verilog, pin file, build script, wiring, a sketch for an ESP32 that plays the devices, and a program that shows every reading by its name. Then it builds, loads and tests it. Steps 2 and 3 of the [front end](../bridges/docs/SCOPE_FRONT_END_v1.md).
 
     cd ~/Imago-FPGA-Explorations && git pull
-    python3 front/gen_lines_v1.py front/designs/two_lines.json      makes front/made/two_lines
-    sh front/made/two_lines/build.sh                                builds; stops if the timing is missed
-    sh front/made/two_lines/run.sh                                  loads into SRAM, tests for 30 seconds
-    python3 front/made/two_lines/watch_v1.py                        live view
+    python3 front/page_v1.py            opens the page in the browser; Ctrl-C ends it
 
-**What it can do now:** the Tang Nano 20K, one or two lines, each either Modbus RTU (the board asks) or a GPS (one of them). No wirefab, no S-Core, nothing sent out but the questions. `two_lines` has passed on the board (31 Dec); the others are simulated and placed. Log: [`LEDGER.md`](LEDGER.md).
+The page is for this PC only: nothing else in the network can open it, and other websites can start nothing through it. It needs only Python; to build it needs the tools of the card (for the Tang: yosys, nextpnr-himbaechel, gowin_pack; for AMD: Vivado), and says which are missing.
+
+| step | what the page does |
+|---|---|
+| 1. The card | 280 cards of [`man/`](../man/README.md) to search; the ones that can not take lines say why. A card of your own: `python3 man/add_v1.py` |
+| 2. The lines | Modbus or GPS, speed, module or straight, the readings. Pins and timing are chosen by itself, or by you. What can not work is said at once, beside the line |
+| 3. Wiring | which wire goes where, and what to look out for |
+| 4. Build and load | makes the folder in `front/made/NAME`, builds (stops if it does not fit or misses its timing), loads, tests for 30 seconds. A design that was changed since the build can not be loaded |
+
+Without the page, the same by hand:
+
+    python3 front/gen_lines_v2.py front/designs/two_lines.json      makes front/made/two_lines
+    bash front/made/two_lines/build.sh                              builds
+    bash front/made/two_lines/run.sh                                loads, tests for 30 seconds
+    python3 front/made/two_lines/watch_v2.py                        live view
+
+**Which cards.** 80 can take lines: 29 have been built and placed with the open tools, 44 are written for Vivado or Quartus and not built, 5 chips are too small, 2 have pins for a straight device only. The list: [`CARDS.md`](CARDS.md). **On a real board only the Tang Nano 20K has run**, with version 1 of the generator; version 2 writes the same logic for it. Most other cards are described from published files: compare the pins with the card's papers before you wire.
+
+**What goes in:** one or two lines, each either Modbus RTU (the board asks) or a GPS (one of them). No wirefab, no S-Core, nothing sent out but the questions. Log: [`LEDGER.md`](LEDGER.md).
 
 | design | what |
 |---|---|
@@ -43,7 +58,7 @@ It refuses what can not work and says why, all of it at once: pins that are take
 
 ## What a design tells the PC
 
-Every byte on the lines, and what the board made of them. `watch_v1.py` works the readings out again from the bytes and compares. A reading that has not come for a while is shown as `OLD`, with its age. If a Modbus unit answers with a refusal ("no such register"), it says so. The board also says which design it holds, so an old bitstream is noticed. The GPS position is hidden unless `--show` is given.
+Every byte on the lines, and what the board made of them. `watch_v2.py` works the readings out again from the bytes and compares. A reading that has not come for a while is shown as `OLD`, with its age. If a Modbus unit answers with a refusal ("no such register"), it says so. The board also says which design it holds, so an old bitstream is noticed. The GPS position is hidden unless `--show` is given.
 
 ## Limits worth knowing
 
@@ -51,4 +66,7 @@ Every byte on the lines, and what the board made of them. `watch_v1.py` works th
 - **Devices with parity** (8E1 is the Modbus standard's own default) can not be read yet.
 - A fast GPS (over 9600 baud) needs a faster report to the PC, 1,000,000 baud. That is simulated, not tried on the board; the program says so when it happens.
 
-Test: `python3 front/tests/test_front_v1.py 14 --build`, about half an hour.
+- **Loading** goes into the chip's working memory and is gone without power, except on cards loaded with `iceprog` (iCEBreaker and its kin): there it replaces what the card holds, and the page wants a tick first.
+- **Decimal places and units** of a reading are kept but not asked for yet: that is page 2.
+
+Tests: `python3 front/tests/test_front_v2.py 14 --build` (half an hour), `python3 front/tests/test_page_v1.py --browser`, `python3 front/tests/sweep_v1.py` (every card, half an hour).

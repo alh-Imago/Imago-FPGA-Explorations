@@ -1,0 +1,32 @@
+{
+ "pcf_one": {
+  "least": 1707,
+  "most": 2548,
+  "cards": 13
+ },
+ "pcf_two": {
+  "least": 3892,
+  "most": 4854,
+  "cards": 13
+ },
+ "cst_one": {
+  "least": 2445,
+  "most": 4556,
+  "cards": 7
+ },
+ "cst_two": {
+  "least": 4409,
+  "most": 7213,
+  "cards": 7
+ },
+ "lpf_one": {
+  "least": 1705,
+  "most": 1894,
+  "cards": 9
+ },
+ "lpf_two": {
+  "least": 3441,
+  "most": 3782,
+  "cards": 9
+ }
+}

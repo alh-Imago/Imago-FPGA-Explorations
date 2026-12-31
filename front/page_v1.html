@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Imago front end</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f4f1;--card:#fff;--ink:#1d2421;--soft:#5a645f;--line:#d3d8d3;--field:#fbfcfa;--acc:#0b6b57;--accink:#fff;--acctint:#e2f0ec;--bad:#a32a1c;--badtint:#fbe9e5;--warn:#7a5200;--warntint:#fbf1d9;--ok:#1b6b34}
+@media (prefers-color-scheme:dark){:root{--bg:#151a18;--card:#1e2522;--ink:#e6ebe8;--soft:#a2ada8;--line:#38423d;--field:#171d1a;--acc:#58c2a8;--accink:#08211b;--acctint:#1f3831;--bad:#ff9c8c;--badtint:#3c2320;--warn:#ecc56c;--warntint:#352c17;--ok:#7dd195}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{padding:1.1rem 0 .9rem;border-bottom:1px solid var(--line);background:var(--card)}
+header .in,main{max-width:78rem;margin:0 auto}
+header .in{padding:0 1.25rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:end;justify-content:space-between}
+h1{font-size:1.35rem;margin:0;line-height:1.25}h2{font-size:1.12rem;margin:0 0 .2rem}h3{font-size:1rem;margin:0}
+p{margin:.35rem 0}.s{color:var(--soft);font-size:.9rem}
+main{display:grid;grid-template-columns:minmax(0,1fr) 23rem;gap:1.25rem;padding:1.25rem;align-items:start}
+section,aside>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;margin-bottom:1.25rem}
+aside{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+label,.lab{display:block;font-size:.88rem;font-weight:600;margin-bottom:.2rem}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=number],input[type=search],select{width:100%;padding:.42rem .55rem;border:1px solid var(--line);border-radius:5px;background:var(--field);min-height:2.4rem}
+input::placeholder{color:var(--soft);opacity:.85}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button{padding:.45rem .85rem;border:1px solid var(--line);border-radius:5px;background:var(--card);cursor:pointer;min-height:2.4rem}
+button:hover:not(:disabled){border-color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+button.go{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600}
+button.quiet{border-color:transparent;color:var(--acc);padding:.3rem .5rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}.row>div{flex:1 1 9rem;min-width:0}
+#cards{list-style:none;margin:.6rem 0 0;padding:0;max-height:19rem;overflow:auto;border:1px solid var(--line);border-radius:6px}
+#cards li+li{border-top:1px solid var(--line)}
+#cards button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:.5rem .75rem}
+#cards button:hover{background:var(--acctint)}#cards .no{padding:.5rem .75rem;color:var(--soft)}
+#cards b{font-weight:600}
+.tag{display:inline-block;font-size:.8rem;padding:0 .45rem;border-radius:4px;background:var(--acctint);margin-left:.35rem}
+.tag.w{background:var(--warntint);color:var(--warn)}
+.warn{background:var(--warntint);color:var(--warn);border-radius:6px;padding:.55rem .8rem;margin:.7rem 0}
+.bad{background:var(--badtint);color:var(--bad);border-radius:6px;padding:.55rem .8rem;margin:.7rem 0}
+.warn ul,.bad ul{margin:0;padding-left:1.1rem}
+.line{border:1px solid var(--line);border-radius:7px;padding:.9rem 1rem;margin-top:.9rem}
+.line .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.6rem}
+.line .row+.row{margin-top:.7rem}
+.tw{overflow-x:auto;margin:.7rem -.25rem 0;padding:.25rem}
+table{border-collapse:collapse;width:100%;min-width:42rem}td select{min-width:5.2rem}td:nth-child(3) select{min-width:6.6rem}td:nth-child(5) select{min-width:7.6rem}th{font-size:.85rem;text-align:left;font-weight:600;padding:0 .3rem .25rem 0;vertical-align:bottom}td{padding:.15rem .3rem .15rem 0}
+td input[type=number]{min-width:5rem}td:first-child{min-width:9rem}
+details{margin-top:.6rem}summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:.95rem}
+details .row{margin-top:.5rem}
+pre.wrap{white-space:pre-wrap;overflow-wrap:break-word}pre{margin:.5rem 0 0;padding:.75rem .85rem;background:var(--field);border:1px solid var(--line);border-radius:6px;overflow:auto;font:.84rem/1.45 ui-monospace,Menlo,Consolas,monospace}
+#log{max-height:24rem;min-height:6rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.meter{height:.6rem;background:var(--field);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:.45rem 0}.meter i{display:block;height:100%;background:var(--acc)}
+.state{font-weight:600}.state.ok{color:var(--ok)}.state.no{color:var(--bad)}
+dl{margin:.5rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem;font-size:.92rem}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.8rem 0}.steps button{height:100%}
+.tick{display:flex;gap:.5rem;align-items:start;font-weight:400;font-size:.95rem}.tick input{margin-top:.3rem}
+@media (max-width:62rem){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;overflow:visible}}
+@media (max-width:36rem){main{padding:.75rem}section,aside>div{padding:.9rem}.steps{grid-template-columns:1fr 1fr}header .in{padding:0 .75rem}}
+</style></head><body>
+<header><div class="in"><div><h1>What goes into the FPGA</h1><p class="s">Card, lines, build and load. Runs on this PC only.</p></div>
+<div style="flex:0 1 20rem"><label for="open">Open a design</label><select id="open"><option value="">New, empty</option></select></div></div></header>
+<main><div>
+<section aria-labelledby="h1c"><h2 id="h1c">1. The card</h2>
+ <div id="chosen" hidden></div>
+ <div id="pick"><label for="find">Find your card, by name or chip</label><input type="search" id="find" placeholder="tang, icebreaker, xc7a35, colorlight" autocomplete="off">
+ <ul id="cards"></ul><p class="s" id="count"></p></div></section>
+<section aria-labelledby="h2c"><h2 id="h2c">2. The lines</h2><p class="s">One or two lines come into the card. The FPGA asks and listens by itself; the readings go to the PC over USB.</p>
+ <div class="row" style="margin-top:.7rem"><div><label for="name">Name of the design</label><input type="text" id="name" maxlength="32" placeholder="boiler_room"></div><div style="flex-grow:2"><label for="what">What it is for</label><input type="text" id="what" maxlength="200"></div></div>
+ <div id="lines"></div><p style="margin-top:.9rem"><button id="addm">Add a Modbus line</button> <button id="addg">Add a GPS</button></p></section>
+<section aria-labelledby="h3c"><h2 id="h3c">3. Wiring</h2><div id="wiring"><p class="s">Shown when the card and the lines are complete.</p></div></section>
+<section aria-labelledby="h4c"><h2 id="h4c">4. Build and load</h2><p class="s" id="where"></p>
+ <div id="note4"></div>
+ <div class="steps"><button id="make">Make the folder</button><button id="build">Build</button><button id="load">Load</button><button id="test">Test for 30 s</button></div>
+ <div class="row"><div><label for="port">Serial port of the card</label><select id="port"><option value="">Find it by itself</option></select></div><div style="flex:0 0 auto"><button id="look">Look again</button></div></div>
+ <p id="job" class="state" role="status" style="margin-top:.8rem"></p><button id="stop" hidden>Stop</button><pre id="log" hidden tabindex="0" aria-label="What the tools say"></pre></section>
+</div>
+<aside aria-label="Does it fit"><div><h2>Does it fit?</h2><div id="fit" aria-live="polite"><p class="s">Choose a card first.</p></div></div></aside></main>
+<script>
+"use strict";
+const TOKEN="%TOKEN%",$=q=>document.getElementById(q);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(n in e&&n!=="list")e[n]=v;else e.setAttribute(n,v)}e.append(...k.filter(x=>x!=null));return e};
+let D={name:"",what:"",board:"",lines:[]},S={cards:[],bauds:{},saved:[]},C=null,R=null,J=null,seq=0,timer=0,ids=0,gone=false;
+async function ask(path,body){let r;try{r=await fetch(path,{method:body?"POST":"GET",headers:{"X-Imago":TOKEN,"Content-Type":"application/json"},body:body&&JSON.stringify(body)})}
+ catch(e){gone=true;throw Error("The program does not answer. Is it still running in the terminal?")}
+ gone=false;const j=await r.json();if(!r.ok)throw Error(j.error);return j}
+const slug=s=>s.trim().toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^[_0-9]+|_+$/g,"").slice(0,32);
+function box(kind,list){return el("div",{className:kind},list.length===1?list[0]:el("ul",{},...list.map(x=>el("li",{},x))))}
+function draft(){try{localStorage.setItem("imago_draft",JSON.stringify(D))}catch(e){}}
+// ---- 1 card
+function cardList(){const w=$("find").value.toLowerCase().split(/[\s_-]+/).filter(Boolean),hit=S.cards.filter(c=>{const t=(c.id+" "+c.name+" "+c.part+" "+c.maker).toLowerCase();return w.every(x=>t.includes(x))}).sort((a,b)=>!!a.no-!!b.no);
+ $("cards").replaceChildren(...hit.map(c=>{const t=[el("b",{},c.name),c.whose!=="gathered"?el("span",{className:"tag"},c.tried?"tried on the board":c.whose==="yours"?"your own":"ours"):el("span",{className:"tag w"},"gathered, not tried"),el("br"),el("span",{className:"s"},[c.part,c.no].filter(Boolean).join(": "))];
+  return el("li",{},c.no?el("div",{className:"no"},...t.filter(Boolean)):el("button",{type:"button",onclick:()=>choose(c.id,true)},...t.filter(Boolean)))}));
+ const ok=hit.filter(c=>!c.no).length;$("count").textContent=hit.length?ok===hit.length?`${ok} found.`:`${ok} of ${hit.length} can take lines. The others say why not.`:"No card of that name. You can put your own in: python3 man/add_v1.py"}
+async function choose(id,fresh){try{C=await ask("/api/card/"+encodeURIComponent(id))}catch(e){C=null;D.board="";$("pick").hidden=false;$("chosen").hidden=true;$("fit").replaceChildren(box("bad",[e.message]));return}
+ D.board=C.id;if(fresh)for(const l of D.lines)delete l.pins;
+ const c=$("chosen");c.replaceChildren(el("div",{className:"row"},el("div",{style:"flex-basis:14rem"},el("b",{},C.name),el("div",{className:"s"},`${C.part}, clock ${C.clock?C.clock/1e6+" MHz":"not known"}, ${C.pins.length} pins free to wire`)),
+  el("div",{style:"flex:0 0 auto"},el("a",{href:"/sheet/"+encodeURIComponent(C.id),target:"_blank"},"Data sheet of the card")," ",el("button",{onclick:()=>{$("pick").hidden=false;$("find").focus()}},"Change the card"))),
+  C.gathered?box("warn",["This card's description was gathered from the net and nobody here has tried it. Compare every pin with the card's papers before you wire it."]):"");
+ if(C.no)c.append(box("bad",[C.no]));c.hidden=false;$("pick").hidden=true;lines();changed()}
+// ---- 2 lines
+function field(o,k,label,opt={}){const id="f"+ ++ids,num=opt.num,i=el("input",{type:num?"number":"text",id,value:o[k]??"",placeholder:opt.ph||""});if(label)i.setAttribute("aria-label",label);if(opt.auto){i.dataset.auto=opt.auto}
+ if(num){i.min=opt.min??0;if(opt.max!=null)i.max=opt.max;i.step=1}
+ i.addEventListener("input",()=>{const v=i.value;if(v==="")delete o[k];else o[k]=num?Number(v):opt.slug?slug(v):v;if(num&&v===""&&i.validity.badInput)o[k]=NaN;changed()});
+ if(opt.slug)i.addEventListener("change",()=>{i.value=o[k]||""});return i}
+function choice(o,k,vals,label,opt={}){const s=el("select",{id:"f"+ ++ids,onchange:()=>{const v=vals[s.selectedIndex][0];if(v===undefined)delete o[k];else o[k]=v;changed();opt.then&&opt.then()}},...vals.map(([v,t])=>el("option",{selected:v===o[k]},t)));if(label)s.setAttribute("aria-label",label);if(opt.auto)s.dataset.auto=opt.auto;return s}
+const lab=(t,i)=>el("div",{},el("label",{htmlFor:i.id},t),i);
+function pin(l,i,k,t){l.pins=l.pins||{};const v=[[undefined,"by itself"],...(C?C.pins.map(p=>[p.pin,p.pin+(p.at&&p.at!==p.pin?" ("+p.at+")":"")]):[])];if(l.pins[k]&&!v.some(x=>x[0]===l.pins[k]))v.push([l.pins[k],l.pins[k]+" (not free)"]);return lab(t,choice(l.pins,k,v,null,{auto:`${i}.pins.${k}`}))}
+function lines(){$("lines").replaceChildren(...D.lines.map((l,i)=>{const m=l.protocol==="modbus",b=[el("div",{className:"top"},el("h3",{},m?"Modbus line":"GPS"),el("button",{className:"quiet",onclick:()=>{D.lines.splice(i,1);lines();changed()}},"Remove this line"))];
+ b.push(el("div",{className:"row"},lab("Name",field(l,"name",null,{slug:1})),lab("Speed (baud)",choice(l,"baud",S.bauds[l.protocol].map(x=>[x,String(x)]))),lab("Connected",choice(l,"through",m?[["module","through an RS-485 module"],["straight","straight, 3.3 V device"]]:[["module","through a GPS module"],["straight","straight, 3.3 V device"]],null,{then:lines}))));
+ if(m){b.push(el("div",{className:"tw"},el("table",{},el("tr",{},...["Reading","Unit address","Kind","Register","Size","Can be below 0",""].map(t=>el("th",{scope:"col"},t))),...l.readings.map((r,j)=>{const w=`reading ${j+1}: `;
+   return el("tr",{},el("td",{},field(r,"name",w+"name",{slug:1})),el("td",{},field(r,"address",w+"unit address",{num:1,min:1,max:16})),el("td",{},choice(r,"function",[[3,"holding"],[4,"input"]],w+"kind of register")),el("td",{},field(r,"register",w+"register",{num:1,max:65535})),
+    el("td",{},choice(r,"registers",[[1,"1 register"],[2,"2 registers"]],w+"size",{then:()=>{if(r.registers===2){r.signed=true;lines();changed()}else lines()}})),el("td",{},Object.assign(choice(r,"signed",[[true,"yes"],[false,"no"]],w+"can be below 0"),{disabled:r.registers===2})),
+    el("td",{},el("button",{className:"quiet","aria-label":w+"remove",disabled:l.readings.length<2,onclick:()=>{l.readings.splice(j,1);lines();changed()}},"Remove")))}))));
+  b.push(el("p",{},el("button",{onclick:()=>{const p=l.readings[l.readings.length-1]||{};const n=reading(p);l.readings.push(n);lines();changed()}},"Add a reading")),el("p",{className:"s"},"Registers count from 0, as on the wire. A manual that says 40001 means holding register 0; 30001 means input register 0."))}
+ const auto=el("details",{open:!!l._open,ontoggle:e=>{Object.defineProperty(l,"_open",{value:e.target.open,writable:true,configurable:true,enumerable:false})}},el("summary",{},m?"Pins and timing":"Pin"),el("div",{className:"row"},pin(l,i,"in","Pin that listens"),m?pin(l,i,"out","Pin that asks"):null,m&&l.through!=="straight"?pin(l,i,"talk","Talk pin (RTS)"):null));
+ if(m)auto.append(el("div",{className:"row"},lab("Ask every (ms)",field(l,"every_ms",null,{num:1,min:1,auto:i+".every_ms",ph:"by itself"})),lab("Late after (ms)",field(l,"late_ms",null,{num:1,min:1,auto:i+".late_ms",ph:"by itself"}))));
+ b.push(auto,el("div",{id:"err"+i}));return el("div",{className:"line"},...b)}));
+ $("addm").disabled=$("addg").disabled=D.lines.length>1;if(D.lines.some(l=>l.protocol==="gps"))$("addg").disabled=true;autos()}
+function names(){const n=new Set();for(const l of D.lines){n.add(l.name);for(const r of l.readings||[])n.add(r.name)}return n}
+function free(b){const n=names();if(!n.has(b))return b;let i=2;while(n.has(b+"_"+i))i++;return b+"_"+i}
+function reading(p){let i=1;const n=names();while(n.has("reading_"+i))i++;return{name:"reading_"+i,address:p.address||1,function:p.function||3,register:p.register==null?0:p.register+(p.registers||1),registers:p.registers||1,signed:true}}
+$("addm").onclick=()=>{const l={name:free("meters"),protocol:"modbus",baud:19200,through:"module",readings:[]};l.readings.push(reading({}));D.lines.push(l);lines();changed()};
+$("addg").onclick=()=>{D.lines.push({name:free("gps"),protocol:"gps",baud:9600,through:"module"});lines();changed()};
+$("name").oninput=()=>{D.name=slug($("name").value);changed()};$("name").onchange=()=>{$("name").value=D.name};$("what").oninput=()=>{D.what=$("what").value;changed()};
+function order(){return D.lines.map((l,i)=>i).sort((a,b)=>(D.lines[a].protocol!=="modbus")-(D.lines[b].protocol!=="modbus")||a-b)}
+function autos(){if(!R||!R.ok)return;const o=order();for(const e of document.querySelectorAll("[data-auto]")){const p=e.dataset.auto.split("."),l=R.design.lines[o.indexOf(+p[0])];if(!l)continue;const v=p[1]==="pins"?(l.pins||{})[p[2]]:l[p[1]];if(e.tagName==="SELECT")e.options[0].textContent=v&&!D.lines[+p[0]].pins[p[2]]?`by itself: ${v}`:"by itself";else e.placeholder=v?`by itself: ${v}`:"by itself"}}
+// ---- check
+function clean(){return JSON.parse(JSON.stringify(D))}
+function changed(){R=null;draft();buttons();clearTimeout(timer);timer=setTimeout(check,250)}
+async function check(){const n=++seq,f=$("fit");for(let i=0;i<D.lines.length;i++)$("err"+i)?.replaceChildren();
+ const need=[];if(!D.board)need.push("Choose a card.");if(!D.lines.length)need.push("Add a line.");if(!D.name)need.push("Give the design a name.");
+ if(need.length){f.replaceChildren(el("p",{},"Still wanted:"),el("ul",{},...need.map(x=>el("li",{},x))));$("wiring").replaceChildren(el("p",{className:"s"},"Shown when the card and the lines are complete."));buttons();return}
+ let r;try{r=await ask("/api/check",{design:clean()})}catch(e){if(n===seq)f.replaceChildren(box("bad",[e.message]));return}
+ if(n!==seq)return;R=r;
+ if(!r.ok){f.replaceChildren(el("p",{className:"state no"},"Not yet"),box("bad",r.problems));$("wiring").replaceChildren(el("p",{className:"s"},"Shown when everything is right."));
+  D.lines.forEach((l,i)=>{const N=[l.name,...(l.readings||[]).map(x=>x.name)].filter(Boolean),p=r.problems.filter(t=>N.some(x=>t.includes(`'${x}'`)));if(p.length)$("err"+i)?.replaceChildren(box("bad",p))});buttons();return}
+ const d=r.design;f.replaceChildren(el("p",{className:"state "+(r.percent>90?"no":r.percent==null?"":"ok")},r.percent==null?"Not known before the build":r.percent>100?"Too big":r.percent>90?"Tight":"Should fit"),r.percent==null?"":el("div",{className:"meter"},el("i",{style:`width:${Math.max(1,Math.min(100,r.percent))}%`})),el("p",{className:"s"},r.size[0].toUpperCase()+r.size.slice(1)+". The build has the last word."),
+  el("dl",{},...d.lines.flatMap(l=>[el("dt",{},l.name),el("dd",{},(l.protocol==="modbus"?`${l.readings.length} reading${l.readings.length>1?"s":""}, one asked every ${l.every_ms} ms; `:"")+"pins "+Object.values(l.pins).join(", "))]),el("dt",{},"design runs at"),el("dd",{},r.hz/1e6+" MHz"),el("dt",{},"to the PC"),el("dd",{},d.report_baud+" baud"+(d.report_baud>115200?" (not tried on a board yet)":""))));
+ const w=r.wiring.map((t,i)=>{const k=t.indexOf("\n"),h=t.slice(0,k).replace(/^[a-z0-9_]+, /,"");return el("details",{open:i===r.wiring.length-1},el("summary",{},h[0].toUpperCase()+h.slice(1)),...t.slice(k).replace(/^\n+/,"").split(/\n+(?=  (?:Look out:|WIRE ))/).map((x,j)=>el("pre",{tabIndex:0,className:x.startsWith("  WIRE ")?"":"wrap"},x.replace(/^  /gm,""))))});
+ $("wiring").replaceChildren(...w);autos();buttons();look()}
+// ---- 4 build
+let stays=false;
+function buttons(){const ok=R&&R.ok,busy=J&&J.running,f=ok&&R.folder,n=[];
+ $("where").textContent=ok?`Folder: ${f.path}. ${f.built?"Built.":f.same?"Made, not built yet.":f.there?"What stands there is of an earlier version; it will be replaced.":"Not made yet."}`:"Complete steps 1 and 2 first.";
+ if(ok&&R.missing)n.push(box("warn",["This PC can not build for the card yet: "+R.missing]));
+ if(ok&&!R.load.can)n.push(box("warn",["How this card is loaded is not known here. Build it, then load it with the maker's tool."]));
+ if(ok&&R.load.stays)n.push(el("div",{className:"warn"},el("label",{className:"tick"},el("input",{type:"checkbox",checked:stays,onchange:e=>{stays=e.target.checked;buttons()}}),el("span",{},"This card keeps what is loaded, also without power. What is in it now is lost. I want that."))));
+ const k=JSON.stringify([ok&&R.missing,ok&&R.load.can,ok&&R.load.stays,stays]);if($("note4").dataset.k!==k){$("note4").dataset.k=k;$("note4").replaceChildren(...n)}
+ $("make").disabled=!ok||busy||f.same;$("build").disabled=!ok||busy||!!R.missing;$("load").disabled=!ok||busy||!f.built||!R.load.can||(R.load.stays&&!stays);$("test").disabled=!ok||busy||!f.built;
+ $("build").className=ok&&!f.built?"go":"";$("load").className=ok&&f.built&&!(J&&J.what==="load"&&J.ok)?"go":"";$("test").className=ok&&f.built&&J&&J.what==="load"&&J.ok?"go":"";$("stop").hidden=!busy}
+async function go(what){try{const r=await ask("/api/"+what,{design:clean(),stays,port:$("port").value});if(R&&R.ok)R.folder=r.folder;if(what==="make"){say(`The folder is made: ${r.folder.path}`,"ok");$("log").hidden=true;J=null;buttons()}else{J={running:true,what};say(WORD[what][0]);buttons();watch()}}catch(e){say(e.message,"no")}}
+for(const w of["make","build","load","test"])$(w).onclick=()=>go(w);$("stop").onclick=()=>ask("/api/stop",{}).catch(()=>{});
+function say(t,k=""){$("job").textContent=t;$("job").className="state "+k}
+const WORD={build:["Building","Built: it fits and is in time","The build stopped: nothing to load"],load:["Loading","Loaded","Not loaded"],test:["Watching the lines","The test passed","The test did not pass"]};
+async function watch(){let j;try{j=await ask("/api/job")}catch(e){say(e.message,"no");setTimeout(watch,2000);return}
+ J=j;if(!j.what){buttons();return}const w=WORD[j.what],L=$("log"),end=L.scrollTop+L.clientHeight>=L.scrollHeight-8;L.hidden=false;L.textContent=j.out.join("\n");if(end)L.scrollTop=L.scrollHeight;
+ const t=j.secs<90?Math.round(j.secs)+" s":Math.floor(j.secs/60)+" min "+Math.round(j.secs%60)+" s";
+ if(j.running){say(`${w[0]} ${j.name}, ${t}`);buttons();setTimeout(watch,700);return}
+ say(`${j.stopped?"Stopped":j.ok?w[1]:w[2]} (${j.name}, ${t})`,j.ok&&!j.stopped?"ok":"no");buttons();check()}
+async function look(){if(!R||!R.ok)return;try{const r=await ask("/api/ports",{design:clean()}),p=$("port"),v=p.value;p.replaceChildren(el("option",{value:""},r.ports.some(x=>x.mine)?"Found: "+r.ports.filter(x=>x.mine).pop().dev:"Not found yet; is the card plugged in?"),...r.ports.map(x=>el("option",{value:x.dev},`${x.dev} ${x.text}`)));p.value=[...p.options].some(o=>o.value===v)?v:""}catch(e){}}
+$("look").onclick=look;
+// ---- open
+function open_(d){D={name:d.name||"",what:d.what||"",board:"",lines:JSON.parse(JSON.stringify(d.lines||[]))};for(const l of D.lines){l.baud??=l.protocol==="gps"?9600:19200;l.through??="module";for(const r of l.readings||[]){r.function??=3;r.registers??=1;r.signed??=true}}
+ $("name").value=D.name;$("what").value=D.what;stays=false;$("job").textContent="";$("log").hidden=true;if(!(J&&J.running))J=null;if(d.board)choose(d.board);else{C=null;$("chosen").hidden=true;$("pick").hidden=false;lines();changed()}}
+$("open").onchange=()=>{const i=$("open").value;open_(i===""?{}:S.saved[i].design)};
+$("find").oninput=cardList;
+(async()=>{try{S=await ask("/api/start")}catch(e){$("fit").replaceChildren(box("bad",[e.message]));return}
+ const g=(t,x)=>{const o=S.saved.map((s,i)=>[s,i]).filter(([s])=>s.example===x);if(o.length)$("open").append(el("optgroup",{label:t},...o.map(([s,i])=>el("option",{value:i},s.design.name+(s.design.what?": "+s.design.what:"")))))};g("Made here",false);g("Examples",true);
+ cardList();let d=null;try{d=JSON.parse(localStorage.getItem("imago_draft"))}catch(e){}
+ open_(d&&Array.isArray(d.lines)?d:{});const j=await ask("/api/job").catch(()=>null);if(j&&j.what&&(j.running||j.name===D.name)){J=j;watch()}})();
+</script></body></html>
