@@ -4,3 +4,4 @@ vivado_out_*/
 __pycache__/
 *_results.txt
 bridges/builds/rw3/build/out/
+bridges/builds/rw4/build/out/

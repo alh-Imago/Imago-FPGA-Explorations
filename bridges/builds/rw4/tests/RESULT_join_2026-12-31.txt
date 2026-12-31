@@ -1,0 +1,6 @@
+right  1198974 words out, 247999 times both at once, 81710 lost in the flood and counted, 0 wrong
+right  noticed: a word of A is lost while others wait (2519191 wrong)
+right  noticed: B is told it went in when A went (2739039 wrong)
+right  noticed: full is seen one word late (1485920 wrong)
+right  noticed: losses are not counted (1 wrong)
+JOIN PASS

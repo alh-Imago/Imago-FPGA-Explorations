@@ -1,0 +1,26 @@
+28 s: Modbus 279 asked, 223 good, 27 refused, 29 silent; GPS 222 good, 2 refused, 21 fixes           right
+   units 1 to 4:    553   1664  -1226   -152 | GPS: 9 satellites, 1 m north 50 m east of the first, 22.5 km/h | refused 27 and 2, silent 29
+the ESP32's clock 2 % fast                                                                           right
+the ESP32's clock 2 % slow                                                                           right
+noticed: the Modbus answer wire is off                                                               right
+      Modbus: no good answer came. The ESP32 hears the Tang, so look at the way back: ESP32 IO17 and IO21, the Tang's TX-O to pin 72, and that the Tang's RTS goes low; Modbus: good answers: the ESP32 counted 103, her
+   the GPS does not care                                                                             right
+noticed: the GPS wire is off                                                                         right
+      GPS: nothing came in on the wire. GPS TX to Tang pin 71, GND to GND, 3.3 V to VCC?; GPS: the ESP32 sent 104 sentences, here 0; GPS: none of the damaged sentences was refused
+   Modbus does not care                                                                              right
+noticed: the two wires into the Tang are changed over                                                right
+      Modbus: no good answer came. The ESP32 hears the Tang, so look at the way back: ESP32 IO17 and IO21, the Tang's TX-O to pin 72, and that the Tang's RTS goes low; Modbus: good answers: the ESP32 counted 103, her
+disturbances on the GPS wire: Modbus 139 asked, 111 good, 13 refused, 15 silent; GPS 103 good, 21 refused, 7 fixes; no wrong reading, Modbus does not care right
+disturbances on the Modbus wire: Modbus 139 asked, 110 good, 13 refused, 16 silent; GPS 111 good, 1 refused, 8 fixes; no wrong reading, GPS does not care right
+noticed: the Modbus answer wire is off for 3 s                                                       right
+      Modbus: 43 of 139 requests without an answer; one in ten is meant to be; Modbus: silences: the ESP32 counted 13, here 43
+   it goes on by itself: 86 good answers                                                             right
+noticed: a GPS word is thrown away when a Modbus word comes at the same time or the queue is busy    right
+      GPS: the Tang says a wrong word on channel 4, wanted something else; GPS: the Tang says word 4, the text on the wire does not; GPS: the Tang says word 4, the text on the wire does not; GPS: the Tang says word 4
+noticed: the words of the two lines are mixed up                                                     right
+      Modbus: the Tang says W without having asked; Modbus: the Tang says W without having asked; Modbus: the Tang says W without having asked; Modbus: the Tang says W without having asked; Modbus: the Tang says W wi
+noticed: the GPS listens on the Modbus wire                                                          right
+      GPS: something came in, but no good sentence. Another speed than 9600 baud?; GPS: the ESP32 sent 104 sentences, here 0; GPS: none of the damaged sentences was refused
+noticed: the GPS holds up the Modbus answers in the ESP32 (no room for a second of sentences)        right
+      Modbus: refused as 'not what was asked for'; Modbus: refused as 'not what was asked for'; Modbus: refused as 'not what was asked for'; Modbus: refused as 'not what was asked for'; Modbus: refused as 'not what w
+TWO LINES rw4, SIMULATION PASS
