@@ -28,6 +28,7 @@ This is not the split cell inside the fabric that ran on the Tang card. The grid
 
     python3 tests/standstill_v2.py             can the parts wait for each other for ever? Seconds
     python3 tests/entrance_v1.py               the entrance alone, 50,000 words, and with five faults: half a minute (iverilog)
+    python3 tests/entrance_v2.py               the entrance in a closed circle with the S-Core: do answers go in while its queue is shut? 3 minutes
     python3 tests/chip_sim_v4.py --n 6         the whole chip with the card script: 5 minutes to compile, 20 to run
     python3 tests/broken_copies_v4.py          with a planted fault each
 

@@ -1,0 +1,4 @@
+fault: group and channel of a copy changed over                   noticed after '1. as it comes up, every unit': FAIL: part 1 None
+fault: a copy does not wait for room                              NOT NOTICED ory: 393 words kept in 15 rows, 391 changes, 29 blocks read: every value and order right | LINES, WIREFABS, S-CORE, MEMORY, SPLITTER wfstk4 PASS (3.8 s) | (27885968 clocks simulated in 1262 s, led 2 off) | 
+fault: rest is reported while copies wait                         NOT NOTICED ory: 393 words kept in 15 rows, 391 changes, 29 blocks read: every value and order right | LINES, WIREFABS, S-CORE, MEMORY, SPLITTER wfstk4 PASS (3.8 s) | (27885968 clocks simulated in 1075 s, led 2 off) | 
+BROKEN COPIES FAIL
