@@ -43,7 +43,7 @@ If the platform exists, the box is not what is new. What may be new is what runs
 
 ## Order of work
 
-1. One real wire, into the **Tang Nano 20K**. The Kintex card has no free pins, only JTAG and PCIe (`gps-chain/builds/wfsens5/LEDGER.md`). A generated bridge, without a wirefab, takes a few hundred LUTs and should fit the Tang; that is not tried. An ESP32 can play the device, with the sketch of wfsens5, which has not run on an ESP32 yet.
+1. One real wire, into the **Tang Nano 20K**. The Kintex card has no free pins, only JTAG and PCIe (`gps-chain/builds/wfsens5/LEDGER.md`). A generated bridge, without a wirefab, with a monitor for the PC takes 11 % of the Tang. An ESP32 can play the device, with a sketch of its own. **Made: [`rw1`](../builds/rw1/README.md)**, simulated, boards pending.
 2. One daughter board, for ordinary pin headers, so that it fits the Tang now and another board later. A real wire to the full design needs a board with pins.
 3. The designer front end, with "small box" as a target; how small a design can get.
 4. Then a bought board.

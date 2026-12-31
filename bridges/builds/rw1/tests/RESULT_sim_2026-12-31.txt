@@ -1,0 +1,23 @@
+36 s together: 358 frames in, 35 refused, 323 sentences out, 315 back at the ESP32 right
+   translation 1.11 to 1.22 microseconds
+the ESP32's clock +2 % off                                                 right
+the ESP32's clock -2 % off                                                 right
+fault: the wire IO17 to 72 is not there                                    right
+      no good frame came in. IO17 to Tang pin 72, GND to GND?; 10 seconds without anything on the wire; the ESP32 got 0 back right, 0 wrong, 90 missing. Tang pin 86 to IO16?
+fault: the wire 86 to IO16 is not there                                    right
+      the ESP32 got 0 back right, 0 wrong, 90 missing. Tang pin 86 to IO16?
+fault: the wire IO17 to 72 comes off after 6 s                             right
+      5 seconds without anything on the wire; the ESP32 got 44 back right, 0 wrong, 44 missing. Tang pin 86 to IO16?
+fault: a damaged frame is let through                                      right
+      the Tang says W14FFFCD1, the bytes on the wire say X1; the Tang says W340005C9, the bytes on the wire say X1; the Tang says W14FFFD8A, the bytes on the wire say X1; the Tang says W34000682, the bytes 
+fault: the channel in the sentence is one too high                         right
+      sentence b'$PSNS,1,-2000*00\r\n', wanted b'$PSNS,0,-2000*01\r\n'; sentence b'$PSNS,2,-889*38\r\n', wanted b'$PSNS,1,-889*3B\r\n'; sentence b'$PSNS,3,222*1F\r\n', wanted b'$PSNS,2,222*1E\r\n'; sentence
+fault: the lowest bit of the value is lost                                 right
+      the Tang says W14FFFC86, the bytes on the wire say W14FFFC87; the Tang says W34000534, the bytes on the wire say W34000535; the Tang says W04FFF854, the bytes on the wire say W4FFF855; the Tang says W
+fault: the sentence's check sum misses a character                         right
+      sentence b'$PSNS,0,-2000*31\r\n', wanted b'$PSNS,0,-2000*01\r\n'; sentence b'$PSNS,1,-889*0A\r\n', wanted b'$PSNS,1,-889*3B\r\n'; sentence b'$PSNS,2,222*2C\r\n', wanted b'$PSNS,2,222*1E\r\n'; sentence
+fault: the ESP32 forgets to damage frames                                  right
+      none of the damaged frames was refused
+fault: every 16th sentence is lost                                         right
+      sentence b'$PSNS,1,-852*3D\r\n', wanted b'$PSNS,0,-1963*0E\r\n'; sentence b'$PSNS,2,259*12\r\n', wanted b'$PSNS,1,-852*3D\r\n'; sentence b'$PSNS,3,1370*28\r\n', wanted b'$PSNS,2,259*12\r\n'; sentence 
+REAL WIRE rw1, SIMULATION PASS
