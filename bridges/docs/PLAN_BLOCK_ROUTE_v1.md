@@ -1,6 +1,6 @@
 # The second way in: choose the blocks (Alan, 1 Jan 2027)
 
-**Steps 1 and 2 are made** (1 Jan, `front/gen_blocks_v1.py`, log front-15), but for the line out: **two designs have passed on the Tang**, log front-16. **The page (step 4) is made as a list**: page 1, step 3, log front-17. In Alan's words: a more direct route, "choose the components and build from there", which leads to page 2, "adding the parts to be watched and the values coming in, assigning variable names as it goes"; by the finished block, "an 8x2 S-Core, or an array of 16x4 wirefab, but no split units".
+**Steps 1 and 2 are made** (1 Jan, `front/gen_blocks_v1.py`, log front-15); **two designs have passed on the Tang**, log front-16. The line out (NMEA text) is made and simulated, log front-19; it waits for the board. Modbus out is next, then [further interfaces](SCOPE_INTERFACES_v1.md). **The page (step 4) is made as a list**: page 1, step 3, log front-17. In Alan's words: a more direct route, "choose the components and build from there", which leads to page 2, "adding the parts to be watched and the values coming in, assigning variable names as it goes"; by the finished block, "an 8x2 S-Core, or an array of 16x4 wirefab, but no split units".
 
 The form (page 1) asks what is on the lines. This route asks what shall be inside. Both write a description, and from there on everything is the same: build, load, page 2, page 3.
 

@@ -1,0 +1,36 @@
+refused: a value that does not come in                                                                           right
+refused: the same value twice                                                                                    right
+refused: a speed that is none                                                                                    right
+refused: a pin that is taken                                                                                     right
+refused: a pin that carries a supply, or is not there                                                            right
+refused: to take from a line out                                                                                 right
+refused: to watch a line out                                                                                     right
+refused: two lines out                                                                                           right
+refused: no list                                                                                                 right
+refused: a misspelt key                                                                                          right
+made again from its own design.json it is the same design                                                        right
+the wiring names the wire, and what each number is                                                               right
+line_out: 120 sentences heard by the ESP32 with the right value, 0 wrong, 0 damaged                              right
+a line straight into a line out; registers without sign, and no list of values: 111 sentences heard by the ESP32 with the right value, 0 wrong, 0 damaged right
+each value only every 2 s: 33 sentences heard by the ESP32 with the right value, 0 wrong, 0 damaged              right
+more than 4800 baud can carry: the newest goes: 284 sentences heard by the ESP32 with the right value, 0 wrong, 0 damaged right
+a register without sign, scaled over all of its 65,535: 120 sentences heard by the ESP32 with the right value, 0 wrong, 0 damaged right
+a line out beside another block: 120 sentences heard by the ESP32 with the right value, 0 wrong, 0 damaged       right
+a GPS alone; the position stays out: 60 sentences heard by the ESP32 with the right value, 0 wrong, 0 damaged    right
+   [7, 7, 7, 7, 5] in 14 s                                                                                       right
+   and there are numbers above half of the range: ['E ESP32 hears: $PSNS,0,9758*2D']                             right
+   the position is in nothing that goes out                                                                      right
+the ESP32's clock -1.5 %: 120 sentences heard by the ESP32 with the right value, 0 wrong, 0 damaged              right
+the ESP32's clock +1.5 %: 120 sentences heard by the ESP32 with the right value, 0 wrong, 0 damaged              right
+noticed: a wrong number in the scale: chart: $PSNS,0,457: pressure should be near 456.5, 639.0, 730.3            right
+noticed: two values changed over: chart: $PSNS,1,365: outside should be near -1080.4, -1013.8, -947.2            right
+noticed: a value that sticks: chart: $PSNS,3,1333: unit_4 should be near 1444.0, 1518.0, 1555.0                  right
+noticed: a wrong check sum: chart: 119 sentences came to the ESP32, all of them damaged or with a wrong check sum right
+noticed: a minus that is missing: chart: $PSNS,1,01080: outside should be near -1080.4, -1013.8, -947.2          right
+noticed: the wire is off: chart: the ESP32 hears nothing it can read on the line out. The wire goes from board pin 76 to its IO23 right
+without an ESP32 the test says that nobody listened                                                              right
+an older sketch in the ESP32 is named                                                                            right
+two Modbus lines: made, and it says that the ESP32 can not listen                                                right
+   and why                                                                                                       right
+FRONT, LINE OUT PASS
+(placed for the Tang, same design, with --build: line_out 6629/20736 LUT4, 61.41 MHz)

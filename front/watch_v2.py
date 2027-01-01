@@ -7,6 +7,7 @@
   --port /dev/ttyUSBx   the board's port      --esp /dev/ttyUSBy   the port of the ESP32 that plays the devices (not needed)
 What the board says is compared with the bytes on the lines, worked out here again on its own."""
 import json, os, re, select, sys, time
+from fractions import Fraction
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import rw3_monitor_v1 as GP; from rw3_monitor_v1 import ports
 class Port(GP.Port):
     SETTLE = 0.8
@@ -94,11 +95,60 @@ class Modbus:
             if n["good"] > 20 and not n["refused"]: r.append("none of the damaged answers was refused")
         elif n["good"] and n["refused"] + n["none"] > 2 + n["asked"] // 50: r.append("%d refused and %d without an answer, of %d" % (n["refused"], n["none"], n["asked"]))
         return r
+class Out:
+    """a line out, heard by the ESP32: every sentence against the exact sum from what came in on the lines. The two come over different USB lines, so a sentence may belong to the last three numbers before it or the next two after it"""
+    def __init__(s, spec): s.spec = spec; s.S = {q["number"]: q for q in spec["sends"]}; s.raw = {tuple(q["of"]): [0, []] for q in spec["sends"]}; s.todo = []; s.n = dict(right=0, wrong=0, sums=0, early=0); s.per = {k: 0 for k in s.S}; s.since = {k: None for k in s.S}; s.bad = []; s.live = s.any = False; s.chars = None; s.old = {}
+    def want(s, q, r):
+        r += 65536 if r < 0 and not q["signed"] else 0; return max(-8388608, min(8388607, r * Fraction(q["k"]) + Fraction(q["o"])))
+    def word(s, v):
+        k = (v >> 24 & 15, v >> 28)
+        if k in s.raw: h = s.raw[k]; h[0] += 1; h[1] = (h[1] + [signed(v)])[-8:]; s.settle()
+    def settle(s, end=False):
+        rest = []
+        for x in s.todo:
+            k, v, n0, t = x; q = s.S[k]; n, L = s.raw[tuple(q["of"])]
+            near = [r for i, r in enumerate(L, n - len(L)) if n0 - 3 <= i < n0 + 2]; ok = any(abs(s.want(q, r) - v) <= Fraction(51, 100) for r in near)     # 0.01 more than rounding: the card's factor has 32 bits
+            if ok:
+                s.n["right"] += 1; s.per[k] += 1; s.old[k] = v
+            elif n < n0 + 2 and not end: rest.append(x)
+            elif n0 < 3 or end: s.n["early"] += 1                                       # what it belongs to was before we began to look, or comes after
+            else: s.n["wrong"] += 1; s.bad.append("$%s: %s should be near %s" % (t, q["name"], ", ".join("%.1f" % float(s.want(q, r)) for r in near[-3:])))
+        s.todo = rest
+    def text(s, t):
+        m = re.search(r"ESP32 listens on IO\d+: (\d+) characters", t)
+        if m: s.live = True; s.chars = int(m[1]); return
+        m = re.search(r"ESP32 hears: (.*)", t.strip())
+        if not m: return
+        t = m[1]; m = re.fullmatch(r"\$(PSNS,(\d{1,2}),(-?\d+))\*([0-9A-F]{2})", t); x = 0; s.live = True
+        for c in (m[1] if m else ""): x ^= ord(c)
+        if not m or x != int(m[4], 16): s.n["sums"] += s.any; s.any = True; return        # the first may have begun before we listened
+        s.any = True; k = int(m[2])
+        if k not in s.S: s.bad.append("$%s: there is no value %d on this line" % (m[1], k)); return
+        if s.since[k] is None: s.since[k] = s.raw[tuple(s.S[k]["of"])][0]
+        s.todo.append((k, int(m[3]), s.raw[tuple(s.S[k]["of"])][0], m[1])); s.settle()
+    def verdict(s, esp):
+        """esp: whether anything at all was heard of the ESP32"""
+        r = []; n = s.n; s.settle(True); pin = s.spec["pins"]["out"]
+        if not s.spec["heard"] or not esp: return r
+        if not s.live: return ["the ESP32 says nothing of the line out. Does it hold the sketch of this design? Each design has its own"]
+        if n["sums"] and not n["right"] and not n["wrong"]: return ["%d sentences came to the ESP32, all of them damaged or with a wrong check sum" % n["sums"]]
+        if not any(s.per.values()) and not n["wrong"]: return ["the ESP32 hears nothing it can read on the line out%s. The wire goes from board pin %s to its IO23" % (" (%d characters came)" % s.chars if s.chars else "", pin)]
+        r += s.bad[:3] + (["%d more sentences with a wrong value" % (len(s.bad) - 3)] if len(s.bad) > 3 else [])
+        if n["sums"] > 1: r.append("%d sentences were damaged on the way to the ESP32" % n["sums"])
+        for k, q in s.S.items():
+            had = s.raw[tuple(q["of"])][0]; due = had - (s.since[k] or 0)
+            if not s.per[k] and had > 3 and not (s.spec["every_ms"] > 5000): r.append("%s never came out" % q["name"])
+            elif s.spec["room"] and not s.spec["every_ms"] and s.per[k] < due - max(3, due // 20): r.append("%s: %d came in, and only %d went out" % (q["name"], due, s.per[k]))
+        return r
+    def say(s, esp):
+        if not s.spec["heard"]: return "not listened to: the ESP32 has no port left for it in this design"
+        if not esp: return "not listened to: no ESP32 on this PC"
+        return "%d sentences heard by the ESP32 with the right value, %d wrong, %d damaged" % (s.n["right"], s.n["wrong"], s.n["sums"])
 class Watch:
     def __init__(s, D):
         s.D = D; s.J = []; s.odd = []; s.at = None; s.heard = None; s.lost0 = None; s.esp = {}
         for l in D["lines"]: s.J.append(Modbus(l) if l["protocol"] == "modbus" else GP.Watch())
-        s.own = {r["channel"]: i for i, l in enumerate(D["lines"]) if l["protocol"] == "modbus" for r in l["readings"]}; s.gps = next((i for i, l in enumerate(D["lines"]) if l["protocol"] == "gps"), None)
+        s.own = {r["channel"]: i for i, l in enumerate(D["lines"]) if l["protocol"] == "modbus" for r in l["readings"]}; s.gps = next((i for i, l in enumerate(D["lines"]) if l["protocol"] == "gps"), None); s.outs = [(b["name"], Out(b)) for b in D.get("blocks", []) if b.get("sends")]; s.heardesp = False
     def line(s, t):
         t = t.strip()
         if not re.fullmatch(r"[BT][01][0-9A-F]{2}|[XN][01][0-9A-F]|D[01][0-9A-F]{4}|C[01][0-9A-F]{16}|V[0-9A-F]{9}|W[0-9A-F]{8}|S[0-9A-F]{16}", t): return
@@ -106,7 +156,7 @@ class Watch:
         if k == "V":                                                                       # the block route: a word at a watch, [watch, word] counted here, looked at on page 2
             s.seen = getattr(s, "seen", 0) + 1
         elif k == "W":
-            v = int(t[1:], 16); kind = v >> 25 & 7
+            v = int(t[1:], 16); kind = v >> 25 & 7; [o.word(v) for _, o in s.outs]
             if kind == 2 and v >> 28 in s.own: s.J[s.own[v >> 28]].line("W", v)
             elif kind == 3 and s.gps is not None: s.J[s.gps].line(t)
             else: s.odd.append("a reading of no line: %08X" % v)
@@ -123,6 +173,7 @@ class Watch:
             elif k in "BX": s.J[i].line(k + t[2:])
             elif k == "C": s.J[i].line("C" + t[2:10] + t[14:18] + "0000")
     def esp32(s, t):
+        s.heardesp = s.heardesp or "ESP32 " in t; [o.text(t) for _, o in s.outs]
         m = re.search(r"(?:line (\d): )?heard (\d+) requests; answered (\d+), damaged (\d+), kept silent (\d+)", t); q = None
         if m: i = int(m[1]) if m[1] else next((i for i in range(len(s.J)) if i != s.gps), None); q = tuple(map(int, m.groups()[1:]))
         else: q = GP.espline(t); i = s.gps
@@ -148,6 +199,7 @@ class Watch:
         if s.heard is None: return ["the board did not say which design it holds"]
         r = list(s.odd)
         for i, (l, j) in enumerate(zip(s.D["lines"], s.J)): e = s.esp.get(i); still = e and e[1] == e[0] and i != s.gps and not j.n["good"]; e = e if e and e[1] != e[0] else None; r += ["%s: %s" % (l["name"], x.replace("Tang pin 72", "pin %s" % l["pins"]["in"])) for x in j.verdict(e)] + (["%s: the ESP32 is there, but hears nothing of what is asked. Does it hold the sketch of this design, %s_player? Each design has its own. If it does, look at the wires" % (l["name"], s.D["name"])] if still else [])
+        for n, o in s.outs: r += ["%s: %s" % (n, x) for x in o.verdict(s.heardesp)]
         return r
     def report(s, secs):
         R = s.verdict(); L = ["%s (%s), %s, %.0f s%s" % (s.D["name"], s.D["id"], time.strftime("%Y-%m-%d %H:%M"), secs, ", devices played by the ESP32" if s.esp else "")]; nofix = False
@@ -157,6 +209,7 @@ class Watch:
             else:
                 L.append("%s: asked %d times: %d good answers, %d refused, %d without an answer; %d stray bytes" % (l["name"], n["asked"], n["good"], n["refused"], n["none"], n["stray"]))
                 if j.d: L.append("    from the end of a request to its good answer: %.1f to %.1f ms" % (min(j.d) / 1000, max(j.d) / 1000))
+        L += ["%s: %s" % (n, o.say(s.heardesp)) for n, o in s.outs]
         L += ["  - " + x for x in R[:10]] + ["%s %s" % (s.D["name"], "FAIL" if R else "PASS, BUT THE GPS HAS NO FIX YET" if nofix else "PASS")]; return L, bool(R)
 def mine(D, P):
     """which port is the card's: by its USB number and the name it gives; if the design does not know that, the only one that is no ESP32"""
@@ -194,7 +247,7 @@ def main(a):
                 told += step
                 if w.at is None: print("   nothing from the board yet. Loaded? (python3 watch_v2.py ports)", flush=True)
                 elif w.other(): print("   the board holds another design: load this one", flush=True)
-                elif what == "test": print("  %2d s: %s" % (told, "; ".join("%s %d good, %d refused" % (l["name"], j.n["good"], j.n["refused"]) for l, j in zip(D["lines"], w.J)) + "; %d not right" % (len(w.odd) + sum(len(j.bad) for j in w.J))), flush=True)
+                elif what == "test": print("  %2d s: %s" % (told, "; ".join("%s %d good, %d refused" % (l["name"], j.n["good"], j.n["refused"]) for l, j in zip(D["lines"], w.J)) + "".join("; %s %d sentences" % (n, o.n["right"]) for n, o in w.outs) + "; %d not right" % (len(w.odd) + sum(len(j.bad) for j in w.J) + sum(len(o.bad) for _, o in w.outs))), flush=True)
                 else: print(w.now(show), flush=True)
     except KeyboardInterrupt: print()
     L, bad = w.report(time.monotonic() - t0); print("\n".join(L))

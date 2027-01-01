@@ -69,4 +69,20 @@ def taps(every, change=None):
     I = {i: [b for k, a, b in X if k == "in" and a == str(i)] for i in range(3)}; O = {i: [b for k, a, b in X if k == "out" and a == str(i)] for i in range(3)}; return I, O, int(X[-1][1])
 I, O, lost = taps(0); n = sum(map(len, I.values())) - sum(map(len, O.values())); ck("taps: too much on purpose: %d of %d lost, and that is what it says" % (n, sum(map(len, I.values()))), n == lost > 0 and all(set(O[i]) <= set(I[i]) and O[i] == sorted(O[i], key=I[i].index) for i in O), (n, lost))
 I, O, lost = taps(5000); ck("taps: one word of a channel in 5,000 clocks: %d of %d at that place, all of the others" % (len(O[1]), len(I[1])), lost == 0 and O[0] == I[0] and O[2] == I[2] and 4 * 16 <= len(O[1]) <= 5 * 16 + 16, (len(O[1]), lost))
+def newest(busy, every=0, change=None):
+    """words of 5 names, 4 of them wanted, the name 7C in two groups; the line takes one every BUSY clocks"""
+    X = run(HEAD + "integer t = 0; reg v = 0; reg [31:0] w = 0; always @(posedge clk) if (!rst) begin t <= t + 1; v <= t < 60000 && ($random(seed) & 63) == 0; case ($random(seed) & 7) 0: w <= {8'hC7, t[23:0]}; 1: w <= {8'hC4, t[23:0]}; 2: w <= {8'h04, t[23:0]}; 3: w <= {8'h1F, t[23:0]}; default: w <= {8'h24, t[23:0]}; endcase if (v) $display(\"in %%h\", w); end\nwire qv; wire [31:0] q; wire [15:0] over; integer b = 0; wire qr = (b == 0); always @(posedge clk) if (rst) b <= 0; else if (qv && qr) begin b <= %d; $display(\"out %%h %%0d\", q, t); end else if (b != 0) b <= b - 1; wf_newest_v1 #(.M(4), .NAME({8'hF1, 8'h40, 8'h4C, 8'h7C}), .EVERY(%d)) f (.clk(clk), .rst(rst), .v(v), .w(w), .qv(qv), .q(q), .qr(qr), .n_over(over)); initial #650000 begin $display(\"over %%0d\", over); $finish; end endmodule" % (busy, every), [R + "wf_newest_v1.v"], change)
+    names = {0xC7: 0, 0xC4: 1, 0x04: 2, 0x1F: 3}; came = {i: [] for i in range(4)}; went = {i: [] for i in range(4)}; old = 0; seen = 0
+    for x in X:
+        if x[0] == "in": n = names.get(int(x[1][:2], 16)); n is not None and came[n].append(int(x[1][2:], 16))
+        elif x[0] == "out":
+            i = int(x[1][0], 16); u = int(x[1][2:], 16); seen += 1
+            if x[1][1] != "0" or i > 3 or u not in came[i][-2:]: old += 1                       # the word it holds ready may be one older than the newest
+            else: went[i].append((u, int(x[2])))
+        else: over = int(x[1])
+    return old, came, went, over
+o, c, w, v = newest(0); ck("newest: a fast line gets every word of its names once, and no other", o == 0 and v == 0 and all([u for u, _ in w[i]] == c[i] and len(c[i]) > 80 for i in c), (o, v, [(len(c[i]), len(w[i])) for i in c]))
+o, c, w, v = newest(400); ck("newest: a slow line gets the newest, each name in its turn, and the rest is counted: %d sent, %d replaced" % (sum(map(len, w.values())), v), o == 0 and v == sum(len(c[i]) - len(w[i]) for i in c) and all(w[i] and w[i][-1][0] == c[i][-1] for i in c) and max(map(len, w.values())) - min(map(len, w.values())) < 4, (o, v, [(len(c[i]), len(w[i])) for i in c]))
+o, c, w, v = newest(3, 10000); ck("newest: each name once in 10,000 clocks: %s in 60,000" % [len(x) for x in w.values()], o == 0 and all(6 <= len(x) <= 7 for x in w.values()))
+ck("   noticed: a word that is sent and stays there", newest(3, 0, ("else if (go && i == k) fresh[k] <= 1'b0", "else if (0) fresh[k] <= 1'b0"))[1:3] != newest(3)[1:3])
 shutil.rmtree(T); print("BLOCKS, PARTS", "FAIL" if bad else "PASS"); sys.exit(bad > 0)

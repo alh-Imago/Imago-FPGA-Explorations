@@ -16,4 +16,8 @@ scale: 200 meanings at random, 7,500 numbers, those that do not fit stay at the 
    noticed: one shift too few                                                                                    right
 taps: too much on purpose: 112 of 2627 lost, and that is what it says                                            right
 taps: one word of a channel in 5,000 clocks: 64 of 2400 at that place, all of the others                         right
+newest: a fast line gets every word of its names once, and no other                                              right
+newest: a slow line gets the newest, each name in its turn, and the rest is counted: 152 sent, 330 replaced      right
+newest: each name once in 10,000 clocks: [7, 7, 7, 7] in 60,000                                                  right
+   noticed: a word that is sent and stays there                                                                  right
 BLOCKS, PARTS PASS

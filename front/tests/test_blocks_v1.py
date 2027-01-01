@@ -2,29 +2,12 @@
 """test_blocks_v1.py [SECONDS] [--build]: gen_blocks_v1.py: what it refuses; its designs in simulation with the ESP32 sketch, watched by watch_v2.py and by page 2's own reader, each number at a watch against the exact sums; planted faults. --build: also placed for the Tang."""
 import copy, json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
-H = os.path.dirname(os.path.abspath(__file__)); F = H + "/.."; RW4 = F + "/../bridges/builds/rw4"; sys.path[:0] = [F, RW4 + "/card"]; import gen_lines_v2 as G, gen_blocks_v1 as B, units_v1 as U, use_v1 as P, watch_v2 as W
+H = os.path.dirname(os.path.abspath(__file__)); F = H + "/.."; RW4 = F + "/../bridges/builds/rw4"; sys.path[:0] = [H, F, RW4 + "/card"]; import gen_lines_v2 as G, gen_blocks_v1 as B, units_v1 as U, use_v1 as P, watch_v2 as W
 A = [x for x in sys.argv[1:] if x != "--build"]; S = int(A[0]) if A else 14; bad = 0; D = lambda n: json.load(open(F + "/blocks/%s.json" % n)); T = tempfile.mkdtemp(prefix="blk_")
 def ck(name, ok, more=""):
     global bad; bad += not ok; print("%-108s %s%s" % (name, "right" if ok else "WRONG ", "" if ok else more), flush=True)
-def sim(d, out, change=None, ino=None):
-    """builds the simulation of a made folder; ino: another sketch than its own"""
-    o = tempfile.mkdtemp(prefix="s_", dir=T); n = d["name"]; [shutil.copy(out + "/rtl/" + f, o) for f in os.listdir(out + "/rtl")]; shutil.copy(out + "/%s_top.v" % n, o); shutil.copy(H + "/lines_main_v2.cpp", o); shutil.copy(H + "/stub/Arduino.h", o); shutil.copy(ino or out + "/esp32/%s_player/%s_player.ino" % (n, n), o + "/sketch.cpp")
-    for f, a, b in [change] if change else []: s = open(o + "/" + f).read(); assert s.count(a) == 1, (f, a, s.count(a)); open(o + "/" + f, "w").write(s.replace(a, b))
-    L = d["lines"]; w = ["0,0,0", "0,0,0"]
-    for i, l in enumerate(L): w[i] = "%d,%s,%s" % (l["baud"], G.PLAY[i]["rx"][2:], G.PLAY[i]["tx"][2:]) if l["protocol"] == "modbus" else "%d,-1,4" % l["baud"]
-    asks = lambda i: i < len(L) and L[i]["protocol"] == "modbus"; top = "V%s_top" % n
-    hz = G.man_v1.role(G.man_v1.card(d["board"]), "clock")["hz"]; open(o + "/bufg.v", "w").write("module BUFG (input wire I, output wire O); assign O = I; endmodule\n") if "BUFG" in open(out + "/%s_top.v" % n).read() else None; df = ["HZ %d" % hz, "USBCPB ((double)HZ / %d)" % d["report_baud"], "TOP " + top, 'TOPH "%s.h"' % top, "WANT0 " + w[0], "WANT1 " + w[1], "SET1(b) " + ("(d->LINE1_IN = (b))" if len(L) > 1 else "(void)(b)")] + ["OUT%d %s" % (i, "d->LINE%d_OUT" % i if asks(i) else "1") for i in (0, 1)]; open(o + "/conf.h", "w").write("".join("#define %s\n" % x for x in df))
-    r = subprocess.run(["verilator", "--cc", "--exe", "--build", "-O3", "-Wno-fatal", "-Wno-lint", "-Wno-style", "--top-module", n + "_top", "-CFLAGS", "-O2 -I" + o, "-Mdir", o + "/o"] + [o + "/" + f for f in sorted(os.listdir(o)) if f.endswith((".v", ".cpp"))], capture_output=True, text=True)
-    if r.returncode: print(r.stdout[-2500:], r.stderr[-1500:]); sys.exit(1)
-    return o + "/o/" + top
-def lines(exe, t=S, err=0, fault=0): return subprocess.run([exe, str(t), str(err), str(fault)], capture_output=True, text=True).stdout.splitlines()
-def judge(d, X):
-    w = W.Watch(d)
-    for x in X:
-        if x[0] == "T": w.line(x[2:])
-        elif x[0] == "E": w.esp32(x[2:])
-        else: w.odd.append(x)
-    return w, w.verdict()
+import bench_v1; from bench_v1 import sim, judge, lines as _lines
+def lines(exe, t=S, err=0, fault=0): return _lines(exe, t, err, fault)
 def say(w): return "; ".join("%s %d good, %d refused%s" % (l["name"], j.n["good"], j.n["refused"], ", %d silent" % j.n["none"] if "none" in j.n else ", %d fixes" % j.n["fixes"]) for l, j in zip(w.D["lines"], w.J))
 def ofline(R, d, i): return [x for x in R if x.startswith(d["lines"][i]["name"] + ": ")]
 # ---- what is refused, and that it says why
@@ -65,4 +48,4 @@ w, r = judge(d1, lines(sim(d1, o1, ("wf_taps_v1.v", "assign q = h[32*sel +: 32];
 if "--build" in sys.argv:
     made["forked"] = (d3, 0, o3)
     for n, x in made.items(): r = subprocess.run(["bash", x[2] + "/build.sh"], capture_output=True, text=True); ck("%s for the Tang: %s" % (n, " ".join(re.findall(r"LUT4: *\d+/ *\d+ +\d+%|[\d.]+ MHz \(PASS[^)]*\)", r.stdout))), r.returncode == 0 and "made: out/" in r.stdout, r.stdout[-300:] + r.stderr[-300:])
-shutil.rmtree(T, ignore_errors=True); print("FRONT, BLOCKS", "FAIL" if bad else "PASS"); sys.exit(bad > 0)
+shutil.rmtree(T, ignore_errors=True); bench_v1.clean(); print("FRONT, BLOCKS", "FAIL" if bad else "PASS"); sys.exit(bad > 0)

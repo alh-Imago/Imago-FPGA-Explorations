@@ -13,7 +13,7 @@ The page is for this PC only: nothing else in the network can open it, and other
 |---|---|
 | 1. The card | 280 cards of [`man/`](../man/README.md) to search; the ones that can not take lines say why. A card of your own: `python3 man/add_v1.py` |
 | 2. The lines | Modbus or GPS, speed, module or straight, the readings. Pins and timing are chosen by itself, or by you. What can not work is said at once, beside the line |
-| 3. Inside the card | may stay empty. Or: scale values into another unit in the card itself, join streams, copy a value under a second name, and pick what is watched |
+| 3. Inside the card | may stay empty. Or: scale values into another unit in the card itself, join streams, copy a value under a second name, send values out on a wire of their own, and pick what is watched |
 | 4. Wiring | which wire goes where, and what to look out for |
 | 5. Build and load | makes the folder in `front/made/NAME`, builds (stops if it does not fit or misses its timing), loads, tests for 30 seconds. A design that was changed since the build can not be loaded |
 | 6. What the values mean | opens page 2, with the card or with made-up values; from there page 3 |
@@ -39,7 +39,7 @@ The card sends bare numbers. On page 2 you say once what they mean: 0 to 256 is 
 
 Page 2 has a button that makes one to start from. `/d/NAME/values` and `/d/NAME/names` give the same to a program. A value that is not fresh is `null`, with the reason; the box shows `--`. Above or below the sensor's range it is still shown, and marked `outside`.
 
-Only this PC can open it. With `--open` others in the network can read values, names and your pages, and change nothing. The GPS position is given out and logged only after a tick on page 2. Nothing can be set yet: these designs send nothing out.
+Only this PC can open it. With `--open` others in the network can read values, names and your pages, and change nothing. The GPS position is given out and logged only after a tick on page 2. Nothing can be set yet.
 
 `front/made/` is not kept by git. Your meanings (`meaning.json`), pages and log stay when a design is made again, but copy them elsewhere if they matter.
 
@@ -64,6 +64,14 @@ On page 1 this is step 3, "Inside the card". The same as a file: a design is a l
 
 Blocks so far: Modbus line, GPS, join, split, and **scale**, which does in the card what page 2 does on the PC: 0 to 256 becomes 0 to 98.7 atm, with one multiplication and one addition. What is watched gets a name and stands on page 2 like any other value. Page 1 opens, changes, builds, loads and tests such a design. **Both examples have passed on the Tang, and so has a design put together on the page** (1 January).
 
+**Line out** (`nmea_out`): chosen values leave the card as text on one more wire, for a plotter, a logger or another controller:
+
+    $PSNS,0,4656*HH        number 0 is the first value chosen, here pressure in 1/100 atm: 46.56. HH is the check sum
+
+The number goes without its decimal point; `WIRING.txt` and page 1 say what each one is. Each value is sent when it comes in, or only every so many ms; if the line is too slow for all, the newest goes. It never holds up the rest of the design. **The ESP32 that plays the devices also listens to this wire** (its IO23), and the test compares every sentence with what came in on the lines. That works with one Modbus line, a GPS, or both if the GPS has the speed of the line out. 3.3 V only: NMEA instruments on a boat want a level changer. `$PSNS` is our own sentence, not one that a chart plotter knows. Example: `blocks/line_out.json`.
+
+**Further interfaces** (old PIC kit, I2C, pulses, ...) and how each would be tested: [`SCOPE_INTERFACES_v1.md`](../bridges/docs/SCOPE_INTERFACES_v1.md).
+
 ## By hand
 
 Without the page, the same:
@@ -75,7 +83,7 @@ Without the page, the same:
 
 **Which cards.** 80 can take lines: 29 have been built and placed with the open tools, 44 are written for Vivado or Quartus and not built, 5 chips are too small, 2 have pins for a straight device only. The list: [`CARDS.md`](CARDS.md). **On a real board only the Tang Nano 20K has run**: `two_lines`, from page to live values, PASS on 1 January. Most other cards are described from published files: compare the pins with the card's papers before you wire.
 
-**What goes in:** one or two lines, each either Modbus RTU (the board asks) or a GPS (one of them). No wirefab, no S-Core, nothing sent out but the questions. Log: [`LEDGER.md`](LEDGER.md).
+**What goes in:** one or two lines, each either Modbus RTU (the board asks) or a GPS (one of them). No wirefab, no S-Core. Only a design by blocks can send values out. Log: [`LEDGER.md`](LEDGER.md).
 
 | design | what |
 |---|---|
@@ -122,4 +130,4 @@ Every byte on the lines, and what the board made of them. `watch_v2.py` works th
 - **An ESP32 that plays the devices needs the sketch of the same design** (`front/made/NAME/esp32/NAME_player/`). With that of another design the card asks and nobody answers.
 - **Straight lines only.** A sensor whose curve bends (many temperature probes) would need a table of points: not made.
 
-Tests: `python3 front/tests/test_front_v2.py 14 --build` (half an hour), `python3 front/tests/test_page_v1.py --browser`, `python3 front/tests/test_use_v1.py --browser`, `python3 front/tests/test_list_v1.py --browser`, `python3 front/tests/sweep_v1.py` (every card, half an hour).
+Tests: `python3 front/tests/test_front_v2.py 14 --build` (half an hour), `python3 front/tests/test_page_v1.py --browser`, `python3 front/tests/test_use_v1.py --browser`, `python3 front/tests/test_list_v1.py --browser`, `python3 front/tests/test_blocks_v1.py 14 --build`, `python3 front/tests/test_out_v1.py 14 --build` (the line out), `python3 front/tests/sweep_v1.py` (every card, half an hour).

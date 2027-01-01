@@ -194,3 +194,30 @@ Alan, first to use step 3: after a new name was typed for a scaled value, the li
 ### front-18 (1 Jan 2027): a design put together on the page, on the real card, PASS
 
 Alan, without touching a file: `two_lines` opened on page 1, renamed `my_blocks`, a scale added in step 3, one value picked to watch; built, loaded and tested from the page (id 498E10DA). Meters 240 good, 30 refused, 30 silent of 301 asked; GPS 237 good, 3 refused; nothing not right. His picture of page 2 shows one value more than the lines give, `pressure`: raw -113 gave 46.56 atm (exact 46.558). So the picking of values in the card has run on the board too.
+
+### front-19 (1 Jan 2027): a line out, NMEA text on a wire of its own; not on a board yet
+
+Until now a design could only tell the PC. The new block `nmea_out` sends chosen values out of the card on one more wire: `$PSNS,number,value*check`. It takes from any block, asks for the speed, which values, a pin, and if wanted "each only every so many ms".
+
+- **Made of what has run:** the text maker is `wf_nmea_tx_v1`, which sent its sentences over a real wire on 31 December (build rw1), unchanged. New is `wf_newest_v1` in front of it: of each value the newest waits until the line has room, so a slow line never holds up the rest. Its numbers are its own (0 for the first value chosen), because two values may share a channel, and the old sentence had room for the channel only.
+- **The ESP32 listens as well** (sketch version 2, IO23) and hands every sentence to the PC. `watch_v2.py` works out from the bytes on the lines what it should have said. The GPS text and this wire use the two sides of one serial port, so both must have the same speed; with two Modbus lines no port is left. Then the design is still made, and the wiring and the test say that nobody listens.
+- Page 1, step 3: "Add a line out". The position is sent only if it is ticked.
+- `front/tests/bench_v1.py`: the simulation taken out of `test_blocks_v1.py`, for both tests.
+
+| simulated, 14 s each, the ESP32 sketch listening | right | wrong |
+|---|---|---|
+| `blocks/line_out.json`: pressure in atm, temperature in °F, two bare readings, speed in km/h | 120 | 0 |
+| the same, the ESP32's clock 1.5 % off, both ways | 120 each | 0 |
+| a line straight into a line out, no blocks between | 111 | 0 |
+| each value every 2 s | 33 | 0 |
+| more than 4800 baud can carry | 284 | 0 |
+| a line out beside another block | 120 | 0 |
+| a GPS alone | 60 | 0 |
+
+Six planted faults are all noticed (wrong factor, values changed over, a value that sticks, wrong check sum, a lost minus, the wire off). Placed for the Tang: `line_out` 6,629 LUT4 (31 %), 61.4 MHz.
+
+**A fault of front-15 found on the way.** A Modbus register marked "never below 0" was worked out wrongly in the card when it held more than 32,767: the line hands on 16 bits with sign, page 2 puts that right on the PC, and the scale in the card did not. Now the blocks get such a register without sign. No design that ran on the board had one; those are the same chips as before (D7C721A2, D341BBD4). Simulated over the upper half of the range.
+
+Also seen: placing a small design with the open tools took over 4 minutes here in one case, nearly all of it on one clock-like net. The page's test now waits longer.
+
+**Next interfaces:** [`SCOPE_INTERFACES_v1.md`](../bridges/docs/SCOPE_INTERFACES_v1.md), written today: async serial for old PIC kit, I2C, pulses, 1-Wire and others, each with who plays it in the test.

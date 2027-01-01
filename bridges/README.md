@@ -11,6 +11,7 @@ Add-on halves around the wirefab: one strips an outside protocol down to the 32-
 - [`docs/SCOPE_v2_CAN.md`](docs/SCOPE_v2_CAN.md): plan for CAN and the buffer on the way out.
 - [`docs/PLAN_JOIN_v1.md`](docs/PLAN_JOIN_v1.md): order of work for joining the bridges to the wirefab.
 - [`docs/SCOPE_PICKER_v1.md`](docs/SCOPE_PICKER_v1.md): plan for a picker: choose the interfaces, get the design.
+- [`docs/SCOPE_INTERFACES_v1.md`](docs/SCOPE_INTERFACES_v1.md): more interfaces (old serial, I2C, pulses, 1-Wire, ...), each with how it is tested.
 - [`LEDGER.md`](LEDGER.md)
 
 Part of [Imago-FPGA-Explorations](../README.md). Licences: code MIT, hardware files CERN-OHL-P.
