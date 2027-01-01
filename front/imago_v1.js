@@ -29,11 +29,14 @@
   }
   const put = (e, t) => { if (e.textContent !== t) e.textContent = t };
   async function get(p) { const r = await fetch(p, { cache: "no-store" }); if (!r.ok) throw Error(r.status); if (r.headers.has("X-Imago-Good")) { good = r.headers.get("X-Imago-Good") === "1"; note = decodeURIComponent(r.headers.get("X-Imago-State") || "") } return r.json() }
+  let timer = 0;
   async function round(n) {
+    clearTimeout(timer); if (document.hidden) { timer = setTimeout(round, 1000, n); return }                 // a page nobody sees does not keep the card busy
     try { if (!names || n % 10 === 0) names = await get(base + "/names"); last = await get(base + "/values"); fill(last, false); for (const f of calls) try { f(last, names) } catch (e) { console.error(e) } }
     catch (e) { names = null; fill(last, true) }
-    setTimeout(round, 1000, n + 1);
+    clearTimeout(timer); timer = setTimeout(round, 1000, n + 1);
   }
   window.imago = { on: f => calls.push(f), get values() { return last } };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && names !== undefined) round(0) });
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", () => round(0)) : round(0);
 })();

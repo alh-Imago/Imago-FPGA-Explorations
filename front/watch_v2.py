@@ -137,7 +137,7 @@ class Watch:
         if s.other(): return ["the board holds another design (%s, this one is %s): build and load this one" % (s.heard, s.D["id"])]
         if s.heard is None: return ["the board did not say which design it holds"]
         r = list(s.odd)
-        for i, (l, j) in enumerate(zip(s.D["lines"], s.J)): e = s.esp.get(i); e = e if e and e[1] != e[0] else None; r += ["%s: %s" % (l["name"], x.replace("Tang pin 72", "pin %s" % l["pins"]["in"])) for x in j.verdict(e)]
+        for i, (l, j) in enumerate(zip(s.D["lines"], s.J)): e = s.esp.get(i); still = e and e[1] == e[0] and i != s.gps and not j.n["good"]; e = e if e and e[1] != e[0] else None; r += ["%s: %s" % (l["name"], x.replace("Tang pin 72", "pin %s" % l["pins"]["in"])) for x in j.verdict(e)] + (["%s: the ESP32 is there, but hears nothing of what is asked. Does it hold the sketch of this design, %s_player? Each design has its own. If it does, look at the wires" % (l["name"], s.D["name"])] if still else [])
         return r
     def report(s, secs):
         R = s.verdict(); L = ["%s (%s), %s, %.0f s%s" % (s.D["name"], s.D["id"], time.strftime("%Y-%m-%d %H:%M"), secs, ", devices played by the ESP32" if s.esp else "")]; nofix = False

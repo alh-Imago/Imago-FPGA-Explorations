@@ -64,7 +64,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
  <div id="lines"></div><p style="margin-top:.9rem"><button id="addm">Add a Modbus line</button> <button id="addg">Add a GPS</button></p></section>
 <section aria-labelledby="h3c"><h2 id="h3c">3. Wiring</h2><div id="wiring"><p class="s">Shown when the card and the lines are complete.</p></div></section>
 <section aria-labelledby="h4c"><h2 id="h4c">4. Build and load</h2><p class="s" id="where"></p>
- <div id="note4"></div>
+ <div id="note4"></div><p class="s" id="sketch" style="overflow-wrap:anywhere"></p>
  <div class="steps"><button id="make">Make the folder</button><button id="build">Build</button><button id="load">Load</button><button id="test">Test for 30 s</button></div>
  <div class="row"><div><label for="port">Serial port of the card</label><select id="port"><option value="">Find it by itself</option></select></div><div style="flex:0 0 auto"><button id="look">Look again</button></div></div>
  <p id="job" class="state" role="status" style="margin-top:.8rem"></p><button id="stop" hidden>Stop</button><pre id="log" hidden tabindex="0" aria-label="What the tools say"></pre></section>
@@ -107,7 +107,7 @@ function lines(){$("lines").replaceChildren(...D.lines.map((l,i)=>{const m=l.pro
  if(m){b.push(el("div",{className:"tw"},el("table",{},el("tr",{},...["Reading","Unit address","Kind","Register","Size","Can be below 0",""].map(t=>el("th",{scope:"col"},t))),...l.readings.map((r,j)=>{const w=`reading ${j+1}: `;
    return el("tr",{},el("td",{},field(r,"name",w+"name",{slug:1})),el("td",{},field(r,"address",w+"unit address",{num:1,min:1,max:16})),el("td",{},choice(r,"function",[[3,"holding"],[4,"input"]],w+"kind of register")),el("td",{},field(r,"register",w+"register",{num:1,max:65535})),
     el("td",{},choice(r,"registers",[[1,"1 register"],[2,"2 registers"]],w+"size",{then:()=>{if(r.registers===2){r.signed=true;lines();changed()}else lines()}})),el("td",{},Object.assign(choice(r,"signed",[[true,"yes"],[false,"no"]],w+"can be below 0"),{disabled:r.registers===2})),
-    el("td",{},el("button",{className:"quiet","aria-label":w+"remove",disabled:l.readings.length<2,onclick:()=>{l.readings.splice(j,1);lines();changed()}},"Remove")))}))));
+    el("td",{},el("button",{className:"quiet","aria-label":w+"remove",disabled:l.readings.length<2,title:"Remove",onclick:()=>{l.readings.splice(j,1);lines();changed()}},"✕")))}))));
   b.push(el("p",{},el("button",{onclick:()=>{const p=l.readings[l.readings.length-1]||{};const n=reading(p);l.readings.push(n);lines();changed()}},"Add a reading")),el("p",{className:"s"},"Registers count from 0, as on the wire. A manual that says 40001 means holding register 0; 30001 means input register 0."))}
  const auto=el("details",{open:!!l._open,ontoggle:e=>{Object.defineProperty(l,"_open",{value:e.target.open,writable:true,configurable:true,enumerable:false})}},el("summary",{},m?"Pins and timing":"Pin"),el("div",{className:"row"},pin(l,i,"in","Pin that listens"),m?pin(l,i,"out","Pin that asks"):null,m&&l.through!=="straight"?pin(l,i,"talk","Talk pin (RTS)"):null));
  if(m)auto.append(el("div",{className:"row"},lab("Ask every (ms)",field(l,"every_ms",null,{num:1,min:1,auto:i+".every_ms",ph:"by itself"})),lab("Late after (ms)",field(l,"late_ms",null,{num:1,min:1,auto:i+".late_ms",ph:"by itself"}))));
@@ -139,6 +139,7 @@ async function check(){const n=++seq,f=$("fit");for(let i=0;i<D.lines.length;i++
 let stays=false;
 function buttons(){const ok=R&&R.ok,busy=J&&J.running,f=ok&&R.folder,n=[];
  $("where").textContent=ok?`Folder: ${f.path}. ${f.built?"Built.":f.same?"Made, not built yet.":f.there?"What stands there is of an earlier version; it will be replaced.":"Not made yet."}`:"Complete steps 1 and 2 first.";
+ $("sketch").textContent=ok?`If an ESP32 plays the devices: each design has its own sketch. This one is ${R.sketch}. With the sketch of another design the test does not pass.`:"";
  if(ok&&R.missing)n.push(box("warn",["This PC can not build for the card yet: "+R.missing]));
  if(ok&&!R.load.can)n.push(box("warn",["How this card is loaded is not known here. Build it, then load it with the maker's tool."]));
  if(ok&&R.load.stays)n.push(el("div",{className:"warn"},el("label",{className:"tick"},el("input",{type:"checkbox",checked:stays,onchange:e=>{stays=e.target.checked;buttons()}}),el("span",{},"This card keeps what is loaded, also without power. What is in it now is lost. I want that."))));

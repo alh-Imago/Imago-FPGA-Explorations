@@ -61,11 +61,11 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
 @media (max-width:36rem){.vh{grid-template-columns:minmax(0,1fr) auto}.vh>div:nth-child(2){grid-row:2;grid-column:1/-1}}
 .nav button.quiet{padding:0 .8rem 0 0;min-height:0;text-decoration:underline}</style></head><body>
 <header><div class="in"><div><h1>What the values mean</h1><p class="s" id="design"></p><p class="s nav"><button class="quiet" id="to1">Page 1: card, lines, build</button> <a href="/">Page 3: all your pages</a></p></div><div><p id="state" class="state" role="status"></p><p class="s" id="counts"></p></div></div></header>
-<div class="play" id="played" hidden><p>These are made-up values, not from a card. They are for setting up and for trying your own page.</p></div>
+<div class="play" id="played" hidden><p>These are made-up values, not from a card. They are for setting up and for trying your own page. <button id="real" style="margin-left:.6rem;color:var(--ink)">Use the card</button></p></div>
 <main><div>
 <section aria-labelledby="h1v"><h2 id="h1v">The values</h2><p class="s">The card sends bare numbers. Say here once what they mean; this page, the log and your own pages all use it.</p><div id="notes"></div><div id="vals" style="margin-top:.6rem"></div></section>
-<section aria-labelledby="h2v"><h2 id="h2v">The log</h2><p class="s">Keeps the bare numbers, so a range put right here also puts right what was logged before.</p>
- <div class="row" style="margin-top:.6rem"><div style="flex:0 1 auto"><label class="tick"><input type="checkbox" id="logon"><span>Keep a log</span></label></div><div style="flex:0 1 9rem"><label for="every">Seconds between</label><input type="number" id="every" min="1" max="3600"></div></div><div id="logbad"></div>
+<section aria-labelledby="h2v"><h2 id="h2v">The log</h2><p class="s">Keeps the bare numbers, so a range put right here also puts right what was logged before. The card is listened to only while a page is open, unless you tick the last box.</p>
+ <div class="row" style="margin-top:.6rem"><div style="flex:0 1 auto"><label class="tick"><input type="checkbox" id="logon"><span>Keep a log</span></label></div><div style="flex:0 1 9rem"><label for="every">Seconds between</label><input type="number" id="every" min="1" max="3600"></div><div style="flex:1 1 14rem"><label class="tick"><input type="checkbox" id="logalways"><span>Also while no page is open</span></label></div></div><div id="logbad"></div>
  <div class="row" style="margin-top:.9rem"><div><label for="lname">Value</label><select id="lname"></select></div><div><label for="lh">From the last</label><select id="lh"><option value="1">hour</option><option value="24" selected>day</option><option value="168">week</option><option value="87600">everything</option></select></div><div><label for="least">Not below</label><input type="text" inputmode="decimal" id="least"></div><div><label for="most">Not above</label><input type="text" inputmode="decimal" id="most"></div><div style="flex:0 0 auto"><button id="seek">Look</button></div></div>
  <div id="found"></div></section>
 </div>
@@ -85,7 +85,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
 const TOKEN="%TOKEN%",$=q=>document.getElementById(q);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(n in e&&n!=="list")e[n]=v;else e.setAttribute(n,v)}e.append(...k.filter(x=>x!=null));return e};
 const BASE=location.pathname.replace(/\/$/,"");let S=null,ids=0;const open=new Map(),row={};
-async function ask(path,body){let r;try{r=await fetch((path==="/api/page1"?"":BASE)+path,{method:body?"POST":"GET",headers:{"X-Imago":TOKEN,"Content-Type":"application/json"},body:body&&JSON.stringify(body)})}catch(e){throw Error("The program does not answer. Is it still running in the terminal?")}
+async function ask(path,body){let r;try{r=await fetch((path==="/api/page1"||path==="/api/play"?"":BASE)+path,{method:body?"POST":"GET",headers:{"X-Imago":TOKEN,"Content-Type":"application/json"},body:body&&JSON.stringify(body)})}catch(e){throw Error("The program does not answer. Is it still running in the terminal?")}
  const j=await r.json();if(!r.ok)throw Error(j.error);return j}
 function box(kind,list){return el("div",{className:kind},list.length===1?list[0]:el("ul",{},...list.map(x=>el("li",{},x))))}
 const lab=(t,i)=>{i.id=i.id||"f"+ ++ids;return el("div",{},el("label",{htmlFor:i.id},t),i)};
@@ -122,7 +122,7 @@ function edit(v){const m=JSON.parse(JSON.stringify(v.meaning)),E={way:m.raw||(!v
  body.push(bad,el("p",{style:"margin-top:.9rem"},save," ",el("button",{onclick:()=>shut(v)},"Leave it")));
  open.set(v.name,1);const r=row[v.name];r.b.textContent="Close";r.b.setAttribute("aria-expanded","true");r.ed.replaceChildren(el("div",{className:"ed"},...body));shape();look();(num?way:f.l).focus()}
 async function page1(n){try{const r=await ask("/api/page1",{});location.href=r.url+"/"+(n?"?open="+encodeURIComponent(n):"")}catch(e){$("state").textContent=e.message;$("state").className="state no"}}
-$("to1").onclick=()=>page1(S&&S.name);
+$("real").onclick=async()=>{try{await ask("/api/play",{play:false});live1()}catch(e){$("state").textContent=e.message}};$("to1").onclick=()=>page1(S&&S.name);
 // ---- live
 function status(s){$("state").textContent=s.state[0].toUpperCase()+s.state.slice(1);$("state").className="state "+(s.play?"":s.good?"ok":"no");$("played").hidden=!s.play;
  $("counts").textContent=s.lines.map(l=>`${l.name}: ${l.good} good, ${l.refused} refused${l.none?`, ${l.none} silent`:""}`).join("; ")+(s.trouble?`; ${s.trouble} not right`:"");
@@ -130,10 +130,10 @@ function status(s){$("state").textContent=s.state[0].toUpperCase()+s.state.slice
  $("logbad").replaceChildren(...(s.logbad?[box("bad",[s.logbad])]:s.play?[el("p",{className:"s"},"Made-up values are not logged.")]:[]))}
 async function live1(){try{const r=await ask("/api/live");status(r.status);for(const[n,x]of Object.entries(r.values)){const w=row[n];if(!w)continue;w.now.replaceChildren(x.ok?x.text:"--",...(x.unit&&x.ok?[" ",el("small",{},x.unit)]:[]));w.now.className="now"+(x.ok?x.outside?" out":"":" old");w.why.textContent=x.ok?(x.outside?x.why+", ":"")+"raw "+x.raw:x.why}return true}
  catch(e){$("state").textContent=e.message;$("state").className="state no";for(const w of Object.values(row)){w.now.textContent="--";w.now.className="now old";w.why.textContent=""}return false}}
-async function live(){await live1();setTimeout(live,1000)}
+let lt=0;async function live(){clearTimeout(lt);if(!document.hidden)await live1();clearTimeout(lt);lt=setTimeout(live,1000)}document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S)live()});
 // ---- log, pages
 async function sets(q){try{status(await ask("/api/set",q))}catch(e){$("logbad").replaceChildren(box("bad",[e.message]))}}
-const logset=()=>sets({log:{on:$("logon").checked,every_s:Number($("every").value)}});$("logon").onchange=logset;$("every").onchange=logset;
+const logset=()=>sets({log:{on:$("logon").checked,every_s:Number($("every").value),always:$("logalways").checked}});$("logon").onchange=logset;$("every").onchange=logset;$("logalways").onchange=logset;
 $("seek").onclick=async()=>{const n=$("lname").value,q=new URLSearchParams({name:n,hours:$("lh").value});for(const k of["least","most"])if($(k).value.trim())q.set(k,$(k).value.trim().replace(",","."));
  try{const r=await ask("/api/log?"+q),u=S.names[n].unit;$("found").replaceChildren(r.count?el("p",{style:"margin-top:.8rem"},`${r.count} found${r.count>r.rows.length?`, the newest ${r.rows.length} shown`:""}. `,el("a",{href:BASE+"/log.csv?"+q},"All as a CSV file")):el("p",{style:"margin-top:.8rem"},"Nothing logged that fits."),r.count?el("div",{className:"tall",tabIndex:0},el("table",{id:"rows"},el("tr",{},...["Time",u?`Value (${u})`:"Value","Raw"].map(t=>el("th",{scope:"col"},t))),...r.rows.map(x=>el("tr",{},el("td",{},x.at.slice(0,19).replace("T"," ")),el("td",{},x.text),el("td",{},x.raw??""))))):"")}catch(e){$("found").replaceChildren(box("bad",[e.message]))}};
 function snip(){const n=$("sname").value;$("snip").textContent=`<script src="/imago.js"></`+`script>\n<span data-imago="${n}"></span>\n<span data-imago="${n}.unit"></span>`}
@@ -143,7 +143,7 @@ $("newp").onclick=async()=>{try{const r=await ask("/api/page",{});pages(r.pages)
 for(const a of document.querySelectorAll("[data-at]"))a.href=BASE+a.dataset.at;
 (async()=>{try{S=await ask("/api/start")}catch(e){$("state").textContent=e.message;return}
  document.title=S.name+": what the values mean";$("design").textContent=[S.name,S.what,S.card].filter(Boolean).join(". ");$("units").append(...S.units.map(u=>el("option",{value:u})));const o=()=>S.table.map(v=>el("option",{value:v.name},v.name));$("lname").append(...o());$("sname").append(...o());snip();
- $("logon").checked=S.status.log.on;$("every").value=S.status.log.every_s;$("pdir").textContent=S.path+"/pages";pages(S.status.pages);
+ $("logon").checked=S.status.log.on;$("every").value=S.status.log.every_s;$("logalways").checked=S.status.log.always;$("pdir").textContent=S.path+"/pages";pages(S.status.pages);
  $("opensay").textContent=S.open?"It is open to your network, for reading only. The address stands in the terminal.":"Only this PC can read it now. Start it with --open and the others in your network can read the values and your pages, and change nothing.";
  if(S.table.some(v=>v.src==="GPS, latitude"))$("vals").before(el("label",{className:"tick",style:"margin-top:.8rem"},el("input",{type:"checkbox",checked:S.status.position,onchange:e=>sets({position:e.target.checked})}),el("span",{},"Give out and log the GPS position. Without this tick it stays hidden.")));
  list();status(S.status);live()})();

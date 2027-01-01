@@ -46,7 +46,7 @@ def check(d):
     try: X = G.prepare(d)
     except G.No as e: return dict(ok=False, problems=str(e).split("\n"))
     b, t = X["b"], X["b"]["tools"]; load = "load.sh" in X["files"]; miss = tools(b)[0]
-    return dict(ok=True, problems=[], design=X["d"], size=X["size"], percent=X["percent"], hz=X["hz"], wiring=[s.strip("\n") for s in re.split(r"\n=+\n", X["wiring"])], files=sorted(X["files"]) + ["design.json", "README.md", "WIRING.txt", "watch_v2.py", "rtl/", "esp32/"], folder=folder(X), missing=miss,
+    return dict(ok=True, problems=[], design=X["d"], size=X["size"], percent=X["percent"], hz=X["hz"], sketch="front/made/%s/esp32/%s_player/%s_player.ino" % ((X["d"]["name"],) * 3), wiring=[s.strip("\n") for s in re.split(r"\n=+\n", X["wiring"])], files=sorted(X["files"]) + ["design.json", "README.md", "WIRING.txt", "watch_v2.py", "rtl/", "esp32/"], folder=folder(X), missing=miss,
                 load=dict(can=load, stays=load and "iceprog" in t["load"], how=t.get("load"), note=t.get("note", "")))
 class Job:
     """one thing at a time: building, loading or watching"""
@@ -106,7 +106,7 @@ def run(what, q):
     if not isinstance(port, str) or not re.fullmatch(r"(/dev/[\w./-]+)?", port) or ".." in port: raise G.No("that is no serial port")
     if not f["same"]: G.make(q["design"], p)
     share = what in ("load", "test")
-    if share: other(hold="%s is being %s from page 1" % (X["d"]["name"], "loaded" if what == "load" else "tested"))      # the port has room for one
+    if share: other(play=False, hold="%s is being %s from page 1" % (X["d"]["name"], "loaded" if what == "load" else "tested"))      # the port has room for one
     if what != "make": JOB.start(what, X["d"]["name"], dict(build=["bash", "build.sh"], load=["bash", "load.sh"], test=[sys.executable, "watch_v2.py", "test", "30"] + (["--port", port] if port else []))[what], p, env, (lambda: other(hold="")) if share else None)
     return dict(folder=folder(X))
 def saved():
@@ -161,14 +161,14 @@ class Page(BaseHTTPRequestHandler):
         if p in ("/api/make", "/api/build", "/api/load", "/api/test"): return s.answer(lambda: run(p[5:], q))
         s.send(404, dict(error="not there"))
 def main(a):
+    global SECRET
     port = 8137
     if "--port" in a: i = a.index("--port"); port = int(a[i + 1]); del a[i:i + 2]
     quiet = "--no-browser" in a; a = [x for x in a if x != "--no-browser"]
     if a: print(__doc__); return 2
     try: S = ThreadingHTTPServer(("127.0.0.1", port), Page)
     except OSError: print("port %d is taken: is the page open already? Look at http://127.0.0.1:%d, or: python3 front/page_v1.py --port %d" % (port, port, port + 1)); return 1
-    S.daemon_threads = True; u = "http://127.0.0.1:%d" % S.server_port; print("the page is at  %s   (this PC only; Ctrl-C ends it)" % u, flush=True)
-    global SECRET; SECRET = PAIR.leave("page", S.server_port)
+    S.daemon_threads = True; u = "http://127.0.0.1:%d" % S.server_port; SECRET = PAIR.leave("page", S.server_port); print("the page is at  %s   (this PC only; Ctrl-C ends it)" % u, flush=True)
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
     if not quiet: threading.Timer(0.4, webbrowser.open, [u]).start()
     try: S.serve_forever()

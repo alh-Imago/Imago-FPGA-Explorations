@@ -5,7 +5,7 @@ You say which card you have, which lines come in and what to read on them. The p
     cd ~/Imago-FPGA-Explorations && git pull
     python3 front/page_v1.py            opens the page in the browser; Ctrl-C ends it
 
-**The three pages lead to each other.** Start with either `page_v1.py` (page 1) or `use_v1.py` (page 3); the other one is started when you go there, and ends with the first. While page 1 loads or tests, page 3 lets go of the card's port and then listens again.
+**The three pages lead to each other.** Start with either `page_v1.py` (page 1) or `use_v1.py` (page 3); the other one is started when you go there, and ends with the first. While page 1 loads or tests, page 3 lets go of the card's port and then listens again. Made-up values end when page 1 loads or tests, or with "Use the card". **The card is listened to only while page 2, page 3 or a page of yours is open and in view**; a few seconds after the last one is left, its port is free. So the log stops then too, unless page 2 has the tick "Also while no page is open".
 
 The page is for this PC only: nothing else in the network can open it, and other websites can start nothing through it. It needs only Python; to build it needs the tools of the card (for the Tang: yosys, nextpnr-himbaechel, gowin_pack; for AMD: Vivado), and says which are missing.
 
@@ -105,6 +105,7 @@ Every byte on the lines, and what the board made of them. `watch_v2.py` works th
 - A fast GPS (over 9600 baud) needs a faster report to the PC, 1,000,000 baud. That is simulated, not tried on the board; the program says so when it happens.
 
 - **Loading** goes into the chip's working memory and is gone without power, except on cards loaded with `iceprog` (iCEBreaker and its kin): there it replaces what the card holds, and the page wants a tick first.
+- **An ESP32 that plays the devices needs the sketch of the same design** (`front/made/NAME/esp32/NAME_player/`). With that of another design the card asks and nobody answers.
 - **Straight lines only.** A sensor whose curve bends (many temperature probes) would need a table of points: not made.
 
 Tests: `python3 front/tests/test_front_v2.py 14 --build` (half an hour), `python3 front/tests/test_page_v1.py --browser`, `python3 front/tests/test_use_v1.py --browser`, `python3 front/tests/test_list_v1.py --browser`, `python3 front/tests/sweep_v1.py` (every card, half an hour).

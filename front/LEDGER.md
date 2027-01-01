@@ -76,3 +76,21 @@ Alan, trying page 3: there is no way from it to page 1, where a design is built 
 - **Changed: loading or testing on page 1 no longer ends pages 2 and 3.** They let go of the port, say why, and take it back.
 
 `tests/test_list_v1.py` goes the whole round, with loading and testing on page 1 while page 3 has the port: PASS, with a played card. Not yet with a real board.
+
+### front-7 (1 Jan 2027): the card is let go when no page is open; a restarted card is noticed
+
+Alan, on the real card: page 3 should release the card when one leaves it; and after he had restarted the card, with page 1 saying that it was not loaded, page 3 still went on as if it were there.
+
+- **Listening only while somebody looks.** Five seconds after the last page asked for values the port is closed. A page that is not in view does not ask. The price: the log has gaps then. Who wants it without gaps ticks "Also while no page is open" on page 2.
+- **A dead line.** After a restart the card's port can come back under the same name. The program looked only at the name, so it could keep the old, cut line for ever. That was found by reading the code and made to happen in the test; whether it is what Alan saw is likely, not proved. Now a line that says it has something and has nothing is dropped, and after 8 s of silence the port is opened afresh.
+
+### front-8 (1 Jan 2027): first time on the real card, and what it showed
+
+Alan built, loaded and tested `boiler_room` from page 1 on the Tang (id 1B00DC94). **The card runs: it was recognised by its number and asked 301 times in 30 s, as designed. No answer came, so the test failed.** His ESP32 was there but counted no request. The likely cause is its sketch, that of `two_lines` (19200 baud; `boiler_room` asks at 9600); the wires are the same for both. To be confirmed with the right sketch. The generator makes that sketch, but neither the page nor the test said that it is needed. Now both do.
+
+His picture of page 3 showed made-up values, 268 s old, under "looking for the card". Two faults:
+
+- **Made-up values stayed on** after "Try it without the card", and nothing on pages 2 and 3 could end them. So front-7 was partly the wrong cure for what he described: page 3 was not using the card at all. Now there is a button, and loading or testing on page 1 ends them.
+- **The listening had died.** A port that goes while it is being opened gives a kind of error that the program did not catch. Made to happen in the test with a port that is none; what his terminal said has not been seen.
+
+Also mended: two starts of page 1 in quick succession could make two programs.

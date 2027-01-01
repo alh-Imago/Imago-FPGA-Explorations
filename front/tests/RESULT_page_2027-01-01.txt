@@ -32,7 +32,7 @@ browser: a name is made fit: heat_pump                                          
 browser: it fits, and the wiring is there                                                        right
 browser: a wrong address is said beside the line and in the panel                                right
 browser: load is off before the build                                                            right
-browser: Built: it fits and is in time (heat_pump, 2 min 5 s)                                    right
+browser: Built: it fits and is in time (heat_pump, 2 min 8 s)                                    right
 browser: page 2 opens from it                                                                    right
 browser: the form is still filled after loading the page again                                   right
 browser: the name goes with it                                                                   right

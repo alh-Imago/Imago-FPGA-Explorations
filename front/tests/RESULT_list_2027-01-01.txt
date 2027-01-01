@@ -19,15 +19,24 @@ a design that is not known here: the card holds another design: one that is not 
 a design made while this runs is found                                                                           right
 a broken one does not stop the others                                                                            right
 a meaning stays with its design                                                                                  right
-the card falls silent: nothing is heard from the card on /dev/pts/0. Is a design loaded?                         right
+the card falls silent: nothing is heard from the card on /dev/pts/0. It is empty after its power was off; then load a design right
+no page open: the card's port is let go                                                                          right
+and that is said: not listening: no page is open                                                                 right
+a page is opened: it listens again                                                                               right
+a log that is to be kept without a page keeps listening                                                          right
+use_v1.py: the card's port: error: (25, 'Inappropriate ioctl for device')
+a port that fails while it is opened does not end the listening: the card's port /tmp/list_cvtm8oi0/tty could not be used ((25, 'Inappropriate ioctl for device')); trying again right
+the card restarted, its port has the same name again: the dead line is dropped, the new one heard                right
 page 1 is started from page 3, once                                                                              right
 page 1 loads: page 3 lets go of the port and says so: pump is being loaded from page 1                           right
 nobody loads over it                                                                                             right
 then it hears the card again, with the new design                                                                right
-page 1 tests on the port that page 3 had: board on /dev/pts/0, ESP32 on no port of                               right
+page 1 tests on the port that page 3 had: board on /dev/pts/1, ESP32 on no port of                               right
 stopped: page 3 has it back                                                                                      right
 the line between the two is closed to others                                                                     right
 page 1 asks for made-up values, and for the card again                                                           right
+page 3 itself goes back to the card                                                                              right
+loading on page 1 ends the made-up values                                                                        right
 the card is heard                                                                                                right
 browser: the page of a design that is not on the card says so itself: The card holds another design: boiler      right
 browser: asked first, then loaded                                                                                right

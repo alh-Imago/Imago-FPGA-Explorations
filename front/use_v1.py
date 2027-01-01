@@ -53,7 +53,7 @@ class Design:
         s.V = variables(s.D); s.by = {v["name"]: v for v in s.V}; s.at = {(v["kind"], v["key"]): v for v in s.V}; s.val = {}; s.w = None; s.state = "looking for the card"; s.good = False; s.trouble = 0; s.notes = []; s.logged = {}; s.logbad = ""; s.read()
     # ---- what the user says of the values
     def read(s):
-        s.M = dict(log=dict(on=True, every_s=10), position=False, readings={})
+        s.M = dict(log=dict(on=True, every_s=10, always=False), position=False, readings={})
         try: m = json.load(open(s.path + "/meaning.json"))
         except FileNotFoundError: return
         except (OSError, ValueError) as e: s.notes.append("meaning.json could not be read (%s). It was left as it is, under the name meaning_unread.json." % e); os.replace(s.path + "/meaning.json", s.path + "/meaning_unread.json"); return
@@ -77,7 +77,7 @@ class Design:
         os.replace(t, s.path + "/meaning.json")
     def logset(s, x):
         if not isinstance(x, dict) or not isinstance(x.get("on"), bool) or isinstance(x.get("every_s"), bool) or not isinstance(x.get("every_s"), int) or not 1 <= x["every_s"] <= 3600: raise U.No("log: every 1 to 3600 seconds")
-        return dict(on=x["on"], every_s=x["every_s"])
+        return dict(on=x["on"], every_s=x["every_s"], always=x.get("always") is True)
     def clean(s, v, m):
         if not isinstance(m, dict): raise U.No("a meaning is a list of named things")
         if v["fixed"]:                                                                     # a GPS says itself what its numbers are
@@ -209,9 +209,18 @@ class Design:
     def tidy(s):
         for j in s.w.J: s.trouble += len(j.bad); j.bad.clear(); del j.d[:-100]
         s.trouble += len(s.w.odd); s.w.odd.clear()
+class Port(W.Port):
+    """the card's serial port, which notices when the card behind it has gone"""
+    dead = 0
+    def lines(s, ready):
+        try: b = os.read(s.fd, 4096)
+        except BlockingIOError: b = b""; ready = False
+        s.dead = s.dead + 1 if ready and not b else 0                                   # said to have something, and has nothing: the line is cut, also if a new one has the same name by now
+        if s.dead > 2: raise OSError("unplugged")
+        s.buf += b; *L, s.buf = s.buf.split(b"\n"); return [x.decode("ascii", "replace") for x in L]
 class Station:
     """all designs, and the one card: it says which design it holds, and only that one gets its words"""
-    def __init__(s, paths=None, play=False, serial=None): s.paths = paths; s.play = play; s.serial = serial; s.lock = threading.RLock(); s.all = {}; s.unread = {}; s.heard = None; s.dev = None; s.state = "looking for the card"; s.job = dict(n=0, key=None, running=False, ok=False, out=[]); s.hold = threading.Event(); s.free = threading.Event(); s.turn = 0; s.outer = None; s.why = ""; s.scan()
+    def __init__(s, paths=None, play=False, serial=None): s.paths = paths; s.play = play; s.serial = serial; s.lock = threading.RLock(); s.all = {}; s.unread = {}; s.heard = None; s.dev = None; s.state = "looking for the card"; s.job = dict(n=0, key=None, running=False, ok=False, out=[]); s.hold = threading.Event(); s.free = threading.Event(); s.turn = 0; s.outer = None; s.why = ""; s.asked = 0; s.scan()
     def scan(s):
         """what is in the folder now: designs come, go and change while this runs"""
         L = s.paths or sorted(os.path.dirname(p) for p in glob.glob(MADE + "/*/design.json"))
@@ -254,6 +263,9 @@ class Station:
     def keep(s):
         t = time.monotonic()
         if t - getattr(s, "kept", 0) > 0.25: s.kept = t; [d.keep() for d in list(s.all.values())]
+    def watched(s):
+        """somebody wants values now: a page is open and asks, or a log is to be kept also without one"""
+        return time.monotonic() - s.asked < 5 or any(d.M["log"]["on"] and d.M["log"]["always"] for d in s.all.values())
     def held(s):
         """why the port must stay free now, or None"""
         if s.hold.is_set(): return s.why
@@ -295,7 +307,7 @@ class Station:
         except OSError as e: j["out"] = [str(e)]
         finally: j["running"] = False; j["end"] = time.monotonic(); s.hold.clear()
     def run(s):
-        P = None; w0 = at = 0
+        P = None; w0 = at = 0; quiet = False
         def close():
             nonlocal P
             if P:
@@ -313,30 +325,39 @@ class Station:
                     close()
                     with s.lock: s.say(why)
                     s.keep(); s.free.set(); time.sleep(0.2); continue
+                if not s.watched():
+                    close()
+                    with s.lock: s.say("not listening: no page is open"); s.turn = 0
+                    s.keep(); time.sleep(0.2); quiet = False; continue
                 if P is None:
                     with s.lock: L = s.where()
                     if not L:
                         with s.lock: s.dev = None; s.scan(); s.say("the card was not found. Is it plugged in?" if s.all else "no design is made yet")
                         s.keep(); time.sleep(1.5); continue
-                    s.dev, baud = L[s.turn % len(L)]; P = W.Port(s.dev, baud); w0 = at = time.monotonic()
+                    s.dev, baud = L[s.turn % len(L)]; P = Port(s.dev, baud); w0 = at = time.monotonic()
                     try: fcntl.ioctl(P.fd, TIOCEXCL)                                           # two programs on one port would each get half
                     except OSError: pass
-                    with s.lock: s.say("listening on %s" % s.dev)
-                select.select([P.fd], [], [], 0.3); L = P.lines()
+                    if not quiet:
+                        with s.lock: s.say("listening on %s" % s.dev)
+                L = P.lines(bool(select.select([P.fd], [], [], 0.3)[0]))
                 if not os.path.exists(s.dev): raise OSError("unplugged")
                 with s.lock:
                     for x in L:
                         x = x.strip()
-                        if re.fullmatch(r"S[0-9A-F]{16}", x): s.hear(x[9:]); at = time.monotonic()
+                        if re.fullmatch(r"S[0-9A-F]{16}", x): s.hear(x[9:]); at = time.monotonic(); quiet = False
                         for d in s.on(): d.line(x)
                     for d in s.on(): d.tidy()
                     if time.monotonic() - at > 5:
-                        s.say("nothing is heard from the card on %s. Is a design loaded?" % s.dev)
-                        if time.monotonic() - w0 > 8 and len(s.where()) > 1: s.turn += 1; close()     # another port or speed may be the right one
+                        quiet = True; s.say("nothing is heard from the card on %s. It is empty after its power was off; then load a design" % s.dev)
+                        if time.monotonic() - w0 > 8: s.turn += 1; close()                       # open it again; another port or speed may be the right one
                 s.keep()
             except OSError as e:
                 with s.lock: s.say("another program has the card's port %s open, or it may not be used (%s)" % (s.dev or "", e.strerror) if e.errno in (16, 13) else "the card was unplugged")
                 close(); s.keep(); time.sleep(1.5)
+            except Exception as e:                                                          # also termios.error, which is no OSError: a port that goes while it is opened. This loop must never end
+                print("use_v1.py: the card's port: %s: %s" % (type(e).__name__, e), file=sys.stderr, flush=True)
+                with s.lock: s.say("the card's port %s could not be used (%s); trying again" % (s.dev or "", e))
+                close(); time.sleep(1.5)
     def list(s):
         s.scan()
         with s.lock: return dict(state=s.state, good=bool(s.on()), play=s.play, heard=s.heard, page1=os.path.exists(H + "/page_v1.py"), designs=sorted([d.looks() for d in s.all.values()], key=lambda x: (not x["good"] or s.play, x["key"])), unread=s.unread, job=dict(s.job, old=not s.job["running"] and time.monotonic() - s.job.get("end", 0) > 60))
@@ -401,6 +422,7 @@ class Page(BaseHTTPRequestHandler):
         if not own and not s.server.open: return s.send(403, dict(error="only this PC's own page may ask"))
         d, r = s.part(p)
         if r is None: return s.send(404, dict(error="no such design"))
+        if r == "/values" or p == "/api/list" or r == "/api/live": A.asked = time.monotonic()
         if r in ("/values", "/names"):
             if not d:
                 with A.lock: d = next(iter(A.on()), None) if not A.play or len(A.all) == 1 else None
@@ -446,6 +468,7 @@ class Page(BaseHTTPRequestHandler):
             except PAIR.Busy as e: raise U.No("page 1 could not be opened: %s" % e)
         d, r = s.part(p)
         if p == "/api/page1": return s.answer(page1)
+        if p == "/api/play": return s.answer(lambda: A.pair(dict(play=q.get("play") is True)))
         if p == "/api/load": return s.answer(lambda: A.load(q.get("design"), q.get("stays")) or dict(ok=True))
         if not d: return s.send(404, dict(error="not there"))
         D = d; p = r
@@ -478,12 +501,11 @@ def main(a):
     port = int(opt.get("--port", 8138))
     try: S = ThreadingHTTPServer(("0.0.0.0" if flag["--open"] else "127.0.0.1", port), Page)
     except OSError: print("port %d is taken: is this page open already? Look at http://127.0.0.1:%d, or take another: --port %d" % (port, port, port + 1)); return 1
-    S.daemon_threads = True; S.open = flag["--open"]; u = "http://127.0.0.1:%d" % S.server_port; print("your pages are at  %s   (Ctrl-C ends it)" % u, flush=True)
+    S.daemon_threads = True; S.open = flag["--open"]; u = "http://127.0.0.1:%d" % S.server_port; SECRET = PAIR.leave("use", S.server_port); print("your pages are at  %s   (Ctrl-C ends it)" % u, flush=True)
     if S.open:
         try: k = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); k.connect(("192.0.2.1", 9)); me = k.getsockname()[0]; k.close()
         except OSError: me = "the address of this PC"
         print("open to your network, for reading only:  http://%s:%d" % (me, S.server_port), flush=True)
-    SECRET = PAIR.leave("use", S.server_port)
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt())); threading.Thread(target=A.run, daemon=True).start()
     if not flag["--no-browser"]: threading.Timer(0.4, webbrowser.open, [u]).start()
     try: S.serve_forever()
