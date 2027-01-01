@@ -95,7 +95,7 @@ stop.clear(); threading.Thread(target=play, daemon=True).start(); u = subprocess
 def values(): c = http.client.HTTPConnection("127.0.0.1", 8477, timeout=9); c.request("GET", "/values"); return json.loads(c.getresponse().read())
 for _ in range(40):
     v = values()
-    if all(x["ok"] or "hidden" in x["why"] for x in v.values()): break
+    if v and all(x["ok"] or "hidden" in x["why"] for x in v.values()): break
     time.sleep(0.2)
 stop.append(1); u.terminate(); u.wait(9); ck("page 2 (use_v1.py) on the same port: %s" % ", ".join("%s %s" % (n, x["text"]) for n, x in v.items() if x["ok"]), len([1 for x in v.values() if x["ok"]]) == 10, v)
 # ---- planted faults
