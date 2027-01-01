@@ -105,3 +105,7 @@ Alan's pictures: page 3 found nothing on `/dev/ttyUSB1`, while page 1 had the ca
 - **One button for both.** "Build it and load it" asks first, builds and loads on page 1, where one sees it, and comes back to page 3. A card that keeps what is loaded stops before loading, for its tick.
 
 Tested with a stand-in for build and loader. Not yet on the card.
+
+### front-10 (1 Jan 2027): the order with an ESP32
+
+Alan: the ESP32 must be programmed too, and before the wiring. Right: an old sketch or an old design may drive the pins that are wired now. Page 1 (step 3) and the folder's README now give the order: sketch, wires, card alone and loaded, then the ESP32.
