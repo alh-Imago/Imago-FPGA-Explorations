@@ -417,6 +417,9 @@ def simple(s, own=None):
 </body></html>
 """ % (how, esc(s.D["name"]), esc(s.D.get("what") or s.D["name"]), b)
 KIND = {".html": "text/html", ".htm": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".txt": "text/plain", ".csv": "text/csv", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp", ".ico": "image/x-icon", ".woff2": "font/woff2"}
+class Server(ThreadingHTTPServer):
+    def handle_error(s, *a):
+        if not isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError)): super().handle_error(*a)     # a page that was left before its answer came is no fault
 class Page(BaseHTTPRequestHandler):
     server_version = "imago"; protocol_version = "HTTP/1.1"; timeout = 30
     def log_message(s, *a): pass
@@ -529,7 +532,7 @@ def main(a):
     A = Station(only, flag["--play"], opt.get("--serial"))
     if only and not A.all: print("%s can not be used: %s" % (path, *A.unread.values())); return 1
     port = int(opt.get("--port", 8138))
-    try: S = ThreadingHTTPServer(("0.0.0.0" if flag["--open"] else "127.0.0.1", port), Page)
+    try: S = Server(("0.0.0.0" if flag["--open"] else "127.0.0.1", port), Page)
     except OSError: print("port %d is taken: is this page open already? Look at http://127.0.0.1:%d, or take another: --port %d" % (port, port, port + 1)); return 1
     S.daemon_threads = True; S.open = flag["--open"]; u = "http://127.0.0.1:%d" % S.server_port; SECRET = PAIR.leave("use", S.server_port); print("your pages are at  %s   (Ctrl-C ends it)" % u, flush=True)
     if S.open:

@@ -27,7 +27,7 @@ and that is said: not listening: no page is open                                
 a page is opened: it listens again                                                                               right
 a log that is to be kept without a page keeps listening                                                          right
 use_v1.py: the card's port: error: (25, 'Inappropriate ioctl for device')
-a port that fails while it is opened does not end the listening: the card's port /tmp/list_smo7cu_z/tty could not be used ((25, 'Inappropriate ioctl for device')); trying again right
+a port that fails while it is opened does not end the listening: the card's port /tmp/list_a22mwngb/tty could not be used ((25, 'Inappropriate ioctl for device')); trying again right
 the card restarted, its port has the same name again: the dead line is dropped, the new one heard                right
 page 1 is started from page 3, once                                                                              right
 page 1 loads: page 3 lets go of the port and says so: pump is being loaded from page 1                           right
@@ -45,38 +45,6 @@ browser: asked first, then loaded                                               
 browser: the page that was open fills by itself once its design is there: 120                                    right
 browser: 'Build it and load it' builds and loads on page 1 and comes back to page 3                              right
 browser: from page 3 to page 1, with the design in the form                                                      right
-----------------------------------------
-Exception occurred during processing of request from ('127.0.0.1', 44482)
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
-    self.finish_request(request, client_address)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
-    self.RequestHandlerClass(request, client_address, self)
-    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
-    self.handle()
-    ~~~~~~~~~~~^^
-  File "/usr/local/lib/python3.13/http/server.py", line 453, in handle
-    self.handle_one_request()
-    ~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/usr/local/lib/python3.13/http/server.py", line 439, in handle_one_request
-    method()
-    ~~~~~~^^
-  File "/home/claude/imago-fpga-explorations/front/page_v1.py", line 157, in do_POST
-    if p == "/api/check": return s.answer(lambda: check(q.get("design")))
-                                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/claude/imago-fpga-explorations/front/page_v1.py", line 138, in answer
-    s.send(200, r, "text/html" if isinstance(r, str) else "application/json")
-    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/claude/imago-fpga-explorations/front/page_v1.py", line 127, in send
-    s.end_headers(); s.wfile.write(b)
-                     ~~~~~~~~~~~~~^^^
-  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
-    self._sock.sendall(b)
-    ~~~~~~~~~~~~~~~~~~^^^
-BrokenPipeError: [Errno 32] Broken pipe
-----------------------------------------
 browser: from page 2 as well                                                                                     right
 browser: to page 2 and back; on a narrow screen nothing sticks out                                               right
 browser: no errors                                                                                               right

@@ -118,6 +118,9 @@ def saved():
     return o
 def ports(q):
     X = G.prepare(q["design"]); return dict(ports=[dict(dev=d, text=t, mine=k == "card") for d, t, k in W.mine(X["d"], W.ports())])
+class Server(ThreadingHTTPServer):
+    def handle_error(s, *a):
+        if not isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError)): super().handle_error(*a)     # a page that was left before its answer came is no fault
 class Page(BaseHTTPRequestHandler):
     server_version = "imago"; protocol_version = "HTTP/1.1"
     def log_message(s, *a): pass
@@ -166,7 +169,7 @@ def main(a):
     if "--port" in a: i = a.index("--port"); port = int(a[i + 1]); del a[i:i + 2]
     quiet = "--no-browser" in a; a = [x for x in a if x != "--no-browser"]
     if a: print(__doc__); return 2
-    try: S = ThreadingHTTPServer(("127.0.0.1", port), Page)
+    try: S = Server(("127.0.0.1", port), Page)
     except OSError: print("port %d is taken: is the page open already? Look at http://127.0.0.1:%d, or: python3 front/page_v1.py --port %d" % (port, port, port + 1)); return 1
     S.daemon_threads = True; u = "http://127.0.0.1:%d" % S.server_port; SECRET = PAIR.leave("page", S.server_port); print("the page is at  %s   (this PC only; Ctrl-C ends it)" % u, flush=True)
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
