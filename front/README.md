@@ -59,7 +59,7 @@ Without the page, the same:
     bash front/made/two_lines/run.sh                                loads, tests for 30 seconds
     python3 front/made/two_lines/watch_v2.py                        live view
 
-**Which cards.** 80 can take lines: 29 have been built and placed with the open tools, 44 are written for Vivado or Quartus and not built, 5 chips are too small, 2 have pins for a straight device only. The list: [`CARDS.md`](CARDS.md). **On a real board only the Tang Nano 20K has run**, with version 1 of the generator; version 2 writes the same logic for it. Most other cards are described from published files: compare the pins with the card's papers before you wire.
+**Which cards.** 80 can take lines: 29 have been built and placed with the open tools, 44 are written for Vivado or Quartus and not built, 5 chips are too small, 2 have pins for a straight device only. The list: [`CARDS.md`](CARDS.md). **On a real board only the Tang Nano 20K has run**: `two_lines`, from page to live values, PASS on 1 January. Most other cards are described from published files: compare the pins with the card's papers before you wire.
 
 **What goes in:** one or two lines, each either Modbus RTU (the board asks) or a GPS (one of them). No wirefab, no S-Core, nothing sent out but the questions. Log: [`LEDGER.md`](LEDGER.md).
 

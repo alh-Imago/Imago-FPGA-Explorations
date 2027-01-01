@@ -48,8 +48,8 @@ First on the PC, as a program that opens the pages, as the live page does now. T
 
 1. Sizes of the blocks on the Tang and on the Kintex card, measured, into `man/`. **Done 31 Dec: `python3 man/costs_v1.py`, log man-3.**
 2. The generator for real lines on the Tang: from a description that says what rw4 is, a folder that passes on the board as rw4 did. **This is the proof that the front end builds something true.** Made 31 Dec, in [`front/`](../../front/README.md); passed on the board the same day.
-3. Page 1 as a form on top of it. **Made 31 Dec: `python3 front/page_v1.py`**, log front-3; not yet used with a board.
-4. Page 2 for the Tang; the way in; the simple page. **Made 1 Jan: `python3 front/use_v1.py`**, log front-4; not yet used with a board. `ok: false` now comes with `value: null`, so that a page that forgets to look at `ok` shows nothing instead of an old number. Setting waits for designs that send something out.
+3. Page 1 as a form on top of it. **Made 31 Dec: `python3 front/page_v1.py`**, log front-3; **on the board 1 Jan, PASS**.
+4. Page 2 for the Tang; the way in; the simple page. **Made 1 Jan: `python3 front/use_v1.py`**, log front-4; **live values from the board 1 Jan**. `ok: false` now comes with `value: null`, so that a page that forgets to look at `ok` shows nothing instead of an old number. Setting waits for designs that send something out.
 5. Page 3 (Alan, 1 Jan): the list of stored pages; it makes sure that the card holds the right design before a page runs. **Made 1 Jan on the PC**, log front-5. Later the same list on the ESP32, from one bundle that the PC packs: pages, names, the design's number, one multiplication and one addition for each value. That needs the card's report on a pin as well as on USB, and a decision on how the card gets its design after a power cut.
 6. The Kintex card as second target, with wirefabs, S-Core and memory: its generator and page exist. It has no free pins, so its lines stay played by the PC until there is a board with pins.
 

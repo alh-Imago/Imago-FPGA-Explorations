@@ -109,3 +109,16 @@ Tested with a stand-in for build and loader. Not yet on the card.
 ### front-10 (1 Jan 2027): the order with an ESP32
 
 Alan: the ESP32 must be programmed too, and before the wiring. Right: an old sketch or an old design may drive the pins that are wired now. Page 1 (step 3) and the folder's README now give the order: sketch, wires, card alone and loaded, then the ESP32.
+
+### front-11 (1 Jan 2027): from page 1 to a live page on the real card, PASS
+
+Alan, `two_lines` on the Tang, the ESP32 playing the devices, id 3F87E9C1:
+
+    meters: asked 300 times: 240 good answers, 30 refused, 30 without an answer; 0 stray bytes
+        from the end of a request to its good answer: 7.6 to 10.7 ms
+    gps: 237 good sentences, 3 refused; 27 fixes
+    two_lines PASS
+
+The refused and silent ones are those the sketch spoils on purpose. His picture of the page shows all ten values (the position is hidden), without the note "made-up values". So this is now proven on the card: page 1 (build, load, test), finding the port, the card known by its number, values by name to a page. Not seen yet on the card: a meaning with range and unit on page 2, the log, loading from page 3, `boiler_room` with its own sketch. The GPS date and time on the page are those of the sketch.
+
+Next, as a plan to correct: [the second way in, by blocks](../bridges/docs/PLAN_BLOCK_ROUTE_v1.md).

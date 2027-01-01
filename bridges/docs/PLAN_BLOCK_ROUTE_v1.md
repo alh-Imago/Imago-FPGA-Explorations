@@ -1,0 +1,52 @@
+# The second way in: choose the blocks (Alan, 1 Jan 2027)
+
+A plan to correct, nothing built. In Alan's words: a more direct route, "choose the components and build from there", which leads to page 2, "adding the parts to be watched and the values coming in, assigning variable names as it goes"; by the finished block, "an 8x2 S-Core, or an array of 16x4 wirefab, but no split units".
+
+The form (page 1) asks what is on the lines. This route asks what shall be inside. Both write a description, and from there on everything is the same: build, load, page 2, page 3.
+
+## What the user does
+
+1. Chooses the card, as now.
+2. Adds a block from a list and answers its few questions. The size is added up as he goes, with "built before" or "never built at this size".
+3. Says for each block where its input comes from. Only what fits is offered.
+4. Puts a **watch** on any join and gives it a name. That name is the variable on page 2 and in pages of his own. It belongs to the join, not to the block: a block can be changed without breaking a page.
+5. Tries it in simulation, with the values on page 2. Then builds.
+
+## The blocks
+
+They join easily because almost all of them already speak the same way: a 32-bit word with its name in it (channel and group) and a "ready" line back.
+
+| block | what it asks | in -> out | state | card |
+|---|---|---|---|---|
+| Modbus line | speed, pins, readings | wire -> words | run on the Tang | Tang |
+| GPS | speed, pin | wire -> words | run on the Tang | Tang |
+| join | how many, 2 to 8 | words -> words | run (2 on the Tang, more on the Kintex) | both |
+| split | table: this name also goes there | words -> words | run on the Kintex | both |
+| scale | range and unit, as on page 2 | words -> words | **new**; one multiplication, one addition | both |
+| line out | Modbus, NMEA text or CAN, and its fields | words -> wire | run on the Kintex, played by the PC; NMEA on a wire from the Tang (rw1) | both |
+| wirefab | width x height, ends, table of ways | words -> words | run on the Kintex | Kintex; 4 x 4 may do on the Tang |
+| S-Core | blocks x slices, which job for which name | words -> words | run on the Kintex | Kintex |
+| explorable memory | how many readings | listens, answers questions | run on both, in other designs | both |
+| watch | a name, how often | listens -> page 2 | run (report), for lines only | both |
+
+## What must be refused or said
+
+- **Rings.** Blocks that wait for each other in a circle can stand still for ever. That happened in wfstk3 and was cured there by a queue of its own for the S-Core's answers. The first version allows no ring, but for that one, in the form that has run.
+- **Watching costs.** The USB line carries about 1,000 values a second in all. A busy join is sampled, and the page says so.
+- **Names.** A word has room for 4 bits of channel and 4 of group: 256 names in a design.
+- **The Kintex has no free pins.** Lines there are played by the PC, as now.
+- **Timing** is only known after the build.
+
+## Order
+
+1. Data sheet of each block, as a file, like those of the cards: questions, plugs, size, what it has passed.
+2. Generator: description with blocks and joins -> Verilog. First for the Tang with Modbus, GPS, join, split, scale, line out and watch. **Test: `two_lines` described in blocks must pass on the board as it does now.**
+3. Trial in simulation from the page.
+4. The page: a list first. A drawing with boxes and wires later, on the same description.
+5. Kintex: wirefab, S-Core and memory, over the builder that is there (`bridges/picker/builder_v1.py`, `wfstk4`).
+
+## Questions for Alan
+
+1. Is an 8x2 S-Core 8 blocks of 2 slices? Built so far: 2 to 8 blocks of 8 to 32 slices, none so narrow.
+2. Order: small blocks on the Tang first (proposed, since it has real wires), or wirefab and S-Core on the Kintex first?
+3. S-Core: does the user choose from jobs that are there, or write his own? Proposed: choose first.
