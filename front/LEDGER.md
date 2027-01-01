@@ -94,3 +94,14 @@ His picture of page 3 showed made-up values, 268 s old, under "looking for the c
 - **The listening had died.** A port that goes while it is being opened gives a kind of error that the program did not catch. Made to happen in the test with a port that is none; what his terminal said has not been seen.
 
 Also mended: two starts of page 1 in quick succession could make two programs.
+
+### front-9 (1 Jan 2027): page 3 could not load; it listened at the wrong one of the Tang's two ports
+
+Alan's pictures: page 3 found nothing on `/dev/ttyUSB1`, while page 1 had the card on `/dev/ttyUSB2`; no design there had a button to load it.
+
+- **The wrong port.** The Tang shows two ports: the first loads it, the second talks. After 8 s of silence page 3 went on to "another port", and that was the first one, where nothing is ever to be heard. Made by front-7. Now one port for each card, the last. At that moment the card was most likely empty too: it had been restarted and no design was built.
+- **`two_lines` "how its card is loaded is not known"** was wrong: the folder is of version 1, which had no `load.sh`. Making it again puts that right, and page 3 now says "Build it and load it".
+- **`boiler_room` "not built"**, though it had run half an hour before. Not explained for certain: every build deletes the old result first, so a build that was stopped leaves none.
+- **One button for both.** "Build it and load it" asks first, builds and loads on page 1, where one sees it, and comes back to page 3. A card that keeps what is loaded stops before loading, for its tick.
+
+Tested with a stand-in for build and loader. Not yet on the card.

@@ -139,7 +139,7 @@ class Design:
     def made(s):
         """the file that is loaded, if it is built; make removes it when the inside changes"""
         try: t = open(s.path + "/load.sh").read(); m = re.search(r"^\[ -f (\S+) \]", t, re.M); return dict(file=m[1], there=os.path.exists(s.path + "/" + m[1]), stays="iceprog" in t)
-        except (OSError, TypeError): return None
+        except (OSError, TypeError): return dict(file=None, there=False, stays=False) if not os.path.exists(s.path + "/use_v1.py") else None      # made before there was a load.sh: making it again puts that right
     def looks(s):
         """page 3: every page of this design, what it asks for, and how those values are now"""
         N = s.names(); V = s.values(); o = []
@@ -218,6 +218,11 @@ class Port(W.Port):
         s.dead = s.dead + 1 if ready and not b else 0                                   # said to have something, and has nothing: the line is cut, also if a new one has the same name by now
         if s.dead > 2: raise OSError("unplugged")
         s.buf += b; *L, s.buf = s.buf.split(b"\n"); return [x.decode("ascii", "replace") for x in L]
+def one_each(L, usb=lambda d: os.path.realpath("/sys/class/tty/%s/device" % os.path.basename(d))):
+    """the last port of each card: one card shows two, and its first is the one that loads it, where nothing is ever to be heard"""
+    o = {}
+    for d in L: o[re.sub(r":\d+\.\d+(/.*)?$", "", usb(d))] = d                        # .../1-2:1.1/ttyUSB2 and .../1-2:1.0/ttyUSB1 are both card 1-2
+    return list(o.values())[::-1]
 class Station:
     """all designs, and the one card: it says which design it holds, and only that one gets its words"""
     def __init__(s, paths=None, play=False, serial=None): s.paths = paths; s.play = play; s.serial = serial; s.lock = threading.RLock(); s.all = {}; s.unread = {}; s.heard = None; s.dev = None; s.state = "looking for the card"; s.job = dict(n=0, key=None, running=False, ok=False, out=[]); s.hold = threading.Event(); s.free = threading.Event(); s.turn = 0; s.outer = None; s.why = ""; s.asked = 0; s.scan()
@@ -258,7 +263,7 @@ class Station:
         """ports and speeds to listen at"""
         P = W.ports(); o = []
         for d in s.all.values():
-            for dev in [s.serial] if s.serial else [x for x, t, k in reversed(W.mine(d.D, P)) if k == "card"]: o.append((dev, d.D["report_baud"]))
+            for dev in [s.serial] if s.serial else one_each([x for x, t, k in W.mine(d.D, P) if k == "card"]): o.append((dev, d.D["report_baud"]))
         return list(dict.fromkeys(o))
     def keep(s):
         t = time.monotonic()
@@ -348,7 +353,7 @@ class Station:
                         for d in s.on(): d.line(x)
                     for d in s.on(): d.tidy()
                     if time.monotonic() - at > 5:
-                        quiet = True; s.say("nothing is heard from the card on %s. It is empty after its power was off; then load a design" % s.dev)
+                        quiet = True; s.say("the card is there (%s), but it is empty or holds something else: load a design" % s.dev)
                         if time.monotonic() - w0 > 8: s.turn += 1; close()                       # open it again; another port or speed may be the right one
                 s.keep()
             except OSError as e:

@@ -134,8 +134,10 @@ async function check(){const n=++seq,f=$("fit");for(let i=0;i<D.lines.length;i++
  const d=r.design;f.replaceChildren(el("p",{className:"state "+(r.percent>90?"no":r.percent==null?"":"ok")},r.percent==null?"Not known before the build":r.percent>100?"Too big":r.percent>90?"Tight":"Should fit"),r.percent==null?"":el("div",{className:"meter"},el("i",{style:`width:${Math.max(1,Math.min(100,r.percent))}%`})),el("p",{className:"s"},r.size[0].toUpperCase()+r.size.slice(1)+". The build has the last word."),
   el("dl",{},...d.lines.flatMap(l=>[el("dt",{},l.name),el("dd",{},(l.protocol==="modbus"?`${l.readings.length} reading${l.readings.length>1?"s":""}, one asked every ${l.every_ms} ms; `:"")+"pins "+Object.values(l.pins).join(", "))]),el("dt",{},"design runs at"),el("dd",{},r.hz/1e6+" MHz"),el("dt",{},"to the PC"),el("dd",{},d.report_baud+" baud"+(d.report_baud>115200?" (not tried on a board yet)":""))));
  const w=r.wiring.map((t,i)=>{const k=t.indexOf("\n"),h=t.slice(0,k).replace(/^[a-z0-9_]+, /,"");return el("details",{open:i===r.wiring.length-1},el("summary",{},h[0].toUpperCase()+h.slice(1)),...t.slice(k).replace(/^\n+/,"").split(/\n+(?=  (?:Look out:|WIRE ))/).map((x,j)=>el("pre",{tabIndex:0,className:x.startsWith("  WIRE ")?"":"wrap"},x.replace(/^  /gm,""))))});
- $("wiring").replaceChildren(...w);autos();buttons();look()}
+ $("wiring").replaceChildren(...w);autos();buttons();look();next()}
 // ---- 4 build
+let chain=false;                                     // asked for on page 3: build, load, and back
+function next(){if(!chain||!R||J&&J.running)return;if(!R.ok||R.missing){chain=false;return}$("where").scrollIntoView();if(!R.folder.built)go("build");else if(R.load.stays&&!stays){chain=false;say("Built. This card keeps what is loaded: tick the box, then Load.","ok")}else go("load")}
 let stays=false;
 function buttons(){const ok=R&&R.ok,busy=J&&J.running,f=ok&&R.folder,n=[];
  $("where").textContent=ok?`Folder: ${f.path}. ${f.built?"Built.":f.same?"Made, not built yet.":f.there?"What stands there is of an earlier version; it will be replaced.":"Not made yet."}`:"Complete steps 1 and 2 first.";
@@ -146,7 +148,7 @@ function buttons(){const ok=R&&R.ok,busy=J&&J.running,f=ok&&R.folder,n=[];
  const k=JSON.stringify([ok&&R.missing,ok&&R.load.can,ok&&R.load.stays,stays]);if($("note4").dataset.k!==k){$("note4").dataset.k=k;$("note4").replaceChildren(...n)}
  $("make").disabled=!ok||busy||f.same;$("build").disabled=!ok||busy||!!R.missing;$("load").disabled=!ok||busy||!f.built||!R.load.can||(R.load.stays&&!stays);$("test").disabled=!ok||busy||!f.built;
  $("build").className=ok&&!f.built?"go":"";$("load").className=ok&&f.built&&!(J&&J.what==="load"&&J.ok)?"go":"";$("test").className=ok&&f.built&&J&&J.what==="load"&&J.ok?"go":"";$("stop").hidden=!busy;$("use").disabled=!ok||!f.built||busy&&J.what!=="build";$("usep").disabled=!ok||busy&&J.what!=="build"}
-async function go(what){try{const r=await ask("/api/"+what,{design:clean(),stays,port:$("port").value});if(R&&R.ok)R.folder=r.folder;if(what==="make"){say(`The folder is made: ${r.folder.path}`,"ok");$("log").hidden=true;J=null;buttons()}else{J={running:true,what};say(WORD[what][0]);buttons();watch()}}catch(e){say(e.message,"no")}}
+async function go(what){try{const r=await ask("/api/"+what,{design:clean(),stays,port:$("port").value});if(R&&R.ok)R.folder=r.folder;if(what==="make"){say(`The folder is made: ${r.folder.path}`,"ok");$("log").hidden=true;J=null;buttons()}else{if(what==="test")chain=false;J={running:true,what};say(WORD[what][0]);buttons();watch()}}catch(e){chain=false;say(e.message,"no")}}
 for(const w of["make","build","load","test"])$(w).onclick=()=>go(w);$("stop").onclick=()=>ask("/api/stop",{}).catch(()=>{});
 function say(t,k=""){$("job").textContent=t;$("job").className="state "+k}
 const WORD={build:["Building","Built: it fits and is in time","The build stopped: nothing to load"],load:["Loading","Loaded","Not loaded"],test:["Watching the lines","The test passed","The test did not pass"]};
@@ -154,7 +156,7 @@ async function watch(){let j;try{j=await ask("/api/job")}catch(e){say(e.message,
  J=j;if(j.what!=="build")used(j.use);if(!j.what){buttons();return}const w=WORD[j.what],L=$("log"),end=L.scrollTop+L.clientHeight>=L.scrollHeight-8;L.hidden=false;L.textContent=j.out.join("\n");if(end)L.scrollTop=L.scrollHeight;
  const t=j.secs<90?Math.round(j.secs)+" s":Math.floor(j.secs/60)+" min "+Math.round(j.secs%60)+" s";
  if(j.running){say(`${w[0]} ${j.name}, ${t}`);buttons();setTimeout(watch,700);return}
- say(`${j.stopped?"Stopped":j.ok?w[1]:w[2]} (${j.name}, ${t})`,j.ok&&!j.stopped?"ok":"no");buttons();check()}
+ say(`${j.stopped?"Stopped":j.ok?w[1]:w[2]} (${j.name}, ${t})`,j.ok&&!j.stopped?"ok":"no");if(!j.ok||j.stopped)chain=false;else if(chain&&j.what==="load"){chain=false;$("to3").click();return}buttons();check()}
 async function look(){if(!R||!R.ok)return;try{const r=await ask("/api/ports",{design:clean()}),p=$("port"),v=p.value;p.replaceChildren(el("option",{value:""},r.ports.some(x=>x.mine)?"Found: "+r.ports.filter(x=>x.mine).pop().dev:"Not found yet; is the card plugged in?"),...r.ports.map(x=>el("option",{value:x.dev},`${x.dev} ${x.text}`)));p.value=[...p.options].some(o=>o.value===v)?v:""}catch(e){}}
 $("look").onclick=look;
 // ---- 5 page 2
@@ -170,6 +172,6 @@ $("find").oninput=cardList;
 (async()=>{try{S=await ask("/api/start")}catch(e){$("fit").replaceChildren(box("bad",[e.message]));return}
  const g=(t,x)=>{const o=S.saved.map((s,i)=>[s,i]).filter(([s])=>s.example===x);if(o.length)$("open").append(el("optgroup",{label:t},...o.map(([s,i])=>el("option",{value:i},s.design.name+(s.design.what?": "+s.design.what:"")))))};g("Made here",false);g("Examples",true);
  cardList();let d=null;try{d=JSON.parse(localStorage.getItem("imago_draft"))}catch(e){}
- const q=new URLSearchParams(location.search).get("open"),k=S.saved.findIndex(s=>!s.example&&s.design.name===q);if(q){history.replaceState(null,"","/");if(k>=0){d=S.saved[k].design;$("open").value=String(k)}}
+ const U=new URLSearchParams(location.search),q=U.get("open"),k=S.saved.findIndex(s=>!s.example&&s.design.name===q);if(q){history.replaceState(null,"","/");if(k>=0){d=S.saved[k].design;$("open").value=String(k);chain=U.get("then")==="load"}}
  open_(d&&Array.isArray(d.lines)?d:{});const j=await ask("/api/job").catch(()=>null);if(j)used(j.use);if(j&&j.what&&(j.running||j.name===D.name)){J=j;watch()}})();
 </script></body></html>

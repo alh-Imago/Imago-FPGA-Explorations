@@ -46,7 +46,7 @@ A page belongs to the design in whose folder it stands. Page 3 lists them all an
 - whether every name it asks for is in the design. A slip like `presure` is named;
 - whether its values are fresh, and whether the files and the line `/imago.js` it needs are there.
 
-If the card holds another design, "Load it into the card" puts that right, after asking: loading stops what runs, and the wiring must be right for the new design. **The page also watches by itself:** opened from a bookmark while the card holds something else, it shows no value and says why, and it fills by itself once its design is there. Another design may have a value of the same name; it is never given to the wrong page.
+If the card is empty or holds another design, "Load it into the card" (or "Build it and load it") puts that right, after asking: loading stops what runs, and the wiring must be right for the new design. **The page also watches by itself:** opened from a bookmark while the card holds something else, it shows no value and says why, and it fills by itself once its design is there. Another design may have a value of the same name; it is never given to the wrong page.
 
 Only what stands in the HTML can be checked. Names that only a script uses: `<meta name="imago-needs" content="pressure, hours">`.
 

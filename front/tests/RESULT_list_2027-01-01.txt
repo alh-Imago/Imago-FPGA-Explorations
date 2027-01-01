@@ -2,6 +2,7 @@ a good page: its names, its title, what is in a comment does not count          
 a page with slips: asks for hours.untis: there is no .untis (there are: .unit, .label, .at, .age, .raw, .why) | asks for 'presure', 'steam': no value of this design has that name | asks for the file boiler.png, which is not in pages/ right
 the line that fills the boxes is missing                                                                         right
 a fixed address would not move with the page                                                                     right
+a card with two ports: only the second is listened to, two cards: each its own                                   right
 the card says what it holds: boiler comes first, pump waits: the card holds another design: boiler               right
 the list has every page and what is wrong with it                                                                right
 both have a 'pressure': only the page of the design on the card gets one                                         right
@@ -9,6 +10,7 @@ the page is told so itself                                                      
 /values without a name is that of the card                                                                       right
 a page comes only from its own design                                                                            right
 loading what is not built is refused, and without the secret                                                     right
+a folder of an earlier version can be built and loaded from page 3                                               right
 loading begins; a second is refused meanwhile                                                                    right
 pump is on the card now, boiler is not, and the values have gone over                                            right
 pump's page has its value                                                                                        right
@@ -19,13 +21,13 @@ a design that is not known here: the card holds another design: one that is not 
 a design made while this runs is found                                                                           right
 a broken one does not stop the others                                                                            right
 a meaning stays with its design                                                                                  right
-the card falls silent: nothing is heard from the card on /dev/pts/0. It is empty after its power was off; then load a design right
+the card falls silent: the card is there (/dev/pts/0), but it is empty or holds something else: load a design    right
 no page open: the card's port is let go                                                                          right
 and that is said: not listening: no page is open                                                                 right
 a page is opened: it listens again                                                                               right
 a log that is to be kept without a page keeps listening                                                          right
 use_v1.py: the card's port: error: (25, 'Inappropriate ioctl for device')
-a port that fails while it is opened does not end the listening: the card's port /tmp/list_cvtm8oi0/tty could not be used ((25, 'Inappropriate ioctl for device')); trying again right
+a port that fails while it is opened does not end the listening: the card's port /tmp/list_uzoh6tz1/tty could not be used ((25, 'Inappropriate ioctl for device')); trying again right
 the card restarted, its port has the same name again: the dead line is dropped, the new one heard                right
 page 1 is started from page 3, once                                                                              right
 page 1 loads: page 3 lets go of the port and says so: pump is being loaded from page 1                           right
@@ -41,6 +43,7 @@ the card is heard                                                               
 browser: the page of a design that is not on the card says so itself: The card holds another design: boiler      right
 browser: asked first, then loaded                                                                                right
 browser: the page that was open fills by itself once its design is there: 120                                    right
+browser: 'Build it and load it' builds and loads on page 1 and comes back to page 3                              right
 browser: from page 3 to page 1, with the design in the form                                                      right
 browser: from page 2 as well                                                                                     right
 browser: to page 2 and back; on a narrow screen nothing sticks out                                               right
