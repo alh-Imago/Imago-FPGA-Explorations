@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What the values mean</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f4f1;--card:#fff;--ink:#1d2421;--soft:#5a645f;--line:#d3d8d3;--field:#fbfcfa;--acc:#0b6b57;--accink:#fff;--acctint:#e2f0ec;--bad:#a32a1c;--badtint:#fbe9e5;--warn:#7a5200;--warntint:#fbf1d9;--ok:#1b6b34}
+@media (prefers-color-scheme:dark){:root{--bg:#151a18;--card:#1e2522;--ink:#e6ebe8;--soft:#a2ada8;--line:#38423d;--field:#171d1a;--acc:#58c2a8;--accink:#08211b;--acctint:#1f3831;--bad:#ff9c8c;--badtint:#3c2320;--warn:#ecc56c;--warntint:#352c17;--ok:#7dd195}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{padding:1.1rem 0 .9rem;border-bottom:1px solid var(--line);background:var(--card)}
+header .in,main{max-width:78rem;margin:0 auto}
+header .in{padding:0 1.25rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:end;justify-content:space-between}
+h1{font-size:1.35rem;margin:0;line-height:1.25}h2{font-size:1.12rem;margin:0 0 .2rem}h3{font-size:1rem;margin:0}
+p{margin:.35rem 0}.s{color:var(--soft);font-size:.9rem}
+main{display:grid;grid-template-columns:minmax(0,1fr) 25rem;gap:1.25rem;padding:1.25rem;align-items:start}
+section,aside>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;margin-bottom:1.25rem}
+aside{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+label,.lab{display:block;font-size:.88rem;font-weight:600;margin-bottom:.2rem}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=number],input[type=search],select{width:100%;padding:.42rem .55rem;border:1px solid var(--line);border-radius:5px;background:var(--field);min-height:2.4rem}
+input::placeholder{color:var(--soft);opacity:.85}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button{padding:.45rem .85rem;border:1px solid var(--line);border-radius:5px;background:var(--card);cursor:pointer;min-height:2.4rem}
+button:hover:not(:disabled){border-color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+button.go{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600}
+button.quiet{border-color:transparent;color:var(--acc);padding:.3rem .5rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}.row>div{flex:1 1 9rem;min-width:0}
+#cards{list-style:none;margin:.6rem 0 0;padding:0;max-height:19rem;overflow:auto;border:1px solid var(--line);border-radius:6px}
+#cards li+li{border-top:1px solid var(--line)}
+#cards button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:.5rem .75rem}
+#cards button:hover{background:var(--acctint)}#cards .no{padding:.5rem .75rem;color:var(--soft)}
+#cards b{font-weight:600}
+.tag{display:inline-block;font-size:.8rem;padding:0 .45rem;border-radius:4px;background:var(--acctint);margin-left:.35rem}
+.tag.w{background:var(--warntint);color:var(--warn)}
+.warn{background:var(--warntint);color:var(--warn);border-radius:6px;padding:.55rem .8rem;margin:.7rem 0}
+.bad{background:var(--badtint);color:var(--bad);border-radius:6px;padding:.55rem .8rem;margin:.7rem 0}
+.warn ul,.bad ul{margin:0;padding-left:1.1rem}
+.line{border:1px solid var(--line);border-radius:7px;padding:.9rem 1rem;margin-top:.9rem}
+.line .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.6rem}
+.line .row+.row{margin-top:.7rem}
+.tw{overflow-x:auto;margin:.7rem -.25rem 0;padding:.25rem}
+table{border-collapse:collapse;width:100%;min-width:42rem}td select{min-width:5.2rem}td:nth-child(3) select{min-width:6.6rem}td:nth-child(5) select{min-width:7.6rem}th{font-size:.85rem;text-align:left;font-weight:600;padding:0 .3rem .25rem 0;vertical-align:bottom}td{padding:.15rem .3rem .15rem 0}
+td input[type=number]{min-width:5rem}td:first-child{min-width:9rem}
+details{margin-top:.6rem}summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:.95rem}
+details .row{margin-top:.5rem}
+pre.wrap{white-space:pre-wrap;overflow-wrap:break-word}pre{margin:.5rem 0 0;padding:.75rem .85rem;background:var(--field);border:1px solid var(--line);border-radius:6px;overflow:auto;font:.84rem/1.45 ui-monospace,Menlo,Consolas,monospace}
+#log{max-height:24rem;min-height:6rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.meter{height:.6rem;background:var(--field);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:.45rem 0}.meter i{display:block;height:100%;background:var(--acc)}
+.state{font-weight:600}.state.ok{color:var(--ok)}.state.no{color:var(--bad)}
+dl{margin:.5rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem;font-size:.92rem}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.8rem 0}.steps button{height:100%}
+.tick{display:flex;gap:.5rem;align-items:start;font-weight:400;font-size:.95rem}.tick input{margin-top:.3rem}
+@media (max-width:62rem){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;overflow:visible}}
+@media (max-width:36rem){main{padding:.75rem}section,aside>div{padding:.9rem}.steps{grid-template-columns:1fr 1fr}header .in{padding:0 .75rem}}
+.v{border-top:1px solid var(--line);padding:.8rem 0}.v:first-child{border-top:0}
+.vh{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center}
+.now{font-size:1.45rem;font-variant-numeric:tabular-nums;line-height:1.2}.now small{font-size:.95rem}.now.old{color:var(--soft)}.now.out{color:var(--bad)}
+.ed{margin-top:.9rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:7px}.ed>.row,.ed>div+div{margin-top:.8rem}.ed>.row:first-child{margin-top:0}
+.ex{background:var(--acctint);border-radius:6px;padding:.55rem .8rem;margin:0}.ex p{margin:.1rem 0;font-variant-numeric:tabular-nums}
+.play{background:var(--warntint);color:var(--warn);padding:.4rem 1.25rem}.play p{max-width:78rem;margin:0 auto}
+#rows{min-width:0;font-variant-numeric:tabular-nums}#rows td,#rows th{padding:.2rem .6rem .2rem 0;border-bottom:1px solid var(--line)}.tall{max-height:20rem;overflow:auto;margin-top:.7rem}
+@media (max-width:36rem){.vh{grid-template-columns:minmax(0,1fr) auto}.vh>div:nth-child(2){grid-row:2;grid-column:1/-1}}
+</style></head><body>
+<header><div class="in"><div><h1>What the values mean</h1><p class="s" id="design"></p></div><div><p id="state" class="state" role="status"></p><p class="s" id="counts"></p></div></div></header>
+<div class="play" id="played" hidden><p>These are made-up values, not from a card. They are for setting up and for trying your own page.</p></div>
+<main><div>
+<section aria-labelledby="h1v"><h2 id="h1v">The values</h2><p class="s">The card sends bare numbers. Say here once what they mean; this page, the log and your own pages all use it.</p><div id="notes"></div><div id="vals" style="margin-top:.6rem"></div></section>
+<section aria-labelledby="h2v"><h2 id="h2v">The log</h2><p class="s">Keeps the bare numbers, so a range put right here also puts right what was logged before.</p>
+ <div class="row" style="margin-top:.6rem"><div style="flex:0 1 auto"><label class="tick"><input type="checkbox" id="logon"><span>Keep a log</span></label></div><div style="flex:0 1 9rem"><label for="every">Seconds between</label><input type="number" id="every" min="1" max="3600"></div></div><div id="logbad"></div>
+ <div class="row" style="margin-top:.9rem"><div><label for="lname">Value</label><select id="lname"></select></div><div><label for="lh">From the last</label><select id="lh"><option value="1">hour</option><option value="24" selected>day</option><option value="168">week</option><option value="87600">everything</option></select></div><div><label for="least">Not below</label><input type="text" inputmode="decimal" id="least"></div><div><label for="most">Not above</label><input type="text" inputmode="decimal" id="most"></div><div style="flex:0 0 auto"><button id="seek">Look</button></div></div>
+ <div id="found"></div></section>
+</div>
+<aside aria-label="Your own page"><div><h2>Your own page</h2>
+ <p>Any box on a page shows a value by its name:</p><pre id="snip" class="wrap"></pre>
+ <p class="s"><label for="sname" style="display:inline">Name</label> <select id="sname" style="width:auto;min-width:9rem"></select> <button id="copy">Copy</button></p>
+ <p><a href="/simple" target="_blank">The plain page</a>: every value in a labelled box.</p>
+ <p><button id="newp" class="go">Make me a page to start from</button></p><p id="newsay" class="s" role="status"></p><ul id="pages" style="padding-left:1.1rem"></ul>
+ <p class="s">Your pages stand in <code id="pdir"></code>. Change them in any editor; they are never overwritten.</p>
+ <p class="s">A value that is not fresh shows -- and the reason, never the old number.</p>
+ <details><summary>For a program of your own</summary><p class="s"><a href="/values" target="_blank">/values</a> gives all values, <a href="/names" target="_blank">/names</a> their labels, units and ranges, both as JSON.</p></details>
+ <details><summary>From a phone or another PC</summary><p class="s" id="opensay"></p></details>
+</div></aside></main>
+<datalist id="units"></datalist>
+<script>
+"use strict";
+const TOKEN="%TOKEN%",$=q=>document.getElementById(q);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(n in e&&n!=="list")e[n]=v;else e.setAttribute(n,v)}e.append(...k.filter(x=>x!=null));return e};
+let S=null,ids=0;const open=new Map(),row={};
+async function ask(path,body){let r;try{r=await fetch(path,{method:body?"POST":"GET",headers:{"X-Imago":TOKEN,"Content-Type":"application/json"},body:body&&JSON.stringify(body)})}catch(e){throw Error("The program does not answer. Is it still running in the terminal?")}
+ const j=await r.json();if(!r.ok)throw Error(j.error);return j}
+function box(kind,list){return el("div",{className:kind},list.length===1?list[0]:el("ul",{},...list.map(x=>el("li",{},x))))}
+const lab=(t,i)=>{i.id=i.id||"f"+ ++ids;return el("div",{},el("label",{htmlFor:i.id},t),i)};
+// ---- the values
+function means(v){const m=v.meaning,u=m.unit?" "+m.unit:"";if(v.fixed)return v.src;if(!v.set&&!u&&m.times===1)return v.src+". No meaning given yet";
+ const w=m.raw?`${m.raw[0]} to ${m.raw[1]} is ${m.real[0]} to ${m.real[1]}${u}`:`one count is ${m.times}${u}${m.add?`, and ${m.add} added`:""}`;return `${v.src}. ${w[0].toUpperCase()+w.slice(1)}${m.show!==m.unit?", shown in "+m.show:""}`}
+function list(){$("vals").replaceChildren(...S.table.map(v=>{const r=row[v.name]={now:el("div",{className:"now"}),why:el("div",{className:"s"}),ed:el("div",{}),b:null};
+ r.b=el("button",{"aria-expanded":"false","aria-label":"Change "+v.name,onclick:()=>open.has(v.name)?shut(v):edit(v)},"Change");r.label=el("b",{});r.src=el("div",{className:"s"});say(v);
+ return el("div",{className:"v"},el("div",{className:"vh"},el("div",{},r.label," ",el("code",{},v.name),r.src),el("div",{},r.now,r.why),r.b),r.ed)}))}
+function say(v){const r=row[v.name];r.label.textContent=S.names[v.name].label;r.src.textContent=means(v)}
+function shut(v){open.delete(v.name);row[v.name].ed.replaceChildren();row[v.name].b.textContent="Change";row[v.name].b.setAttribute("aria-expanded","false")}
+const numb=s=>{const t=String(s).trim().replace(",",".");return t===""||!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)?NaN:Number(t)};
+function edit(v){const m=JSON.parse(JSON.stringify(v.meaning)),E={way:m.raw||(!v.set&&m.times===1&&!m.add)?"range":"count"},i=(x,o={})=>el("input",{type:"text",value:x??"",...o,oninput:later});
+ const f={a:i(m.raw?.[0]??(m.raw?"":0),{inputMode:"decimal"}),b:i(m.raw?.[1],{inputMode:"decimal"}),c:i(m.real?.[0]??0,{inputMode:"decimal"}),d:i(m.real?.[1],{inputMode:"decimal"}),t:i(m.times??1,{inputMode:"decimal"}),o:i(m.add??0,{inputMode:"decimal"}),u:i(m.unit),s:el("select",{onchange:later}),p:el("select",{onchange:later}),l:i(m.label,{maxLength:60,placeholder:v.name.replaceAll("_"," ")}),x:i("",{inputMode:"decimal",placeholder:"a raw number"})};f.u.setAttribute("list","units");f.u.maxLength=16;
+ const auto=el("option",{value:""},"by itself");f.p.append(auto,...[0,1,2,3,4,5,6].map(n=>el("option",{value:n,selected:m.places===n},String(n))));f.s.append(el("option",{value:m.show||""},m.show||"as it is"));
+ const way=el("select",{onchange:()=>{E.way=way.value;shape();later()}},el("option",{value:"range",selected:E.way==="range"},"a range, like 0 to 100 bar"),el("option",{value:"count",selected:E.way==="count"},"the worth of one count, like 0.1"));
+ const R=el("div",{},el("div",{className:"row"},lab("The device sends, from",f.a),lab("to",f.b)),el("div",{className:"row",style:"margin-top:.8rem"},lab("That means, from",f.c),lab("to",f.d))),K=el("div",{className:"row"},lab("One count is worth",f.t),lab("and then added",f.o));
+ const ex=el("div",{className:"ex","aria-live":"polite"}),bad=el("div",{}),save=el("button",{className:"go",onclick:store},"Keep this"),num=!v.fixed&&!v.text;
+ function shape(){R.hidden=E.way!=="range";K.hidden=E.way!=="count"}
+ function read(){const o={label:f.l.value.trim()};if(v.text)return o;if(f.p.value!=="")o.places=+f.p.value;if(f.s.value)o.show=f.s.value;if(v.fixed)return o;
+  o.unit=f.u.value.trim();if(E.way==="range"){o.raw=[numb(f.a.value),numb(f.b.value)];o.real=[numb(f.c.value),numb(f.d.value)]}else{o.times=numb(f.t.value);o.add=numb(f.o.value)}
+  if(o.unit!==E.unit&&E.unit!==undefined)delete o.show;return o}
+ let t=0,n=0;function later(){n++;clearTimeout(t);save.disabled=true;t=setTimeout(look,200)}
+ async function look(){const k=++n,o=read();if(E.way==="range"&&num&&[f.a,f.b,f.c,f.d].some(x=>x.value.trim()==="")){ex.hidden=true;bad.replaceChildren(el("p",{className:"s"},"Fill in both ranges; the manual of the sensor or device has them."));return}
+  const q={name:v.name,meaning:o},x=f.x.value.trim();if(x!==""&&!isNaN(numb(x)))q.try=numb(x);let r;try{r=await ask("/api/check",q)}catch(e){r={ok:false,problem:e.message}}if(k!==n)return;
+  ex.hidden=!r.ok||v.text;if(!r.ok){bad.replaceChildren(box("bad",[r.problem]));return}
+  E.unit=o.unit;save.disabled=false;bad.replaceChildren(...(r.say.length?[box("warn",r.say)]:[]));if(v.text)return;
+  f.s.replaceChildren(...r.units.map(u=>el("option",{value:u,selected:u===r.meaning.show},u||"as it is")));auto.textContent=`by itself: ${r.places}`;
+  ex.replaceChildren(...[r.examples[0],r.tried,r.examples[1]].map((t,i)=>el("p",{},i===1?el("b",{},t):t)),el("p",{className:"s"},r.sum))}
+ async function store(){save.disabled=true;try{const r=await ask("/api/save",{name:v.name,meaning:read()});v.meaning=r.meaning;v.set=true;S.names=r.names;say(v);shut(v);live1()}catch(e){bad.replaceChildren(box("bad",[e.message]));save.disabled=false}}
+ const body=[];if(num)body.push(el("div",{className:"row"},lab("The manual gives",way),lab("Unit",f.u)),el("div",{style:"margin-top:.8rem"},R,K));
+ body.push(el("div",{className:"row",style:""},...(v.text?[]:[lab("Show it in",f.s),lab("Decimal places",f.p)]),lab("Label on pages",f.l)));
+ if(!v.text)body.push(el("div",{className:"row",style:"align-items:start"},el("div",{style:"flex:0 1 12rem"},...lab("Try a raw number",f.x).childNodes),el("div",{style:"flex:3 1 16rem"},ex)));
+ body.push(bad,el("p",{style:"margin-top:.9rem"},save," ",el("button",{onclick:()=>shut(v)},"Leave it")));
+ open.set(v.name,1);const r=row[v.name];r.b.textContent="Close";r.b.setAttribute("aria-expanded","true");r.ed.replaceChildren(el("div",{className:"ed"},...body));shape();look();(num?way:f.l).focus()}
+// ---- live
+function status(s){$("state").textContent=s.state[0].toUpperCase()+s.state.slice(1);$("state").className="state "+(s.play?"":s.good?"ok":"no");$("played").hidden=!s.play;
+ $("counts").textContent=s.lines.map(l=>`${l.name}: ${l.good} good, ${l.refused} refused${l.none?`, ${l.none} silent`:""}`).join("; ")+(s.trouble?`; ${s.trouble} not right`:"");
+ if($("notes").dataset.n!==String(s.notes.length)){$("notes").dataset.n=s.notes.length;$("notes").replaceChildren(...(s.notes.length?[box("warn",s.notes)]:[]))}
+ $("logbad").replaceChildren(...(s.logbad?[box("bad",[s.logbad])]:s.play?[el("p",{className:"s"},"Made-up values are not logged.")]:[]))}
+async function live1(){try{const r=await ask("/api/live");status(r.status);for(const[n,x]of Object.entries(r.values)){const w=row[n];if(!w)continue;w.now.replaceChildren(x.ok?x.text:"--",...(x.unit&&x.ok?[" ",el("small",{},x.unit)]:[]));w.now.className="now"+(x.ok?x.outside?" out":"":" old");w.why.textContent=x.ok?(x.outside?x.why+", ":"")+"raw "+x.raw:x.why}return true}
+ catch(e){$("state").textContent=e.message;$("state").className="state no";for(const w of Object.values(row)){w.now.textContent="--";w.now.className="now old";w.why.textContent=""}return false}}
+async function live(){await live1();setTimeout(live,1000)}
+// ---- log, pages
+async function sets(q){try{status(await ask("/api/set",q))}catch(e){$("logbad").replaceChildren(box("bad",[e.message]))}}
+const logset=()=>sets({log:{on:$("logon").checked,every_s:Number($("every").value)}});$("logon").onchange=logset;$("every").onchange=logset;
+$("seek").onclick=async()=>{const n=$("lname").value,q=new URLSearchParams({name:n,hours:$("lh").value});for(const k of["least","most"])if($(k).value.trim())q.set(k,$(k).value.trim().replace(",","."));
+ try{const r=await ask("/api/log?"+q),u=S.names[n].unit;$("found").replaceChildren(r.count?el("p",{style:"margin-top:.8rem"},`${r.count} found${r.count>r.rows.length?`, the newest ${r.rows.length} shown`:""}. `,el("a",{href:"/log.csv?"+q},"All as a CSV file")):el("p",{style:"margin-top:.8rem"},"Nothing logged that fits."),r.count?el("div",{className:"tall",tabIndex:0},el("table",{id:"rows"},el("tr",{},...["Time",u?`Value (${u})`:"Value","Raw"].map(t=>el("th",{scope:"col"},t))),...r.rows.map(x=>el("tr",{},el("td",{},x.at.slice(0,19).replace("T"," ")),el("td",{},x.text),el("td",{},x.raw??""))))):"")}catch(e){$("found").replaceChildren(box("bad",[e.message]))}};
+function snip(){const n=$("sname").value;$("snip").textContent=`<script src="/imago.js"></`+`script>\n<span data-imago="${n}"></span>\n<span data-imago="${n}.unit"></span>`}
+$("sname").onchange=snip;$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("snip").textContent);$("copy").textContent="Copied"}catch(e){getSelection().selectAllChildren($("snip"));$("copy").textContent="Now Ctrl-C"}setTimeout(()=>$("copy").textContent="Copy",1500)};
+function pages(p){$("pages").replaceChildren(...p.map(f=>el("li",{},el("a",{href:"/pages/"+encodeURIComponent(f),target:"_blank"},f))))}
+$("newp").onclick=async()=>{try{const r=await ask("/api/page",{});pages(r.pages);$("newsay").textContent=`Made: ${r.page}`}catch(e){$("newsay").textContent=e.message}};
+(async()=>{try{S=await ask("/api/start")}catch(e){$("state").textContent=e.message;return}
+ document.title=S.name+": what the values mean";$("design").textContent=[S.name,S.what,S.card].filter(Boolean).join(". ");$("units").append(...S.units.map(u=>el("option",{value:u})));const o=()=>S.table.map(v=>el("option",{value:v.name},v.name));$("lname").append(...o());$("sname").append(...o());snip();
+ $("logon").checked=S.status.log.on;$("every").value=S.status.log.every_s;$("pdir").textContent=S.path+"/pages";pages(S.status.pages);
+ $("opensay").textContent=S.open?"It is open to your network, for reading only. The address stands in the terminal.":"Only this PC can read it now. Start it with --open and the others in your network can read the values and your pages, and change nothing.";
+ if(S.table.some(v=>v.src==="GPS, latitude"))$("vals").before(el("label",{className:"tick",style:"margin-top:.8rem"},el("input",{type:"checkbox",checked:S.status.position,onchange:e=>sets({position:e.target.checked})}),el("span",{},"Give out and log the GPS position. Without this tick it stays hidden.")));
+ list();status(S.status);live()})();
+</script></body></html>

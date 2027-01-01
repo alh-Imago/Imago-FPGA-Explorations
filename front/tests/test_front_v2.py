@@ -91,6 +91,13 @@ def play():
         os.write(a, x.encode()); time.sleep(0.0004)
 threading.Thread(target=play, daemon=True).start(); r = subprocess.run([sys.executable, two_o + "/watch_v2.py", "test", "4", "--port", os.ttyname(b), "--esp", "/dev/nothing"], capture_output=True, text=True); stop.append(1)
 ck("watch_v2.py on a port: it hears %s" % (re.search(r"\d+ good answers", r.stdout) or ["nothing"])[0], "meters: asked" in r.stdout and "going on without it" in r.stdout and os.path.exists(two_o + "/result.txt") and re.search(r"two_lines (PASS|FAIL)", r.stdout) and "the board says" not in r.stdout, r.stdout[-600:] + r.stderr[-600:])
+stop.clear(); threading.Thread(target=play, daemon=True).start(); u = subprocess.Popen([sys.executable, two_o + "/use_v1.py", "--no-browser", "--port", "8477", "--serial", os.ttyname(b)], stdout=subprocess.PIPE, text=True); u.stdout.readline(); import http.client
+def values(): c = http.client.HTTPConnection("127.0.0.1", 8477, timeout=9); c.request("GET", "/values"); return json.loads(c.getresponse().read())
+for _ in range(40):
+    v = values()
+    if all(x["ok"] or "hidden" in x["why"] for x in v.values()): break
+    time.sleep(0.2)
+stop.append(1); u.terminate(); u.wait(9); ck("page 2 (use_v1.py) on the same port: %s" % ", ".join("%s %s" % (n, x["text"]) for n, x in v.items() if x["ok"]), len([1 for x in v.values() if x["ok"]]) == 10, v)
 # ---- planted faults
 three, three_o = [(d, o) for d, e, o in allof if d["name"] == "two_modbus"][0]; boil, boil_o = [(d, o) for d, e, o in allof if d["name"] == "boiler_room"][0]; Q = "wf_modbus_poll_v1.v"
 C = [("the channel of the unit instead of the reading's", boil, boil_o, (Q, "{CHAN[4*who +: 4], mw[27:0]}", "mw")), ("the wrong register is asked", boil, boil_o, (Q, "FIRST[16*who +: 16]", "FIRST[15:0]")), ("any unit's answer is taken", boil, boil_o, (Q, "wire [2:0] te = (ti == unit[3:0] - 4'd1) ?", "wire [2:0] te = 0 ?")),

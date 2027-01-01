@@ -71,6 +71,28 @@ class Job:
                 except ProcessLookupError: pass
     def say(s): return dict(n=s.n, what=s.what, name=s.name, running=bool(s.p) and s.code is None, ok=s.code == 0, stopped=s.stopped, secs=round((s.t1 or time.time()) - s.t0, 1) if s.p else 0, out=s.out[-400:])
 JOB = Job()
+class Use:
+    """page 2, as a program of its own; it ends with this one, or when the card's port is wanted for loading or testing"""
+    def __init__(s): s.p = None; s.name = s.url = None; s.play = False
+    def on(s): return s.p is not None and s.p.poll() is None
+    def stop(s):
+        if s.on(): s.p.terminate(); s.p.wait(10)
+        s.p = None
+    def start(s, q):
+        X = G.prepare(q["design"]); f = folder(X); p = MADE + "/" + X["d"]["name"]; play = q.get("play") is True
+        if not play and not f["built"]: raise G.No("this design is not built yet, or was changed since: build and load it first, or try page 2 with made-up values")
+        if JOB.p and JOB.code is None and JOB.what != "build": raise G.No("%s of %s is still running" % (JOB.what, JOB.name))
+        s.stop()
+        if not f["same"]: G.make(q["design"], p)
+        port = q.get("port") or ""; port = port if isinstance(port, str) and re.fullmatch(r"/dev/[\w./-]+", port) and ".." not in port else ""
+        for n in range(PORT2, PORT2 + 10):
+            s.p = subprocess.Popen([sys.executable, H + "/use_v1.py", p, "--no-browser", "--port", str(n)] + (["--play"] if play else []) + (["--serial", port] if port else []), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=sys.stderr, text=True); l = s.p.stdout.readline(); m = re.search(r"http://\S+", l)
+            if l.startswith("page 2 of") and m: s.name, s.url, s.play = X["d"]["name"], m[0], play; return s.say()
+            s.p.wait(10)
+            if "is taken" not in l: raise G.No("page 2 did not start: " + l)
+        raise G.No("page 2 found no free port between %d and %d" % (PORT2, PORT2 + 9))
+    def say(s): return dict(on=s.on(), name=s.name, url=s.url, play=s.play)
+USE = Use(); PORT2 = int(os.environ.get("IMAGO_PORT2", 8138))
 def run(what, q):
     X = G.prepare(q["design"]); f = folder(X); p = MADE + "/" + X["d"]["name"]
     if JOB.p and JOB.code is None: raise G.No("%s of %s is still running" % (JOB.what, JOB.name))
@@ -81,6 +103,7 @@ def run(what, q):
     if what == "build" and miss: raise G.No(miss)
     port = q.get("port") or ""
     if not isinstance(port, str) or not re.fullmatch(r"(/dev/[\w./-]+)?", port) or ".." in port: raise G.No("that is no serial port")
+    if what in ("load", "test"): USE.stop()                                               # the port has room for one
     if not f["same"]: G.make(q["design"], p)
     if what != "make": JOB.start(what, X["d"]["name"], dict(build=["bash", "build.sh"], load=["bash", "load.sh"], test=[sys.executable, "watch_v2.py", "test", "30"] + (["--port", port] if port else []))[what], p, env)
     return dict(folder=folder(X))
@@ -119,7 +142,7 @@ class Page(BaseHTTPRequestHandler):
         if s.headers.get("X-Imago") != TOKEN: return s.send(403, dict(error="this page is from an earlier start of the program: load it again"))
         if m: return s.answer(lambda: one(m[2]))
         if p == "/api/start": return s.answer(lambda: dict(cards=cards(), bauds={k: list(v) for k, v in G.BAUDS.items()}, saved=saved()))
-        if p == "/api/job": return s.answer(JOB.say)
+        if p == "/api/job": return s.answer(lambda: dict(JOB.say(), use=USE.say()))
         s.send(404, dict(error="not there"))
     def do_POST(s):
         try: n = int(s.headers.get("Content-Length", ""))
@@ -130,6 +153,7 @@ class Page(BaseHTTPRequestHandler):
         p = urlsplit(s.path).path
         if p == "/api/check": return s.answer(lambda: check(q.get("design")))
         if p == "/api/ports": return s.answer(lambda: ports(q))
+        if p == "/api/use": return s.answer(lambda: USE.start(q))
         if p == "/api/stop": JOB.stop(); return s.send(200, JOB.say())
         if p in ("/api/make", "/api/build", "/api/load", "/api/test"): return s.answer(lambda: run(p[5:], q))
         s.send(404, dict(error="not there"))
@@ -145,5 +169,5 @@ def main(a):
     if not quiet: threading.Timer(0.4, webbrowser.open, [u]).start()
     try: S.serve_forever()
     except KeyboardInterrupt: print()
-    JOB.stop(); return 0
+    JOB.stop(); USE.stop(); return 0
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

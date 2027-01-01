@@ -36,3 +36,18 @@ Tried: the page by its addresses and in Chrome, with a real build for the Tang a
 - iCE40 UltraPlus (iCEBreaker) reached 11.85 MHz with two lines where 12 are needed. There two lines now run at half the clock.
 
 One slip in the page found by its test: a refused serial port still left a folder behind.
+
+### front-4 (1 Jan 2027): page 2, what the values mean, and the way in for pages of the user's own
+
+Alan: a sensor sends 0 to 256 and means 0 to 100 bar, and the user wants atmospheres. In the page or in the card? And do Modbus values go onto CAN as they are? Agreed: the meaning is written down once; the page works it out for people; the card will do it where something in the card needs the real value (CAN, limits). And: "the designer just needs to provide the variable that the user can use to design their own page".
+
+- **`units_v1.py`**: the sums, with exact fractions. Every meaning is a range against a range, or the worth of one count, and comes down to one multiplication and one addition. That is what the card will need. 15 kinds of unit.
+- **`use_v1.py`, `use_v1.html`, `imago_v1.js`**: page 2, `/values`, `/names`, a plain page of labelled boxes, pages of the user's in `pages/`, the log. Numbers are taken only from a card that names our design.
+- **Decided:** the card keeps sending raw numbers and the log keeps raw numbers. An old value is `null`, not just marked. Outside the sensor's range a value is still given and marked: too much pressure is the last thing to hide.
+- **If a reading is renamed on page 1**, its meaning goes along, and page 2 says which name the user's pages must change.
+
+Tried with a card played on a serial line, with the output of the simulated `two_lines` design, and in Chrome (`tests/test_use_v1.py`, PASS). **Not yet with a real board.** Not tried: a second program on the same port is refused (the test runs as root, which may always open it).
+
+`gen_lines_v2.py` and `page_v1.py` changed in place, neither having been on a board: making a design again keeps `meaning.json`, and the folder gets page 2 with it; page 1 starts page 2 and ends it before loading or testing. What is written for the FPGA did not change. Mended on page 1: an error when a design was opened while another was still being checked.
+
+**Next:** the scaling block for the card, tested to agree with `units_v1.py`; then CAN as an output, with its own scale, place in the message and limits.

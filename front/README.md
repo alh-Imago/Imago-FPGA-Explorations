@@ -13,8 +13,30 @@ The page is for this PC only: nothing else in the network can open it, and other
 | 2. The lines | Modbus or GPS, speed, module or straight, the readings. Pins and timing are chosen by itself, or by you. What can not work is said at once, beside the line |
 | 3. Wiring | which wire goes where, and what to look out for |
 | 4. Build and load | makes the folder in `front/made/NAME`, builds (stops if it does not fit or misses its timing), loads, tests for 30 seconds. A design that was changed since the build can not be loaded |
+| 5. What the values mean | opens page 2, with the card or with made-up values |
 
-Without the page, the same by hand:
+
+## Page 2: what the values mean, and your own page
+
+    python3 front/use_v1.py boiler_room            from the card
+    python3 front/use_v1.py boiler_room --play     without it: made-up values, marked as such
+
+The card sends bare numbers. On page 2 you say once what they mean: 0 to 256 is 0 to 100 bar, show it in atmospheres. An example is worked out as you type (raw 128 = 50 bar = 49.3 atm). Page, log and your own pages all use that. The log keeps the bare numbers, so a range put right later also puts right what was logged before.
+
+**A page of your own** stands in `front/made/NAME/pages/` and needs only the names:
+
+    <script src="/imago.js"></script>
+    Boiler: <span data-imago="pressure"></span> <span data-imago="pressure.unit"></span>
+
+Page 2 has a button that makes one to start from. `/values` and `/names` give the same to a program. A value that is not fresh is `null`, with the reason; the box shows `--`. Above or below the sensor's range it is still shown, and marked `outside`.
+
+Only this PC can open it. With `--open` others in the network can read values, names and your pages, and change nothing. The GPS position is given out and logged only after a tick on page 2. Nothing can be set yet: these designs send nothing out.
+
+`front/made/` is not kept by git. Your meanings (`meaning.json`), pages and log stay when a design is made again, but copy them elsewhere if they matter.
+
+## By hand
+
+Without the page, the same:
 
     python3 front/gen_lines_v2.py front/designs/two_lines.json      makes front/made/two_lines
     bash front/made/two_lines/build.sh                              builds
@@ -67,6 +89,6 @@ Every byte on the lines, and what the board made of them. `watch_v2.py` works th
 - A fast GPS (over 9600 baud) needs a faster report to the PC, 1,000,000 baud. That is simulated, not tried on the board; the program says so when it happens.
 
 - **Loading** goes into the chip's working memory and is gone without power, except on cards loaded with `iceprog` (iCEBreaker and its kin): there it replaces what the card holds, and the page wants a tick first.
-- **Decimal places and units** of a reading are kept but not asked for yet: that is page 2.
+- **Straight lines only.** A sensor whose curve bends (many temperature probes) would need a table of points: not made.
 
-Tests: `python3 front/tests/test_front_v2.py 14 --build` (half an hour), `python3 front/tests/test_page_v1.py --browser`, `python3 front/tests/sweep_v1.py` (every card, half an hour).
+Tests: `python3 front/tests/test_front_v2.py 14 --build` (half an hour), `python3 front/tests/test_page_v1.py --browser`, `python3 front/tests/test_use_v1.py --browser`, `python3 front/tests/sweep_v1.py` (every card, half an hour).

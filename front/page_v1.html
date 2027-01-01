@@ -68,6 +68,8 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
  <div class="steps"><button id="make">Make the folder</button><button id="build">Build</button><button id="load">Load</button><button id="test">Test for 30 s</button></div>
  <div class="row"><div><label for="port">Serial port of the card</label><select id="port"><option value="">Find it by itself</option></select></div><div style="flex:0 0 auto"><button id="look">Look again</button></div></div>
  <p id="job" class="state" role="status" style="margin-top:.8rem"></p><button id="stop" hidden>Stop</button><pre id="log" hidden tabindex="0" aria-label="What the tools say"></pre></section>
+<section aria-labelledby="h5c"><h2 id="h5c">5. What the values mean</h2><p class="s">Page 2: range, unit and decimals of every reading, the log, and the way to them for a page of your own. Loading or testing stops it, because the card's port has room for one.</p>
+ <p style="margin-top:.7rem"><button id="use">Open it with the card</button> <button id="usep">Try it without the card</button></p><p id="usay" class="state" role="status" style="margin-top:.6rem"></p></section>
 </div>
 <aside aria-label="Does it fit"><div><h2>Does it fit?</h2><div id="fit" aria-live="polite"><p class="s">Choose a card first.</p></div></div></aside></main>
 <script>
@@ -118,7 +120,7 @@ $("addm").onclick=()=>{const l={name:free("meters"),protocol:"modbus",baud:19200
 $("addg").onclick=()=>{D.lines.push({name:free("gps"),protocol:"gps",baud:9600,through:"module"});lines();changed()};
 $("name").oninput=()=>{D.name=slug($("name").value);changed()};$("name").onchange=()=>{$("name").value=D.name};$("what").oninput=()=>{D.what=$("what").value;changed()};
 function order(){return D.lines.map((l,i)=>i).sort((a,b)=>(D.lines[a].protocol!=="modbus")-(D.lines[b].protocol!=="modbus")||a-b)}
-function autos(){if(!R||!R.ok)return;const o=order();for(const e of document.querySelectorAll("[data-auto]")){const p=e.dataset.auto.split("."),l=R.design.lines[o.indexOf(+p[0])];if(!l)continue;const v=p[1]==="pins"?(l.pins||{})[p[2]]:l[p[1]];if(e.tagName==="SELECT")e.options[0].textContent=v&&!D.lines[+p[0]].pins[p[2]]?`by itself: ${v}`:"by itself";else e.placeholder=v?`by itself: ${v}`:"by itself"}}
+function autos(){if(!R||!R.ok)return;const o=order();for(const e of document.querySelectorAll("[data-auto]")){const p=e.dataset.auto.split("."),l=R.design.lines[o.indexOf(+p[0])];if(!l)continue;const v=p[1]==="pins"?(l.pins||{})[p[2]]:l[p[1]];if(e.tagName==="SELECT")e.options[0].textContent=v&&!(D.lines[+p[0]]?.pins||{})[p[2]]?`by itself: ${v}`:"by itself";else e.placeholder=v?`by itself: ${v}`:"by itself"}}
 // ---- check
 function clean(){return JSON.parse(JSON.stringify(D))}
 function changed(){R=null;draft();buttons();clearTimeout(timer);timer=setTimeout(check,250)}
@@ -142,18 +144,22 @@ function buttons(){const ok=R&&R.ok,busy=J&&J.running,f=ok&&R.folder,n=[];
  if(ok&&R.load.stays)n.push(el("div",{className:"warn"},el("label",{className:"tick"},el("input",{type:"checkbox",checked:stays,onchange:e=>{stays=e.target.checked;buttons()}}),el("span",{},"This card keeps what is loaded, also without power. What is in it now is lost. I want that."))));
  const k=JSON.stringify([ok&&R.missing,ok&&R.load.can,ok&&R.load.stays,stays]);if($("note4").dataset.k!==k){$("note4").dataset.k=k;$("note4").replaceChildren(...n)}
  $("make").disabled=!ok||busy||f.same;$("build").disabled=!ok||busy||!!R.missing;$("load").disabled=!ok||busy||!f.built||!R.load.can||(R.load.stays&&!stays);$("test").disabled=!ok||busy||!f.built;
- $("build").className=ok&&!f.built?"go":"";$("load").className=ok&&f.built&&!(J&&J.what==="load"&&J.ok)?"go":"";$("test").className=ok&&f.built&&J&&J.what==="load"&&J.ok?"go":"";$("stop").hidden=!busy}
+ $("build").className=ok&&!f.built?"go":"";$("load").className=ok&&f.built&&!(J&&J.what==="load"&&J.ok)?"go":"";$("test").className=ok&&f.built&&J&&J.what==="load"&&J.ok?"go":"";$("stop").hidden=!busy;$("use").disabled=!ok||!f.built||busy&&J.what!=="build";$("usep").disabled=!ok||busy&&J.what!=="build"}
 async function go(what){try{const r=await ask("/api/"+what,{design:clean(),stays,port:$("port").value});if(R&&R.ok)R.folder=r.folder;if(what==="make"){say(`The folder is made: ${r.folder.path}`,"ok");$("log").hidden=true;J=null;buttons()}else{J={running:true,what};say(WORD[what][0]);buttons();watch()}}catch(e){say(e.message,"no")}}
 for(const w of["make","build","load","test"])$(w).onclick=()=>go(w);$("stop").onclick=()=>ask("/api/stop",{}).catch(()=>{});
 function say(t,k=""){$("job").textContent=t;$("job").className="state "+k}
 const WORD={build:["Building","Built: it fits and is in time","The build stopped: nothing to load"],load:["Loading","Loaded","Not loaded"],test:["Watching the lines","The test passed","The test did not pass"]};
 async function watch(){let j;try{j=await ask("/api/job")}catch(e){say(e.message,"no");setTimeout(watch,2000);return}
- J=j;if(!j.what){buttons();return}const w=WORD[j.what],L=$("log"),end=L.scrollTop+L.clientHeight>=L.scrollHeight-8;L.hidden=false;L.textContent=j.out.join("\n");if(end)L.scrollTop=L.scrollHeight;
+ J=j;if(j.what!=="build")used(j.use);if(!j.what){buttons();return}const w=WORD[j.what],L=$("log"),end=L.scrollTop+L.clientHeight>=L.scrollHeight-8;L.hidden=false;L.textContent=j.out.join("\n");if(end)L.scrollTop=L.scrollHeight;
  const t=j.secs<90?Math.round(j.secs)+" s":Math.floor(j.secs/60)+" min "+Math.round(j.secs%60)+" s";
  if(j.running){say(`${w[0]} ${j.name}, ${t}`);buttons();setTimeout(watch,700);return}
  say(`${j.stopped?"Stopped":j.ok?w[1]:w[2]} (${j.name}, ${t})`,j.ok&&!j.stopped?"ok":"no");buttons();check()}
 async function look(){if(!R||!R.ok)return;try{const r=await ask("/api/ports",{design:clean()}),p=$("port"),v=p.value;p.replaceChildren(el("option",{value:""},r.ports.some(x=>x.mine)?"Found: "+r.ports.filter(x=>x.mine).pop().dev:"Not found yet; is the card plugged in?"),...r.ports.map(x=>el("option",{value:x.dev},`${x.dev} ${x.text}`)));p.value=[...p.options].some(o=>o.value===v)?v:""}catch(e){}}
 $("look").onclick=look;
+// ---- 5 page 2
+function used(u){$("usay").replaceChildren(...(u&&u.on?[`Page 2 of ${u.name} is running${u.play?" with made-up values":""}: `,el("a",{href:u.url,target:"_blank"},"open it")]:[]));$("usay").className="state"}
+async function use(play){const b=play?$("usep"):$("use");b.disabled=true;$("usay").textContent="Starting";try{const r=await ask("/api/use",{design:clean(),play,port:$("port").value});used(r);check()}catch(e){$("usay").textContent=e.message;$("usay").className="state no"}buttons()}
+$("use").onclick=()=>use(false);$("usep").onclick=()=>use(true);
 // ---- open
 function open_(d){D={name:d.name||"",what:d.what||"",board:"",lines:JSON.parse(JSON.stringify(d.lines||[]))};for(const l of D.lines){l.baud??=l.protocol==="gps"?9600:19200;l.through??="module";for(const r of l.readings||[]){r.function??=3;r.registers??=1;r.signed??=true}}
  $("name").value=D.name;$("what").value=D.what;stays=false;$("job").textContent="";$("log").hidden=true;if(!(J&&J.running))J=null;if(d.board)choose(d.board);else{C=null;$("chosen").hidden=true;$("pick").hidden=false;lines();changed()}}
@@ -162,5 +168,5 @@ $("find").oninput=cardList;
 (async()=>{try{S=await ask("/api/start")}catch(e){$("fit").replaceChildren(box("bad",[e.message]));return}
  const g=(t,x)=>{const o=S.saved.map((s,i)=>[s,i]).filter(([s])=>s.example===x);if(o.length)$("open").append(el("optgroup",{label:t},...o.map(([s,i])=>el("option",{value:i},s.design.name+(s.design.what?": "+s.design.what:"")))))};g("Made here",false);g("Examples",true);
  cardList();let d=null;try{d=JSON.parse(localStorage.getItem("imago_draft"))}catch(e){}
- open_(d&&Array.isArray(d.lines)?d:{});const j=await ask("/api/job").catch(()=>null);if(j&&j.what&&(j.running||j.name===D.name)){J=j;watch()}})();
+ open_(d&&Array.isArray(d.lines)?d:{});const j=await ask("/api/job").catch(()=>null);if(j)used(j.use);if(j&&j.what&&(j.running||j.name===D.name)){J=j;watch()}})();
 </script></body></html>
