@@ -162,3 +162,16 @@ For both the ESP32 needs no other sketch than that of `two_lines`: same pins, sa
 The test also found that page 2 rounded an exact half to the even number and the card upwards; now both go upwards.
 
 **Not made:** a line out, the page for blocks, the trial in simulation from the page, everything for the Kintex. **Not on a board:** all of it.
+
+### front-16 (1 Jan 2027): designs made of blocks on the real card, both PASS
+
+Alan, Tang Nano 20K, the ESP32 with the sketch of `two_lines`, 30 s each:
+
+| design | id | built on his PC | meters (300 asked) | gps | |
+|---|---|---|---|---|---|
+| `two_lines_blocks` | D7C721A2 | 4,672 LUT4, 86.63 MHz | 240 good, 30 refused, 30 silent | 237 good, 3 refused | PASS |
+| `units_in_card` | D341BBD4 | 6,196 LUT4, 60.58 MHz | 240 good, 30 refused, 30 silent | 237 good, 3 refused | PASS |
+
+The first has the counts of `two_lines` (front-11); sizes and clocks are those found here. **The sums done in the card, read from his picture of page 2:** raw -803 gave 29.53 atm (exact 29.534), raw 308 gave 87.4 F (87.44), 12.150 kn gave 22.5 km/h (22.50); the copy under a further name had the same number. That is one reading of each, by eye; the many are in the simulation. Nothing "not right" stood on page 2 after 245 questions, just after it had begun to listen: the cure of front-13 holds so far.
+
+So fork aside, which neither design uses, all parts of the block route have now run on a board: join, scale, split with a fixed table, taps, report v2.
