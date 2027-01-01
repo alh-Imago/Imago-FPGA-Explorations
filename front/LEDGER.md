@@ -66,3 +66,13 @@ Tried with a played card that changes what it holds and a stand-in for the loade
 **What the check can not see:** whether the wires are right for the design that is loaded. It asks, no more.
 
 **For the ESP32, open:** the card reports over USB only, so the generator must also put the report on a pin. After a power cut the card is empty, since we load working memory only: its own flash, or an ESP32 that loads it. Whether an ESP32 can load the Tang has not been looked at.
+
+### front-6 (1 Jan 2027): the pages lead to each other
+
+Alan, trying page 3: there is no way from it to page 1, where a design is built and loaded. Right: page 1 knew the others, not the other way round.
+
+- Page 3 has "Build it" or "Change or build it" on every design, and "make a new design"; page 2 leads to page 1 with its design in the form; page 1 leads to page 3.
+- **`pair_v1.py`**: the two programs find each other, whichever was started first, by a note in the temporary folder that only this user can read. The other one is started if it does not run.
+- **Changed: loading or testing on page 1 no longer ends pages 2 and 3.** They let go of the port, say why, and take it back.
+
+`tests/test_list_v1.py` goes the whole round, with loading and testing on page 1 while page 3 has the port: PASS, with a played card. Not yet with a real board.

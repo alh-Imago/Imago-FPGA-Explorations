@@ -20,9 +20,20 @@ a design made while this runs is found                                          
 a broken one does not stop the others                                                                            right
 a meaning stays with its design                                                                                  right
 the card falls silent: nothing is heard from the card on /dev/pts/0. Is a design loaded?                         right
+page 1 is started from page 3, once                                                                              right
+page 1 loads: page 3 lets go of the port and says so: pump is being loaded from page 1                           right
+nobody loads over it                                                                                             right
+then it hears the card again, with the new design                                                                right
+page 1 tests on the port that page 3 had: board on /dev/pts/0, ESP32 on no port of                               right
+stopped: page 3 has it back                                                                                      right
+the line between the two is closed to others                                                                     right
+page 1 asks for made-up values, and for the card again                                                           right
+the card is heard                                                                                                right
 browser: the page of a design that is not on the card says so itself: The card holds another design: boiler      right
 browser: asked first, then loaded                                                                                right
 browser: the page that was open fills by itself once its design is there: 120                                    right
+browser: from page 3 to page 1, with the design in the form                                                      right
+browser: from page 2 as well                                                                                     right
 browser: to page 2 and back; on a narrow screen nothing sticks out                                               right
 browser: no errors                                                                                               right
 without the card: every page can be tried, loading is refused                                                    right

@@ -23,7 +23,7 @@ another name for a reading: the build still holds, the folder is written again  
 loaded, by the command of the card                                                               right
 the test runs, and says when there is no board to hear                                           right
 page 2 starts from page 1, here with made-up values                                              right
-loading ends page 2: the port has room for one                                                   right
+loading leaves pages 2 and 3 running                                                             right
 page 2 with the card wants a built design                                                        right
 another register: must be built again, loading is refused                                        right
 a folder it did not make is not touched                                                          right
@@ -32,7 +32,7 @@ browser: a name is made fit: heat_pump                                          
 browser: it fits, and the wiring is there                                                        right
 browser: a wrong address is said beside the line and in the panel                                right
 browser: load is off before the build                                                            right
-browser: Built: it fits and is in time (heat_pump, 2 min 8 s)                                    right
+browser: Built: it fits and is in time (heat_pump, 2 min 5 s)                                    right
 browser: page 2 opens from it                                                                    right
 browser: the form is still filled after loading the page again                                   right
 browser: the name goes with it                                                                   right

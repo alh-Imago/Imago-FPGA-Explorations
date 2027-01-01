@@ -5,6 +5,8 @@ You say which card you have, which lines come in and what to read on them. The p
     cd ~/Imago-FPGA-Explorations && git pull
     python3 front/page_v1.py            opens the page in the browser; Ctrl-C ends it
 
+**The three pages lead to each other.** Start with either `page_v1.py` (page 1) or `use_v1.py` (page 3); the other one is started when you go there, and ends with the first. While page 1 loads or tests, page 3 lets go of the card's port and then listens again.
+
 The page is for this PC only: nothing else in the network can open it, and other websites can start nothing through it. It needs only Python; to build it needs the tools of the card (for the Tang: yosys, nextpnr-himbaechel, gowin_pack; for AMD: Vivado), and says which are missing.
 
 | step | what the page does |

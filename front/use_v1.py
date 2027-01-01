@@ -25,7 +25,7 @@ from fractions import Fraction
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H + "/../bridges/builds/rw4/card"]
-import pagecheck_v1 as C, units_v1 as U, watch_v2 as W
+import pagecheck_v1 as C, pair_v1 as PAIR, units_v1 as U, watch_v2 as W
 MADE = os.environ.get("IMAGO_MADE", H + "/made")
 TOKEN = secrets.token_urlsafe(24); TIOCEXCL = 0x540C
 # what the GPS block sends: name, channel, raw -> number, fixed meaning or None for a text
@@ -211,7 +211,7 @@ class Design:
         s.trouble += len(s.w.odd); s.w.odd.clear()
 class Station:
     """all designs, and the one card: it says which design it holds, and only that one gets its words"""
-    def __init__(s, paths=None, play=False, serial=None): s.paths = paths; s.play = play; s.serial = serial; s.lock = threading.RLock(); s.all = {}; s.unread = {}; s.heard = None; s.dev = None; s.state = "looking for the card"; s.job = dict(n=0, key=None, running=False, ok=False, out=[]); s.hold = threading.Event(); s.free = threading.Event(); s.turn = 0; s.scan()
+    def __init__(s, paths=None, play=False, serial=None): s.paths = paths; s.play = play; s.serial = serial; s.lock = threading.RLock(); s.all = {}; s.unread = {}; s.heard = None; s.dev = None; s.state = "looking for the card"; s.job = dict(n=0, key=None, running=False, ok=False, out=[]); s.hold = threading.Event(); s.free = threading.Event(); s.turn = 0; s.outer = None; s.why = ""; s.scan()
     def scan(s):
         """what is in the folder now: designs come, go and change while this runs"""
         L = s.paths or sorted(os.path.dirname(p) for p in glob.glob(MADE + "/*/design.json"))
@@ -254,6 +254,26 @@ class Station:
     def keep(s):
         t = time.monotonic()
         if t - getattr(s, "kept", 0) > 0.25: s.kept = t; [d.keep() for d in list(s.all.values())]
+    def held(s):
+        """why the port must stay free now, or None"""
+        if s.hold.is_set(): return s.why
+        if s.outer and time.monotonic() < s.outer[0]: return s.outer[1]
+        s.outer = None
+    def pair(s, q):
+        """page 1 asks: to let go of the port for a while, to have it back, to play or to listen, to know a design"""
+        with s.lock:
+            if "hold" in q:
+                if s.job["running"]: raise U.No("%s is being loaded from page 3" % s.job["key"])
+                if not q["hold"]: s.outer = None; s.heard = None; return {}
+                s.free.clear(); s.outer = (time.monotonic() + 300, str(q["hold"]))
+            if isinstance(q.get("design"), str) and s.paths and q["design"] not in s.all: s.paths = None
+            if "serial" in q: s.serial = q["serial"] if isinstance(q["serial"], str) and re.fullmatch(r"/dev/[\w./-]+", q["serial"]) and ".." not in q["serial"] else None; s.turn = 0
+            if "play" in q and (q["play"] is True) != s.play:
+                s.play = q["play"] is True; s.heard = None; s.state = "looking for the card"
+                for d in s.all.values(): d.play = s.play; d.logged = {}; s.join(d)
+            s.scan()
+        if q.get("hold") and not s.free.wait(8): raise U.No("page 3 did not let go of the card's port")
+        return dict(play=s.play)
     def load(s, key, stays):
         with s.lock:
             d = s.all.get(key); b = d and d.made()
@@ -263,7 +283,8 @@ class Station:
             if not b["there"]: raise U.No("%s is not built: build it on page 1 first" % key)
             if b["stays"] and stays is not True: raise U.No("this card keeps what is loaded, and what is in it now is lost: say yes to that first")
             if s.job["running"]: raise U.No("%s is still being loaded" % s.job["key"])
-            s.job = dict(n=s.job["n"] + 1, key=key, running=True, ok=False, out=[])
+            if s.held(): raise U.No("not now: " + s.held())
+            s.why = "%s is being loaded" % key; s.job = dict(n=s.job["n"] + 1, key=key, running=True, ok=False, out=[])
         threading.Thread(target=s.loading, args=(d, s.job), daemon=True).start()
     def loading(s, d, j):
         s.free.clear(); s.hold.set(); s.free.wait(8)                                        # the port is let go first
@@ -284,11 +305,13 @@ class Station:
         while True:
             try:
                 if s.play:
-                    with s.lock: [d.made_up() for d in s.all.values()]; s.state = "made-up values, no card"
+                    close(); s.free.set() if s.held() else None
+                    with s.lock: s.play and ([d.made_up() for d in s.all.values()], setattr(s, "state", "made-up values, no card"))
                     time.sleep(0.5); continue
-                if s.hold.is_set():
+                why = s.held()
+                if why:
                     close()
-                    with s.lock: s.say("%s is being loaded" % s.job["key"])
+                    with s.lock: s.say(why)
                     s.keep(); s.free.set(); time.sleep(0.2); continue
                 if P is None:
                     with s.lock: L = s.where()
@@ -316,7 +339,7 @@ class Station:
                 close(); s.keep(); time.sleep(1.5)
     def list(s):
         s.scan()
-        with s.lock: return dict(state=s.state, good=bool(s.on()), play=s.play, heard=s.heard, designs=sorted([d.looks() for d in s.all.values()], key=lambda x: (not x["good"] or s.play, x["key"])), unread=s.unread, job=dict(s.job, old=not s.job["running"] and time.monotonic() - s.job.get("end", 0) > 60))
+        with s.lock: return dict(state=s.state, good=bool(s.on()), play=s.play, heard=s.heard, page1=os.path.exists(H + "/page_v1.py"), designs=sorted([d.looks() for d in s.all.values()], key=lambda x: (not x["good"] or s.play, x["key"])), unread=s.unread, job=dict(s.job, old=not s.job["running"] and time.monotonic() - s.job.get("end", 0) > 60))
 def esc(t): return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 def simple(s, own=None):
     """the plain page; own: as a file of the user's, with a word on how to change it"""
@@ -411,10 +434,18 @@ class Page(BaseHTTPRequestHandler):
         except ValueError: n = -1
         p = urlsplit(s.path).path
         if p == "/set" and s.mine() and 0 <= n <= 100000: s.rfile.read(n); return s.send(409, dict(error="nothing goes out of this design, so nothing can be set"))
+        if p == "/api/pair" and s.client_address[0] == "127.0.0.1" and 0 <= n <= 10000 and secrets.compare_digest(s.headers.get("X-Pair", "").encode("utf-8", "replace"), SECRET.encode()):
+            try: q = json.loads(s.rfile.read(n)); assert isinstance(q, dict)
+            except (ValueError, AssertionError): return s.send(400, dict(error="not understood"))
+            return s.answer(lambda: A.pair(q))
         if not s.mine() or not 0 <= n <= 100000 or s.headers.get("X-Imago") != TOKEN: s.close_connection = True; return s.send(403, dict(error="this page is from an earlier start of the program: load it again"))
         try: q = json.loads(s.rfile.read(n)); assert isinstance(q, dict)
         except (ValueError, AssertionError): return s.send(400, dict(error="not understood"))
+        def page1():
+            try: return dict(url=PAIR.need("page"))
+            except PAIR.Busy as e: raise U.No("page 1 could not be opened: %s" % e)
         d, r = s.part(p)
+        if p == "/api/page1": return s.answer(page1)
         if p == "/api/load": return s.answer(lambda: A.load(q.get("design"), q.get("stays")) or dict(ok=True))
         if not d: return s.send(404, dict(error="not there"))
         D = d; p = r
@@ -432,7 +463,7 @@ def plain():
     b = "".join("<h2>%s</h2><p>%s</p><ul>%s<li><a href='/d/%s/simple'>plain page</a></ul>" % (esc(d.key), esc(d.state[0].upper() + d.state[1:]), "".join("<li><a href='/pages/%s/%s'>%s</a>" % (quote(d.key), quote(f), esc(f)) for f in P), quote(d.key)) for d, P in L)
     return "<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Pages</title><style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;margin:1.25rem}h1{font-size:1.3rem}h2{font-size:1.1rem;margin-bottom:0}p{margin:0}li{padding:.25rem 0}</style><h1>Pages</h1>%s" % (b or "<p>%s</p>" % esc(t))
 def main(a):
-    global A
+    global A, SECRET
     opt = {}; flag = {k: k in a for k in ("--play", "--open", "--no-browser")}; a = [x for x in a if x not in flag]
     for k in ("--port", "--serial"):
         if k in a and a.index(k) + 1 < len(a): i = a.index(k); opt[k] = a[i + 1]; del a[i:i + 2]
@@ -452,9 +483,10 @@ def main(a):
         try: k = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); k.connect(("192.0.2.1", 9)); me = k.getsockname()[0]; k.close()
         except OSError: me = "the address of this PC"
         print("open to your network, for reading only:  http://%s:%d" % (me, S.server_port), flush=True)
+    SECRET = PAIR.leave("use", S.server_port)
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt())); threading.Thread(target=A.run, daemon=True).start()
     if not flag["--no-browser"]: threading.Timer(0.4, webbrowser.open, [u]).start()
     try: S.serve_forever()
     except KeyboardInterrupt: print()
-    return 0
+    PAIR.gone("use", SECRET); PAIR.end(); return 0
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

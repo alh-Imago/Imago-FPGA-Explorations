@@ -52,7 +52,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
 @media (max-width:62rem){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;overflow:visible}}
 @media (max-width:36rem){main{padding:.75rem}section,aside>div{padding:.9rem}.steps{grid-template-columns:1fr 1fr}header .in{padding:0 .75rem}}
 </style></head><body>
-<header><div class="in"><div><h1>What goes into the FPGA</h1><p class="s">Card, lines, build and load. Runs on this PC only.</p></div>
+<header><div class="in"><div><h1>What goes into the FPGA</h1><p class="s">Card, lines, build and load. Runs on this PC only.</p><p class="s"><button class="quiet" id="to3" style="padding:0;min-height:0;text-decoration:underline">Page 3: all your pages</button></p></div>
 <div style="flex:0 1 20rem"><label for="open">Open a design</label><select id="open"><option value="">New, empty</option></select></div></div></header>
 <main><div>
 <section aria-labelledby="h1c"><h2 id="h1c">1. The card</h2>
@@ -68,7 +68,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
  <div class="steps"><button id="make">Make the folder</button><button id="build">Build</button><button id="load">Load</button><button id="test">Test for 30 s</button></div>
  <div class="row"><div><label for="port">Serial port of the card</label><select id="port"><option value="">Find it by itself</option></select></div><div style="flex:0 0 auto"><button id="look">Look again</button></div></div>
  <p id="job" class="state" role="status" style="margin-top:.8rem"></p><button id="stop" hidden>Stop</button><pre id="log" hidden tabindex="0" aria-label="What the tools say"></pre></section>
-<section aria-labelledby="h5c"><h2 id="h5c">5. What the values mean</h2><p class="s">Page 2: range, unit and decimals of every reading, the log, and the way to them for a page of your own. Page 3: all your pages, each checked against its design and the card. Loading or testing here stops both, because the card's port has room for one.</p>
+<section aria-labelledby="h5c"><h2 id="h5c">5. What the values mean</h2><p class="s">Page 2: range, unit and decimals of every reading, the log, and the way to them for a page of your own. Page 3: all your pages, each checked against its design and the card. While this page loads or tests, they wait, because the card's port has room for one.</p>
  <p style="margin-top:.7rem"><button id="use">Open it with the card</button> <button id="usep">Try it without the card</button></p><p id="usay" class="state" role="status" style="margin-top:.6rem"></p></section>
 </div>
 <aside aria-label="Does it fit"><div><h2>Does it fit?</h2><div id="fit" aria-live="polite"><p class="s">Choose a card first.</p></div></div></aside></main>
@@ -157,8 +157,9 @@ async function watch(){let j;try{j=await ask("/api/job")}catch(e){say(e.message,
 async function look(){if(!R||!R.ok)return;try{const r=await ask("/api/ports",{design:clean()}),p=$("port"),v=p.value;p.replaceChildren(el("option",{value:""},r.ports.some(x=>x.mine)?"Found: "+r.ports.filter(x=>x.mine).pop().dev:"Not found yet; is the card plugged in?"),...r.ports.map(x=>el("option",{value:x.dev},`${x.dev} ${x.text}`)));p.value=[...p.options].some(o=>o.value===v)?v:""}catch(e){}}
 $("look").onclick=look;
 // ---- 5 page 2
-function used(u){$("usay").replaceChildren(...(u&&u.on?[`Page 2 of ${u.name} is running${u.play?" with made-up values":""}: `,el("a",{href:u.url,target:"_blank"},"open it"),". ",el("a",{href:u.all,target:"_blank"},"Page 3, all your pages")]:[]));$("usay").className="state"}
+function used(u){$("usay").replaceChildren(...(u&&u.on&&u.url?[`Page 2 of ${u.name} is running${u.play?" with made-up values":""}: `,el("a",{href:u.url,target:"_blank"},"open it"),". ",el("a",{href:u.all,target:"_blank"},"Page 3, all your pages")]:[]));$("usay").className="state"}
 async function use(play){const b=play?$("usep"):$("use");b.disabled=true;$("usay").textContent="Starting";try{const r=await ask("/api/use",{design:clean(),play,port:$("port").value});used(r);check()}catch(e){$("usay").textContent=e.message;$("usay").className="state no"}buttons()}
+$("to3").onclick=async()=>{try{location.href=(await ask("/api/use",{})).all}catch(e){$("usay").textContent=e.message;$("usay").className="state no";$("usay").scrollIntoView()}};
 $("use").onclick=()=>use(false);$("usep").onclick=()=>use(true);
 // ---- open
 function open_(d){D={name:d.name||"",what:d.what||"",board:"",lines:JSON.parse(JSON.stringify(d.lines||[]))};for(const l of D.lines){l.baud??=l.protocol==="gps"?9600:19200;l.through??="module";for(const r of l.readings||[]){r.function??=3;r.registers??=1;r.signed??=true}}
@@ -168,5 +169,6 @@ $("find").oninput=cardList;
 (async()=>{try{S=await ask("/api/start")}catch(e){$("fit").replaceChildren(box("bad",[e.message]));return}
  const g=(t,x)=>{const o=S.saved.map((s,i)=>[s,i]).filter(([s])=>s.example===x);if(o.length)$("open").append(el("optgroup",{label:t},...o.map(([s,i])=>el("option",{value:i},s.design.name+(s.design.what?": "+s.design.what:"")))))};g("Made here",false);g("Examples",true);
  cardList();let d=null;try{d=JSON.parse(localStorage.getItem("imago_draft"))}catch(e){}
+ const q=new URLSearchParams(location.search).get("open"),k=S.saved.findIndex(s=>!s.example&&s.design.name===q);if(q){history.replaceState(null,"","/");if(k>=0){d=S.saved[k].design;$("open").value=String(k)}}
  open_(d&&Array.isArray(d.lines)?d:{});const j=await ask("/api/job").catch(()=>null);if(j)used(j.use);if(j&&j.what&&(j.running||j.name===D.name)){J=j;watch()}})();
 </script></body></html>

@@ -44,7 +44,7 @@ kept: the same raw 128 is now 49.3 atm                                          
 /names gives label, unit, places and range                                                                       right
 the plain page has a box for each, labels can not break it                                                       right
 above the range: still shown, and marked                                                                         right
-one reading falls silent: no value any more, the last one apart: nothing new for 2 s; the last was 115.7 atm at 01:48:27 right
+one reading falls silent: no value any more, the last one apart: nothing new for 2 s; the last was 115.7 atm at 02:17:59 right
 the card holds another design: nothing of it is taken for ours                                                   right
 a second program on the same port is told so (not seen here: root may always open)                               right
 the log has the values, and the gap where it was silent                                                          right
@@ -56,7 +56,7 @@ others are refused: no secret, another website, another name                    
 nothing can be set in a design that sends nothing out                                                            right
 a page to start from, my_page.html; the next is another file, my_page_2.html                                     right
 only pages/, only kinds a page needs                                                                             right
-unplugged: the card was unplugged; the last was 60000 h at 01:48:35                                              right
+unplugged: the card was unplugged; the last was 60000 h at 02:18:07                                              right
 made again: meaning, log and pages are still there                                                               right
 renamed: the meaning goes along, and it is said: pressure is now called boiler. Its meaning came along; pages of yours that ask for pressure must be changed. right
 without the card: made-up values inside the range, each marked as such, none logged                              right
@@ -66,7 +66,7 @@ browser: the example is worked out as it is typed: raw 128 = 50 bar = 49.3 atm  
 browser: kept, and live                                                                                          right
 browser: on a narrow screen nothing sticks out                                                                   right
 browser: a page of one's own, by name only: 49.3 atm; a name that is none: presure?                              right
-browser: fallen silent: --, nothing new for 2 s; the last was 49.3 atm at 01:48:41                               right
+browser: fallen silent: --, nothing new for 2 s; the last was 49.3 atm at 02:18:12                               right
 browser: no errors                                                                                               right
 browser: the program ended: every box says --                                                                    right
 FRONT, PAGE 2 PASS

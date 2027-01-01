@@ -59,8 +59,8 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
 .play{background:var(--warntint);color:var(--warn);padding:.4rem 1.25rem}.play p{max-width:78rem;margin:0 auto}
 #rows{min-width:0;font-variant-numeric:tabular-nums}#rows td,#rows th{padding:.2rem .6rem .2rem 0;border-bottom:1px solid var(--line)}.tall{max-height:20rem;overflow:auto;margin-top:.7rem}
 @media (max-width:36rem){.vh{grid-template-columns:minmax(0,1fr) auto}.vh>div:nth-child(2){grid-row:2;grid-column:1/-1}}
-</style></head><body>
-<header><div class="in"><div><h1>What the values mean</h1><p class="s" id="design"></p><p class="s"><a href="/">Page 3: all your pages</a></p></div><div><p id="state" class="state" role="status"></p><p class="s" id="counts"></p></div></div></header>
+.nav button.quiet{padding:0 .8rem 0 0;min-height:0;text-decoration:underline}</style></head><body>
+<header><div class="in"><div><h1>What the values mean</h1><p class="s" id="design"></p><p class="s nav"><button class="quiet" id="to1">Page 1: card, lines, build</button> <a href="/">Page 3: all your pages</a></p></div><div><p id="state" class="state" role="status"></p><p class="s" id="counts"></p></div></div></header>
 <div class="play" id="played" hidden><p>These are made-up values, not from a card. They are for setting up and for trying your own page.</p></div>
 <main><div>
 <section aria-labelledby="h1v"><h2 id="h1v">The values</h2><p class="s">The card sends bare numbers. Say here once what they mean; this page, the log and your own pages all use it.</p><div id="notes"></div><div id="vals" style="margin-top:.6rem"></div></section>
@@ -85,7 +85,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
 const TOKEN="%TOKEN%",$=q=>document.getElementById(q);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(n in e&&n!=="list")e[n]=v;else e.setAttribute(n,v)}e.append(...k.filter(x=>x!=null));return e};
 const BASE=location.pathname.replace(/\/$/,"");let S=null,ids=0;const open=new Map(),row={};
-async function ask(path,body){let r;try{r=await fetch(BASE+path,{method:body?"POST":"GET",headers:{"X-Imago":TOKEN,"Content-Type":"application/json"},body:body&&JSON.stringify(body)})}catch(e){throw Error("The program does not answer. Is it still running in the terminal?")}
+async function ask(path,body){let r;try{r=await fetch((path==="/api/page1"?"":BASE)+path,{method:body?"POST":"GET",headers:{"X-Imago":TOKEN,"Content-Type":"application/json"},body:body&&JSON.stringify(body)})}catch(e){throw Error("The program does not answer. Is it still running in the terminal?")}
  const j=await r.json();if(!r.ok)throw Error(j.error);return j}
 function box(kind,list){return el("div",{className:kind},list.length===1?list[0]:el("ul",{},...list.map(x=>el("li",{},x))))}
 const lab=(t,i)=>{i.id=i.id||"f"+ ++ids;return el("div",{},el("label",{htmlFor:i.id},t),i)};
@@ -121,6 +121,8 @@ function edit(v){const m=JSON.parse(JSON.stringify(v.meaning)),E={way:m.raw||(!v
  if(!v.text)body.push(el("div",{className:"row",style:"align-items:start"},el("div",{style:"flex:0 1 12rem"},...lab("Try a raw number",f.x).childNodes),el("div",{style:"flex:3 1 16rem"},ex)));
  body.push(bad,el("p",{style:"margin-top:.9rem"},save," ",el("button",{onclick:()=>shut(v)},"Leave it")));
  open.set(v.name,1);const r=row[v.name];r.b.textContent="Close";r.b.setAttribute("aria-expanded","true");r.ed.replaceChildren(el("div",{className:"ed"},...body));shape();look();(num?way:f.l).focus()}
+async function page1(n){try{const r=await ask("/api/page1",{});location.href=r.url+"/"+(n?"?open="+encodeURIComponent(n):"")}catch(e){$("state").textContent=e.message;$("state").className="state no"}}
+$("to1").onclick=()=>page1(S&&S.name);
 // ---- live
 function status(s){$("state").textContent=s.state[0].toUpperCase()+s.state.slice(1);$("state").className="state "+(s.play?"":s.good?"ok":"no");$("played").hidden=!s.play;
  $("counts").textContent=s.lines.map(l=>`${l.name}: ${l.good} good, ${l.refused} refused${l.none?`, ${l.none} silent`:""}`).join("; ")+(s.trouble?`; ${s.trouble} not right`:"");

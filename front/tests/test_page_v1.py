@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__)); T = tempfile.mkdtemp(prefix="pag
 def ck(n, ok, more=""):
     global bad; bad += not ok; print("%-96s %s%s" % (n, "right" if ok else "WRONG ", "" if ok else more), flush=True)
 os.makedirs(T + "/bin"); open(T + "/bin/openFPGALoader", "w").write('#!/bin/sh\necho "stand-in: $*"; [ -s "$3" ] || exit 1; echo "Load SRAM: done"\n'); os.chmod(T + "/bin/openFPGALoader", 0o755)
-S = subprocess.Popen([sys.executable, H + "/../page_v1.py", "--no-browser", "--port", str(PORT)], env=dict(os.environ, IMAGO_MADE=T + "/made", IMAGO_PORT2="8490", PATH=T + "/bin:" + os.environ["PATH"]), stdout=subprocess.PIPE, text=True); S.stdout.readline()
+S = subprocess.Popen([sys.executable, H + "/../page_v1.py", "--no-browser", "--port", str(PORT)], env=dict(os.environ, IMAGO_MADE=T + "/made", IMAGO_PORT_USE="8490", PATH=T + "/bin:" + os.environ["PATH"]), stdout=subprocess.PIPE, text=True); S.stdout.readline()
 def ask(path, body=None, tok=None, host=None, **h):
     c = http.client.HTTPConnection("127.0.0.1", PORT, timeout=60); h = {k.replace("_", "-"): v for k, v in h.items()}; h["Host"] = host or "127.0.0.1:%d" % PORT
     if tok: h["X-Imago"] = tok
@@ -38,7 +38,7 @@ try:
     ask("/api/load", dict(design=d), K); j = wait(); ck("loaded, by the command of the card", j["ok"] and "stand-in: -b tangnano20k out/boiler_room.fs" in j["out"][0] and "steam" in open(T + "/made/boiler_room/design.json").read(), j)
     r = ask("/api/test", dict(design=d, port="/dev/null"), K); j = wait(); ck("the test runs, and says when there is no board to hear", r[0] == 200 and not j["ok"] and j["out"], j)
     r = ask("/api/use", dict(design=d, play=True), K); c = http.client.HTTPConnection("127.0.0.1", 8490, timeout=9); c.request("GET", "/d/boiler_room/values"); v = json.loads(c.getresponse().read()); ck("page 2 starts from page 1, here with made-up values", r[0] == 200 and r[1]["on"] and "steam" in v and v["steam"]["played"], r)
-    ask("/api/load", dict(design=d), K); wait(); ck("loading ends page 2: the port has room for one", not ask("/api/job", tok=K)[1]["use"]["on"])
+    ask("/api/load", dict(design=d), K); wait(); u = ask("/api/job", tok=K)[1]["use"]; ck("loading leaves pages 2 and 3 running", u["on"] and u["url"].endswith("/d/boiler_room"), u)
     d["lines"][0]["readings"][0]["register"] = 77; ck("page 2 with the card wants a built design", ask("/api/use", dict(design=d), K)[0] == 409); r = ask("/api/check", dict(design=d), K)[1]["folder"]; ck("another register: must be built again, loading is refused", not r["built"] and ask("/api/load", dict(design=d), K)[0] == 409)
     os.makedirs(T + "/made/foreign"); open(T + "/made/foreign/letter.txt", "w").write("mine"); r = ask("/api/make", dict(design=dict(d, name="foreign")), K); ck("a folder it did not make is not touched", r[0] == 409 and os.listdir(T + "/made/foreign") == ["letter.txt"])
     ice = dict(name="ice", board="icebreaker", lines=d["lines"]); [l.pop("pins", 0) for l in ice["lines"]]; r = ask("/api/check", dict(design=ice), K)[1]; ck("a card that keeps what is loaded says so", r["ok"] and r["load"]["stays"], r)
