@@ -188,3 +188,5 @@ Step 4 of the plan, as a list. No page of its own: page 1 has a new step, **3. I
 Tried in Chrome, with designs made, not built, for the new kind. Not yet on a board: a design with picked values.
 
 **A join of 3 was five times too big.** Placing a design with one (`forked`, in the test) failed: 21,668 logic cells where the estimate said 6,489. "Whose turn is next" was written with a remainder, which is nothing for 2, 4 and 8 streams, and a divider for 3, 5, 6 and 7. Only 2, 4 and 8 had been measured. `wf_join_v2` does without: 6,512 cells, 65.5 MHz; the estimate now says 6,520. `wf_join_v1`, which has run on the board with 2 streams, stays for those, so the two designs that passed are still the same chips. All of 2 to 8 are now measured and on the bench. Picked values: simulated and placed, in the same design.
+
+Alan, first to use step 3: after a new name was typed for a scaled value, the list of what is watched still showed the old one. The design was right, the picture was not. Mended.
