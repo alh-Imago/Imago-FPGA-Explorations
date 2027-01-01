@@ -5,9 +5,11 @@
      <meter data-imago="pressure"></meter>          a bar; its ends are the sensor's range
    Each box gets data-state: ok, outside, old, none, unknown, gone. Style it: [data-state=old]{color:#999}
    A value that is not fresh is never shown as if it were: the box says -- and its title says why.
+   If the card holds another design than the one this page belongs to, no box gets a value and a note at the foot of the page says so.
    For your own script:  imago.on(values => { if (values.pressure.ok) draw(values.pressure.value) })   */
 (() => {
-  const calls = []; let names = null, last = {};
+  const m = location.pathname.match(/^\/(?:pages|d)\/([^/]+)\//), base = m ? "/d/" + m[1] : "";     // the design this page belongs to
+  const calls = []; let names = null, last = {}, good = true, note = "";
   const state = v => !v ? "unknown" : v.ok ? (v.outside ? "outside" : "ok") : v.last ? "old" : "none";
   function fill(all, gone) {
     for (const e of document.querySelectorAll("[data-imago]")) {
@@ -21,14 +23,14 @@
         e.value = !gone && v && v.ok ? v.value : e.tagName === "INPUT" ? "" : (d.least ?? 0);
       } else put(e, gone ? "--" : !v ? n + "?" : v.text);
     }
-    const played = !gone && Object.values(all).some(v => v.played); let b = document.getElementById("imago-played");
-    if (played && !b) { b = document.createElement("div"); b.id = "imago-played"; b.textContent = "Made-up values, no card"; b.style.cssText = "position:fixed;right:0;bottom:0;padding:.3rem .7rem;background:#7a5200;color:#fff;font:14px system-ui,sans-serif;z-index:9999"; document.body.append(b) }
-    if (!played && b) b.remove();
+    const t = gone ? "The program does not answer" : Object.values(all).some(v => v.played) ? "Made-up values, no card" : good ? "" : note; let b = document.getElementById("imago-note");
+    if (t && !b) { b = document.createElement("div"); b.id = "imago-note"; b.setAttribute("role", "status"); b.style.cssText = "position:fixed;right:0;bottom:0;padding:.3rem .7rem;background:#7a5200;color:#fff;font:14px system-ui,sans-serif;z-index:9999"; document.body.append(b) }
+    if (!t && b) b.remove(); else if (b) put(b, t[0].toUpperCase() + t.slice(1));
   }
   const put = (e, t) => { if (e.textContent !== t) e.textContent = t };
-  async function get(p) { const r = await fetch(p, { cache: "no-store" }); if (!r.ok) throw Error(r.status); return r.json() }
+  async function get(p) { const r = await fetch(p, { cache: "no-store" }); if (!r.ok) throw Error(r.status); if (r.headers.has("X-Imago-Good")) { good = r.headers.get("X-Imago-Good") === "1"; note = decodeURIComponent(r.headers.get("X-Imago-State") || "") } return r.json() }
   async function round(n) {
-    try { if (!names || n % 10 === 0) names = await get("/names"); last = await get("/values"); fill(last, false); for (const f of calls) try { f(last, names) } catch (e) { console.error(e) } }
+    try { if (!names || n % 10 === 0) names = await get(base + "/names"); last = await get(base + "/values"); fill(last, false); for (const f of calls) try { f(last, names) } catch (e) { console.error(e) } }
     catch (e) { names = null; fill(last, true) }
     setTimeout(round, 1000, n + 1);
   }

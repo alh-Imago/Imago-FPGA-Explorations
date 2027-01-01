@@ -252,7 +252,7 @@ def make(desc, out=None, check=False):
     for x in ("rtl", "esp32") + (("out",) if old != d["id"] else ()): shutil.rmtree(out + "/" + x, ignore_errors=True)       # a bitstream of another design must not stay
     ino = "%s_player" % d["name"]; os.makedirs(out + "/rtl", exist_ok=True); os.makedirs(out + "/esp32/" + ino)
     for f in X["copies"]: shutil.copy(f, out + "/rtl")
-    for f in [H + "/" + x for x in ("watch_v2.py", "use_v1.py", "use_v1.html", "units_v1.py", "imago_v1.js")] + [RW4 + "card/rw3_monitor_v1.py", RW4 + "card/gps_nmea_v1.py"]: shutil.copy(f, out)
+    for f in [H + "/" + x for x in ("watch_v2.py", "use_v1.py", "use_v1.html", "list_v1.html", "pagecheck_v1.py", "units_v1.py", "imago_v1.js")] + [RW4 + "card/rw3_monitor_v1.py", RW4 + "card/gps_nmea_v1.py"]: shutil.copy(f, out)
     L = "load.sh" in X["files"]
     readme = "# %s\n\n%s\n\nFor %s. Made by `front/gen_lines_v2.py`; the description with all its values is `design.json`. Size: %s.\n\n    bash build.sh        builds it; stops if it does not fit or misses its timing\n%s    python3 watch_v2.py  live view\n    python3 use_v1.py    page 2 in the browser: what the values mean, the log, pages of your own\n\nWiring: `WIRING.txt`. Card in first, then the ESP32. Sketch that plays the devices: `esp32/%s/%s.ino` (Arduino IDE, \"ESP32 Dev Module\").\n" % (d["name"], d["what"], b["name"], size, "    bash run.sh          loads it and tests for 30 seconds\n" if L else "    load %s with the maker's tool, then:  python3 watch_v2.py test\n" % X["made"], ino, ino)
     for f, t in dict(X["files"], **{"WIRING.txt": X["wiring"], "README.md": readme, "esp32/%s/%s.ino" % (ino, ino): sketch(d), "design.json": json.dumps(d, indent=1) + "\n"}).items(): open(out + "/" + f, "w").write(t)

@@ -72,7 +72,7 @@ class Job:
     def say(s): return dict(n=s.n, what=s.what, name=s.name, running=bool(s.p) and s.code is None, ok=s.code == 0, stopped=s.stopped, secs=round((s.t1 or time.time()) - s.t0, 1) if s.p else 0, out=s.out[-400:])
 JOB = Job()
 class Use:
-    """page 2, as a program of its own; it ends with this one, or when the card's port is wanted for loading or testing"""
+    """pages 2 and 3, as a program of its own; it ends with this one, or when the card's port is wanted for loading or testing"""
     def __init__(s): s.p = None; s.name = s.url = None; s.play = False
     def on(s): return s.p is not None and s.p.poll() is None
     def stop(s):
@@ -86,12 +86,12 @@ class Use:
         if not f["same"]: G.make(q["design"], p)
         port = q.get("port") or ""; port = port if isinstance(port, str) and re.fullmatch(r"/dev/[\w./-]+", port) and ".." not in port else ""
         for n in range(PORT2, PORT2 + 10):
-            s.p = subprocess.Popen([sys.executable, H + "/use_v1.py", p, "--no-browser", "--port", str(n)] + (["--play"] if play else []) + (["--serial", port] if port else []), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=sys.stderr, text=True); l = s.p.stdout.readline(); m = re.search(r"http://\S+", l)
-            if l.startswith("page 2 of") and m: s.name, s.url, s.play = X["d"]["name"], m[0], play; return s.say()
+            s.p = subprocess.Popen([sys.executable, H + "/use_v1.py", "--no-browser", "--port", str(n)] + (["--play"] if play else []) + (["--serial", port] if port else []), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=sys.stderr, text=True, env=dict(os.environ, IMAGO_MADE=os.path.abspath(MADE))); l = s.p.stdout.readline(); m = re.search(r"http://\S+", l)
+            if l.startswith("your pages are at") and m: s.name, s.url, s.play = X["d"]["name"], m[0], play; return s.say()
             s.p.wait(10)
             if "is taken" not in l: raise G.No("page 2 did not start: " + l)
         raise G.No("page 2 found no free port between %d and %d" % (PORT2, PORT2 + 9))
-    def say(s): return dict(on=s.on(), name=s.name, url=s.url, play=s.play)
+    def say(s): return dict(on=s.on(), name=s.name, url=s.url and s.url + "/d/" + s.name, all=s.url, play=s.play)
 USE = Use(); PORT2 = int(os.environ.get("IMAGO_PORT2", 8138))
 def run(what, q):
     X = G.prepare(q["design"]); f = folder(X); p = MADE + "/" + X["d"]["name"]

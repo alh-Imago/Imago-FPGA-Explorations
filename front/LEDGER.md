@@ -51,3 +51,18 @@ Tried with a card played on a serial line, with the output of the simulated `two
 `gen_lines_v2.py` and `page_v1.py` changed in place, neither having been on a board: making a design again keeps `meaning.json`, and the folder gets page 2 with it; page 1 starts page 2 and ends it before loading or testing. What is written for the FPGA did not change. Mended on page 1: an error when a design was opened while another was still being checked.
 
 **Next:** the scaling block for the card, tested to agree with `units_v1.py`; then CAN as an output, with its own scale, place in the message and limits.
+
+### front-5 (1 Jan 2027): page 3, the pages and whether the card holds their design
+
+Alan: the page listing "would have to load the page and ensure the tang, or users card has the correct design on before running properly"; for now on the PC.
+
+- **`use_v1.py`** now knows every design in `front/made`, not one. One reader listens to the card, takes the design's number from it, and gives the words only to the design with that number. Pages are at `/pages/NAME/`, values at `/d/NAME/values`; `/values` is that of the card. **Page 2 moved from `/` to `/d/NAME`**, and a page made before works unchanged, at a new address.
+- **`list_v1.html`**: page 3. **`pagecheck_v1.py`**: what a page asks for, held against the design: names, parts such as `.unit`, missing files, the missing line of `imago.js`, fixed addresses that would not move with the page.
+- **The guard is in the page as well as in the list**, so a bookmark can not get round it: `imago.js` knows from the page's address which design it belongs to, and says at the foot of the page why nothing is shown.
+- **Loading from page 3** asks first, lets the serial port go, runs the folder's `load.sh`, and listens again.
+
+Tried with a played card that changes what it holds and a stand-in for the loader (`tests/test_list_v1.py`, PASS). **Not yet with a real board.**
+
+**What the check can not see:** whether the wires are right for the design that is loaded. It asks, no more.
+
+**For the ESP32, open:** the card reports over USB only, so the generator must also put the report on a pin. After a power cut the card is empty, since we load working memory only: its own flash, or an ESP32 that loads it. Whether an ESP32 can load the Tang has not been looked at.

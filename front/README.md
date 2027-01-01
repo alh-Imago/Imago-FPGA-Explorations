@@ -13,13 +13,15 @@ The page is for this PC only: nothing else in the network can open it, and other
 | 2. The lines | Modbus or GPS, speed, module or straight, the readings. Pins and timing are chosen by itself, or by you. What can not work is said at once, beside the line |
 | 3. Wiring | which wire goes where, and what to look out for |
 | 4. Build and load | makes the folder in `front/made/NAME`, builds (stops if it does not fit or misses its timing), loads, tests for 30 seconds. A design that was changed since the build can not be loaded |
-| 5. What the values mean | opens page 2, with the card or with made-up values |
+| 5. What the values mean | opens page 2, with the card or with made-up values; from there page 3 |
 
 
 ## Page 2: what the values mean, and your own page
 
-    python3 front/use_v1.py boiler_room            from the card
-    python3 front/use_v1.py boiler_room --play     without it: made-up values, marked as such
+    python3 front/use_v1.py            every design made; the card says itself which it holds
+    python3 front/use_v1.py --play     without the card: made-up values, marked as such
+
+It opens page 3, the list of pages; from there "What the values mean" is page 2.
 
 The card sends bare numbers. On page 2 you say once what they mean: 0 to 256 is 0 to 100 bar, show it in atmospheres. An example is worked out as you type (raw 128 = 50 bar = 49.3 atm). Page, log and your own pages all use that. The log keeps the bare numbers, so a range put right later also puts right what was logged before.
 
@@ -28,11 +30,23 @@ The card sends bare numbers. On page 2 you say once what they mean: 0 to 256 is 
     <script src="/imago.js"></script>
     Boiler: <span data-imago="pressure"></span> <span data-imago="pressure.unit"></span>
 
-Page 2 has a button that makes one to start from. `/values` and `/names` give the same to a program. A value that is not fresh is `null`, with the reason; the box shows `--`. Above or below the sensor's range it is still shown, and marked `outside`.
+Page 2 has a button that makes one to start from. `/d/NAME/values` and `/d/NAME/names` give the same to a program. A value that is not fresh is `null`, with the reason; the box shows `--`. Above or below the sensor's range it is still shown, and marked `outside`.
 
 Only this PC can open it. With `--open` others in the network can read values, names and your pages, and change nothing. The GPS position is given out and logged only after a tick on page 2. Nothing can be set yet: these designs send nothing out.
 
 `front/made/` is not kept by git. Your meanings (`meaning.json`), pages and log stay when a design is made again, but copy them elsewhere if they matter.
+
+## Page 3: your pages, and whether they can run
+
+A page belongs to the design in whose folder it stands. Page 3 lists them all and says, for each:
+
+- whether the card holds its design. Every build has a number, and the card keeps saying it;
+- whether every name it asks for is in the design. A slip like `presure` is named;
+- whether its values are fresh, and whether the files and the line `/imago.js` it needs are there.
+
+If the card holds another design, "Load it into the card" puts that right, after asking: loading stops what runs, and the wiring must be right for the new design. **The page also watches by itself:** opened from a bookmark while the card holds something else, it shows no value and says why, and it fills by itself once its design is there. Another design may have a value of the same name; it is never given to the wrong page.
+
+Only what stands in the HTML can be checked. Names that only a script uses: `<meta name="imago-needs" content="pressure, hours">`.
 
 ## By hand
 
@@ -91,4 +105,4 @@ Every byte on the lines, and what the board made of them. `watch_v2.py` works th
 - **Loading** goes into the chip's working memory and is gone without power, except on cards loaded with `iceprog` (iCEBreaker and its kin): there it replaces what the card holds, and the page wants a tick first.
 - **Straight lines only.** A sensor whose curve bends (many temperature probes) would need a table of points: not made.
 
-Tests: `python3 front/tests/test_front_v2.py 14 --build` (half an hour), `python3 front/tests/test_page_v1.py --browser`, `python3 front/tests/test_use_v1.py --browser`, `python3 front/tests/sweep_v1.py` (every card, half an hour).
+Tests: `python3 front/tests/test_front_v2.py 14 --build` (half an hour), `python3 front/tests/test_page_v1.py --browser`, `python3 front/tests/test_use_v1.py --browser`, `python3 front/tests/test_list_v1.py --browser`, `python3 front/tests/sweep_v1.py` (every card, half an hour).

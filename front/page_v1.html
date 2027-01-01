@@ -68,7 +68,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
  <div class="steps"><button id="make">Make the folder</button><button id="build">Build</button><button id="load">Load</button><button id="test">Test for 30 s</button></div>
  <div class="row"><div><label for="port">Serial port of the card</label><select id="port"><option value="">Find it by itself</option></select></div><div style="flex:0 0 auto"><button id="look">Look again</button></div></div>
  <p id="job" class="state" role="status" style="margin-top:.8rem"></p><button id="stop" hidden>Stop</button><pre id="log" hidden tabindex="0" aria-label="What the tools say"></pre></section>
-<section aria-labelledby="h5c"><h2 id="h5c">5. What the values mean</h2><p class="s">Page 2: range, unit and decimals of every reading, the log, and the way to them for a page of your own. Loading or testing stops it, because the card's port has room for one.</p>
+<section aria-labelledby="h5c"><h2 id="h5c">5. What the values mean</h2><p class="s">Page 2: range, unit and decimals of every reading, the log, and the way to them for a page of your own. Page 3: all your pages, each checked against its design and the card. Loading or testing here stops both, because the card's port has room for one.</p>
  <p style="margin-top:.7rem"><button id="use">Open it with the card</button> <button id="usep">Try it without the card</button></p><p id="usay" class="state" role="status" style="margin-top:.6rem"></p></section>
 </div>
 <aside aria-label="Does it fit"><div><h2>Does it fit?</h2><div id="fit" aria-live="polite"><p class="s">Choose a card first.</p></div></div></aside></main>
@@ -157,7 +157,7 @@ async function watch(){let j;try{j=await ask("/api/job")}catch(e){say(e.message,
 async function look(){if(!R||!R.ok)return;try{const r=await ask("/api/ports",{design:clean()}),p=$("port"),v=p.value;p.replaceChildren(el("option",{value:""},r.ports.some(x=>x.mine)?"Found: "+r.ports.filter(x=>x.mine).pop().dev:"Not found yet; is the card plugged in?"),...r.ports.map(x=>el("option",{value:x.dev},`${x.dev} ${x.text}`)));p.value=[...p.options].some(o=>o.value===v)?v:""}catch(e){}}
 $("look").onclick=look;
 // ---- 5 page 2
-function used(u){$("usay").replaceChildren(...(u&&u.on?[`Page 2 of ${u.name} is running${u.play?" with made-up values":""}: `,el("a",{href:u.url,target:"_blank"},"open it")]:[]));$("usay").className="state"}
+function used(u){$("usay").replaceChildren(...(u&&u.on?[`Page 2 of ${u.name} is running${u.play?" with made-up values":""}: `,el("a",{href:u.url,target:"_blank"},"open it"),". ",el("a",{href:u.all,target:"_blank"},"Page 3, all your pages")]:[]));$("usay").className="state"}
 async function use(play){const b=play?$("usep"):$("use");b.disabled=true;$("usay").textContent="Starting";try{const r=await ask("/api/use",{design:clean(),play,port:$("port").value});used(r);check()}catch(e){$("usay").textContent=e.message;$("usay").className="state no"}buttons()}
 $("use").onclick=()=>use(false);$("usep").onclick=()=>use(true);
 // ---- open

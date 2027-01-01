@@ -60,7 +60,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
 #rows{min-width:0;font-variant-numeric:tabular-nums}#rows td,#rows th{padding:.2rem .6rem .2rem 0;border-bottom:1px solid var(--line)}.tall{max-height:20rem;overflow:auto;margin-top:.7rem}
 @media (max-width:36rem){.vh{grid-template-columns:minmax(0,1fr) auto}.vh>div:nth-child(2){grid-row:2;grid-column:1/-1}}
 </style></head><body>
-<header><div class="in"><div><h1>What the values mean</h1><p class="s" id="design"></p></div><div><p id="state" class="state" role="status"></p><p class="s" id="counts"></p></div></div></header>
+<header><div class="in"><div><h1>What the values mean</h1><p class="s" id="design"></p><p class="s"><a href="/">Page 3: all your pages</a></p></div><div><p id="state" class="state" role="status"></p><p class="s" id="counts"></p></div></div></header>
 <div class="play" id="played" hidden><p>These are made-up values, not from a card. They are for setting up and for trying your own page.</p></div>
 <main><div>
 <section aria-labelledby="h1v"><h2 id="h1v">The values</h2><p class="s">The card sends bare numbers. Say here once what they mean; this page, the log and your own pages all use it.</p><div id="notes"></div><div id="vals" style="margin-top:.6rem"></div></section>
@@ -72,11 +72,11 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
 <aside aria-label="Your own page"><div><h2>Your own page</h2>
  <p>Any box on a page shows a value by its name:</p><pre id="snip" class="wrap"></pre>
  <p class="s"><label for="sname" style="display:inline">Name</label> <select id="sname" style="width:auto;min-width:9rem"></select> <button id="copy">Copy</button></p>
- <p><a href="/simple" target="_blank">The plain page</a>: every value in a labelled box.</p>
+ <p><a data-at="/simple" target="_blank">The plain page</a>: every value in a labelled box.</p>
  <p><button id="newp" class="go">Make me a page to start from</button></p><p id="newsay" class="s" role="status"></p><ul id="pages" style="padding-left:1.1rem"></ul>
  <p class="s">Your pages stand in <code id="pdir"></code>. Change them in any editor; they are never overwritten.</p>
  <p class="s">A value that is not fresh shows -- and the reason, never the old number.</p>
- <details><summary>For a program of your own</summary><p class="s"><a href="/values" target="_blank">/values</a> gives all values, <a href="/names" target="_blank">/names</a> their labels, units and ranges, both as JSON.</p></details>
+ <details><summary>For a program of your own</summary><p class="s"><a data-at="/values" target="_blank">/values</a> gives all values, <a data-at="/names" target="_blank">/names</a> their labels, units and ranges, both as JSON.</p></details>
  <details><summary>From a phone or another PC</summary><p class="s" id="opensay"></p></details>
 </div></aside></main>
 <datalist id="units"></datalist>
@@ -84,8 +84,8 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
 "use strict";
 const TOKEN="%TOKEN%",$=q=>document.getElementById(q);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(n in e&&n!=="list")e[n]=v;else e.setAttribute(n,v)}e.append(...k.filter(x=>x!=null));return e};
-let S=null,ids=0;const open=new Map(),row={};
-async function ask(path,body){let r;try{r=await fetch(path,{method:body?"POST":"GET",headers:{"X-Imago":TOKEN,"Content-Type":"application/json"},body:body&&JSON.stringify(body)})}catch(e){throw Error("The program does not answer. Is it still running in the terminal?")}
+const BASE=location.pathname.replace(/\/$/,"");let S=null,ids=0;const open=new Map(),row={};
+async function ask(path,body){let r;try{r=await fetch(BASE+path,{method:body?"POST":"GET",headers:{"X-Imago":TOKEN,"Content-Type":"application/json"},body:body&&JSON.stringify(body)})}catch(e){throw Error("The program does not answer. Is it still running in the terminal?")}
  const j=await r.json();if(!r.ok)throw Error(j.error);return j}
 function box(kind,list){return el("div",{className:kind},list.length===1?list[0]:el("ul",{},...list.map(x=>el("li",{},x))))}
 const lab=(t,i)=>{i.id=i.id||"f"+ ++ids;return el("div",{},el("label",{htmlFor:i.id},t),i)};
@@ -133,11 +133,12 @@ async function live(){await live1();setTimeout(live,1000)}
 async function sets(q){try{status(await ask("/api/set",q))}catch(e){$("logbad").replaceChildren(box("bad",[e.message]))}}
 const logset=()=>sets({log:{on:$("logon").checked,every_s:Number($("every").value)}});$("logon").onchange=logset;$("every").onchange=logset;
 $("seek").onclick=async()=>{const n=$("lname").value,q=new URLSearchParams({name:n,hours:$("lh").value});for(const k of["least","most"])if($(k).value.trim())q.set(k,$(k).value.trim().replace(",","."));
- try{const r=await ask("/api/log?"+q),u=S.names[n].unit;$("found").replaceChildren(r.count?el("p",{style:"margin-top:.8rem"},`${r.count} found${r.count>r.rows.length?`, the newest ${r.rows.length} shown`:""}. `,el("a",{href:"/log.csv?"+q},"All as a CSV file")):el("p",{style:"margin-top:.8rem"},"Nothing logged that fits."),r.count?el("div",{className:"tall",tabIndex:0},el("table",{id:"rows"},el("tr",{},...["Time",u?`Value (${u})`:"Value","Raw"].map(t=>el("th",{scope:"col"},t))),...r.rows.map(x=>el("tr",{},el("td",{},x.at.slice(0,19).replace("T"," ")),el("td",{},x.text),el("td",{},x.raw??""))))):"")}catch(e){$("found").replaceChildren(box("bad",[e.message]))}};
+ try{const r=await ask("/api/log?"+q),u=S.names[n].unit;$("found").replaceChildren(r.count?el("p",{style:"margin-top:.8rem"},`${r.count} found${r.count>r.rows.length?`, the newest ${r.rows.length} shown`:""}. `,el("a",{href:BASE+"/log.csv?"+q},"All as a CSV file")):el("p",{style:"margin-top:.8rem"},"Nothing logged that fits."),r.count?el("div",{className:"tall",tabIndex:0},el("table",{id:"rows"},el("tr",{},...["Time",u?`Value (${u})`:"Value","Raw"].map(t=>el("th",{scope:"col"},t))),...r.rows.map(x=>el("tr",{},el("td",{},x.at.slice(0,19).replace("T"," ")),el("td",{},x.text),el("td",{},x.raw??""))))):"")}catch(e){$("found").replaceChildren(box("bad",[e.message]))}};
 function snip(){const n=$("sname").value;$("snip").textContent=`<script src="/imago.js"></`+`script>\n<span data-imago="${n}"></span>\n<span data-imago="${n}.unit"></span>`}
 $("sname").onchange=snip;$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("snip").textContent);$("copy").textContent="Copied"}catch(e){getSelection().selectAllChildren($("snip"));$("copy").textContent="Now Ctrl-C"}setTimeout(()=>$("copy").textContent="Copy",1500)};
-function pages(p){$("pages").replaceChildren(...p.map(f=>el("li",{},el("a",{href:"/pages/"+encodeURIComponent(f),target:"_blank"},f))))}
+function pages(p){$("pages").replaceChildren(...p.map(f=>el("li",{},el("a",{href:`/pages/${encodeURIComponent(S.key)}/${encodeURIComponent(f)}`,target:"_blank"},f))))}
 $("newp").onclick=async()=>{try{const r=await ask("/api/page",{});pages(r.pages);$("newsay").textContent=`Made: ${r.page}`}catch(e){$("newsay").textContent=e.message}};
+for(const a of document.querySelectorAll("[data-at]"))a.href=BASE+a.dataset.at;
 (async()=>{try{S=await ask("/api/start")}catch(e){$("state").textContent=e.message;return}
  document.title=S.name+": what the values mean";$("design").textContent=[S.name,S.what,S.card].filter(Boolean).join(". ");$("units").append(...S.units.map(u=>el("option",{value:u})));const o=()=>S.table.map(v=>el("option",{value:v.name},v.name));$("lname").append(...o());$("sname").append(...o());snip();
  $("logon").checked=S.status.log.on;$("every").value=S.status.log.every_s;$("pdir").textContent=S.path+"/pages";pages(S.status.pages);

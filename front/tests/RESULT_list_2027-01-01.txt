@@ -1,0 +1,29 @@
+a good page: its names, its title, what is in a comment does not count                                           right
+a page with slips: asks for hours.untis: there is no .untis (there are: .unit, .label, .at, .age, .raw, .why) | asks for 'presure', 'steam': no value of this design has that name | asks for the file boiler.png, which is not in pages/ right
+the line that fills the boxes is missing                                                                         right
+a fixed address would not move with the page                                                                     right
+the card says what it holds: boiler comes first, pump waits: the card holds another design: boiler               right
+the list has every page and what is wrong with it                                                                right
+both have a 'pressure': only the page of the design on the card gets one                                         right
+the page is told so itself                                                                                       right
+/values without a name is that of the card                                                                       right
+a page comes only from its own design                                                                            right
+loading what is not built is refused, and without the secret                                                     right
+loading begins; a second is refused meanwhile                                                                    right
+pump is on the card now, boiler is not, and the values have gone over                                            right
+pump's page has its value                                                                                        right
+a load that fails is said, with the words of the tool: no device found                                           right
+and the card is heard again                                                                                      right
+a card that keeps what is loaded wants a yes                                                                     right
+a design that is not known here: the card holds another design: one that is not known here (12345678)            right
+a design made while this runs is found                                                                           right
+a broken one does not stop the others                                                                            right
+a meaning stays with its design                                                                                  right
+the card falls silent: nothing is heard from the card on /dev/pts/0. Is a design loaded?                         right
+browser: the page of a design that is not on the card says so itself: The card holds another design: boiler      right
+browser: asked first, then loaded                                                                                right
+browser: the page that was open fills by itself once its design is there: 120                                    right
+browser: to page 2 and back; on a narrow screen nothing sticks out                                               right
+browser: no errors                                                                                               right
+without the card: every page can be tried, loading is refused                                                    right
+FRONT, PAGE 3 PASS

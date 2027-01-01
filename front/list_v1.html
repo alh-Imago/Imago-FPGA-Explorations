@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your pages</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f4f1;--card:#fff;--ink:#1d2421;--soft:#5a645f;--line:#d3d8d3;--field:#fbfcfa;--acc:#0b6b57;--accink:#fff;--acctint:#e2f0ec;--bad:#a32a1c;--badtint:#fbe9e5;--warn:#7a5200;--warntint:#fbf1d9;--ok:#1b6b34}
+@media (prefers-color-scheme:dark){:root{--bg:#151a18;--card:#1e2522;--ink:#e6ebe8;--soft:#a2ada8;--line:#38423d;--field:#171d1a;--acc:#58c2a8;--accink:#08211b;--acctint:#1f3831;--bad:#ff9c8c;--badtint:#3c2320;--warn:#ecc56c;--warntint:#352c17;--ok:#7dd195}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{padding:1.1rem 0 .9rem;border-bottom:1px solid var(--line);background:var(--card)}
+header .in,main{max-width:78rem;margin:0 auto}
+header .in{padding:0 1.25rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:end;justify-content:space-between}
+h1{font-size:1.35rem;margin:0;line-height:1.25}h2{font-size:1.12rem;margin:0 0 .2rem}h3{font-size:1rem;margin:0}
+p{margin:.35rem 0}.s{color:var(--soft);font-size:.9rem}
+main{display:grid;grid-template-columns:minmax(0,1fr) 25rem;gap:1.25rem;padding:1.25rem;align-items:start}
+section,aside>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;margin-bottom:1.25rem}
+aside{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+label,.lab{display:block;font-size:.88rem;font-weight:600;margin-bottom:.2rem}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=number],input[type=search],select{width:100%;padding:.42rem .55rem;border:1px solid var(--line);border-radius:5px;background:var(--field);min-height:2.4rem}
+input::placeholder{color:var(--soft);opacity:.85}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button{padding:.45rem .85rem;border:1px solid var(--line);border-radius:5px;background:var(--card);cursor:pointer;min-height:2.4rem}
+button:hover:not(:disabled){border-color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+button.go{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600}
+button.quiet{border-color:transparent;color:var(--acc);padding:.3rem .5rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}.row>div{flex:1 1 9rem;min-width:0}
+#cards{list-style:none;margin:.6rem 0 0;padding:0;max-height:19rem;overflow:auto;border:1px solid var(--line);border-radius:6px}
+#cards li+li{border-top:1px solid var(--line)}
+#cards button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:.5rem .75rem}
+#cards button:hover{background:var(--acctint)}#cards .no{padding:.5rem .75rem;color:var(--soft)}
+#cards b{font-weight:600}
+.tag{display:inline-block;font-size:.8rem;padding:0 .45rem;border-radius:4px;background:var(--acctint);margin-left:.35rem}
+.tag.w{background:var(--warntint);color:var(--warn)}
+.warn{background:var(--warntint);color:var(--warn);border-radius:6px;padding:.55rem .8rem;margin:.7rem 0}
+.bad{background:var(--badtint);color:var(--bad);border-radius:6px;padding:.55rem .8rem;margin:.7rem 0}
+.warn ul,.bad ul{margin:0;padding-left:1.1rem}
+.line{border:1px solid var(--line);border-radius:7px;padding:.9rem 1rem;margin-top:.9rem}
+.line .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.6rem}
+.line .row+.row{margin-top:.7rem}
+.tw{overflow-x:auto;margin:.7rem -.25rem 0;padding:.25rem}
+table{border-collapse:collapse;width:100%;min-width:42rem}td select{min-width:5.2rem}td:nth-child(3) select{min-width:6.6rem}td:nth-child(5) select{min-width:7.6rem}th{font-size:.85rem;text-align:left;font-weight:600;padding:0 .3rem .25rem 0;vertical-align:bottom}td{padding:.15rem .3rem .15rem 0}
+td input[type=number]{min-width:5rem}td:first-child{min-width:9rem}
+details{margin-top:.6rem}summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:.95rem}
+details .row{margin-top:.5rem}
+pre.wrap{white-space:pre-wrap;overflow-wrap:break-word}pre{margin:.5rem 0 0;padding:.75rem .85rem;background:var(--field);border:1px solid var(--line);border-radius:6px;overflow:auto;font:.84rem/1.45 ui-monospace,Menlo,Consolas,monospace}
+#log{max-height:24rem;min-height:6rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.meter{height:.6rem;background:var(--field);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:.45rem 0}.meter i{display:block;height:100%;background:var(--acc)}
+.state{font-weight:600}.state.ok{color:var(--ok)}.state.no{color:var(--bad)}
+dl{margin:.5rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem;font-size:.92rem}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.8rem 0}.steps button{height:100%}
+.tick{display:flex;gap:.5rem;align-items:start;font-weight:400;font-size:.95rem}.tick input{margin-top:.3rem}
+@media (max-width:62rem){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;overflow:visible}}
+@media (max-width:36rem){main{padding:.75rem}section,aside>div{padding:.9rem}.steps{grid-template-columns:1fr 1fr}header .in{padding:0 .75rem}}
+.v{border-top:1px solid var(--line);padding:.8rem 0}.v:first-child{border-top:0}
+.vh{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center}
+.now{font-size:1.45rem;font-variant-numeric:tabular-nums;line-height:1.2}.now small{font-size:.95rem}.now.old{color:var(--soft)}.now.out{color:var(--bad)}
+.ed{margin-top:.9rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:7px}.ed>.row,.ed>div+div{margin-top:.8rem}.ed>.row:first-child{margin-top:0}
+.ex{background:var(--acctint);border-radius:6px;padding:.55rem .8rem;margin:0}.ex p{margin:.1rem 0;font-variant-numeric:tabular-nums}
+.play{background:var(--warntint);color:var(--warn);padding:.4rem 1.25rem}.play p{max-width:78rem;margin:0 auto}
+#rows{min-width:0;font-variant-numeric:tabular-nums}#rows td,#rows th{padding:.2rem .6rem .2rem 0;border-bottom:1px solid var(--line)}.tall{max-height:20rem;overflow:auto;margin-top:.7rem}
+@media (max-width:36rem){.vh{grid-template-columns:minmax(0,1fr) auto}.vh>div:nth-child(2){grid-row:2;grid-column:1/-1}}
+main{display:block;max-width:58rem}section.on{border-color:var(--acc);border-width:2px}
+.dh{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between;align-items:start}.dh>div:first-child{flex:1 1 18rem;min-width:0}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:start;border-top:1px solid var(--line);padding:.75rem 0}.pg:last-child{padding-bottom:0}
+a.btn{display:inline-block;padding:.45rem .85rem;border:1px solid var(--line);border-radius:5px;text-decoration:none;color:inherit;min-height:2.4rem}a.btn:hover{border-color:var(--acc)}a.btn.go{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600}
+.pg ul{margin:.25rem 0 0;padding-left:1.1rem;font-size:.95rem}.pg .b{color:var(--bad)}.pg .w{color:var(--warn)}.pg .g{color:var(--ok)}.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+</style></head><body>
+<header><div class="in"><div><h1>Your pages</h1><p class="s">Each page belongs to a design. It gets values only while the card holds that design.</p></div><p id="state" class="state" role="status"></p></div></header>
+<div class="play" id="played" hidden><p>These are made-up values, not from a card.</p></div>
+<main><div id="job"></div><div id="list"></div></main>
+<script>
+"use strict";
+const TOKEN="%TOKEN%",$=q=>document.getElementById(q);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(n in e&&n!=="list")e[n]=v;else e.setAttribute(n,v)}e.append(...k.filter(x=>x!=null));return e};
+let L=null,asked=null,tick=false,said="",drawn="";
+async function ask(path,body){let r;try{r=await fetch(path,{method:body?"POST":"GET",headers:{"X-Imago":TOKEN,"Content-Type":"application/json"},body:body&&JSON.stringify(body)})}catch(e){throw Error("The program does not answer. Is it still running in the terminal?")}
+ const j=await r.json();if(!r.ok)throw Error(j.error);return j}
+const all=(n,t)=>n===1?`Its ${t} is`:n===2?`Both ${t}s are`:`All ${n} ${t}s are`,cap=t=>t?t[0].toUpperCase()+t.slice(1):t,enc=encodeURIComponent;
+function page(d,p){const c=[],li=(k,t)=>c.push(el("li",{className:k},t));for(const t of p.bad)li("b",cap(t));
+ if(d.good){for(const x of p.silent)li("w",`${x.name}: ${x.why}`);for(const n of p.outside)li("w",`${n}: outside the range of its sensor`)}
+ for(const t of p.notes)li("w",cap(t));const fine=!p.bad.length&&(!d.good||!p.silent.length);
+ if(fine&&p.uses.length)c.unshift(el("li",{className:"g"},d.good?`${all(p.uses.length,"value")} there and fresh`:`${all(p.uses.length,"name")} in the design`));
+ return el("div",{className:"pg"},el("div",{},el("b",{},p.title)," ",el("span",{className:"s"},`${p.file}, ${p.size<1024?p.size+" bytes":Math.round(p.size/1024)+" kB"}`),el("ul",{},...c)),el("a",{className:"btn"+(d.good&&fine?" go":""),href:`/pages/${enc(d.key)}/${enc(p.file)}`,target:"_blank"},d.good&&fine?"Open":"Open anyway"))}
+function loader(d){if(L.play||d.good)return null;if(!d.loads)return el("p",{className:"s"},"How its card is loaded is not known here; use the maker's tool.");if(!d.built)return el("p",{className:"s"},"Not built yet: open it on page 1 (python3 front/page_v1.py) and build it.");
+ if(asked!==d.key)return null;const go=el("button",{className:"go",disabled:d.stays&&!tick,onclick:async()=>{asked=null;try{await ask("/api/load",{design:d.key,stays:tick});said=""}catch(e){said=e.message}tick=false;draw(true);round(true)}},`Yes, load ${d.key}`);
+ return el("div",{className:"warn",role:"group","aria-label":"Load "+d.key},el("p",{},`What the card does now stops, and it gets ${d.key}. Is it wired for ${d.key}? The pins may have other uses there.`),d.stays?el("label",{className:"tick"},el("input",{type:"checkbox",checked:tick,onchange:e=>{tick=e.target.checked;go.disabled=!tick}}),el("span",{},"This card keeps what is loaded, also without power. What is in it now is lost.")):null,el("p",{style:"margin-top:.6rem"},go," ",el("button",{onclick:()=>{asked=null;draw(true)}},"No")))}
+function draw(force){const k=JSON.stringify([L.designs,L.job,L.unread,asked,said]);if(!force&&k===drawn)return;drawn=k;const at=document.activeElement?.dataset?.k;
+ const J=L.job;$("job").replaceChildren(...(said?[el("div",{className:"bad",role:"alert"},said)]:J.key&&(J.running||!J.old&&!J.ok)?[el("div",{className:J.running?"warn":"bad"},J.running?`Loading ${J.key}`:`${J.key} was not loaded`,el("pre",{className:"wrap"},J.out.join("\n")))]:[]));
+ $("list").replaceChildren(...L.designs.map(d=>el("section",{className:d.good&&!L.play?"on":"","aria-label":d.key},el("div",{className:"dh"},el("div",{},el("h2",{},d.key,d.good&&!L.play?el("span",{className:"tag"},"on the card now"):null),el("p",{className:"s"},[d.what,d.card].filter(Boolean).join(". ")),d.good?null:el("p",{className:"s"},cap(d.state)+"."))),
+  el("div",{style:"margin-top:.6rem"},...(d.pages.length?d.pages.map(p=>page(d,p)):[el("p",{className:"s"},"No page of your own yet.")])),loader(d),
+  el("div",{className:"acts"},!L.play&&!d.good&&d.built&&d.loads&&asked!==d.key?el("button",{"data-k":"l"+d.key,disabled:J.running,onclick:()=>{asked=d.key;tick=false;draw(true)}},"Load it into the card"):null,el("a",{className:"btn","data-k":"m"+d.key,href:"/d/"+enc(d.key)},"What the values mean"),el("a",{className:"btn","data-k":"s"+d.key,href:`/d/${enc(d.key)}/simple`,target:"_blank"},"Plain page"),
+   el("button",{"data-k":"n"+d.key,onclick:async()=>{try{await ask(`/d/${enc(d.key)}/api/page`,{});said=""}catch(e){said=e.message}round(true)}},"Make a new page")),el("p",{className:"s",style:"margin-top:.6rem"},"Pages stand in ",el("code",{},d.folder))))
+  ,...Object.entries(L.unread).map(([k,t])=>el("section",{},el("h2",{},k),el("div",{className:"bad"},t))),...(L.designs.length?[]:[el("section",{},el("p",{},"No design is made yet. Begin on page 1: "),el("pre",{},"python3 front/page_v1.py"))]));
+ if(at)document.querySelector(`[data-k="${CSS.escape(at)}"]`)?.focus()}
+let t=0;async function round(now){clearTimeout(t);try{L=await ask("/api/list");$("state").textContent=cap(L.state);$("state").className="state "+(L.play?"":L.good?"ok":"no");$("played").hidden=!L.play;draw()}catch(e){$("state").textContent=e.message;$("state").className="state no";$("list").replaceChildren();drawn=""}t=setTimeout(round,1500)}
+round();
+</script></body></html>
