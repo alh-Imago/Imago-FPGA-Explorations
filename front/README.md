@@ -62,7 +62,7 @@ On page 1 this is step 3, "Inside the card". The same as a file: a design is a l
     python3 front/gen_blocks_v1.py list                                the blocks, and what each asks
     python3 front/gen_blocks_v1.py front/blocks/units_in_card.json     makes front/made/units_in_card
 
-Blocks so far: Modbus line, GPS, join, split, and **scale**, which does in the card what page 2 does on the PC: 0 to 256 becomes 0 to 98.7 atm, with one multiplication and one addition. What is watched gets a name and stands on page 2 like any other value. Page 1 opens, changes, builds, loads and tests such a design. **Both examples have passed on the Tang** (1 January).
+Blocks so far: Modbus line, GPS, join, split, and **scale**, which does in the card what page 2 does on the PC: 0 to 256 becomes 0 to 98.7 atm, with one multiplication and one addition. What is watched gets a name and stands on page 2 like any other value. Page 1 opens, changes, builds, loads and tests such a design. **Both examples have passed on the Tang, and so has a design put together on the page** (1 January).
 
 ## By hand
 

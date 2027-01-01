@@ -190,3 +190,7 @@ Tried in Chrome, with designs made, not built, for the new kind. Not yet on a bo
 **A join of 3 was five times too big.** Placing a design with one (`forked`, in the test) failed: 21,668 logic cells where the estimate said 6,489. "Whose turn is next" was written with a remainder, which is nothing for 2, 4 and 8 streams, and a divider for 3, 5, 6 and 7. Only 2, 4 and 8 had been measured. `wf_join_v2` does without: 6,512 cells, 65.5 MHz; the estimate now says 6,520. `wf_join_v1`, which has run on the board with 2 streams, stays for those, so the two designs that passed are still the same chips. All of 2 to 8 are now measured and on the bench. Picked values: simulated and placed, in the same design.
 
 Alan, first to use step 3: after a new name was typed for a scaled value, the list of what is watched still showed the old one. The design was right, the picture was not. Mended.
+
+### front-18 (1 Jan 2027): a design put together on the page, on the real card, PASS
+
+Alan, without touching a file: `two_lines` opened on page 1, renamed `my_blocks`, a scale added in step 3, one value picked to watch; built, loaded and tested from the page (id 498E10DA). Meters 240 good, 30 refused, 30 silent of 301 asked; GPS 237 good, 3 refused; nothing not right. His picture of page 2 shows one value more than the lines give, `pressure`: raw -113 gave 46.56 atm (exact 46.558). So the picking of values in the card has run on the board too.
