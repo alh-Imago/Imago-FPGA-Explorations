@@ -52,3 +52,18 @@ They join easily because almost all of them already speak the same way: a 32-bit
    - the user says once where his build tools are (Vivado, compilers); it is **stored** and used from then on. The search for Vivado that exists (`add_v1.tool_at`) proposes a path;
    - **testing is another one:** no ESP32 and no wires; the PC plays the lines over JTAG, as `wfstk2` to `wfstk4` do.
 3. **S-Core: ready-made versions to choose from**, those already built and measured (`man/costs/s-core.json`), with the jobs that are there.
+
+## Where a sum is done, and who is the host (Alan, 1 Jan 2027)
+
+Alan: the user can have sums done in the front end; if he chooses the S-Core, the design has to move to a larger card, testing becomes bound to a host, and there is the difference: the host is either the ESP32 or the PC.
+
+| the sum is done | good for | card | host that plays the devices |
+|---|---|---|---|
+| on the page (page 2) | units and ranges for people to read | any | - |
+| in the card, by the scale block | units and ranges that something in the card needs | Tang or Kintex | ESP32 on the Tang |
+| in the card, by an S-Core | real sums: several values, steps, earlier values | Kintex, as the S-Core is now | PC, over JTAG |
+
+So **the host belongs to the card, not to the design.** A test is one thing: what is sent in, what must come out, and when. The host is the one that carries it out. The generator writes the test once and gives it to the ESP32 as a sketch, or to the PC as a program for JTAG; the same judge looks at both. Page 1 shows the steps of the host that the chosen card has.
+
+Two things a host does are kept apart: **playing the devices** (for a test only) and **serving the pages** (in use). Today the PC serves for both cards. Later an ESP32 may serve.
+
