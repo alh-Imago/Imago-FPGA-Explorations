@@ -11,7 +11,7 @@ import glob, json, os, re, secrets, shutil, signal, subprocess, sys, threading, 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H + "/../man", H + "/../bridges/builds/rw4/card"]
-import add_v1, gen_lines_v2 as G, kit_v1, pair_v1 as PAIR, watch_v2 as W
+import add_v1, gen_blocks_v1 as B, gen_lines_v2 as G, units_v1 as U, kit_v1, pair_v1 as PAIR, watch_v2 as W
 M = G.man_v1; MADE = os.environ.get("IMAGO_MADE", H + "/made"); TOKEN = secrets.token_urlsafe(24); NAME = r"[a-z][a-z0-9_]{0,31}"
 def cards():
     o = []; T = M.things(); lib = M.library()
@@ -46,7 +46,11 @@ def check(d):
     try: X = G.prepare(d)
     except G.No as e: return dict(ok=False, problems=str(e).split("\n"))
     b, t = X["b"], X["b"]["tools"]; load = "load.sh" in X["files"]; miss = tools(b)[0]
-    return dict(ok=True, problems=[], remarks=[t for t in X["say"] if re.match(r"block '|what '", t)] if "blocks" in X["d"] else [], design=X["d"], size=X["size"], percent=X["percent"], hz=X["hz"], sketch="front/made/%s/esp32/%s_player/%s_player.ino" % ((X["d"]["name"],) * 3), wiring=[s.strip("\n") for s in re.split(r"\n=+\n", X["wiring"])], files=sorted(X["files"]) + ["design.json", "README.md", "WIRING.txt", "watch_v2.py", "rtl/", "esp32/"], folder=folder(X), missing=miss,
+    sums = {}
+    for z in X["d"].get("blocks", []):
+        for n, m in z.get("of", {}).items():
+            c = U.clean({k: v for k, v in m.items() if k != "as"})[0]; c["places"] = B.places(c); a = c["raw"] if "raw" in c else [0, 100]; sums.setdefault(z["name"], {})[n] = "; ".join(U.sentence(c, U.F(repr(x)) if isinstance(x, float) else x) for x in (a[0], a[0] + (a[1] - a[0]) / 2, a[1]))
+    return dict(ok=True, sums=sums, problems=[], remarks=[t for t in X["say"] if re.match(r"block '|what '", t)] if "blocks" in X["d"] else [], design=X["d"], size=X["size"], percent=X["percent"], hz=X["hz"], sketch="front/made/%s/esp32/%s_player/%s_player.ino" % ((X["d"]["name"],) * 3), wiring=[s.strip("\n") for s in re.split(r"\n=+\n", X["wiring"])], files=sorted(X["files"]) + ["design.json", "README.md", "WIRING.txt", "watch_v2.py", "rtl/", "esp32/"], folder=folder(X), missing=miss,
                 load=dict(can=load, stays=load and "iceprog" in t["load"], how=t.get("load"), note=t.get("note", "")))
 class Job:
     """one thing at a time: building, loading or watching"""
@@ -146,7 +150,7 @@ class Page(BaseHTTPRequestHandler):
         if m and m[1] == "sheet": return s.answer(lambda: sheet(m[2]))
         if s.headers.get("X-Imago") != TOKEN: return s.send(403, dict(error="this page is from an earlier start of the program: load it again"))
         if m: return s.answer(lambda: one(m[2]))
-        if p == "/api/start": return s.answer(lambda: dict(cards=cards(), bauds={k: list(v) for k, v in G.BAUDS.items()}, saved=saved()))
+        if p == "/api/start": return s.answer(lambda: dict(reminder=U.reminder(), gps=[n for n, *_ in B.GPS], cards=cards(), bauds={k: list(v) for k, v in G.BAUDS.items()}, saved=saved()))
         if p == "/api/job": return s.answer(lambda: dict(JOB.say(), use=USE.say()))
         s.send(404, dict(error="not there"))
     def do_POST(s):

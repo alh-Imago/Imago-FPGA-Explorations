@@ -15,20 +15,21 @@ refused: two values of one name on page 2                                       
 refused: a wrong line, said as ever                                                                          right
 refused: every_ms where channels meet                                                                        right
 refused: a join of one                                                                                       right
+refused: a watch of a value that does not pass                                                               right
 refused: blocks that are no list                                                                             right
 made again from its own design.json it is the same design                                                    right
-two_lines made of blocks passes the test that the real one passed: meters 95 good, 11 refused, 13 silent; gps 95 good, 1 refused, 6 fixes right
-units_in_card, its lines: meters 95 good, 11 refused, 13 silent; gps 95 good, 1 refused, 6 fixes             right
-   worked out in the card as page 2 would: unit_1 -> pressure, 23 numbers, the last 26.47 atm                right
-   worked out in the card as page 2 would: unit_2 -> outside, 24 numbers, the last 65.1 °F                   right
-   worked out in the card as page 2 would: gps_speed -> speed_kmh, 7 numbers, the last 22.5 km/h             right
+two_lines made of blocks passes the test that the real one passed: meters 63 good, 7 refused, 9 silent; gps 64 good, 0 refused, 3 fixes right
+units_in_card, its lines: meters 63 good, 7 refused, 9 silent; gps 64 good, 0 refused, 3 fixes               right
+   worked out in the card as page 2 would: unit_1 -> pressure, 15 numbers, the last 17.35 atm                right
+   worked out in the card as page 2 would: unit_2 -> outside, 16 numbers, the last -1.5 °F                   right
+   worked out in the card as page 2 would: gps_speed -> speed_kmh, 3 numbers, the last 22.5 km/h             right
    a reading that is not scaled goes through as it is                                                        right
    the further name carries the same number                                                                  right
    the position stays hidden at a watch too                                                                  right
-one line to two blocks and together again: meters 95 good, 11 refused, 13 silent; gps 95 good, 1 refused, 6 fixes right
-   watched every 3 s only: [4, 4, 4, 4] in 12 s                                                              right
+one line to two blocks and together again: meters 63 good, 7 refused, 9 silent; gps 64 good, 0 refused, 3 fixes right
+   watched every 3 s only: [3, 3, 3, 3] in 8 s                                                               right
+   of what passes only what was picked is sent                                                               right
 noticed: a wrong number in the scale                                                                         right
 noticed: a word changed on its way to the report                                                             right
-FRONT, BLOCKS PASS
 two_lines_blocks for the Tang: LUT4:    4672/  20736    22% 86.63 MHz (PASS at 27.00 MHz)                    right
 units_in_card for the Tang: LUT4:    6196/  20736    29% 60.58 MHz (PASS at 27.00 MHz)                       right

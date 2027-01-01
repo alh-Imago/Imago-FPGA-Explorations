@@ -8,8 +8,8 @@
              {"name": "in_bar", "block": "scale", "in": "meters", "of": {"unit_1": {"raw": [0, 255], "real": [0, 100], "unit": "bar", "show": "atm", "places": 1, "as": "unit_1_atm"}}},
              {"name": "again", "block": "split", "in": "in_bar", "copies": [{"from": "unit_2", "to": "unit_2_too"}]},
              {"name": "all", "block": "join", "in": ["again", "gps"]}],
-  "watch":  [{"at": "all", "name": "all", "every_ms": 500, "names": {"unit_1_atm": "pressure"}}]
-What comes in on a line is always on page 2 under its own name. A watch further on adds what passes there: NAME_WATCH, or the name given in "names".
+  "watch":  [{"at": "all", "name": "all", "every_ms": 500, "only": ["unit_1_atm"], "names": {"unit_1_atm": "pressure"}}]
+What comes in on a line is always on page 2 under its own name. A watch further on adds what passes there: NAME_WATCH, or the name given in "names"; "only" picks some of them.
 An output may feed several blocks (a fork is put in). No circles: blocks that wait for each other could stand still for ever.
 The lines, pins, build script, wiring, ESP32 sketch and load come from gen_lines_v2.py; only the inside is written here.
 """
@@ -118,7 +118,7 @@ def finish(d, whole, hz):
     if not isinstance(W, list) or not all(isinstance(x, dict) for x in W): no("watch: a list is wanted"); W = []
     said = set(names) - {n for n in names if names[n][0] >= 13}; V = []
     for i, x in enumerate(W):
-        w = "watch %d" % (i + 1); z = set(x) - {"at", "name", "every_ms", "names", "words"}
+        w = "watch %d" % (i + 1); z = set(x) - {"at", "name", "every_ms", "names", "words", "only"}
         if z: no("%s: not known here: %s" % (w, ", ".join(sorted(map(str, z)))))
         if not isinstance(x.get("at"), str) or x["at"] not in flow: no("%s: at: there is no block '%s'" % (w, x.get("at"))); continue
         x.setdefault("name", x["at"]); x.setdefault("every_ms", 0); x.setdefault("names", {}); x.pop("words", 0); f = flow[x["at"]]
@@ -126,6 +126,10 @@ def finish(d, whole, hz):
         if not num(x["every_ms"], 0, 60000): no("%s: every_ms: 0 (every word) to 60000" % w); continue
         if not isinstance(x["names"], dict): no("%s: names: {name there: name on page 2}" % w); continue
         for q in set(x["names"]) - {y["name"] for y in f.values()}: no("%s: no '%s' passes there (there are: %s)" % (w, q, ", ".join(y["name"] for y in f.values())))
+        if "only" in x:
+            if not isinstance(x["only"], list) or not x["only"] or not all(isinstance(q, str) for q in x["only"]): no("%s: only: a list of names is wanted" % w); continue
+            for q in set(x["only"]) - {y["name"] for y in f.values()}: no("%s: no '%s' passes there (there are: %s)" % (w, q, ", ".join(y["name"] for y in f.values())))
+            f = {k: y for k, y in f.items() if y["name"] in x["only"]}
         ch = [k[1] for k in f]
         if x["every_ms"] and len(set(ch)) < len(ch): no("%s: every_ms does not work here: two values there have the same channel (%s). Watch every word, or watch before they come together" % (w, ", ".join(y["name"] for k, y in f.items() if ch.count(k[1]) > 1)))
         line = by[x["at"]]["block"] in LINES
@@ -138,7 +142,7 @@ def finish(d, whole, hz):
             if not word(n): no("%s: '%s': a name of small letters, digits and _ is wanted" % (w, n))
             elif n in said: no("%s: the name '%s' is there already" % (w, n))
             said.add(n); rate = min(y["rate"], 1000 / x["every_ms"]) if x["every_ms"] else y["rate"]
-            x["words"].append(dict(name=n, group=k[0], channel=k[1], comes_from="%s, at %s" % (y["src"], x["at"]), signed=y["signed"], fixed=y["fixed"], base=y["base"], places=y.get("places"), what=y.get("what") if not y.get("scaled") else None, place=y.get("what") in ("latitude", "longitude"), lo=y["lo"], hi=y["hi"], late=round(max(2, 3.5 / rate) if y["src"] not in [z["name"] for z in flow.get("gps", {}).values()] else max(5, 3.5 / rate), 1), rate=round(rate, 3)))
+            x["words"].append(dict(name=n, passes=y["name"], group=k[0], channel=k[1], comes_from="%s, at %s" % (y["src"], x["at"]), signed=y["signed"], fixed=y["fixed"], base=y["base"], places=y.get("places"), what=y.get("what") if not y.get("scaled") else None, place=y.get("what") in ("latitude", "longitude"), lo=y["lo"], hi=y["hi"], late=round(max(2, 3.5 / rate) if y["src"] not in [z["name"] for z in flow.get("gps", {}).values()] else max(5, 3.5 / rate), 1), rate=round(rate, 3)))
         V.append(x)
     if len(V) > 14: no("%d watches; 14 is the most" % len(V))
     for n in by:
@@ -151,11 +155,12 @@ def finish(d, whole, hz):
     d["blocks"] = [{k: v for k, v in b.items() if k[0] != "_"} for b in B]; d["watch"] = W; d["_g"] = dict(by=by, ins=ins, order=order, flow=flow, V=V, say=say); return d
 def cost(d):
     L = []
-    for b in d["_g"]["by"].values(): n = len(b.get("_t", b.get("in", []))); L += [s.replace("_N", "_%d" % next((x for x in ((2, 4, 8) if b["block"] == "join" else (1, 2, 4, 8, 16) if b["block"] == "scale" else (4, 8, 16)) if x >= n), 16)) for s in SHEETS[b["block"]]["size"]]
+    for b in d["_g"]["by"].values(): n = len(b.get("_t", b.get("in", []))); L += [s.replace("_N", "_%d" % next((x for x in ((2, 3, 4, 5, 6, 7, 8) if b["block"] == "join" else (1, 2, 4, 8, 16) if b["block"] == "scale" else (4, 8, 16)) if x >= n), 16)) for s in SHEETS[b["block"]]["size"]]
     L += ["report", "taps_%d" % (2 if len(d["lines"]) + len(d["_g"]["V"]) <= 2 else 4 if len(d["lines"]) + len(d["_g"]["V"]) <= 4 else 8)]; return [("%dx%s" % (L.count(x), x) if L.count(x) > 1 else x) for x in dict.fromkeys(L)]
+def joiner(b): return 1 if len(b["in"]) == 2 else 2                                  # version 1 has run on the board with 2 streams and stays as it is
 def files(d):
     k = {b["block"] for b in d["_g"]["by"].values()}; f = [H + "/rtl/wf_report_v2.v", H + "/rtl/wf_taps_v1.v", JOINT] + [RW4 + x for x in ("board_uart_rx.v", "board_uart_tx.v")]
-    return f + [H + "/rtl/wf_join_v1.v"] * ("join" in k) + [H + "/rtl/wf_scale_v1.v"] * ("scale" in k) + [SPLIT] * ("split" in k) + [H + "/rtl/wf_fork_v1.v"] * any(sum(n in v for v in d["_g"]["ins"].values()) > 1 for n in d["_g"]["by"])
+    return f + [H + "/rtl/wf_join_v%d.v" % v for v in sorted({joiner(b) for b in d["_g"]["by"].values() if b["block"] == "join"})] + [H + "/rtl/wf_scale_v1.v"] * ("scale" in k) + [SPLIT] * ("split" in k) + [H + "/rtl/wf_fork_v1.v"] * any(sum(n in v for v in d["_g"]["ins"].values()) > 1 for n in d["_g"]["by"])
 def inside(d, whole, cpb, clk):
     """the Verilog between the lines (wv, w0, w1, wr) and the report; whole: clocks a second"""
     g = d["_g"]; by, ins, order, V = g["by"], g["ins"], g["order"], g["V"]; L = [l["name"] for l in d["lines"]]; o = ["    // ---- the blocks. Every join is: a word (NAME_w) is there (NAME_v) until it is taken (NAME_r)"]; to = {n: [m for m in order if n in ins[m]] for n in by}; c8 = lambda k: "8'h%x%x" % k; vec = lambda L: "{%s}" % ", ".join(reversed(L))
@@ -174,7 +179,7 @@ def inside(d, whole, cpb, clk):
         b = by[n]; I = ins[n]; out = ".qv(%s_v), .q(%s_w), .qr(%s_r)" % (n, n, n)
         if b["block"] in LINES: continue
         v, r = [pv[q, n] for q in I], [pr[q, n] for q in I]; w = [q + ("_fw" if len(to[q]) > 1 else "_w") for q in I]; head = ".clk(clk), .rst(rst)"; o.append("    // %s: %s, from %s" % (n, b["block"], ", ".join(I)))
-        if b["block"] == "join": o.append("    wf_join_v1 #(.N(%d)) %s_block (%s, .v(%s), .w(%s), .r(%s), %s);" % (len(I), n, head, vec(v), vec(w), vec(r), out))
+        if b["block"] == "join": o.append("    wf_join_v%d #(.N(%d)) %s_block (%s, .v(%s), .w(%s), .r(%s), %s);" % (joiner(b), len(I), n, head, vec(v), vec(w), vec(r), out))
         elif b["block"] == "scale":
             t = b["_t"]; o.append("    wf_scale_v1 #(.M(%d), .NAME(%s), .NEW(%s), .K(%s), .NEG(%s), .SH(%s), .O(%s)) %s_block (%s, .v(%s), .w(%s), .r(%s), %s, .clip());" % (len(t), vec([c8(x[0]) for x in t]), vec([c8(x[1]) for x in t]), vec(["32'd%d" % x[2]["K"] for x in t]), vec(["1'b%d" % x[2]["NEG"] for x in t]), vec(["6'd%d" % x[2]["SH"] for x in t]), vec(["64'h%016X" % (x[2]["O"] & (1 << 64) - 1) for x in t]), n, head, v[0], w[0], r[0], out))
         else:
@@ -183,7 +188,7 @@ def inside(d, whole, cpb, clk):
     P = L + [x["at"] for x in V]; E = [0] * len(L) + [clk(x["every_ms"]) for x in V]
     o += ["    // ---- what is heard of it: place %s; at most a word every 1024 clocks" % ", ".join("%d = %s" % (i, n) for i, n in enumerate(P)),
           "    wire qv; wire [3:0] qa; wire [31:0] q; wire [15:0] lost; reg [9:0] pace = 0; always @(posedge clk) pace <= pace + 1'b1; wire take = qv && (pace == 0) && (qa < 4'd%d), seen = qv && (pace == 0) && (qa >= 4'd%d); wire [3:0] qn = qa - 4'd%d;" % (len(L), len(L), len(L)),
-          "    wf_taps_v1 #(.N(%d), .EVERY(%s)) taps (.clk(clk), .rst(rst), .p(%s), .w(%s), .qv(qv), .at(qa), .q(q), .qr(pace == 0), .n_lost(lost));" % (len(P), vec(["32'd%d" % e for e in E]), vec(["%s_v && %s_r" % (n, n) for n in P]), vec([n + "_w" for n in P])),
+          "    wf_taps_v1 #(.N(%d), .EVERY(%s)) taps (.clk(clk), .rst(rst), .p(%s), .w(%s), .qv(qv), .at(qa), .q(q), .qr(pace == 0), .n_lost(lost));" % (len(P), vec(["32'd%d" % e for e in E]), vec(["%s_v && %s_r" % (n, n) for n in L] + ["%s_v && %s_r%s" % (x["at"], x["at"], " && (%s)" % " || ".join("{%s_w[27:24], %s_w[31:28]} == %s" % (x["at"], x["at"], c8((q["group"], q["channel"]))) for q in x["words"]) if "only" in x else "") for x in V]), vec([n + "_w" for n in P])),
           "    wf_report_v2 #(.CPB(%d), .SEC(%d), .ID(ID)) report (.clk(clk), .rst(rst), .b(b), .b_d(b_d), .t(t), .t_d(t_d), .x(x), .x_d(x_d), .n(n), .n_d(n_d), .d(dv), .d_d(dq), .w(take), .w_d(q), .seen(seen), .seen_d({qn, q}), .c_d(c), .s_d(lost), .tx(UART_TX));" % (cpb(d["report_baud"]), whole)]
     return o
 def main(a):

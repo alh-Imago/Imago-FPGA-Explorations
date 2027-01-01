@@ -175,3 +175,16 @@ Alan, Tang Nano 20K, the ESP32 with the sketch of `two_lines`, 30 s each:
 The first has the counts of `two_lines` (front-11); sizes and clocks are those found here. **The sums done in the card, read from his picture of page 2:** raw -803 gave 29.53 atm (exact 29.534), raw 308 gave 87.4 F (87.44), 12.150 kn gave 22.5 km/h (22.50); the copy under a further name had the same number. That is one reading of each, by eye; the many are in the simulation. Nothing "not right" stood on page 2 after 245 questions, just after it had begun to listen: the cure of front-13 holds so far.
 
 So fork aside, which neither design uses, all parts of the block route have now run on a board: join, scale, split with a fixed table, taps, report v2.
+
+### front-17 (1 Jan 2027): the blocks on the page
+
+Step 4 of the plan, as a list. No page of its own: page 1 has a new step, **3. Inside the card**. Left empty, a design is what it was; with a block in it, it is described by blocks. So there is one way in, and it goes as deep as the user wants.
+
+- Scale (range or worth of one count, unit, unit given out, decimal places, new name; what it does is said in numbers by the generator: "raw 128 = 50 bar = 49.3 atm"), join, copy (the splitter). Each says where it takes from; only what comes in there is offered.
+- **Watch:** for each block what comes out can be watched, all of it or picked values, each with its name for page 2. The picking is done in the card, so what is not wanted does not take room on the USB line (`"only"` in the description). Seen on Alan's page 2: everything that passed stood there a second time.
+- A reading, line or block that gets another name keeps its ties.
+- `units_in_card`, opened on the page and made again, is the same chip (D341BBD4) with the same names.
+
+Tried in Chrome, with designs made, not built, for the new kind. Not yet on a board: a design with picked values.
+
+**A join of 3 was five times too big.** Placing a design with one (`forked`, in the test) failed: 21,668 logic cells where the estimate said 6,489. "Whose turn is next" was written with a remainder, which is nothing for 2, 4 and 8 streams, and a divider for 3, 5, 6 and 7. Only 2, 4 and 8 had been measured. `wf_join_v2` does without: 6,512 cells, 65.5 MHz; the estimate now says 6,520. `wf_join_v1`, which has run on the board with 2 streams, stays for those, so the two designs that passed are still the same chips. All of 2 to 8 are now measured and on the bench. Picked values: simulated and placed, in the same design.

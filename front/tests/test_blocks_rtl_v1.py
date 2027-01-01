@@ -28,9 +28,9 @@ def fork(n, change=None):
 for n in (2, 3, 5): ck("fork to %d: each gets every word once, in order, whoever stalls" % n, fork(n))
 ck("   noticed: a place that gets a word twice", not fork(3, ("~has;", "{N{1'b1}};")))
 def join(n, change=None):
-    X = run(HEAD + sides(n, 1, 300) + "wire qv; wire [31:0] q; wf_join_v1 #(.N(%d)) f (.clk(clk), .rst(rst), .v({%s}), .w({%s}), .r({%s}), .qv(qv), .q(q), .qr(qr0));\n" % ((n,) + tuple(", ".join("%s%d" % (c, i) for i in reversed(range(n))) for c in "vwr")) + "always @(posedge clk) if (!rst && qv && qr0) $display(\"%h\", q);\ninitial #400000 $finish; endmodule", [R + "wf_join_v1.v", J], change); X = [int(a[0], 16) for a in X]
+    X = run(HEAD + sides(n, 1, 300) + "wire qv; wire [31:0] q; wf_join_v%d #(.N(%d)) f (.clk(clk), .rst(rst), .v({%s}), .w({%s}), .r({%s}), .qv(qv), .q(q), .qr(qr0));\n" % ((1 if n == 2 else 2, n) + tuple(", ".join("%s%d" % (c, i) for i in reversed(range(n))) for c in "vwr")) + "always @(posedge clk) if (!rst && qv && qr0) $display(\"%h\", q);\ninitial #400000 $finish; endmodule", [R + "wf_join_v%d.v" % (1 if n == 2 else 2), J], change); X = [int(a[0], 16) for a in X]
     return all([x & 0xFFFFFF for x in X if x >> 24 == i] == list(range(300)) for i in range(n)) and len(X) == 300 * n and (n == 1 or max(abs(sum(x >> 24 == i for x in X[:60 * n]) - 60) for i in range(n)) < 30)
-for n in (2, 3, 8): ck("join of %d: nothing lost, each in its order, none waits for ever" % n, join(n))
+for n in range(2, 9): ck("join of %d: nothing lost, each in its order, none waits for ever" % n, join(n))
 ck("   noticed: a word that goes in without room", not join(3, ("some && room), .wd", "some), .wd")))
 def scale(ms, raws, change=None):
     """ms: meanings for names 40, 41 ...; raws: [(index or None, raw)]. Gives the numbers that came"""

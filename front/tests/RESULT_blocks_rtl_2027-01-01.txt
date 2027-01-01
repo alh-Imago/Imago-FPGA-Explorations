@@ -4,6 +4,10 @@ fork to 5: each gets every word once, in order, whoever stalls                  
    noticed: a place that gets a word twice                                                                       right
 join of 2: nothing lost, each in its order, none waits for ever                                                  right
 join of 3: nothing lost, each in its order, none waits for ever                                                  right
+join of 4: nothing lost, each in its order, none waits for ever                                                  right
+join of 5: nothing lost, each in its order, none waits for ever                                                  right
+join of 6: nothing lost, each in its order, none waits for ever                                                  right
+join of 7: nothing lost, each in its order, none waits for ever                                                  right
 join of 8: nothing lost, each in its order, none waits for ever                                                  right
    noticed: a word that goes in without room                                                                     right
 scale: 128 is 49.3 atm; 1,511 numbers by 5 meanings as by the exact sums                                         right

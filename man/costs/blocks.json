@@ -240,19 +240,43 @@
    "what": "2 streams -> one, in turn, 16 can wait (block route)",
    "group": "join",
    "tang": { "logic": 176, "registers": 59, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
-   "xc7": { "logic": 83, "registers": 11, "block_ram": 0.0, "multipliers": 0, "seconds": 7 }
+   "xc7": { "logic": 83, "registers": 11, "block_ram": 0.0, "multipliers": 0, "seconds": 5 }
+  },
+  "join_3": {
+   "what": "3 streams -> one, in turn, 16 can wait (block route)",
+   "group": "join",
+   "tang": { "logic": 288, "registers": 61, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 146, "registers": 13, "block_ram": 0.0, "multipliers": 0, "seconds": 5 }
   },
   "join_4": {
    "what": "4 streams -> one, in turn, 16 can wait (block route)",
    "group": "join",
-   "tang": { "logic": 257, "registers": 60, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
-   "xc7": { "logic": 92, "registers": 12, "block_ram": 0.0, "multipliers": 0, "seconds": 7 }
+   "tang": { "logic": 273, "registers": 61, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 98, "registers": 13, "block_ram": 0.0, "multipliers": 0, "seconds": 5 }
+  },
+  "join_5": {
+   "what": "5 streams -> one, in turn, 16 can wait (block route)",
+   "group": "join",
+   "tang": { "logic": 352, "registers": 61, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 237, "registers": 13, "block_ram": 0.0, "multipliers": 0, "seconds": 5 }
+  },
+  "join_6": {
+   "what": "6 streams -> one, in turn, 16 can wait (block route)",
+   "group": "join",
+   "tang": { "logic": 400, "registers": 61, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
+   "xc7": { "logic": 265, "registers": 13, "block_ram": 0.0, "multipliers": 0, "seconds": 5 }
+  },
+  "join_7": {
+   "what": "7 streams -> one, in turn, 16 can wait (block route)",
+   "group": "join",
+   "tang": { "logic": 445, "registers": 61, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
+   "xc7": { "logic": 538, "registers": 13, "block_ram": 0.0, "multipliers": 0, "seconds": 6 }
   },
   "join_8": {
    "what": "8 streams -> one, in turn, 16 can wait (block route)",
    "group": "join",
-   "tang": { "logic": 421, "registers": 61, "block_ram": 0, "multipliers": 0.0, "seconds": 3 },
-   "xc7": { "logic": 543, "registers": 13, "block_ram": 0.0, "multipliers": 0, "seconds": 7 }
+   "tang": { "logic": 428, "registers": 61, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
+   "xc7": { "logic": 281, "registers": 13, "block_ram": 0.0, "multipliers": 0, "seconds": 6 }
   },
   "scale_1": {
    "what": "raw -> the unit wanted, for 1 name (block route)",

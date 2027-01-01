@@ -32,11 +32,18 @@ browser: a name is made fit: heat_pump                                          
 browser: it fits, and the wiring is there                                                        right
 browser: a wrong address is said beside the line and in the panel                                right
 browser: load is off before the build                                                            right
-browser: Built: it fits and is in time (heat_pump, 2 min 8 s)                                    right
+browser: Built: it fits and is in time (heat_pump, 3 min 25 s)                                   right
 browser: page 2 opens from it                                                                    right
 browser: the form is still filled after loading the page again                                   right
 browser: the name goes with it                                                                   right
 browser: an example opens                                                                        right
+browser: a design made of blocks opens, and made again from the page it is the same chip (D341BBD4), the same names right
+browser: what a scale does is said in numbers                                                    right
+browser: a scale made on the page: raw 0 = 0 bar = 0.0 atm; raw 128 = 50 bar = 49.3 atm; raw 256 = 100 bar = 98.7 atm right
+browser: the join takes what was left over, and is watched in place of the scale                 right
+browser: a reading given another name: the scale follows                                         right
+browser: only what was picked is watched: gps_speed_all, reading_1_all, kettle                   right
+browser: a block taken away: what hung on it says so                                             right
 browser: on a narrow screen nothing sticks out                                                   right
 browser: no errors                                                                               right
 FRONT, PAGE 1 PASS
