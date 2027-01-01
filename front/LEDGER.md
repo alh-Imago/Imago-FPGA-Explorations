@@ -221,3 +221,11 @@ Six planted faults are all noticed (wrong factor, values changed over, a value t
 Also seen: placing a small design with the open tools took over 4 minutes here in one case, nearly all of it on one clock-like net. The page's test now waits longer.
 
 **Next interfaces:** [`SCOPE_INTERFACES_v1.md`](../bridges/docs/SCOPE_INTERFACES_v1.md), written today: async serial for old PIC kit, I2C, pulses, 1-Wire and others, each with who plays it in the test.
+
+### front-20 (1 Jan 2027): the line out on the real card, PASS
+
+Alan, Tang Nano 20K, `line_out` (id E6130AB5), the ESP32 playing the devices and listening on IO23, 30 s: meters 240 good, 30 refused, 30 silent of 300 asked; GPS 237 good, 3 refused; **270 sentences heard with the right value, 0 wrong, 0 damaged**. That is one for each of the 240 good answers and the 30 speed readings: none lost. So values worked out in the card have left it on a wire of their own for the first time, and pin 76 of the Tang and sketch version 2 have run. Corrects "not on a board yet" of front-19.
+
+The first run was without the new wire, by oversight; what the test said then was not recorded. With the wire on it passed.
+
+**Next, from Alan:** a robot control system as the use for all these interfaces: sensors in, signals out to control, at first with the ESP32 as the robot. His ESP32 kit (SunFounder ESP32 Starter Kit, by its web pages) has a servo, a joystick and a potentiometer. Proposed, nothing built: a servo block, the joystick moving the servo through the Tang, then the loop closed with the potentiometer, with a control and a safety block.

@@ -68,7 +68,7 @@ Blocks so far: Modbus line, GPS, join, split, and **scale**, which does in the c
 
     $PSNS,0,4656*HH        number 0 is the first value chosen, here pressure in 1/100 atm: 46.56. HH is the check sum
 
-The number goes without its decimal point; `WIRING.txt` and page 1 say what each one is. Each value is sent when it comes in, or only every so many ms; if the line is too slow for all, the newest goes. It never holds up the rest of the design. **The ESP32 that plays the devices also listens to this wire** (its IO23), and the test compares every sentence with what came in on the lines. That works with one Modbus line, a GPS, or both if the GPS has the speed of the line out. 3.3 V only: NMEA instruments on a boat want a level changer. `$PSNS` is our own sentence, not one that a chart plotter knows. Example: `blocks/line_out.json`.
+The number goes without its decimal point; `WIRING.txt` and page 1 say what each one is. Each value is sent when it comes in, or only every so many ms; if the line is too slow for all, the newest goes. It never holds up the rest of the design. **The ESP32 that plays the devices also listens to this wire** (its IO23), and the test compares every sentence with what came in on the lines. That works with one Modbus line, a GPS, or both if the GPS has the speed of the line out. 3.3 V only: NMEA instruments on a boat want a level changer. `$PSNS` is our own sentence, not one that a chart plotter knows. Example: `blocks/line_out.json`, **PASS on the Tang, 1 January**.
 
 **Further interfaces** (old PIC kit, I2C, pulses, ...) and how each would be tested: [`SCOPE_INTERFACES_v1.md`](../bridges/docs/SCOPE_INTERFACES_v1.md).
 

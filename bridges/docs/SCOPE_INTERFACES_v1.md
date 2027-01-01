@@ -1,6 +1,6 @@
 # Scope: more interfaces, each with its test
 
-*1 January 2027. For Alan's wish: after the NMEA line out, "expand to include different interfaces, like the async serial used in PIC systems, mainly legacy, or I2C, and other ones ... something we can test". Proposal; nothing in the table below the first row is made.*
+*1 January 2027. For Alan's wish: after the NMEA line out, "expand to include different interfaces, like the async serial used in PIC systems, mainly legacy, or I2C, and other ones ... something we can test". Proposal; of the table only the first row is made.*
 
 ## What an interface is here
 
@@ -14,7 +14,7 @@ Four steps of testing, in this order: on the bench with planted faults; in simul
 
 | | wires | Tang pins | who plays it in the test | to buy | made so far |
 |---|---|---|---|---|---|
-| **1. NMEA text out** | 1 | 1 | the ESP32 listens, the PC compares | nothing | block, page, sketch; **waits for the board** |
+| **1. NMEA text out** | 1 | 1 | the ESP32 listens, the PC compares | nothing | **done: PASS on the Tang, 1 January** (front-20) |
 | **2. Modbus out**: the card answers as a unit | 2 (3 with RS-485) | 2 to 3 | the ESP32 asks | nothing | the text half, run on the Kintex with the PC |
 | **3. Async serial, any format** (old PIC kit) | 1 or 2 | 1 to 2 | the ESP32 sends each format | nothing; for real old kit a level changer | 8 bits without parity only |
 | **4. I2C**: the card asks chips | 2 | 2 | **the PCA9685 that comes on 6 January**: its settings can be written and read back | nothing more | nothing |
@@ -66,7 +66,7 @@ The report to the PC and the frame of the design know **two lines in and one lin
 
 ## Order, as I would do it
 
-1. **NMEA out on the board** (one wire more than now).
+1. **NMEA out on the board**: done.
 2. **Modbus out**, as agreed before; its text half exists.
 3. **Serial, layer one**, with parity for Modbus as its first use. Then layer two: text, then bytes.
 4. **I2C** with the PCA9685, and the report for more than two lines.
