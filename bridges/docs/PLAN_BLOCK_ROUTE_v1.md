@@ -67,3 +67,13 @@ So **the host belongs to the card, not to the design.** A test is one thing: wha
 
 Two things a host does are kept apart: **playing the devices** (for a test only) and **serving the pages** (in use). Today the PC serves for both cards. Later an ESP32 may serve.
 
+
+**The target sets it all** (Alan, same day: "it's dependent on what the user target is"). A target is a card, its host, and how the two are linked:
+
+| target | room for an S-Core | real wires | plays the devices | serves the pages | link |
+|---|---|---|---|---|---|
+| Tang + ESP32 | no | yes | ESP32 | PC now, ESP32 later | USB serial |
+| Kintex card + PC | yes | no | PC | PC | JTAG |
+| QMTECH 325T + Pi CM4 (**not bought, nothing tried**) | yes: a 2x8 S-Core, a 16x4 wirefab, Modbus, GPS and report take about 20 % by the estimate | yes, 42 signals at 3.3 V | ESP32, or the Pi | the Pi | 28 pins between Pi and FPGA |
+
+On the third the Pi runs Linux, so pages 2 and 3, which need only Python, should run there as they are; only the reader of the card's report needs another way in. Building stays on the PC: Vivado does not run on a Pi. To find out before it is a target: which FPGA pins the 28 lines are on, whether the Pi can load the FPGA over JTAG, and a card file with that link in it (`man/boards/qmtech-xc7k325t` has no line to a host yet, and is refused for that reason).
