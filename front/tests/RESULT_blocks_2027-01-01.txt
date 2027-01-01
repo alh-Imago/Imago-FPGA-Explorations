@@ -33,3 +33,5 @@ noticed: a wrong number in the scale                                            
 noticed: a word changed on its way to the report                                                             right
 two_lines_blocks for the Tang: LUT4:    4672/  20736    22% 86.63 MHz (PASS at 27.00 MHz)                    right
 units_in_card for the Tang: LUT4:    6196/  20736    29% 60.58 MHz (PASS at 27.00 MHz)                       right
+forked for the Tang: LUT4:    6510/  20736    31% 62.19 MHz (PASS at 27.00 MHz)                              right
+FRONT, BLOCKS PASS
