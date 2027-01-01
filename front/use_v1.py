@@ -50,7 +50,7 @@ class Design:
     def __init__(s, path, play=False):
         s.path = path; s.key = os.path.basename(path); s.play = play; s.stamp = os.stat(path + "/design.json").st_mtime_ns; s.lock = threading.RLock(); s.D = json.load(open(path + "/design.json"))
         if "id" not in s.D: raise U.No("%s: this description was not made yet: python3 front/gen_lines_v2.py %s/design.json" % (path, path))
-        s.V = variables(s.D); s.by = {v["name"]: v for v in s.V}; s.at = {(v["kind"], v["key"]): v for v in s.V}; s.val = {}; s.w = None; s.state = "looking for the card"; s.good = False; s.trouble = 0; s.notes = []; s.logged = {}; s.logbad = ""; s.read()
+        s.V = variables(s.D); s.by = {v["name"]: v for v in s.V}; s.at = {(v["kind"], v["key"]): v for v in s.V}; s.val = {}; s.w = None; s.state = "looking for the card"; s.good = False; s.trouble = 0; s.notes = []; s.logged = {}; s.logbad = ""; s.wrong = []; s.seen = {}; s.seenat = 0; s.read(); s.readseen()
     # ---- what the user says of the values
     def read(s):
         s.M = dict(log=dict(on=True, every_s=10, always=False), position=False, readings={})
@@ -71,6 +71,27 @@ class Design:
             try: s.M["readings"][v["name"]] = s.clean(v, x.get("meaning"))[0]
             except U.No as e: s.notes.append("%s: its meaning does not hold any more (%s)." % (v["name"], e))
         if lost: s.notes.append("No longer in the design: %s. Pages of yours that ask for them show a question mark." % ", ".join(sorted(lost))); s.M["lost"] = lost
+    # ---- the lowest and highest raw number of each reading, as a help to find its range
+    def readseen(s):
+        try: m = json.load(open(s.path + "/seen.json"))
+        except (OSError, ValueError): return
+        for v in s.V:
+            x = m.get(v["name"]) if isinstance(m, dict) else None
+            if isinstance(x, dict) and x.get("from") == v["src"] and all(type(x.get(k)) is int for k in ("lo", "hi", "n")) and v["lo"] is not None and v["lo"] <= x["lo"] <= x["hi"] <= v["hi"]: s.seen[v["name"]] = dict(x, since=str(x.get("since", ""))[:19])
+    def see(s, v, raw):
+        if v["fixed"] or s.play: return
+        x = s.seen.get(v["name"])
+        if x is None: x = s.seen[v["name"]] = {"from": v["src"], "lo": raw, "hi": raw, "n": 0, "since": datetime.now().strftime("%Y-%m-%d %H:%M")}
+        x["n"] += 1; x["lo"] = min(x["lo"], raw); x["hi"] = max(x["hi"], raw); s.news = True
+    def keepseen(s, now=False):
+        if not getattr(s, "news", False) or not now and time.monotonic() - s.seenat < 20: return
+        s.news = False; s.seenat = time.monotonic(); t = s.path + "/seen.json.new"
+        try:
+            with open(t, "w") as f: json.dump(s.seen, f, indent=1)
+            os.replace(t, s.path + "/seen.json")
+        except OSError as e: s.logbad = "what was seen can not be written: %s" % e
+    def seenof(s, v):
+        x = s.seen.get(v["name"]); return x and dict(lo=x["lo"], hi=x["hi"], n=x["n"], since=x["since"], maybe=U.guess(x["lo"], x["hi"], v["lo"], v["hi"]))
     def write(s):
         m = dict(s.M, readings=dict(s.M.get("lost", {}), **{n: {"from": s.by[n]["src"], "meaning": x} for n, x in s.M["readings"].items()})); m.pop("lost", 0); t = s.path + "/meaning.json.new"
         with open(t, "w", encoding="utf-8") as f: json.dump(m, f, indent=1, ensure_ascii=False); f.write("\n")
@@ -99,7 +120,7 @@ class Design:
         with s.lock:
             for v in s.V:
                 x = s.val.get(v["name"]); m = s.meaning(v); e = dict(value=None, text="--", unit=m.get("show", ""), ok=False, why="", at=None, age=None, raw=None, outside=False, played=s.play); o[v["name"]] = e
-                if s.hidden(v): e["why"] = "the position is hidden; it can be shown on page 2"; continue
+                if s.hidden(v): e["why"] = "the position is hidden until it is ticked on page 2"; continue
                 if x is None: e["why"] = s.why(v) or ("nothing came yet" if s.good else s.state); continue
                 raw, t, wall = x; val, txt, out = s.show(v, raw); e.update(at=time.strftime("%H:%M:%S", time.localtime(wall)), age=round(now - t, 1), raw=raw)
                 if now - t > v["late"] or not s.good: e["last"] = dict(value=val, text=txt); e["raw"] = None; e["why"] = "%s; the last was %s %s at %s" % (s.why(v) or ("nothing new for %d s" % (now - t) if s.good else s.state), txt, e["unit"], e["at"]); continue
@@ -120,7 +141,7 @@ class Design:
         with s.lock:
             L = []
             for l, j in zip(s.D["lines"], s.w.J) if s.w else (): n = j.n; L.append(dict(name=l["name"], good=n["good"], refused=n["refused"], none=n.get("none", 0)))
-            return dict(state=s.state, good=s.good, play=s.play, lines=L, trouble=s.trouble, notes=s.notes, log=s.M["log"], logbad=s.logbad, position=s.M["position"], pages=s.pages())
+            return dict(state=s.state, good=s.good, play=s.play, lines=L, trouble=s.trouble, wrong=s.wrong[::-1], seen={v["name"]: s.seenof(v) for v in s.V if not v["fixed"]}, notes=s.notes, log=s.M["log"], logbad=s.logbad, position=s.M["position"], pages=s.pages())
     def table(s): return [dict(name=v["name"], line=v["line"], src=v["src"], fixed=v["fixed"], text=v["base"] is None, lo=v["lo"], hi=v["hi"], meaning=s.meaning(v), set=v["name"] in s.M["readings"]) for v in s.V]
     def check(s, name, m, tr=None):
         v = s.by.get(name)
@@ -135,6 +156,8 @@ class Design:
             r = s.check(name, m)
             if not r["ok"]: raise U.No(r["problem"])
             s.M["readings"][name] = r["meaning"]; s.write(); return dict(r, names=s.names())
+    def unsee(s, name):
+        with s.lock: s.seen.pop(name, None); s.news = True; s.keepseen(True); return s.status()
     def pages(s): return sorted(f for f in (os.listdir(s.path + "/pages") if os.path.isdir(s.path + "/pages") else ()) if f.endswith((".html", ".htm")))
     def made(s):
         """the file that is loaded, if it is built; make removes it when the inside changes"""
@@ -195,7 +218,7 @@ class Design:
     # ---- the card
     def word(s, x):
         v = s.at.get((x >> 25 & 7, x >> 28))
-        if v: r = W.signed(x); s.val[v["name"]] = (r + 65536 if r < 0 and not v["signed"] else r, time.monotonic(), time.time())
+        if v: r = W.signed(x); r += 65536 if r < 0 and not v["signed"] else 0; s.val[v["name"]] = (r, time.monotonic(), time.time()); s.see(v, r)
     def made_up(s):
         t = time.monotonic()
         for i, v in enumerate(s.V):
@@ -207,8 +230,10 @@ class Design:
         s.w.line(x)
         if re.fullmatch(r"W[0-9A-F]{8}", x): s.word(int(x[1:], 16))
     def tidy(s):
-        for j in s.w.J: s.trouble += len(j.bad); j.bad.clear(); del j.d[:-100]
-        s.trouble += len(s.w.odd); s.w.odd.clear()
+        L = list(s.w.odd); s.w.odd.clear()
+        for l, j in zip(s.D["lines"], s.w.J): L += ["%s: %s" % (l["name"], t) for t in j.bad]; j.bad.clear(); del j.d[:-100]
+        s.trouble += len(L); s.wrong = (s.wrong + [dict(at=time.strftime("%H:%M:%S"), text=t) for t in L])[-20:]
+    def begin(s): s.w = W.Watch(s.D); s.trouble = 0; s.wrong = []                            # counts and troubles are of the same time
 class Port(W.Port):
     """the card's serial port, which notices when the card behind it has gone"""
     dead = 0
@@ -241,7 +266,7 @@ class Station:
     def join(s, d):
         d.w = None; d.val = {}
         if s.play: d.made_up(); d.set("made-up values, no card", True)
-        elif s.heard == d.D["id"]: d.w = W.Watch(d.D); d.set("hears the card on %s" % s.dev, True)
+        elif s.heard == d.D["id"]: d.begin(); d.set("hears the card on %s" % s.dev, True)
         else: d.set(s.other() if s.heard else s.state)
     def on(s): return [d for d in s.all.values() if d.good]
     def other(s):
@@ -256,7 +281,7 @@ class Station:
         s.heard = h
         if not any(d.D["id"] == h for d in s.all.values()): s.scan()                     # made since this was started?
         for d in s.all.values():
-            if d.D["id"] == h: d.w = W.Watch(d.D); d.set("hears the card on %s" % s.dev, True)
+            if d.D["id"] == h: d.begin(); d.set("hears the card on %s" % s.dev, True)
             else: d.set(s.other())
         s.state = "hears the card on %s" % s.dev if s.on() else s.other()
     def where(s):
@@ -267,7 +292,7 @@ class Station:
         return list(dict.fromkeys(o))
     def keep(s):
         t = time.monotonic()
-        if t - getattr(s, "kept", 0) > 0.25: s.kept = t; [d.keep() for d in list(s.all.values())]
+        if t - getattr(s, "kept", 0) > 0.25: s.kept = t; [(d.keep(), d.keepseen()) for d in list(s.all.values())]
     def watched(s):
         """somebody wants values now: a page is open and asks, or a log is to be kept also without one"""
         return time.monotonic() - s.asked < 5 or any(d.M["log"]["on"] and d.M["log"]["always"] for d in s.all.values())
@@ -482,7 +507,7 @@ class Page(BaseHTTPRequestHandler):
                 if "log" in q: D.M["log"] = D.logset(q["log"])
                 if "position" in q: D.M["position"] = q["position"] is True
                 D.write(); return D.status()
-        f = {"/api/check": lambda: D.check(q.get("name"), q.get("meaning"), q.get("try")), "/api/save": lambda: D.save(q.get("name"), q.get("meaning")), "/api/set": sets, "/api/page": lambda: dict(page=D.newpage(), pages=D.pages())}.get(p)
+        f = {"/api/check": lambda: D.check(q.get("name"), q.get("meaning"), q.get("try")), "/api/save": lambda: D.save(q.get("name"), q.get("meaning")), "/api/set": sets, "/api/unsee": lambda: d.unsee(q.get("name")), "/api/page": lambda: dict(page=D.newpage(), pages=D.pages())}.get(p)
         s.answer(f) if f else s.send(404, dict(error="not there"))
 def plain():
     """the list of pages for a phone or another PC: to open, nothing else"""
@@ -515,5 +540,6 @@ def main(a):
     if not flag["--no-browser"]: threading.Timer(0.4, webbrowser.open, [u]).start()
     try: S.serve_forever()
     except KeyboardInterrupt: print()
+    for d in A.all.values(): d.keepseen(True)
     PAIR.gone("use", SECRET); PAIR.end(); return 0
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

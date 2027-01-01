@@ -27,7 +27,7 @@ and that is said: not listening: no page is open                                
 a page is opened: it listens again                                                                               right
 a log that is to be kept without a page keeps listening                                                          right
 use_v1.py: the card's port: error: (25, 'Inappropriate ioctl for device')
-a port that fails while it is opened does not end the listening: the card's port /tmp/list_uzoh6tz1/tty could not be used ((25, 'Inappropriate ioctl for device')); trying again right
+a port that fails while it is opened does not end the listening: the card's port /tmp/list_kedfuhok/tty could not be used ((25, 'Inappropriate ioctl for device')); trying again right
 the card restarted, its port has the same name again: the dead line is dropped, the new one heard                right
 page 1 is started from page 3, once                                                                              right
 page 1 loads: page 3 lets go of the port and says so: pump is being loaded from page 1                           right

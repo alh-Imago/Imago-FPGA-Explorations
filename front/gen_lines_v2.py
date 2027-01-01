@@ -248,7 +248,7 @@ def make(desc, out=None, check=False):
     old = json.load(open(out + "/design.json")).get("id") if os.path.exists(out + "/design.json") else None
     if os.path.isdir(out):                                                               # what an earlier version of the design left: pin files, scripts, tops
         for f in os.listdir(out):
-            if os.path.isfile(out + "/" + f) and f not in ("design.json", "result.txt", "meaning.json", "meaning_unread.json"): os.remove(out + "/" + f)
+            if os.path.isfile(out + "/" + f) and f not in ("design.json", "result.txt", "meaning.json", "meaning_unread.json", "seen.json"): os.remove(out + "/" + f)
     for x in ("rtl", "esp32") + (("out",) if old != d["id"] else ()): shutil.rmtree(out + "/" + x, ignore_errors=True)       # a bitstream of another design must not stay
     ino = "%s_player" % d["name"]; os.makedirs(out + "/rtl", exist_ok=True); os.makedirs(out + "/esp32/" + ino)
     for f in X["copies"]: shutil.copy(f, out + "/rtl")

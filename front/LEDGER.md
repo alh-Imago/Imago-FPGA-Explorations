@@ -122,3 +122,10 @@ Alan, `two_lines` on the Tang, the ESP32 playing the devices, id 3F87E9C1:
 The refused and silent ones are those the sketch spoils on purpose. His picture of the page shows all ten values (the position is hidden), without the note "made-up values". So this is now proven on the card: page 1 (build, load, test), finding the port, the card known by its number, values by name to a page. Not seen yet on the card: a meaning with range and unit on page 2, the log, loading from page 3, `boiler_room` with its own sketch. The GPS date and time on the page are those of the sketch.
 
 Next, as a plan to correct: [the second way in, by blocks](../bridges/docs/PLAN_BLOCK_ROUTE_v1.md).
+
+### front-12 (1 Jan 2027): a meaning on the real card; the range seen so far; what "not right" was
+
+Alan gave `unit_1` a made-up range on the real card (0 to 10 is 0 to 5000 atm): raw -1256 came out as -628000 atm, marked as outside. That is right. His idea from it: **a seen range**, so that a user can estimate better.
+
+- **Seen so far:** lowest and highest raw number of each reading, kept in `seen.json`, with the count and since when; not for made-up values nor the GPS. The editor can put it in, offers ranges often used that hold it, and can forget it and begin anew.
+- **"10 not right"** stood in his picture, where the test had 0. Not explained. A replay of the simulated design through the program gave 0 in 28 s, and starting at any report gave 0. One fault found: that count was never set back when the program began to listen anew, while the counts beside it were; so the 10 may be from an earlier moment, such as plugging in the ESP32. Now both begin together, and page 2 lists what was not right, with its time.

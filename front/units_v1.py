@@ -82,6 +82,10 @@ def clean(m, lo=None, hi=None):
 def shown(m, raw):
     """(number, text, outside) for a raw value"""
     L = line_of(m); k, o = L["shown"]; p = m["places"] if m.get("places") is not None else places_for(k); t = text(raw * k + o, p); return float(t), t, "raw" in m and not min(m["raw"]) <= raw <= max(m["raw"])
+COMMON = [(0, 100), (0, 255), (0, 1000), (0, 1023), (0, 4095), (4000, 20000), (0, 10000), (0, 20000), (0, 27648), (0, 32767), (0, 65535)]
+def guess(lo, hi, lowest, highest):
+    """ranges that devices often use and that hold all that was seen, the tightest first. A hint: the manual decides"""
+    return [list(c) for c in sorted((c for c in COMMON if c[0] <= lo and hi <= c[1] and lowest <= c[0] and c[1] <= highest and hi > c[1] / 20), key=lambda c: c[1] - c[0])][:3]
 def sentence(m, raw):
     L = line_of(m); k, o = L["real"]; v, t, out = shown(m, raw); u = unit(m.get("unit")); s = unit(m.get("show")) or u
     return " = ".join(["raw %s" % nice(F(raw))] + (["%s %s" % (nice(raw * k + o), u)] if s != u else []) + [("%s %s" % (t, s)).strip()]) + (" (outside the range)" if out else "")

@@ -60,7 +60,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
 #rows{min-width:0;font-variant-numeric:tabular-nums}#rows td,#rows th{padding:.2rem .6rem .2rem 0;border-bottom:1px solid var(--line)}.tall{max-height:20rem;overflow:auto;margin-top:.7rem}
 @media (max-width:36rem){.vh{grid-template-columns:minmax(0,1fr) auto}.vh>div:nth-child(2){grid-row:2;grid-column:1/-1}}
 .nav button.quiet{padding:0 .8rem 0 0;min-height:0;text-decoration:underline}</style></head><body>
-<header><div class="in"><div><h1>What the values mean</h1><p class="s" id="design"></p><p class="s nav"><button class="quiet" id="to1">Page 1: card, lines, build</button> <a href="/">Page 3: all your pages</a></p></div><div><p id="state" class="state" role="status"></p><p class="s" id="counts"></p></div></div></header>
+<header><div class="in"><div><h1>What the values mean</h1><p class="s" id="design"></p><p class="s nav"><button class="quiet" id="to1">Page 1: card, lines, build</button> <a href="/">Page 3: all your pages</a></p></div><div><p id="state" class="state" role="status"></p><p class="s" id="counts"></p><details id="wrong" hidden style="margin-top:.2rem"><summary></summary><ul class="s" style="margin:.3rem 0;padding-left:1.1rem;max-height:10rem;overflow:auto"></ul></details></div></div></header>
 <div class="play" id="played" hidden><p>These are made-up values, not from a card. They are for setting up and for trying your own page. <button id="real" style="margin-left:.6rem;color:var(--ink)">Use the card</button></p></div>
 <main><div>
 <section aria-labelledby="h1v"><h2 id="h1v">The values</h2><p class="s">The card sends bare numbers. Say here once what they mean; this page, the log and your own pages all use it.</p><div id="notes"></div><div id="vals" style="margin-top:.6rem"></div></section>
@@ -84,7 +84,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
 "use strict";
 const TOKEN="%TOKEN%",$=q=>document.getElementById(q);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(n in e&&n!=="list")e[n]=v;else e.setAttribute(n,v)}e.append(...k.filter(x=>x!=null));return e};
-const BASE=location.pathname.replace(/\/$/,"");let S=null,ids=0;const open=new Map(),row={};
+const BASE=location.pathname.replace(/\/$/,"");let S=null,ids=0,Seen={};const open=new Map(),row={};
 async function ask(path,body){let r;try{r=await fetch((path==="/api/page1"||path==="/api/play"?"":BASE)+path,{method:body?"POST":"GET",headers:{"X-Imago":TOKEN,"Content-Type":"application/json"},body:body&&JSON.stringify(body)})}catch(e){throw Error("The program does not answer. Is it still running in the terminal?")}
  const j=await r.json();if(!r.ok)throw Error(j.error);return j}
 function box(kind,list){return el("div",{className:kind},list.length===1?list[0]:el("ul",{},...list.map(x=>el("li",{},x))))}
@@ -92,9 +92,9 @@ const lab=(t,i)=>{i.id=i.id||"f"+ ++ids;return el("div",{},el("label",{htmlFor:i
 // ---- the values
 function means(v){const m=v.meaning,u=m.unit?" "+m.unit:"";if(v.fixed)return v.src;if(!v.set&&!u&&m.times===1)return v.src+". No meaning given yet";
  const w=m.raw?`${m.raw[0]} to ${m.raw[1]} is ${m.real[0]} to ${m.real[1]}${u}`:`one count is ${m.times}${u}${m.add?`, and ${m.add} added`:""}`;return `${v.src}. ${w[0].toUpperCase()+w.slice(1)}${m.show!==m.unit?", shown in "+m.show:""}`}
-function list(){$("vals").replaceChildren(...S.table.map(v=>{const r=row[v.name]={now:el("div",{className:"now"}),why:el("div",{className:"s"}),ed:el("div",{}),b:null};
+function list(){$("vals").replaceChildren(...S.table.map(v=>{const r=row[v.name]={now:el("div",{className:"now"}),why:el("div",{className:"s"}),seen:el("div",{className:"s"}),ed:el("div",{}),b:null};
  r.b=el("button",{"aria-expanded":"false","aria-label":"Change "+v.name,onclick:()=>open.has(v.name)?shut(v):edit(v)},"Change");r.label=el("b",{});r.src=el("div",{className:"s"});say(v);
- return el("div",{className:"v"},el("div",{className:"vh"},el("div",{},r.label," ",el("code",{},v.name),r.src),el("div",{},r.now,r.why),r.b),r.ed)}))}
+ return el("div",{className:"v"},el("div",{className:"vh"},el("div",{},r.label," ",el("code",{},v.name),r.src),el("div",{},r.now,r.why,r.seen),r.b),r.ed)}))}
 function say(v){const r=row[v.name];r.label.textContent=S.names[v.name].label;r.src.textContent=means(v)}
 function shut(v){open.delete(v.name);row[v.name].ed.replaceChildren();row[v.name].b.textContent="Change";row[v.name].b.setAttribute("aria-expanded","false")}
 const numb=s=>{const t=String(s).trim().replace(",",".");return t===""||!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)?NaN:Number(t)};
@@ -102,7 +102,9 @@ function edit(v){const m=JSON.parse(JSON.stringify(v.meaning)),E={way:m.raw||(!v
  const f={a:i(m.raw?.[0]??(m.raw?"":0),{inputMode:"decimal"}),b:i(m.raw?.[1],{inputMode:"decimal"}),c:i(m.real?.[0]??0,{inputMode:"decimal"}),d:i(m.real?.[1],{inputMode:"decimal"}),t:i(m.times??1,{inputMode:"decimal"}),o:i(m.add??0,{inputMode:"decimal"}),u:i(m.unit),s:el("select",{onchange:later}),p:el("select",{onchange:later}),l:i(m.label,{maxLength:60,placeholder:v.name.replaceAll("_"," ")}),x:i("",{inputMode:"decimal",placeholder:"a raw number"})};f.u.setAttribute("list","units");f.u.maxLength=16;
  const auto=el("option",{value:""},"by itself");f.p.append(auto,...[0,1,2,3,4,5,6].map(n=>el("option",{value:n,selected:m.places===n},String(n))));f.s.append(el("option",{value:m.show||""},m.show||"as it is"));
  const way=el("select",{onchange:()=>{E.way=way.value;shape();later()}},el("option",{value:"range",selected:E.way==="range"},"a range, like 0 to 100 bar"),el("option",{value:"count",selected:E.way==="count"},"the worth of one count, like 0.1"));
- const R=el("div",{},el("div",{className:"row"},lab("The device sends, from",f.a),lab("to",f.b)),el("div",{className:"row",style:"margin-top:.8rem"},lab("That means, from",f.c),lab("to",f.d))),K=el("div",{className:"row"},lab("One count is worth",f.t),lab("and then added",f.o));
+ const sn=el("div",{style:"margin:.3rem 0 .6rem"});function seen(){const x=Seen[v.name];if(!x){sn.replaceChildren(el("p",{className:"s"},"Nothing seen from the card yet."));return}const put=(a,b)=>()=>{f.a.value=a;f.b.value=b;later()};
+  sn.replaceChildren(el("p",{className:"s"},`Seen so far: ${x.lo} to ${x.hi}, in ${x.n} values since ${x.since}. The sensor may go further: its manual decides, this is a help to guess. `),el("p",{},el("button",{type:"button",onclick:put(x.lo,x.hi)},`Put in ${x.lo} to ${x.hi}`),...x.maybe.flatMap(r=>[" ",el("button",{type:"button",onclick:put(...r)},`Often used: ${r[0]} to ${r[1]}`)])," ",el("button",{type:"button",className:"quiet",onclick:async()=>{try{status(await ask("/api/unsee",{name:v.name}));seen()}catch(e){}}},"Forget, and watch anew")," ",el("button",{type:"button",className:"quiet",onclick:seen},"Refresh")))}
+ const R=el("div",{},sn,el("div",{className:"row"},lab("The device sends, from",f.a),lab("to",f.b)),el("div",{className:"row",style:"margin-top:.8rem"},lab("That means, from",f.c),lab("to",f.d))),K=el("div",{className:"row"},lab("One count is worth",f.t),lab("and then added",f.o));
  const ex=el("div",{className:"ex","aria-live":"polite"}),bad=el("div",{}),save=el("button",{className:"go",onclick:store},"Keep this"),num=!v.fixed&&!v.text;
  function shape(){R.hidden=E.way!=="range";K.hidden=E.way!=="count"}
  function read(){const o={label:f.l.value.trim()};if(v.text)return o;if(f.p.value!=="")o.places=+f.p.value;if(f.s.value)o.show=f.s.value;if(v.fixed)return o;
@@ -120,12 +122,13 @@ function edit(v){const m=JSON.parse(JSON.stringify(v.meaning)),E={way:m.raw||(!v
  body.push(el("div",{className:"row",style:""},...(v.text?[]:[lab("Show it in",f.s),lab("Decimal places",f.p)]),lab("Label on pages",f.l)));
  if(!v.text)body.push(el("div",{className:"row",style:"align-items:start"},el("div",{style:"flex:0 1 12rem"},...lab("Try a raw number",f.x).childNodes),el("div",{style:"flex:3 1 16rem"},ex)));
  body.push(bad,el("p",{style:"margin-top:.9rem"},save," ",el("button",{onclick:()=>shut(v)},"Leave it")));
- open.set(v.name,1);const r=row[v.name];r.b.textContent="Close";r.b.setAttribute("aria-expanded","true");r.ed.replaceChildren(el("div",{className:"ed"},...body));shape();look();(num?way:f.l).focus()}
+ open.set(v.name,1);const r=row[v.name];r.b.textContent="Close";r.b.setAttribute("aria-expanded","true");r.ed.replaceChildren(el("div",{className:"ed"},...body));shape();if(num)seen();look();(num?way:f.l).focus()}
 async function page1(n){try{const r=await ask("/api/page1",{});location.href=r.url+"/"+(n?"?open="+encodeURIComponent(n):"")}catch(e){$("state").textContent=e.message;$("state").className="state no"}}
 $("real").onclick=async()=>{try{await ask("/api/play",{play:false});live1()}catch(e){$("state").textContent=e.message}};$("to1").onclick=()=>page1(S&&S.name);
 // ---- live
 function status(s){$("state").textContent=s.state[0].toUpperCase()+s.state.slice(1);$("state").className="state "+(s.play?"":s.good?"ok":"no");$("played").hidden=!s.play;
- $("counts").textContent=s.lines.map(l=>`${l.name}: ${l.good} good, ${l.refused} refused${l.none?`, ${l.none} silent`:""}`).join("; ")+(s.trouble?`; ${s.trouble} not right`:"");
+ $("counts").textContent=s.lines.map(l=>`${l.name}: ${l.good} good, ${l.refused} refused${l.none?`, ${l.none} silent`:""}`).join("; ");const W=$("wrong");W.hidden=!s.trouble;if(s.trouble&&W.dataset.n!==String(s.trouble)){W.dataset.n=s.trouble;W.firstChild.textContent=`${s.trouble} not right since it began to listen`;W.lastChild.replaceChildren(...s.wrong.map(x=>el("li",{},`${x.at} ${x.text}`)))}
+ for(const[n,x]of Object.entries(s.seen))if(row[n])row[n].seen.textContent=x&&!s.play?`seen so far: ${x.lo} to ${x.hi}`:"";Seen=s.seen;
  if($("notes").dataset.n!==String(s.notes.length)){$("notes").dataset.n=s.notes.length;$("notes").replaceChildren(...(s.notes.length?[box("warn",s.notes)]:[]))}
  $("logbad").replaceChildren(...(s.logbad?[box("bad",[s.logbad])]:s.play?[el("p",{className:"s"},"Made-up values are not logged.")]:[]))}
 async function live1(){try{const r=await ask("/api/live");status(r.status);for(const[n,x]of Object.entries(r.values)){const w=row[n];if(!w)continue;w.now.replaceChildren(x.ok?x.text:"--",...(x.unit&&x.ok?[" ",el("small",{},x.unit)]:[]));w.now.className="now"+(x.ok?x.outside?" out":"":" old");w.why.textContent=x.ok?(x.outside?x.why+", ":"")+"raw "+x.raw:x.why}return true}

@@ -27,6 +27,8 @@ It opens page 3, the list of pages; from there "What the values mean" is page 2.
 
 The card sends bare numbers. On page 2 you say once what they mean: 0 to 256 is 0 to 100 bar, show it in atmospheres. An example is worked out as you type (raw 128 = 50 bar = 49.3 atm). Page, log and your own pages all use that. The log keeps the bare numbers, so a range put right later also puts right what was logged before.
 
+**No manual at hand?** Page 2 keeps the lowest and highest number seen from each reading, offers to put them in, and names ranges that are often used and hold them (0 to 4095, 4000 to 20000 ...). It is a help to guess: a sensor that has never been cold has not shown its lower end.
+
 **A page of your own** stands in `front/made/NAME/pages/` and needs only the names:
 
     <script src="/imago.js"></script>
