@@ -18,7 +18,7 @@ import copy, json, math, os, re, sys
 from fractions import Fraction as F
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H]; import units_v1 as U
 R = H + "/.."; JOINT = R + "/wirefab-stack/builds/wfstk1/rtl/wf_joint_v1.v"; SPLIT = R + "/wirefab-stack/builds/wfstk4/rtl/wf_split_v1.v"; RW4 = R + "/bridges/builds/rw4/rtl/"
-SHEETS = json.load(open(H + "/block_sheets.json")); LINES = ("modbus", "gps"); OUTS = ("nmea_out",); OUT_BAUDS = (4800, 9600, 19200, 38400, 57600, 115200); FULL = 8388607
+SHEETS = json.load(open(H + "/block_sheets.json")); LINES = ("modbus", "gps"); OUTS = ("nmea_out", "servo"); OUT_BAUDS = (4800, 9600, 19200, 38400, 57600, 115200); FULL = 8388607
 GPS = [("latitude", 0, dict(times=0.00001, unit="°")), ("longitude", 1, dict(times=0.00001, unit="°")), ("speed", 2, dict(times=0.001, unit="kn")), ("height", 3, dict(times=0.1, unit="m")), ("satellites", 4, None), ("time", 5, None), ("date", 6, None), ("hdop", 7, dict(times=0.01))]
 def G(): import gen_lines_v2; return gen_lines_v2
 def places(m): return m["places"] if m.get("places") is not None else U.places_for(U.line_of(m)["shown"][0])
@@ -40,7 +40,7 @@ def read(desc):
     if not isinstance(B, list) or not B or not all(isinstance(b, dict) for b in B): raise N("blocks: a list of blocks is wanted")
     for i, b in enumerate(B):
         if b.get("block") not in SHEETS: bad.append("block %d: '%s' is not made yet. There are: %s" % (i + 1, b.get("block"), ", ".join(SHEETS))); continue
-        b.setdefault("name", "%s_%d" % (b["block"], i + 1)); [b.pop(k, 0) for k in ("sends", "room", "heard")]
+        b.setdefault("name", "%s_%d" % (b["block"], i + 1)); [b.pop(k, 0) for k in ("sends", "room", "heard", "moves")]
         if not word(b["name"]): bad.append("block %d: a name of small letters, digits and _ is wanted" % (i + 1)); continue
         x = set(b) - set(SHEETS[b["block"]]["asks"]) - {"name", "block"}
         if x: bad.append("block '%s': not known here: %s (known: %s)" % (b["name"], ", ".join(sorted(map(str, x))), ", ".join(SHEETS[b["block"]]["asks"])))
@@ -50,6 +50,35 @@ def read(desc):
     L = [b for b in B if b["block"] in LINES]
     if not 1 <= len(L) <= 2: raise N("blocks: one or two lines (modbus, gps) are wanted; here are %d" % len(L))
     return dict({k: d[k] for k in ("name", "what", "board") if k in d}, lines=[dict({k: v for k, v in b.items() if k != "block"}, protocol=b["block"]) for b in L]), d
+def spare_pin(d):
+    """a free pin for something that goes out, or None"""
+    g = G(); free, seen = g.free_pins(g.man_v1.card(d["board"])); used = [v for l in d["lines"] for v in l["pins"].values()] + [str(x["pins"]["out"]) for x in d["_outs"] if isinstance(x.get("pins"), dict) and "out" in x["pins"]]
+    free = [p for p in free if p not in used]; free.sort(key=lambda p: ("(out)" not in seen[p], seen[p] != "")); return free[0] if free else None
+def turn(d, b, f, names, no, say, hz):
+    """a servo: its questions, its pin, the numbers for the card, and for the PC what pulse belongs to what came in"""
+    w = "block '%s'" % b["name"]; have = {x["name"]: (k, x) for k, x in f.items()}; pair = lambda v: isinstance(v, list) and len(v) == 2 and all(isinstance(q, (int, float)) and not isinstance(q, bool) and abs(q) < 1e9 for q in v)
+    if b.setdefault("of", next(iter(have)) if len(have) == 1 else None) not in have: return no("%s: of: which value turns it? There are: %s" % (w, ", ".join(have)))
+    k, x = have[b["of"]]
+    if x["base"] is None: return no("%s: a time, a date or a number of satellites turns no servo" % w)
+    b.setdefault("range", [0, 180]); b.setdefault("pulse_us", [500, 2500]); b.setdefault("pins", {})
+    if not pair(b["range"]) or b["range"][0] == b["range"][1]: return no("%s: range: the value at one end and at the other, two different numbers" % w)
+    if not pair(b["pulse_us"]) or not all(400 <= q <= 2600 for q in b["pulse_us"]) or b["pulse_us"][1] - b["pulse_us"][0] < 100: return no("%s: pulse_us: two widths between 400 and 2600, the smaller first (500 and 2500 for most small servos)" % w)
+    lo, hi = sorted(b["range"]); b.setdefault("stops", [round(lo + (hi - lo) / 18, 3), round(hi - (hi - lo) / 18, 3)])
+    if not pair(b["stops"]) or not lo <= b["stops"][0] < b["stops"][1] <= hi: return no("%s: stops: how far it may turn, two numbers within %g and %g, the smaller first" % (w, lo, hi))
+    need = 2.5 * 1000 / x["rate"]; b.setdefault("quiet_ms", max(1000, math.ceil(need / 100) * 100))
+    if not isinstance(b["quiet_ms"], int) or isinstance(b["quiet_ms"], bool) or not 1 <= b["quiet_ms"] <= 60000: return no("%s: quiet_ms: after how long without a value, 1 to 60000" % w)
+    if b["quiet_ms"] < need: return no("%s: quiet_ms: the value comes only every %.0f ms; %d would be taken for silence. %d or more" % (w, 1000 / x["rate"], b["quiet_ms"], math.ceil(need)))
+    b.setdefault("quiet", (b["stops"][0] + b["stops"][1]) / 2); q = b["quiet"]
+    if q not in ("hold", "loose") and not (isinstance(q, (int, float)) and not isinstance(q, bool) and b["stops"][0] <= q <= b["stops"][1]): return no("%s: quiet: what it does when no value comes: a place within its stops (%g to %g), \"hold\", or \"loose\"" % (w, *b["stops"]))
+    if not isinstance(b["pins"], dict) or set(b["pins"]) - {"out"}: return no("%s: pins: only out" % w)
+    b["pins"] = {"out": str(b["pins"]["out"]) if "out" in b["pins"] else spare_pin(d)}
+    if b["pins"]["out"] is None: return no("%s: no free pin left for it" % w)
+    N = lambda v: F(repr(v)); (r0, r1), (u0, u1) = map(N, b["range"]), map(N, b["pulse_us"]); s = (u1 - u0) / (r1 - r0); us = lambda v: u0 + (N(v) - r0) * s                  # the width for a value, in us
+    one = F(1, 10 ** x["places"]) if x.get("scaled") else N(x["base"]["times"]); mhz = F(round(hz), 10 ** 6); kc = one * s * mhz; oc = (u0 - r0 * s) * mhz; K, O = round(abs(kc) * 65536), round(oc * 65536) + 32768
+    if not 0 < K < 2 ** 32 or abs(O) >= 2 ** 62 or abs(F(K, 65536) / abs(kc) - 1) * max(abs(r0), abs(r1)) / one * abs(kc) > mhz * 2: return no("%s: its range does not fit the value" % w)
+    a, z = sorted((us(b["stops"][0]), us(b["stops"][1]))); ck = lambda v: round(v * mhz); mode = {"hold": 0, "loose": 1}.get(q, 2); safe = us(q) if mode == 2 else (a + z) / 2
+    b["_t"] = [k]; b["_p"] = dict(NAME="8'h%x%x" % k, K="32'd%d" % K, NEG="1'b%d" % (kc < 0), O="64'h%016X" % (O & (1 << 64) - 1), LO="20'd%d" % ck(a), HI="20'd%d" % ck(z), SAFE="20'd%d" % ck(safe), FRAME="20'd%d" % ck(20000), QUIET="32'd%d" % round(hz * b["quiet_ms"] / 1000), MODE="2'd%d" % mode)
+    ko = x.get("ko", (F(1), F(0))); b["moves"] = dict(of=list(names[x["src"]]), signed=x["signed"] if not x.get("scaled") else x["raw_signed"], k=str(ko[0] * one * s), o=str((ko[1] * one - r0) * s + u0), lo=round(float(a), 2), hi=round(float(z), 2), safe=round(float(safe), 2) if mode == 2 else None, src=x["src"])
 def send_out(d, b, f, names, no, say, hz):
     """a line out: its questions, its pin, and for the PC what each number in its sentences is"""
     w = "block '%s'" % b["name"]; have = {x["name"]: (k, x) for k, x in f.items()}; g = G(); hidden = [x["name"] for x in f.values() if x.get("what") in ("latitude", "longitude")]
@@ -68,9 +97,9 @@ def send_out(d, b, f, names, no, say, hz):
     if not isinstance(b["pins"], dict) or set(b["pins"]) - {"out"}: return no("%s: pins: only out" % w)
     if "out" in b["pins"]: b["pins"]["out"] = str(b["pins"]["out"])
     else:
-        free, seen = g.free_pins(g.man_v1.card(d["board"])); free = [p for p in free if p not in [v for l in d["lines"] for v in l["pins"].values()]]; free.sort(key=lambda p: ("(out)" not in seen[p], seen[p] != ""))
-        if not free: return no("%s: no free pin left for it" % w)
-        b["pins"]["out"] = free[0]
+        p = spare_pin(d)
+        if not p: return no("%s: no free pin left for it" % w)
+        b["pins"]["out"] = p
     if any(q not in have for q in S): return
     b["_t"] = [have[q][0] for q in S]; b["sends"] = []; need = 0
     for i, q in enumerate(S):
@@ -94,9 +123,10 @@ def finish(d, whole, hz):
             if not isinstance(q, str) or q not in by: no("%s: in: there is no block '%s'" % (w, q))
         if len(set(map(str, I))) < len(I): no("%s: the same block twice at its inputs" % w)
         ins[b["name"]] = [q for q in I if isinstance(q, str) and q in by]
-    if sum(b["block"] in OUTS for b in B) > 1: no("two lines out: one is made so far")
+    if sum(b["block"] == "servo" for b in B) > 2: no("more than two servos: two are made so far")
+    if sum(b["block"] == "nmea_out" for b in B) > 1: no("two lines out: one is made so far")
     if bad: raise N("\n".join(bad))
-    order = []; left = list(by)                                                       # from the lines on; what is left over stands in a circle
+    d["_outs"] = [b for b in B if b["block"] in OUTS]; order = []; left = list(by)                                                       # from the lines on; what is left over stands in a circle
     while left:
         ok = [n for n in left if all(q in order for q in ins[n])]
         if not ok: raise N("a circle: %s wait for each other, and could stand still for ever" % ", ".join("'%s'" % n for n in left))
@@ -124,7 +154,7 @@ def finish(d, whole, hz):
                 if k in f: no("%s: '%s' comes in twice, from '%s' too; give one of them another name on its way (scale: \"as\", split: \"to\")" % (w, x["name"], q))
                 f[k] = dict(x)
         have = {x["name"]: k for k, x in f.items()}
-        if b["block"] in OUTS: send_out(d, b, f, names, no, say, hz); flow[n] = {}; continue
+        if b["block"] in OUTS: (send_out if b["block"] == "nmea_out" else turn)(d, b, f, names, no, say, hz); flow[n] = {}; continue
         if b["block"] == "split":
             C = b.get("copies")
             if not isinstance(C, list) or not 1 <= len(C) <= 16 or not all(isinstance(c, dict) and set(c) == {"from", "to"} for c in C): no("%s: copies: 1 to 16 times {\"from\": name, \"to\": further name}" % w); C = []
@@ -187,7 +217,7 @@ def finish(d, whole, hz):
     if rate > 0.8 * g.USB / 10 and d["report_baud"] == g.USB: d["report_baud"] = g.FAST
     c = (int(hz) * 2 + d["report_baud"]) // (d["report_baud"] * 2)
     if rate > 0.8 * d["report_baud"] / 10 or c < 4 or abs(hz / c / d["report_baud"] - 1) > 0.02: raise N("too much to watch: %.0f characters a second for the USB line. Give the watches an every_ms" % rate)
-    d["blocks"] = [{k: v for k, v in b.items() if k[0] != "_"} for b in B]; d["watch"] = W; d["_g"] = dict(by=by, ins=ins, order=order, flow=flow, V=V, say=say); return d
+    d.pop("_outs"); d["blocks"] = [{k: v for k, v in b.items() if k[0] != "_"} for b in B]; d["watch"] = W; d["_g"] = dict(by=by, ins=ins, order=order, flow=flow, V=V, say=say); return d
 def cost(d):
     L = []
     for b in d["_g"]["by"].values(): n = max(1, len(b.get("_t", b.get("in", [])))); L += [s.replace("_N", "_%d" % next((x for x in ((2, 3, 4, 5, 6, 7, 8) if b["block"] == "join" else (1, 2, 4, 8, 16) if b["block"] == "scale" else (2, 4, 8, 16) if b["block"] in OUTS else (4, 8, 16)) if x >= n), 16)) for s in SHEETS[b["block"]]["size"]]
@@ -195,7 +225,7 @@ def cost(d):
 def joiner(b): return 1 if len(b["in"]) == 2 else 2                                  # version 1 has run on the board with 2 streams and stays as it is
 def files(d):
     k = {b["block"] for b in d["_g"]["by"].values()}; f = [H + "/rtl/wf_report_v2.v", H + "/rtl/wf_taps_v1.v", JOINT] + [RW4 + x for x in ("board_uart_rx.v", "board_uart_tx.v")]
-    return f + [H + "/rtl/wf_join_v%d.v" % v for v in sorted({joiner(b) for b in d["_g"]["by"].values() if b["block"] == "join"})] + [H + "/rtl/wf_scale_v1.v"] * ("scale" in k) + [SPLIT] * ("split" in k) + ([H + "/rtl/wf_newest_v1.v", R + "/bridges/builds/rw1/rtl/wf_nmea_tx_v1.v"] if "nmea_out" in k else []) + [H + "/rtl/wf_fork_v1.v"] * any(sum(n in v for v in d["_g"]["ins"].values()) > 1 for n in d["_g"]["by"])
+    return f + [H + "/rtl/wf_join_v%d.v" % v for v in sorted({joiner(b) for b in d["_g"]["by"].values() if b["block"] == "join"})] + [H + "/rtl/wf_scale_v1.v"] * ("scale" in k) + [SPLIT] * ("split" in k) + ([H + "/rtl/wf_newest_v1.v", R + "/bridges/builds/rw1/rtl/wf_nmea_tx_v1.v"] if "nmea_out" in k else []) + [H + "/rtl/wf_servo_v1.v"] * ("servo" in k) + [H + "/rtl/wf_fork_v1.v"] * any(sum(n in v for v in d["_g"]["ins"].values()) > 1 for n in d["_g"]["by"])
 def inside(d, whole, cpb, clk):
     """the Verilog between the lines (wv, w0, w1, wr) and the report; whole: clocks a second"""
     g = d["_g"]; by, ins, order, V = g["by"], g["ins"], g["order"], g["V"]; L = [l["name"] for l in d["lines"]]; o = ["    // ---- the blocks. Every join is: a word (NAME_w) is there (NAME_v) until it is taken (NAME_r)"]; to = {n: [m for m in order if n in ins[m]] for n in by}; c8 = lambda k: "8'h%x%x" % k; vec = lambda L: "{%s}" % ", ".join(reversed(L))
@@ -219,8 +249,13 @@ def inside(d, whole, cpb, clk):
         b = by[n]; I = ins[n]; out = ".qv(%s_v), .q(%s_w), .qr(%s_r)" % (n, n, n)
         if b["block"] in LINES: continue
         v, r = [pv[q, n] for q in I], [pr[q, n] for q in I]; w = [q + ("_fw" if len(to[q]) > 1 else "_w") for q in I]; head = ".clk(clk), .rst(rst)"; o.append("    // %s: %s, from %s" % (n, b["block"], ", ".join(I)))
+        if b["block"] == "servo":
+            i = [x["name"] for x in g["by"].values() if x["block"] == "servo"].index(n)
+            o += ["    //   '%s' from %g to %g: %g to %g us; stops at %g and %g; after %d ms without a value: %s" % (b["of"], *b["range"], *b["pulse_us"], *b["stops"], b["quiet_ms"], {"hold": "stays", "loose": "no more pulses"}.get(b["quiet"], "to %s" % b["quiet"])), "    assign %s = 1'b1;" % r[0],
+                  "    wf_servo_v1 #(%s) %s_block (%s, .v(%s), .w(%s), .pwm(SERVO%d), .live());" % (", ".join(".%s(%s)" % z for z in b["_p"].items()), n, head, v[0], w[0], i)]
+            continue
         if b["block"] in OUTS:
-            i = [x["name"] for x in g["by"].values() if x["block"] in OUTS].index(n)
+            i = [x["name"] for x in g["by"].values() if x["block"] == "nmea_out"].index(n)
             o += ["    //   %s" % ", ".join("$PSNS,%d = %s" % (q["number"], q["name"]) for q in b["sends"]), "    wire %s_nv, %s_nr, %s_tv, %s_busy; wire [31:0] %s_nw; wire [7:0] %s_tb; assign %s = 1'b1;     // never holds anything up" % (n, n, n, n, n, n, r[0]),
                   "    wf_newest_v1 #(.M(%d), .NAME(%s), .EVERY(32'd%d)) %s_block (%s, .v(%s), .w(%s), .qv(%s_nv), .q(%s_nw), .qr(%s_nr), .n_over());" % (len(b["_t"]), vec([c8(k) for k in b["_t"]]), clk(b["every_ms"]), n, head, v[0], w[0], n, n, n),
                   "    wf_nmea_tx_v1 %s_text (%s, .word(%s_nw), .wv(%s_nv), .wr(%s_nr), .t_id(), .t_entry(3'd1), .b(%s_tb), .bv(%s_tv), .blast(), .br(!%s_busy), .ev_no(), .ev_why(), .ev_id(), .n_ok(), .n_none(), .n_fit());" % (n, head, n, n, n, n, n, n),

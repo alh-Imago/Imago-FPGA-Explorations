@@ -27,6 +27,7 @@ F1 = R + "/front/rtl/"; add("modbus_line", "one Modbus line, whole: asks for 4 r
 J1 = W + "wfstk1/rtl/wf_joint_v1.v"; hx = lambda n, w, f: "%d'h%s" % (n * w, "".join("%0*x" % (w // 4, f(i)) for i in reversed(range(n))))
 for n in (2, 3, 4, 5, 6, 7, 8): add("join_%d" % n, "%d streams -> one, in turn, 16 can wait (block route)" % n, "join", [F1 + "wf_join_v%d.v" % (1 if n == 2 else 2), J1], "wf_join_v%d" % (1 if n == 2 else 2), N=n)
 for n in (1, 2, 4, 8, 16): add("scale_%d" % n, "raw -> the unit wanted, for %d name%s (block route)" % (n, "s" if n > 1 else ""), "in the card", F1 + "wf_scale_v1.v", "wf_scale_v1", M=n, NAME=hx(n, 8, lambda i: 0x40 + i), NEW=hx(n, 8, lambda i: 0xF0 + i), K=hx(n, 32, lambda i: 0xC59A3157 ^ 0x1357 * i), NEG="%d'd%d" % (n, n // 2), SH="%d'd%d" % (6 * n, int("100110" * n, 2)), O=hx(n, 64, lambda i: 0x1234567890A + i * 0x987654321))
+add("servo", "a value turns a servo (block route)", "out", F1 + "wf_servo_v1.v", "wf_servo_v1", NAME="8'h40", K="32'd1966080", O="64'h0000000034BC8000")
 for n in (2, 4, 8, 16): add("newest_%d" % n, "in front of a line out: keeps the newest of %d names (block route)" % n, "out", F1 + "wf_newest_v1.v", "wf_newest_v1", M=n, NAME=hx(n, 8, lambda i: 0x40 + i), EVERY="32'd27000000")
 for n in (2, 4, 8): add("taps_%d" % n, "listening at %d places (block route)" % n, "monitor", [F1 + "wf_taps_v1.v", J1], "wf_taps_v1", N=n)
 # whole designs that have run, to compare with

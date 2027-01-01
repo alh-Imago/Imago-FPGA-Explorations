@@ -229,3 +229,27 @@ Alan, Tang Nano 20K, `line_out` (id E6130AB5), the ESP32 playing the devices and
 The first run was without the new wire, by oversight; what the test said then was not recorded. With the wire on it passed.
 
 **Next, from Alan:** a robot control system as the use for all these interfaces: sensors in, signals out to control, at first with the ESP32 as the robot. His ESP32 kit (SunFounder ESP32 Starter Kit, by its web pages) has a servo, a joystick and a potentiometer. Proposed, nothing built: a servo block, the joystick moving the servo through the Tang, then the loop closed with the potentiometer, with a control and a safety block.
+
+### front-21 (1 Jan 2027): a servo, moved by a joystick; not on a board yet
+
+First step of the robot idea: signals out that control something. New block `servo` (`wf_servo_v1`): a value becomes a pulse on one pin, every 20 ms. With end stops; loose before the first value; and when no value comes for `quiet_ms` it goes to a place, stays, or goes loose. The width changes only between pulses, and the block holds nothing up.
+
+- **A reading can be real:** `"esp": "IO34"` in a Modbus reading makes the ESP32 send the voltage on that pin in place of made-up numbers. So the kit's joystick, and later a potentiometer on the servo's shaft, come in over the wires that are there.
+- **The ESP32 measures the pulse** (sketch version 3, IO27, a second servo IO26): the middle one of five, ten times a second. `watch_v2.py` compares it with what came in, within 12 us, about one degree.
+- Page 1, step 3: "Add a servo". Which pin of the ESP32 a stick hangs on is so far only in the description.
+
+`blocks/servo_joystick.json`: stick 0 to 4095 -> 0 to 180 degrees -> servo, stops at 10 and 170, to 90 when nothing comes for a second. The stick is asked 20 times a second.
+
+| simulated, 14 s each, the sketch with a stick that moves | measured right | wrong |
+|---|---|---|
+| `servo_joystick` | 136 | 0 |
+| the other way round; straight from the stick; going loose; holding | 136 each | 0 |
+| two servos and a line out beside them | 135 and 136 | 0 |
+| the line off for 3.1 s: to its place | 115, and 21 at its place | 0 |
+| the same, loose | 115, and 21 without a pulse | 0 |
+
+The answers left out and damaged on purpose, one in five together, do not disturb it. Six planted faults are noticed, among them a missing stop and a servo that goes on though no value comes. Placed for the Tang: 3,817 LUT4 (18 %), 137 MHz. The chips that passed before are unchanged (D7C721A2, D341BBD4, E6130AB5).
+
+Found by the page's test and mended: page 1 stumbled over a servo's `of`, which is one name and not a list as in a scale.
+
+**Limits:** there is no speed limit yet: the servo jumps as fast as it can. No loop is closed: the card does not know whether the servo really went there.

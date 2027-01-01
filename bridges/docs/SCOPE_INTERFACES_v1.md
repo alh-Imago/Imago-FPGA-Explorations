@@ -64,6 +64,10 @@ Not a protocol, but probably the most common thing in old plant: a flow meter th
 
 The report to the PC and the frame of the design know **two lines in and one line out**. Modbus, GPS and serial can take one of the two places each. Before a third input (say Modbus, GPS and I2C together) the report needs a new version. That is best done with number 4, when it is clear what I2C wants to tell.
 
+## What it is for: a robot, or the idea of one (Alan, 1 January)
+
+Sensors in, signals out to control; at first the ESP32 is the robot. Steps: 1. a servo moved by a joystick through the Tang (made, front-21, waits for the board). 2. The loop closed: a potentiometer on the shaft says where it is; a control block, and the safe place. 3. Two joints with the PCA9685; the angles for a point worked out with CORDIC. 4. The arm drawn on a page. This goes before number 2 and 3 of the order below.
+
 ## Order, as I would do it
 
 1. **NMEA out on the board**: done.

@@ -48,7 +48,7 @@ def check(d):
     b, t = X["b"], X["b"]["tools"]; load = "load.sh" in X["files"]; miss = tools(b)[0]
     sums = {}
     for z in X["d"].get("blocks", []):
-        for n, m in z.get("of", {}).items():
+        for n, m in (z["of"] if z["block"] == "scale" else {}).items():
             c = U.clean({k: v for k, v in m.items() if k != "as"})[0]; c["places"] = B.places(c); a = c["raw"] if "raw" in c else [0, 100]; sums.setdefault(z["name"], {})[n] = "; ".join(U.sentence(c, U.F(repr(x)) if isinstance(x, float) else x) for x in (a[0], a[0] + (a[1] - a[0]) / 2, a[1]))
     return dict(ok=True, sums=sums, problems=[], remarks=[t for t in X["say"] if re.match(r"block '|what '", t)] if "blocks" in X["d"] else [], design=X["d"], size=X["size"], percent=X["percent"], hz=X["hz"], sketch="front/made/%s/esp32/%s_player/%s_player.ino" % ((X["d"]["name"],) * 3), wiring=[s.strip("\n") for s in re.split(r"\n=+\n", X["wiring"])], files=sorted(X["files"]) + ["design.json", "README.md", "WIRING.txt", "watch_v2.py", "rtl/", "esp32/"], folder=folder(X), missing=miss,
                 load=dict(can=load, stays=load and "iceprog" in t["load"], how=t.get("load"), note=t.get("note", "")))

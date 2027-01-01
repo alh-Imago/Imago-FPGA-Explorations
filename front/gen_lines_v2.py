@@ -10,8 +10,8 @@ H = os.path.dirname(os.path.abspath(__file__)); R = os.path.normpath(H + "/..");
 RW4 = R + "/bridges/builds/rw4/"; ALWAYS = [H + "/rtl/wf_report_v1.v", RW4 + "rtl/wf_two_in_v1.v", RW4 + "rtl/board_uart_rx.v", RW4 + "rtl/board_uart_tx.v"]
 BLOCKS = dict(modbus=[H + "/rtl/wf_modbus_poll_v1.v", H + "/rtl/wf_modbus_rx_v3.v", RW4 + "rtl/wf_modbus_ask_v1.v"], gps=[RW4 + "rtl/wf_gps_rx_v1.v"])
 BAUDS = dict(modbus=(2400, 4800, 9600, 19200, 38400, 57600, 115200), gps=(4800, 9600, 19200, 38400, 57600, 115200)); USB, FAST = 115200, 1000000        # the report to the PC: 115200 has run (rw1 to rw4). The other is taken only when a design needs it, and has not been tried on the board
-PLAYER = "esp32-38pin-cp2102"; PLAY = [dict(tx="IO17", rx="IO16", talk="IO21"), dict(tx="IO19", rx="IO18", talk="IO22")]; PLAY_GPS = "IO4"; PLAY_HEAR = "IO23"
-KEYS = dict(design={"name", "what", "board", "lines"}, modbus={"name", "protocol", "baud", "every_ms", "late_ms", "pins", "through", "readings"}, gps={"name", "protocol", "baud", "pins", "through"}, reading={"name", "address", "function", "register", "registers", "channel", "places", "unit", "signed"})
+PLAYER = "esp32-38pin-cp2102"; PLAY = [dict(tx="IO17", rx="IO16", talk="IO21"), dict(tx="IO19", rx="IO18", talk="IO22")]; PLAY_GPS = "IO4"; PLAY_HEAR = "IO23"; PLAY_SERVO = ["IO27", "IO26"]; ANALOG = ("IO32", "IO33", "IO34", "IO35", "IO36", "IO39")
+KEYS = dict(design={"name", "what", "board", "lines"}, modbus={"name", "protocol", "baud", "every_ms", "late_ms", "pins", "through", "readings"}, gps={"name", "protocol", "baud", "pins", "through"}, reading={"name", "address", "function", "register", "registers", "channel", "places", "unit", "signed", "esp"})
 class No(Exception): pass
 def lead_ms(baud): return max(57.6 / baud * 1000, 2.25)              # the line held at rest before a request: 3 ms at 19200, as in rw2 and rw4
 def gap_ms(baud): return max(35 / baud * 1000, 1.75)                 # silence that ends a frame: 3.5 characters, and never below 1.75 ms (Modbus)
@@ -81,6 +81,7 @@ def complete(d):
             if isint(g.get("register"), 65535, 65535) and g["registers"] == 2: no("%s: there is no register after 65535" % x)
             if not isinstance(g["signed"], bool) or not isinstance(g["unit"], str): no("%s: signed is true or false, unit is a word" % x)
             elif g["registers"] == 2 and not g["signed"]: no("%s: unsigned is only for one register; two registers are read as a signed number of up to 24 bits" % x)
+            if "esp" in g and (g["esp"] not in ANALOG or [q.get("esp") for l_ in L for q in (l_.get("readings") if isinstance(l_.get("readings"), list) else []) if isinstance(q, dict)].count(g["esp"]) > 1): no("%s: esp: the pin of the ESP32 whose voltage it sends when it plays the device, one of %s, and each only once" % (x, ", ".join(ANALOG)))
             if "channel" in g:
                 if not isint(g["channel"], 0, 15): no("%s: channel 0 to 15" % x)
                 chans.append(g["channel"])
@@ -119,6 +120,8 @@ def complete(d):
 def outs(d):
     """the lines out (block route only)"""
     return [b for b in d.get("blocks", []) if b["block"] == "nmea_out"]
+def servos(d): return [b for b in d.get("blocks", []) if b["block"] == "servo"]
+def sensed(d): return [(l, r) for l in d["lines"] for r in l.get("readings", []) if "esp" in r]
 def listens(d):
     """whether the ESP32 that plays the devices has a serial port left to hear the line out: two Modbus lines take both, and the GPS shares its port and so its speed"""
     o = outs(d); m = sum(l["protocol"] == "modbus" for l in d["lines"]); g = next((l for l in d["lines"] if l["protocol"] == "gps"), None); return bool(o) and m < 2 and (not g or g["baud"] == o[0]["baud"])
@@ -128,7 +131,7 @@ def ports_of(d, b=None):
         o.append(["LINE%d_IN" % i, "T:" + l["pins"]["in"], "in", "up"])
         if "out" in l["pins"]: o.append(["LINE%d_OUT" % i, "T:" + l["pins"]["out"], "out"])
         if "talk" in l["pins"]: o.append(["LINE%d_TALK" % i, "T:" + l["pins"]["talk"], "out", "down"])
-    o += [["OUT%d_TX" % i, "T:" + x["pins"]["out"], "out"] for i, x in enumerate(outs(d))]
+    o += [["OUT%d_TX" % i, "T:" + x["pins"]["out"], "out"] for i, x in enumerate(outs(d))] + [["SERVO%d" % i, "T:" + x["pins"]["out"], "out", "down"] for i, x in enumerate(servos(d))]
     return o + [["LED%d" % i, "led%d" % i] for i in range(lights(b))]
 def lights(b):
     """how many of the card's lights are used, 0 to 5: those lit alike, and not on a pin the design needs"""
@@ -174,12 +177,12 @@ def verilog(d, b, hz):
     return "\n".join(o)
 def sketch(d):
     """the ESP32 plays the devices: after rw4_units_and_gps_v1.ino, with the units and pins of this design"""
-    h = listens(d); t = open(H + "/player_v%d.ino.txt" % (2 if h else 1)).read(); L = d["lines"]; M = [(i, l) for i, l in enumerate(L) if l["protocol"] == "modbus"]; g = next((l for l in L if l["protocol"] == "gps"), None)
-    rd = ["  {%d, %d, %d, %d, %d}," % (i, r["address"], r["function"], r["register"], r["registers"]) for i, l in M for r in l["readings"]]
+    h = listens(d); n = servos(d); v3 = bool(n or sensed(d)); t = open(H + "/player_v%d.ino.txt" % (3 if v3 else 2 if h else 1)).read(); L = d["lines"]; M = [(i, l) for i, l in enumerate(L) if l["protocol"] == "modbus"]; g = next((l for l in L if l["protocol"] == "gps"), None)
+    rd = ["  {%d, %d, %d, %d, %d%s}," % (i, r["address"], r["function"], r["register"], r["registers"], ", " + r.get("esp", "IO-1")[2:] if v3 else "") for i, l in M for r in l["readings"]]
     ln = ["  {%d, %s, %s, %s, %d}," % ((l["baud"],) + tuple(PLAY[i][k][2:] for k in ("rx", "tx", "talk")) + (max(3, math.ceil(lead_ms(l["baud"]))),)) for i, l in M]
-    for a, v in (("%NAME%", d["name"]), ("%READINGS%", "\n".join(rd) or "  {9, 0, 0, 0, 0},"), ("%NREAD%", str(len(rd))), ("%LINES%", "\n".join(ln) or "  {9600, -1, -1, -1, 3},"), ("%NLINE%", str(len(M))), ("%GPS%", "1" if g else "0"), ("%GPSBAUD%", str(g["baud"] if g else 9600)), ("%GPSPIN%", PLAY_GPS[2:]), ("%HEARPIN%", PLAY_HEAR[2:]), ("%HEARBAUD%", str(outs(d)[0]["baud"] if h else 9600)), ("%WIRES%", "\n".join("//   " + x for x in wires_text(d)))): t = t.replace(a, v)
+    for a, v in (("%NAME%", d["name"]), ("%READINGS%", "\n".join(rd) or "  {9, 0, 0, 0, 0%s}," % (", -1" if v3 else "")), ("%NREAD%", str(len(rd))), ("%LINES%", "\n".join(ln) or "  {9600, -1, -1, -1, 3},"), ("%NLINE%", str(len(M))), ("%GPS%", "1" if g else "0"), ("%GPSBAUD%", str(g["baud"] if g else 9600)), ("%GPSPIN%", PLAY_GPS[2:]), ("%HEARPIN%", PLAY_HEAR[2:] if h else "-1"), ("%NSERVO%", str(len(n))), ("%SERVOPINS%", ", ".join([p[2:] for p in PLAY_SERVO][:len(n)] + ["-1"] * (2 - len(n)))), ("%HEARBAUD%", str(outs(d)[0]["baud"] if h else 9600)), ("%WIRES%", "\n".join("//   " + x for x in wires_text(d)))): t = t.replace(a, v)
     assert "%" + "NAME" not in t; return t
-def wires_text(d): return ["%s: %s" % (l["name"], ", ".join((["IO%s <- board pin %s (requests)" % (PLAY[i]["rx"][2:], l["pins"]["out"])] if l["protocol"] == "modbus" else []) + ["%s -> board pin %s" % (PLAY[i]["tx"] if l["protocol"] == "modbus" else PLAY_GPS, l["pins"]["in"])])) for i, l in enumerate(d["lines"])] + (["%s: %s <- board pin %s (what the card sends out)" % (x["name"], PLAY_HEAR, x["pins"]["out"]) for x in outs(d)] if listens(d) else []) + ["GND -- GND"]
+def wires_text(d): return ["%s: %s" % (l["name"], ", ".join((["IO%s <- board pin %s (requests)" % (PLAY[i]["rx"][2:], l["pins"]["out"])] if l["protocol"] == "modbus" else []) + ["%s -> board pin %s" % (PLAY[i]["tx"] if l["protocol"] == "modbus" else PLAY_GPS, l["pins"]["in"])])) for i, l in enumerate(d["lines"])] + (["%s: %s <- board pin %s (what the card sends out)" % (x["name"], PLAY_HEAR, x["pins"]["out"]) for x in outs(d)] if listens(d) else []) + ["%s: %s <- board pin %s (the servo's pulse, measured)" % (x["name"], PLAY_SERVO[i], x["pins"]["out"]) for i, x in enumerate(servos(d))] + ["%s: %s <- the voltage it reads, 0 to 3.3 V: the middle of a joystick or potentiometer whose ends are at 3V3 and GND of the ESP32" % (r["name"], r["esp"]) for l, r in sensed(d)] + ["GND -- GND"]
 def table(x):
     """what the numbers in the sentences of a line out are"""
     return ", ".join("$PSNS,%d is %s%s" % (q["number"], q["name"], " in " + " ".join(z for z in (["1/%s" % format(10 ** q["places"], ",")] if q["places"] else []) + [q["unit"]] if z) if q["places"] or q["unit"] else "") for q in x["sends"])
@@ -198,6 +201,10 @@ def plans(d, T=None, B0=None):
     for x in outs(d):
         if listens(d): A["wires"].append({"id": x["name"] + " text", "from": "T:" + x["pins"]["out"], "to": "E:" + PLAY_HEAR})
         say.append("'%s' goes out on board pin %s, %d baud, 3.3 V, to RX of what shall read it: %s.%s" % (x["name"], x["pins"]["out"], x["baud"], table(x), "" if listens(d) else " The ESP32 can not listen to it in this design (%s), so the test does not cover it." % ("the GPS has another speed, and they share a port" if any(l["protocol"] == "gps" for l in d["lines"]) else "its ports are taken by the two Modbus lines")))
+    for i, x in enumerate(servos(d)):
+        A["wires"].append({"id": x["name"] + " pulse", "from": "T:" + x["pins"]["out"], "to": "E:" + PLAY_SERVO[i]})
+        say.append("'%s' is a servo on board pin %s. Its signal wire (orange) to that pin, beside the wire to the ESP32; red to 5 V (the ESP32's 5V pin will do for one small servo that carries nothing), never to 3.3 V or a signal pin; brown to GND, joined with the GND of both boards. Test without the servo first. It turns only between %g and %g of %s." % (x["name"], x["pins"]["out"], x["stops"][0], x["stops"][1], x["of"]))
+    for l, r in sensed(d): say.append("'%s', with the ESP32 as the device, is the voltage on its %s: of a joystick, VRx to %s, + to 3V3 of the ESP32 (NOT 5 V: the pin takes no more than 3.3), GND to GND." % (r["name"], r["esp"], r["esp"]))
     A["wires"].append({"id": "ground", "from": "E:GND", "to": "T:GND"})
     if len(B["boards"]) > 2: say.append("Both modules need 3.3 V and ground: join them on a breadboard, or take a second pair of the board.")
     return man_v1.Plan(A, T), man_v1.Plan(B, T) if len(B["boards"]) > 1 else None, say
@@ -224,7 +231,7 @@ def loose(d, b):
         for k, t in (("in", "listens: from TX-O of an RS-485 module, or TX of the device"), ("out", "asks: to RX-I of an RS-485 module, or RX of the device"), ("talk", "talk line: to RTS of the RS-485 module")):
             if k in l["pins"]: o.append("  pin %-6s %-30s %s" % (l["pins"][k], at(l["pins"][k]), t if l["protocol"] == "modbus" else "listens: from TX of the GPS module"))
         o.append("  with the ESP32 as the device: %s" % wires_text(dict(lines=d["lines"]))[i].split(": ", 1)[1])
-    o += ["%s (text out, %d baud): pin %s, %s, to RX of what shall read it: %s" % (x["name"], x["baud"], x["pins"]["out"], at(x["pins"]["out"]), table(x)) for x in outs(d)]
+    o += ["%s (text out, %d baud): pin %s, %s, to RX of what shall read it: %s" % (x["name"], x["baud"], x["pins"]["out"], at(x["pins"]["out"]), table(x)) for x in outs(d)] + ["%s (servo): pin %s, %s, to its signal wire; its supply is 5 V from elsewhere, grounds joined" % (x["name"], x["pins"]["out"], at(x["pins"]["out"])) for x in servos(d)]
     return "\n".join(o + ["", "Ground of every device to ground of the card, before any signal. Supply the modules with 3.3 V."])
 def size_of(d, b, K=None):
     """(text, percent or None)"""

@@ -308,6 +308,12 @@
    "tang": { "logic": 734, "registers": 248, "block_ram": 0, "multipliers": 0.0, "seconds": 8 },
    "xc7": { "logic": 535, "registers": 248, "block_ram": 0.0, "multipliers": 0, "seconds": 14 }
   },
+  "servo": {
+   "what": "a value turns a servo (block route)",
+   "group": "out",
+   "tang": { "logic": 693, "registers": 306, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
+   "xc7": { "logic": 321, "registers": 306, "block_ram": 0.0, "multipliers": 0, "seconds": 8 }
+  },
   "newest_2": {
    "what": "in front of a line out: keeps the newest of 2 names (block route)",
    "group": "out",

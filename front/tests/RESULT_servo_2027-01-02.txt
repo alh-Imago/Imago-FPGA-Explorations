@@ -1,0 +1,34 @@
+refused: a value that does not come in                                                                                   right
+refused: a stop outside the range                                                                                        right
+refused: a place for silence beyond the stops                                                                            right
+refused: a pulse no servo takes                                                                                          right
+refused: a range without width                                                                                           right
+refused: silence shorter than the value's own pace                                                                       right
+refused: a pin that is taken                                                                                             right
+refused: three servos                                                                                                    right
+refused: to take from a servo                                                                                            right
+refused: an ESP32 pin that reads no voltage                                                                              right
+refused: a misspelt key                                                                                                  right
+made again from its own design.json it is the same design                                                                right
+the wiring says where the servo's supply comes from, and that the stick gets 3.3 V                                       right
+servo_joystick: pulse measured 136 times as it should be, 611 to 2389 us, 0 wrong                                        right
+the other way round: pulse measured 136 times as it should be, 611 to 2389 us, 0 wrong                                   right
+the stick straight to the servo, no scale between: pulse measured 136 times as it should be, 611 to 2389 us, 0 wrong     right
+two servos, and a line out beside them: pulse measured 135 times as it should be, 611 to 2389 us, 0 wrong                right
+two servos, and a line out beside them: pulse measured 136 times as it should be, 900 to 1950 us, 0 wrong                right
+loose when nothing comes: pulse measured 136 times as it should be, 611 to 2389 us, 0 wrong                              right
+holds when nothing comes: pulse measured 136 times as it should be, 611 to 2389 us, 0 wrong                              right
+   it stops at its stops: 611 and 2389 us                                                                                right
+   and there is no pulse before the first value                                                                          right
+the line is off for 3.1 s, to its safe place: pulse measured 115 times as it should be, 611 to 2389 us, 0 wrong; 21 times at its safe place, because no value came right
+the line is off for 3.1 s, loose: pulse measured 115 times as it should be, 611 to 2389 us, 0 wrong; 21 times at its safe place, because no value came right
+the line is off for 3.1 s, hold: pulse measured 136 times as it should be, 611 to 2389 us, 0 wrong                       right
+noticed: a wrong number in the sum: arm: a pulse of 2058 us, where 2110 or 2111 us belong to what came in                right
+noticed: a stop that is missing: arm: a pulse of 506 us, where 611 us belong to what came in                             right
+noticed: it goes on though no value comes: arm: no value for 2.0 s, and it still gets a pulse of 611 us                  right
+noticed: pulses too close together: arm: pulses 18518 us apart, not 20000                                                right
+noticed: a servo that stays at the first value: arm: a pulse of 2111 us, where 2388 us belong to what came in            right
+noticed: the wire is off: arm: the ESP32 measures no pulse. The wire goes from board pin 76 to its IO27                  right
+another sketch in the ESP32 is named                                                                                     right
+servo_joystick for the Tang: LUT4:    3817/  20736    18% 136.95 MHz (PASS at 27.00 MHz)                                 right
+FRONT, SERVO PASS

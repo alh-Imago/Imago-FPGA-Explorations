@@ -1,0 +1,78 @@
+{
+ "name": "servo_joystick",
+ "what": "a joystick on the ESP32 moves a servo on the Tang: the card asks for the stick, works out the angle and makes the pulse",
+ "board": "tang-nano-20k",
+ "blocks": [
+  {
+   "name": "stick",
+   "block": "modbus",
+   "baud": 19200,
+   "every_ms": 50,
+   "late_ms": 30,
+   "through": "straight",
+   "pins": {
+    "in": "72",
+    "out": "86"
+   },
+   "readings": [
+    {
+     "name": "stick_x",
+     "address": 1,
+     "function": 4,
+     "register": 0,
+     "signed": false,
+     "esp": "IO34"
+    }
+   ]
+  },
+  {
+   "name": "angle",
+   "block": "scale",
+   "in": "stick",
+   "of": {
+    "stick_x": {
+     "raw": [
+      0,
+      4095
+     ],
+     "real": [
+      0,
+      180
+     ],
+     "unit": "°",
+     "places": 1,
+     "as": "arm_angle"
+    }
+   }
+  },
+  {
+   "name": "arm",
+   "block": "servo",
+   "in": "angle",
+   "of": "arm_angle",
+   "range": [
+    0,
+    180
+   ],
+   "pulse_us": [
+    500,
+    2500
+   ],
+   "stops": [
+    10,
+    170
+   ],
+   "quiet_ms": 1000,
+   "quiet": 90,
+   "pins": {
+    "out": "76"
+   }
+  }
+ ],
+ "watch": [
+  {
+   "at": "angle",
+   "name": "angle"
+  }
+ ]
+}
