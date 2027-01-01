@@ -1,0 +1,124 @@
+{
+ "name": "units_in_card",
+ "what": "two_lines with the sums done in the card: pressure in atm, temperature in F, speed in km/h",
+ "board": "tang-nano-20k",
+ "blocks": [
+  {
+   "name": "meters",
+   "block": "modbus",
+   "baud": 19200,
+   "every_ms": 100,
+   "late_ms": 60,
+   "pins": {
+    "in": "72",
+    "out": "86",
+    "talk": "53"
+   },
+   "readings": [
+    {
+     "name": "unit_1",
+     "address": 1,
+     "function": 3,
+     "register": 0,
+     "registers": 2
+    },
+    {
+     "name": "unit_2",
+     "address": 2,
+     "function": 3,
+     "register": 0,
+     "registers": 2
+    },
+    {
+     "name": "unit_3",
+     "address": 3,
+     "function": 3,
+     "register": 0,
+     "registers": 2
+    },
+    {
+     "name": "unit_4",
+     "address": 4,
+     "function": 4,
+     "register": 0,
+     "registers": 1
+    }
+   ]
+  },
+  {
+   "name": "gps",
+   "block": "gps",
+   "baud": 9600,
+   "pins": {
+    "in": "71"
+   }
+  },
+  {
+   "name": "sums",
+   "block": "scale",
+   "in": "meters",
+   "of": {
+    "unit_1": {
+     "raw": [
+      -2000,
+      2000
+     ],
+     "real": [
+      0,
+      100
+     ],
+     "unit": "bar",
+     "show": "atm",
+     "places": 2,
+     "as": "pressure"
+    },
+    "unit_2": {
+     "times": 0.1,
+     "unit": "°C",
+     "show": "°F",
+     "places": 1,
+     "as": "outside"
+    }
+   }
+  },
+  {
+   "name": "speed",
+   "block": "scale",
+   "in": "gps",
+   "of": {
+    "gps_speed": {
+     "times": 0.001,
+     "unit": "kn",
+     "show": "km/h",
+     "places": 1,
+     "as": "speed_kmh"
+    }
+   }
+  },
+  {
+   "name": "all",
+   "block": "join",
+   "in": [
+    "sums",
+    "speed"
+   ]
+  },
+  {
+   "name": "twice",
+   "block": "split",
+   "in": "all",
+   "copies": [
+    {
+     "from": "pressure",
+     "to": "pressure_log"
+    }
+   ]
+  }
+ ],
+ "watch": [
+  {
+   "at": "twice",
+   "name": "end"
+  }
+ ]
+}

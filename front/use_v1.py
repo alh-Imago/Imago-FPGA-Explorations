@@ -45,6 +45,10 @@ def variables(D):
                 name = "%s_%s" % (l["name"], n)
                 while name in used: name += "_gps"
                 used.add(name); o.append(dict(name=name, line=l["name"], kind=3, key=c, src="GPS, " + n, signed=True, lo=None, hi=None, fixed=True, late=5, q=None, base=b, what=n))
+    for i, x in enumerate(x for x in D.get("watch", []) if x.get("words")):                # the block route: what passes further on in the card
+        for q in x["words"]:
+            b = q["base"]; txt = b is None
+            o.append(dict(name=q["name"], line=x["name"], kind=("V", i), key=(q["group"], q["channel"]), src=q["comes_from"], signed=q["signed"], lo=None if q["fixed"] else q["lo"], hi=None if q["fixed"] else q["hi"], fixed=q["fixed"], late=q["late"], q=None, base=dict(b, **({"places": q["places"]} if q.get("places") is not None else {})) if b else None, what=q["what"]))
     return o
 class Design:
     def __init__(s, path, play=False):
@@ -216,8 +220,8 @@ class Design:
                 o.append((q[0], raw) + x)
         return o
     # ---- the card
-    def word(s, x):
-        v = s.at.get((x >> 25 & 7, x >> 28))
+    def word(s, x, watch=None):
+        v = s.at.get((x >> 25 & 7, x >> 28) if watch is None else (("V", watch), (x >> 24 & 15, x >> 28)))
         if v: r = W.signed(x); r += 65536 if r < 0 and not v["signed"] else 0; s.val[v["name"]] = (r, time.monotonic(), time.time()); s.see(v, r)
     def made_up(s):
         t = time.monotonic()
@@ -229,6 +233,7 @@ class Design:
     def line(s, x):
         s.w.line(x)
         if re.fullmatch(r"W[0-9A-F]{8}", x): s.word(int(x[1:], 16))
+        elif re.fullmatch(r"V[0-9A-F]{9}", x): s.word(int(x[2:], 16), int(x[1], 16))
     def tidy(s):
         L = list(s.w.odd); s.w.odd.clear()
         for l, j in zip(s.D["lines"], s.w.J): L += ["%s: %s" % (l["name"], t) for t in j.bad]; j.bad.clear(); del j.d[:-100]

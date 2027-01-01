@@ -54,6 +54,15 @@ If the card is empty or holds another design, "Load it into the card" (or "Build
 
 Only what stands in the HTML can be checked. Names that only a script uses: `<meta name="imago-needs" content="pressure, hours">`.
 
+## The second way in: by blocks
+
+For those who want to say what is inside. A design is a list of blocks, each with its few questions and where its input comes from, and of places that are watched: [`gen_blocks_v1.py`](gen_blocks_v1.py), examples in [`blocks/`](blocks/). Plan: [`PLAN_BLOCK_ROUTE_v1.md`](../bridges/docs/PLAN_BLOCK_ROUTE_v1.md).
+
+    python3 front/gen_blocks_v1.py list                                the blocks, and what each asks
+    python3 front/gen_blocks_v1.py front/blocks/units_in_card.json     makes front/made/units_in_card
+
+Blocks so far: Modbus line, GPS, join, split, and **scale**, which does in the card what page 2 does on the PC: 0 to 256 becomes 0 to 98.7 atm, with one multiplication and one addition. What is watched gets a name and stands on page 2 like any other value. Page 1 opens such a design, and builds, loads and tests it; its inside is changed in the file for now. **Simulated, and placed for the Tang; not yet on a board.**
+
 ## By hand
 
 Without the page, the same:

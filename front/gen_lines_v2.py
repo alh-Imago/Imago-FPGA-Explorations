@@ -155,6 +155,7 @@ def verilog(d, b, hz):
             o += ["    board_uart_rx #(.CPB(%d)) rx%d (.clk(clk), .rx(LINE%d_IN), .valid(b[%d]), .data(%s));" % (cpb(l["baud"]), i, i, i, s("b_d", 8)),
                   "    wf_gps_rx_v1 #(.GAP(24'd%d)) line%d (.clk(clk), .rst(rst), .b(%s), .bv(b[%d]), .wv(wv[%d]), .word(w%d), .wr(wr[%d]), .ev_ok(ok[%d]), .ev_bad(x[%d]), .ev_why(%s), .n_ok(c[%d:%d]), .n_bad(c[%d:%d]), .n_drop(c[%d:%d]));" % ((clk(50), i, s("b_d", 8), i, i, i, i, i, i, s("x_d", 3)) + tuple(z for q in (3, 2, 0) for z in (64 * i + 16 * q + 15, 64 * i + 16 * q))),
                   "    assign t[%d] = 0, %s = 0, n[%d] = 0, %s = 0, dv[%d] = 0, %s = 0, c[%d:%d] = 0, off[%d] = x[%d];" % (i, s("t_d", 8), i, s("n_d", 4), i, s("dq", 16), 64 * i + 31, 64 * i + 16, i, i)]
+    if "_g" in d: import gen_blocks_v1 as K; o += K.inside(d, whole, cpb, clk); cut = len(o)
     o += ["    // the lines become one stream; it is taken at the pace of joined wirefabs, a word every 1024 clocks at most",
           "    wire qv; wire [31:0] q; wire [15:0] lost; reg [9:0] pace = 0; always @(posedge clk) pace <= pace + 1'b1; wire take = qv && (pace == 0); assign wr[0] = 1'b1;",
           "    wf_two_in_v1 join_ (.clk(clk), .rst(rst), .a_v(wv[0]), .a(w0), .b_v(wv[1]), .b(w1), .b_r(wr[1]), .q_v(qv), .q(q), .q_r(pace == 0), .n_lost(lost));",
@@ -162,6 +163,7 @@ def verilog(d, b, hz):
           "    // lights, long enough to see", "    reg [24:0] sc = 0; reg [21:0] l0 = 0, l1 = 0, l4 = 0; reg fix = 0; always @(posedge clk) begin sc <= (sc == 25'd%d) ? 25'd0 : sc + 1'b1; l0 <= ok[0] ? ~22'd0 : l0 - (l0 != 0); l1 <= ok[1] ? ~22'd0 : l1 - (l1 != 0); l4 <= (off != 0) ? ~22'd0 : l4 - (l4 != 0);" % (whole - 1),
           "        if (rst) fix <= 0; else if (take && q[31:25] == {4'd4, 3'b011}) fix <= (q[23:0] >= 24'd100); end", "    localparam ON = %s;" % on,
           "    assign LED0 = (sc < 25'd%d) ? ON : !ON; assign LED1 = (l0 != 0) ? ON : !ON; assign LED2 = (l1 != 0) ? ON : !ON; assign LED3 = fix ? ON : !ON; assign LED4 = (l4 != 0) ? ON : !ON;" % (whole // 9), "endmodule", "`default_nettype wire", ""]; n = lights(b); o[-4 + 0] = re.sub(r" assign LED([%d-9]) = [^;]*;" % n, "", o[-4]) if n < 5 else o[-4]
+    if "_g" in d: del o[cut:cut + 4]                                                     # join and report of two plain lines: the blocks have their own
     return "\n".join(o)
 def sketch(d):
     """the ESP32 plays the devices: after rw4_units_and_gps_v1.ino, with the units and pins of this design"""
@@ -210,25 +212,27 @@ def loose(d, b):
             if k in l["pins"]: o.append("  pin %-6s %-30s %s" % (l["pins"][k], at(l["pins"][k]), t if l["protocol"] == "modbus" else "listens: from TX of the GPS module"))
         o.append("  with the ESP32 as the device: %s" % wires_text(dict(lines=d["lines"]))[i].split(": ", 1)[1])
     return "\n".join(o + ["", "Ground of every device to ground of the card, before any signal. Supply the modules with 3.3 V."])
-def size_of(d, b):
+def size_of(d, b, K=None):
     """(text, percent or None)"""
     c = b["chip"]; f = b["pinfile"]["format"]; seen = json.load(open(H + "/lattice_sizes.json")) if f in ("pcf", "lpf") else {}; k = f + ("_one" if len(d["lines"]) == 1 else "_two")
-    if k in seen and "logic" in c: return "not worked out for this design. For comparison: %s took %s to %s logic cells on such chips when placed; this one has %s" % ("a line with three readings" if k.endswith("one") else "a Modbus line with four readings and a GPS", format(seen[k]["least"], ","), format(seen[k]["most"], ","), format(c["logic"], ",")), None
+    if k in seen and "logic" in c and not K: return "not worked out for this design. For comparison: %s took %s to %s logic cells on such chips when placed; this one has %s" % ("a line with three readings" if k.endswith("one") else "a Modbus line with four readings and a GPS", format(seen[k]["least"], ","), format(seen[k]["most"], ","), format(c["logic"], ",")), None
     if costs_v1.chip_of(b) is None or c.get("maker") not in ("Gowin", "AMD"): return "how much of this chip it takes is not known here (%s logic cells): the build says" % (format(c["logic"], ",") if "logic" in c else "size not known, in"), None
     if kit_v1.no_small_ram(b): return "not known, but much more than on other chips, because the tools have no small memories on this one: a line with three readings took 4,600 logic cells of its %s" % (format(c["logic"], ",") if "logic" in c else "own"), None
     if "logic" not in c: return "how much the chip has is not known here: the build says", None
-    L, T, have, p, fits = costs_v1.fit(b, cost(d)); return "%s of the %s logic cells by the estimate (%s): %s" % (format(T["logic"], ","), format(have["logic"], ","), "%.0f %%" % p["logic"] if p["logic"] >= 1 else "under 1 %", fits), p["logic"]
+    L, T, have, p, fits = costs_v1.fit(b, (K.cost if K else cost)(d)); return "%s of the %s logic cells by the estimate (%s): %s" % (format(T["logic"], ","), format(have["logic"], ","), "%.0f %%" % p["logic"] if p["logic"] >= 1 else "under 1 %", fits), p["logic"]
 def prepare(desc):
+    K = None; whole = None
+    if isinstance(desc, dict) and "blocks" in desc: import gen_blocks_v1 as K; desc, whole = K.read(desc)          # the other way in: only the inside differs
     """everything that can be said and made without writing a file: dict(d, b, hz, files {name: text}, copies [path], size, percent, wiring)"""
-    d, b, hz = complete(desc); T = dict(man_v1.things(), **{b["id"]: b}); ground = any(p["kind"] == "ground" for r in b["rows"] for p in r["pins"]); say = []; plan = []
+    d, b, hz = complete(desc); K and K.finish(d, whole, hz); T = dict(man_v1.things(), **{b["id"]: b}); ground = any(p["kind"] == "ground" for r in b["rows"] for p in r["pins"]); say = []; plan = []
     e = b["pinfile"]["format"]; N = d["name"]; pf, wrong = man_v1.pinfile(b, ports_of(d, b), N)
     if ground:
         A, B, say = plans(d, T, b); plan = [p for p in (A, B) if p]; wrong += [x for p in plan for x in p.bad]
     if wrong: raise No("\n".join(dict.fromkeys(wrong)))
     half = design_hz(b, len(d["lines"]))[1]
     if half and e == "xdc": pf += "\ncreate_generated_clock -name design_clock -source [get_ports BOARD_CLK] -divide_by %d [get_pins {halve_reg[%d]/Q}]" % (2 ** half, half - 1)
-    F = list(dict.fromkeys(f for l in d["lines"] for f in BLOCKS[l["protocol"]])) + ALWAYS; top = verilog(d, b, hz); id_ = "%08X" % zlib.crc32((re.sub(r"\s*//.*", "", top) + pf + "".join(open(f).read() for f in F)).encode()); top = top.replace("%ID%", id_); d["id"] = id_
-    size, pc = size_of(d, b); chip = next((c for c in kit_v1.C.load("chips").values() if c["id"] == b["chip"].get("file")), None) or b["chip"]
+    F = list(dict.fromkeys(f for l in d["lines"] for f in BLOCKS[l["protocol"]])) + (K.files(d) if K else ALWAYS); top = verilog(d, b, hz); id_ = "%08X" % zlib.crc32((re.sub(r"\s*//.*", "", top) + pf + "".join(open(f).read() for f in F)).encode()); top = top.replace("%ID%", id_); d["id"] = id_
+    size, pc = size_of(d, b, K); g = d.pop("_g", None); say = say + g["say"] if g else say; chip = next((c for c in kit_v1.C.load("chips").values() if c["id"] == b["chip"].get("file")), None) or b["chip"]
     script, made, more = kit_v1.build_for(b, chip, N, [N + "_top.v"] + ["rtl/" + os.path.basename(f) for f in F], hz if half else None); script = script.replace("written by man/kit_v1.py for", "builds %s for" % N)
     if half and "blink.sdc" not in more and N + ".sdc" in more: more[N + ".sdc"] = more[N + ".sdc"].replace("CLK", "BOARD_CLK") + "create_generated_clock -name design_clock -source [get_ports BOARD_CLK] -divide_by %d [get_registers {halve[%d]}]\n" % (2 ** half, half - 1)
     elif N + ".sdc" in more: more[N + ".sdc"] = more[N + ".sdc"].replace("CLK", "BOARD_CLK")

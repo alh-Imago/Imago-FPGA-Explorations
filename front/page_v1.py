@@ -46,7 +46,7 @@ def check(d):
     try: X = G.prepare(d)
     except G.No as e: return dict(ok=False, problems=str(e).split("\n"))
     b, t = X["b"], X["b"]["tools"]; load = "load.sh" in X["files"]; miss = tools(b)[0]
-    return dict(ok=True, problems=[], design=X["d"], size=X["size"], percent=X["percent"], hz=X["hz"], sketch="front/made/%s/esp32/%s_player/%s_player.ino" % ((X["d"]["name"],) * 3), wiring=[s.strip("\n") for s in re.split(r"\n=+\n", X["wiring"])], files=sorted(X["files"]) + ["design.json", "README.md", "WIRING.txt", "watch_v2.py", "rtl/", "esp32/"], folder=folder(X), missing=miss,
+    return dict(ok=True, problems=[], remarks=[t for t in X["say"] if re.match(r"block '|what '", t)] if "blocks" in X["d"] else [], design=X["d"], size=X["size"], percent=X["percent"], hz=X["hz"], sketch="front/made/%s/esp32/%s_player/%s_player.ino" % ((X["d"]["name"],) * 3), wiring=[s.strip("\n") for s in re.split(r"\n=+\n", X["wiring"])], files=sorted(X["files"]) + ["design.json", "README.md", "WIRING.txt", "watch_v2.py", "rtl/", "esp32/"], folder=folder(X), missing=miss,
                 load=dict(can=load, stays=load and "iceprog" in t["load"], how=t.get("load"), note=t.get("note", "")))
 class Job:
     """one thing at a time: building, loading or watching"""
@@ -111,10 +111,10 @@ def run(what, q):
     return dict(folder=folder(X))
 def saved():
     o = []
-    for p in sorted(glob.glob(MADE + "/*/design.json")) + sorted(glob.glob(H + "/designs/*.json")):
+    for p in sorted(glob.glob(MADE + "/*/design.json")) + sorted(glob.glob(H + "/designs/*.json")) + sorted(glob.glob(H + "/blocks/*.json")):
         try: d = json.load(open(p))
         except (OSError, ValueError): continue
-        if isinstance(d, dict) and isinstance(d.get("name"), str): o.append(dict(design=d, example=p.startswith(H + "/designs"), when=os.path.getmtime(p)))
+        if isinstance(d, dict) and isinstance(d.get("name"), str): o.append(dict(design=d, example=p.startswith((H + "/designs", H + "/blocks")), when=os.path.getmtime(p)))
     return o
 def ports(q):
     X = G.prepare(q["design"]); return dict(ports=[dict(dev=d, text=t, mine=k == "card") for d, t, k in W.mine(X["d"], W.ports())])

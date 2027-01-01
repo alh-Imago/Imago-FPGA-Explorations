@@ -1,0 +1,73 @@
+{
+ "name": "two_lines_blocks",
+ "what": "two_lines, described by its blocks: four Modbus units and a GPS",
+ "board": "tang-nano-20k",
+ "blocks": [
+  {
+   "name": "meters",
+   "block": "modbus",
+   "baud": 19200,
+   "every_ms": 100,
+   "late_ms": 60,
+   "pins": {
+    "in": "72",
+    "out": "86",
+    "talk": "53"
+   },
+   "readings": [
+    {
+     "name": "unit_1",
+     "address": 1,
+     "function": 3,
+     "register": 0,
+     "registers": 2
+    },
+    {
+     "name": "unit_2",
+     "address": 2,
+     "function": 3,
+     "register": 0,
+     "registers": 2
+    },
+    {
+     "name": "unit_3",
+     "address": 3,
+     "function": 3,
+     "register": 0,
+     "registers": 2
+    },
+    {
+     "name": "unit_4",
+     "address": 4,
+     "function": 4,
+     "register": 0,
+     "registers": 1
+    }
+   ]
+  },
+  {
+   "name": "gps",
+   "block": "gps",
+   "baud": 9600,
+   "pins": {
+    "in": "71"
+   }
+  },
+  {
+   "name": "all",
+   "block": "join",
+   "in": [
+    "meters",
+    "gps"
+   ]
+  }
+ ],
+ "watch": [
+  {
+   "at": "meters"
+  },
+  {
+   "at": "gps"
+  }
+ ]
+}

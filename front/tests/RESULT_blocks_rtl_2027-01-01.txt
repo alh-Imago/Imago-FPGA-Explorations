@@ -1,0 +1,15 @@
+fork to 2: each gets every word once, in order, whoever stalls                                                   right
+fork to 3: each gets every word once, in order, whoever stalls                                                   right
+fork to 5: each gets every word once, in order, whoever stalls                                                   right
+   noticed: a place that gets a word twice                                                                       right
+join of 2: nothing lost, each in its order, none waits for ever                                                  right
+join of 3: nothing lost, each in its order, none waits for ever                                                  right
+join of 8: nothing lost, each in its order, none waits for ever                                                  right
+   noticed: a word that goes in without room                                                                     right
+scale: 128 is 49.3 atm; 1,511 numbers by 5 meanings as by the exact sums                                         right
+scale: 200 meanings at random, 7,500 numbers, those that do not fit stay at the end and say so                   right
+   noticed: the sign of the slope forgotten                                                                      right
+   noticed: one shift too few                                                                                    right
+taps: too much on purpose: 112 of 2627 lost, and that is what it says                                            right
+taps: one word of a channel in 5,000 clocks: 64 of 2400 at that place, all of the others                         right
+BLOCKS, PARTS PASS

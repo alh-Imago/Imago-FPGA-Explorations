@@ -1,0 +1,7 @@
+{
+ "modbus": {"what": "one Modbus line: asks units in turn for their readings", "asks": ["baud", "through", "pins", "readings", "every_ms", "late_ms"], "ins": "a wire", "outs": "words", "size": ["modbus_line"], "passed": "run on the Tang Nano 20K (two_lines, 1 Jan 2027, ESP32 as the units)"},
+ "gps": {"what": "a GPS receiver: latitude, longitude, speed, height, satellites, time, date, hdop", "asks": ["baud", "through", "pins"], "ins": "a wire", "outs": "words", "size": ["gps_in", "uart_rx"], "passed": "run on the Tang Nano 20K (two_lines, 1 Jan 2027, ESP32 as the GPS)"},
+ "join": {"what": "2 to 8 streams become one, in turn; 16 words can wait", "asks": ["in"], "ins": "2 to 8", "outs": "words", "size": ["join_N"], "passed": "bench and simulation; not on a board"},
+ "split": {"what": "a reading goes on under a further name too; up to 16 such lines", "asks": ["in", "copies"], "ins": "1", "outs": "words", "size": ["split_N", "queue_16"], "passed": "splitter run on the Kintex card (wfstk4); here with a fixed table, in simulation"},
+ "scale": {"what": "raw numbers become numbers in the unit wanted, in the card itself", "asks": ["in", "of"], "ins": "1", "outs": "words", "size": ["scale_N"], "passed": "bench against the exact sums, and simulation; not on a board"}
+}

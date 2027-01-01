@@ -68,7 +68,8 @@ def places_for(k):
     while p < 6 and F(1, 10 ** p) > k: p += 1
     return p
 def text(v, p):
-    q = round(v * 10 ** p); s = "%0*d" % (p + 1, abs(q)); return ("-" if q < 0 else "") + (s[:-p] + "." + s[-p:] if p else s)
+    q = math.floor(v * 10 ** p + F(1, 2));      # an exact half goes up, as in the card (wf_scale_v1.v)
+    s = "%0*d" % (p + 1, abs(q)); return ("-" if q < 0 else "") + (s[:-p] + "." + s[-p:] if p else s)
 def nice(v):
     """a number for a sentence: as it is if short, else 6 figures"""
     return "%.6g" % float(v) if abs(v) < 10 ** 6 else "%.10g" % float(v)

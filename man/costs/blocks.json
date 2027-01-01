@@ -236,6 +236,72 @@
    "tang": { "logic": 1340, "registers": 936, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
    "xc7": { "logic": 488, "registers": 529, "block_ram": 0.0, "multipliers": 0, "seconds": 7 }
   },
+  "join_2": {
+   "what": "2 streams -> one, in turn, 16 can wait (block route)",
+   "group": "join",
+   "tang": { "logic": 176, "registers": 59, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 83, "registers": 11, "block_ram": 0.0, "multipliers": 0, "seconds": 7 }
+  },
+  "join_4": {
+   "what": "4 streams -> one, in turn, 16 can wait (block route)",
+   "group": "join",
+   "tang": { "logic": 257, "registers": 60, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
+   "xc7": { "logic": 92, "registers": 12, "block_ram": 0.0, "multipliers": 0, "seconds": 7 }
+  },
+  "join_8": {
+   "what": "8 streams -> one, in turn, 16 can wait (block route)",
+   "group": "join",
+   "tang": { "logic": 421, "registers": 61, "block_ram": 0, "multipliers": 0.0, "seconds": 3 },
+   "xc7": { "logic": 543, "registers": 13, "block_ram": 0.0, "multipliers": 0, "seconds": 7 }
+  },
+  "scale_1": {
+   "what": "raw -> the unit wanted, for 1 name (block route)",
+   "group": "in the card",
+   "tang": { "logic": 670, "registers": 248, "block_ram": 0, "multipliers": 0.0, "seconds": 3 },
+   "xc7": { "logic": 485, "registers": 248, "block_ram": 0.0, "multipliers": 0, "seconds": 5 }
+  },
+  "scale_2": {
+   "what": "raw -> the unit wanted, for 2 names (block route)",
+   "group": "in the card",
+   "tang": { "logic": 679, "registers": 248, "block_ram": 0, "multipliers": 0.0, "seconds": 3 },
+   "xc7": { "logic": 501, "registers": 248, "block_ram": 0.0, "multipliers": 0, "seconds": 6 }
+  },
+  "scale_4": {
+   "what": "raw -> the unit wanted, for 4 names (block route)",
+   "group": "in the card",
+   "tang": { "logic": 691, "registers": 248, "block_ram": 0, "multipliers": 0.0, "seconds": 3 },
+   "xc7": { "logic": 521, "registers": 248, "block_ram": 0.0, "multipliers": 0, "seconds": 8 }
+  },
+  "scale_8": {
+   "what": "raw -> the unit wanted, for 8 names (block route)",
+   "group": "in the card",
+   "tang": { "logic": 718, "registers": 248, "block_ram": 0, "multipliers": 0.0, "seconds": 5 },
+   "xc7": { "logic": 536, "registers": 248, "block_ram": 0.0, "multipliers": 0, "seconds": 12 }
+  },
+  "scale_16": {
+   "what": "raw -> the unit wanted, for 16 names (block route)",
+   "group": "in the card",
+   "tang": { "logic": 734, "registers": 248, "block_ram": 0, "multipliers": 0.0, "seconds": 8 },
+   "xc7": { "logic": 535, "registers": 248, "block_ram": 0.0, "multipliers": 0, "seconds": 14 }
+  },
+  "taps_2": {
+   "what": "listening at 2 places (block route)",
+   "group": "monitor",
+   "tang": { "logic": 230, "registers": 132, "block_ram": 0, "multipliers": 0.0, "seconds": 1 },
+   "xc7": { "logic": 105, "registers": 36, "block_ram": 0.0, "multipliers": 0, "seconds": 4 }
+  },
+  "taps_4": {
+   "what": "listening at 4 places (block route)",
+   "group": "monitor",
+   "tang": { "logic": 448, "registers": 248, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
+   "xc7": { "logic": 271, "registers": 56, "block_ram": 0.0, "multipliers": 0, "seconds": 5 }
+  },
+  "taps_8": {
+   "what": "listening at 8 places (block route)",
+   "group": "monitor",
+   "tang": { "logic": 958, "registers": 480, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
+   "xc7": { "logic": 403, "registers": 96, "block_ram": 0.0, "multipliers": 0, "seconds": 5 }
+  },
   "whole_rw1": {
    "what": "the whole of build rw1",
    "group": "whole",

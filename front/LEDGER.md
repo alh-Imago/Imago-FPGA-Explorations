@@ -142,3 +142,23 @@ Alan, before this had reached him: leaving page 2 and coming back gives the erro
 ### front-14 (1 Jan 2027): the units beside the box
 
 Alan: one has to know what the units are; a reminder panel next to the box where the range is filled in. Made: 15 kinds, each unit with its name and what it is in the first of its kind, a search, and pressing one puts it in. On a narrow screen it is inside the box.
+
+### front-15 (1 Jan 2027): the second way in, by blocks: data sheets and generator
+
+Alan: by the finished block; the Tang first; what does not fit goes to the Kintex, with the place of the tools stored and another kind of test; ready-made S-Cores to choose from. Steps 1 and 2 of [the plan](../bridges/docs/PLAN_BLOCK_ROUTE_v1.md), made while he was out.
+
+- **`block_sheets.json`**: what each block is, asks, takes, and has passed. **`gen_blocks_v1.py`**: description -> checks -> the inside in Verilog. Lines, pins, wiring, sketch, build and load stay with `gen_lines_v2.py`.
+- It follows every name through the joins. Refused: circles, one name twice at a join, a unit that does not fit, a number that does not fit 24 bits, a time to be scaled, too much to watch for the USB line, and more; 18 such cases are tested.
+- **New parts:** `wf_fork_v1` (one output, several takers), `wf_join_v1` (2 to 8), `wf_scale_v1`, `wf_taps_v1` (listening without holding up), `wf_report_v2` (v1 and a line V for a watch). Taken over: line blocks, splitter (`wfstk4`), queue (`wfstk1`).
+- **The scale** works bit by bit, so that it needs no multiplier of the chip: 670 logic cells on the Tang for one name, 734 for sixteen. 9,000 numbers by 205 meanings as by the exact sums of `units_v1.py`. First made with 24 bits for the slope: large results were one step off now and then; with 32 they are not.
+
+| design | what | Tang |
+|---|---|---|
+| `two_lines_blocks` | `two_lines` in blocks. In simulation it passes the same test | 4,672 LUT4 (22 %), 86.6 MHz |
+| `units_in_card` | pressure in atm, temperature in °F, speed in km/h, worked out in the card; one of them under two names | 6,196 LUT4 (29 %), 60.6 MHz |
+
+For both the ESP32 needs no other sketch than that of `two_lines`: same pins, same units.
+
+The test also found that page 2 rounded an exact half to the even number and the card upwards; now both go upwards.
+
+**Not made:** a line out, the page for blocks, the trial in simulation from the page, everything for the Kintex. **Not on a board:** all of it.

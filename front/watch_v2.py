@@ -101,9 +101,11 @@ class Watch:
         s.own = {r["channel"]: i for i, l in enumerate(D["lines"]) if l["protocol"] == "modbus" for r in l["readings"]}; s.gps = next((i for i, l in enumerate(D["lines"]) if l["protocol"] == "gps"), None)
     def line(s, t):
         t = t.strip()
-        if not re.fullmatch(r"[BT][01][0-9A-F]{2}|[XN][01][0-9A-F]|D[01][0-9A-F]{4}|C[01][0-9A-F]{16}|W[0-9A-F]{8}|S[0-9A-F]{16}", t): return
+        if not re.fullmatch(r"[BT][01][0-9A-F]{2}|[XN][01][0-9A-F]|D[01][0-9A-F]{4}|C[01][0-9A-F]{16}|V[0-9A-F]{9}|W[0-9A-F]{8}|S[0-9A-F]{16}", t): return
         k = t[0]; s.at = time.monotonic()
-        if k == "W":
+        if k == "V":                                                                       # the block route: a word at a watch, [watch, word] counted here, looked at on page 2
+            s.seen = getattr(s, "seen", 0) + 1
+        elif k == "W":
             v = int(t[1:], 16); kind = v >> 25 & 7
             if kind == 2 and v >> 28 in s.own: s.J[s.own[v >> 28]].line("W", v)
             elif kind == 3 and s.gps is not None: s.J[s.gps].line(t)
