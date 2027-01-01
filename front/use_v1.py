@@ -470,7 +470,7 @@ class Page(BaseHTTPRequestHandler):
         if d and r == "/log.csv": return s.answer(lambda: s.csv(d, q), "text/csv", Content_Disposition='attachment; filename="%s.csv"' % re.sub(r"\W", "", q.get("name", "log")))
         if s.headers.get("X-Imago") != TOKEN: return s.send(403, dict(error="this page is from an earlier start of the program: load it again"))
         if p == "/api/list": return s.answer(A.list)
-        f = {"/api/start": lambda: dict(key=d.key, name=d.D["name"], what=d.D.get("what", ""), card=d.D.get("card", ""), path=os.path.relpath(d.path) if d.path.startswith(os.getcwd() + os.sep) else d.path, table=d.table(), names=d.names(), units=[x for k in U.KINDS.values() for x in k], status=d.status(), open=s.server.open),
+        f = {"/api/start": lambda: dict(key=d.key, name=d.D["name"], what=d.D.get("what", ""), card=d.D.get("card", ""), path=os.path.relpath(d.path) if d.path.startswith(os.getcwd() + os.sep) else d.path, table=d.table(), names=d.names(), units=[x for k in U.KINDS.values() for x in k], status=d.status(), open=s.server.open, reminder=U.reminder()),
              "/api/live": lambda: dict(values=d.values(), status=d.status()), "/api/log": lambda: s.rows(d, q)}.get(r) if d else None
         s.answer(f) if f else s.send(404, dict(error="not there"))
     def ask(s, D, q):

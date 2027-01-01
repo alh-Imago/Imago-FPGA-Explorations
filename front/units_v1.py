@@ -25,6 +25,18 @@ KINDS = {
 }
 ALIAS = {"C": "°C", "degC": "°C", "deg C": "°C", "F": "°F", "degF": "°F", "m3/h": "m³/h", "m3": "m³", "ft3": "ft³", "knots": "kn", "kmh": "km/h", "kph": "km/h", "L": "l", "litre": "l", "litres": "l", "L/min": "l/min", "lpm": "l/min", "L/h": "l/h", "deg": "°", "PSI": "psi", "Bar": "bar", "mbar ": "mbar", "RPM": "rpm", "atmospheres": "atm", "atmosphere": "atm", "percent": "%", "hours": "h", "amps": "A", "volts": "V", "watts": "W"}
 KIND = {u: k for k, v in KINDS.items() for u in v}
+WORDS = {"bar": "bar", "mbar": "millibar", "Pa": "pascal", "hPa": "hectopascal", "kPa": "kilopascal", "MPa": "megapascal", "atm": "atmosphere", "psi": "pounds per square inch", "mmHg": "millimetres of mercury", "inHg": "inches of mercury", "mH2O": "metres of water",
+ "°C": "degrees Celsius", "°F": "degrees Fahrenheit", "K": "kelvin", "l/min": "litres a minute", "l/s": "litres a second", "l/h": "litres an hour", "m³/h": "cubic metres an hour", "gal/min (UK)": "UK gallons a minute", "gal/min (US)": "US gallons a minute",
+ "l": "litres", "ml": "millilitres", "m³": "cubic metres", "gal (UK)": "UK gallons", "gal (US)": "US gallons", "ft³": "cubic feet", "kWh": "kilowatt-hours", "Wh": "watt-hours", "MWh": "megawatt-hours", "J": "joules", "kJ": "kilojoules", "MJ": "megajoules", "GJ": "gigajoules",
+ "W": "watts", "mW": "milliwatts", "kW": "kilowatts", "MW": "megawatts", "hp": "horsepower (mechanical)", "V": "volts", "mV": "millivolts", "kV": "kilovolts", "A": "amps", "mA": "milliamps", "Hz": "hertz, times a second", "kHz": "kilohertz", "rpm": "turns a minute",
+ "m": "metres", "mm": "millimetres", "cm": "centimetres", "km": "kilometres", "in": "inches", "ft": "feet", "mi": "miles", "m/s": "metres a second", "km/h": "kilometres an hour", "mph": "miles an hour", "kn": "knots", "kg": "kilograms", "g": "grams", "t": "tonnes", "lb": "pounds",
+ "s": "seconds", "ms": "milliseconds", "min": "minutes", "h": "hours", "d": "days", "°": "degrees", "rad": "radians", "%": "percent", "‰": "parts in a thousand"}
+def reminder():
+    """the units by kind, with their names, and what one of each is in the first of its kind"""
+    o = []
+    for k, L in KINDS.items():
+        first = next(iter(L)); o.append(dict(kind=k, units=[dict(unit=u, name=WORDS[u], makes="" if u == first or k == "temperature" else "%s %s" % ("0.00001" if u == "Pa" else "%.6g" % float(part(u)[0]), first)) for u in L]))
+    return o
 class No(Exception): pass
 def unit(u): u = (u or "").strip(); return ALIAS.get(u, u)
 def like(u): return list(KINDS[KIND[u]]) if u in KIND else [u]

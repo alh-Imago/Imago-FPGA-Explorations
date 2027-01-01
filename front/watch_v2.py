@@ -9,9 +9,17 @@ What the board says is compared with the bytes on the lines, worked out here aga
 import json, os, re, select, sys, time
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import rw3_monitor_v1 as GP; from rw3_monitor_v1 import ports
 class Port(GP.Port):
+    SETTLE = 0.8
     def __init__(s, dev, baud=None):
         super().__init__(dev)
         if baud: import termios; a = termios.tcgetattr(s.fd); a[4] = a[5] = getattr(termios, "B%d" % baud); termios.tcsetattr(s.fd, termios.TCSANOW, a); termios.tcflush(s.fd, termios.TCIOFLUSH)
+        t = time.monotonic() + s.SETTLE                                                     # the USB chip of the card hands out first what it kept from before the port was opened; what follows does not join on to it
+        while (left := t - time.monotonic()) > 0:
+            if select.select([s.fd], [], [], left)[0]:
+                try:
+                    if not os.read(s.fd, 65536): break
+                except BlockingIOError: pass
+        s.buf = b""
 WHY = {1: "check sum wrong", 2: "wrong format", 3: "unknown unit", 4: "cut short", 5: "value over 24 bits", 6: "not what was asked for"}
 REFUSAL = {1: "it does not know this function", 2: "it has no such register", 3: "it does not take this number of registers", 4: "it has a fault", 6: "it is busy"}
 def crc(b):
@@ -62,7 +70,7 @@ class Modbus:
             if len(s.o) == 8:
                 o, s.o = s.o, b""
                 if not s.first and s.q is not None: s.wrong("%s was asked, and nothing more was said of it" % s.name(s.q))
-                if o[:6] not in s.ask or crc(o): s.wrong("request %s" % o.hex(" ")); s.q = None; return
+                if o[:6] not in s.ask or crc(o): s.wrong("request %s" % o.hex(" ")); s.q = s.last = None; s.first = True; s.o = o[1:]; return      # said once; then look for the next whole request, in case some bytes never got here
                 q = s.ask.index(o[:6])
                 if s.last is not None and q != (s.last + 1) % len(s.L): s.wrong("%s asked after %s" % (s.name(q), s.name(s.last)))
                 s.q = s.last = q; s.b = b""; s.first = False; s.n["asked"] += 1

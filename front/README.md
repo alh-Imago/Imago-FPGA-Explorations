@@ -29,6 +29,8 @@ The card sends bare numbers. On page 2 you say once what they mean: 0 to 256 is 
 
 **No manual at hand?** Page 2 keeps the lowest and highest number seen from each reading, offers to put them in, and names ranges that are often used and hold them (0 to 4095, 4000 to 20000 ...). It is a help to guess: a sensor that has never been cold has not shown its lower end.
 
+**Which units?** While a reading is open for change, a panel beside it lists the units it knows, by kind, with their names and how they compare. Press one to put it in.
+
 **A page of your own** stands in `front/made/NAME/pages/` and needs only the names:
 
     <script src="/imago.js"></script>

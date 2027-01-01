@@ -59,7 +59,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
 .play{background:var(--warntint);color:var(--warn);padding:.4rem 1.25rem}.play p{max-width:78rem;margin:0 auto}
 #rows{min-width:0;font-variant-numeric:tabular-nums}#rows td,#rows th{padding:.2rem .6rem .2rem 0;border-bottom:1px solid var(--line)}.tall{max-height:20rem;overflow:auto;margin-top:.7rem}
 @media (max-width:36rem){.vh{grid-template-columns:minmax(0,1fr) auto}.vh>div:nth-child(2){grid-row:2;grid-column:1/-1}}
-.nav button.quiet{padding:0 .8rem 0 0;min-height:0;text-decoration:underline}</style></head><body>
+.nav button.quiet{padding:0 .8rem 0 0;min-height:0;text-decoration:underline}#side:empty{display:none}.un summary span{font-weight:400;color:var(--soft)}.un details{margin-top:.35rem}.un li button{display:grid;grid-template-columns:5.6rem 1fr;gap:.1rem .5rem;width:100%;text-align:left;border:0;background:none;min-height:0;padding:.3rem .35rem;font-size:.95rem}.un li button:hover{background:var(--acctint)}.un li button[aria-pressed=true]{background:var(--acctint);font-weight:600}.un li small{grid-column:2;color:var(--soft)}.un ul{list-style:none;margin:.2rem 0;padding:0}</style></head><body>
 <header><div class="in"><div><h1>What the values mean</h1><p class="s" id="design"></p><p class="s nav"><button class="quiet" id="to1">Page 1: card, lines, build</button> <a href="/">Page 3: all your pages</a></p></div><div><p id="state" class="state" role="status"></p><p class="s" id="counts"></p><details id="wrong" hidden style="margin-top:.2rem"><summary></summary><ul class="s" style="margin:.3rem 0;padding-left:1.1rem;max-height:10rem;overflow:auto"></ul></details></div></div></header>
 <div class="play" id="played" hidden><p>These are made-up values, not from a card. They are for setting up and for trying your own page. <button id="real" style="margin-left:.6rem;color:var(--ink)">Use the card</button></p></div>
 <main><div>
@@ -69,7 +69,7 @@ code{font:.88em ui-monospace,Menlo,Consolas,monospace}a{color:var(--acc)}
  <div class="row" style="margin-top:.9rem"><div><label for="lname">Value</label><select id="lname"></select></div><div><label for="lh">From the last</label><select id="lh"><option value="1">hour</option><option value="24" selected>day</option><option value="168">week</option><option value="87600">everything</option></select></div><div><label for="least">Not below</label><input type="text" inputmode="decimal" id="least"></div><div><label for="most">Not above</label><input type="text" inputmode="decimal" id="most"></div><div style="flex:0 0 auto"><button id="seek">Look</button></div></div>
  <div id="found"></div></section>
 </div>
-<aside aria-label="Your own page"><div><h2>Your own page</h2>
+<aside aria-label="Help and your own page"><div id="side"></div><div><h2>Your own page</h2>
  <p>Any box on a page shows a value by its name:</p><pre id="snip" class="wrap"></pre>
  <p class="s"><label for="sname" style="display:inline">Name</label> <select id="sname" style="width:auto;min-width:9rem"></select> <button id="copy">Copy</button></p>
  <p><a data-at="/simple" target="_blank">The plain page</a>: every value in a labelled box.</p>
@@ -96,7 +96,7 @@ function list(){$("vals").replaceChildren(...S.table.map(v=>{const r=row[v.name]
  r.b=el("button",{"aria-expanded":"false","aria-label":"Change "+v.name,onclick:()=>open.has(v.name)?shut(v):edit(v)},"Change");r.label=el("b",{});r.src=el("div",{className:"s"});say(v);
  return el("div",{className:"v"},el("div",{className:"vh"},el("div",{},r.label," ",el("code",{},v.name),r.src),el("div",{},r.now,r.why,r.seen),r.b),r.ed)}))}
 function say(v){const r=row[v.name];r.label.textContent=S.names[v.name].label;r.src.textContent=means(v)}
-function shut(v){open.delete(v.name);row[v.name].ed.replaceChildren();row[v.name].b.textContent="Change";row[v.name].b.setAttribute("aria-expanded","false")}
+function shut(v){open.delete(v.name);row[v.name].ed.replaceChildren();place();row[v.name].b.textContent="Change";row[v.name].b.setAttribute("aria-expanded","false")}
 const numb=s=>{const t=String(s).trim().replace(",",".");return t===""||!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)?NaN:Number(t)};
 function edit(v){const m=JSON.parse(JSON.stringify(v.meaning)),E={way:m.raw||(!v.set&&m.times===1&&!m.add)?"range":"count"},i=(x,o={})=>el("input",{type:"text",value:x??"",...o,oninput:later});
  const f={a:i(m.raw?.[0]??(m.raw?"":0),{inputMode:"decimal"}),b:i(m.raw?.[1],{inputMode:"decimal"}),c:i(m.real?.[0]??0,{inputMode:"decimal"}),d:i(m.real?.[1],{inputMode:"decimal"}),t:i(m.times??1,{inputMode:"decimal"}),o:i(m.add??0,{inputMode:"decimal"}),u:i(m.unit),s:el("select",{onchange:later}),p:el("select",{onchange:later}),l:i(m.label,{maxLength:60,placeholder:v.name.replaceAll("_"," ")}),x:i("",{inputMode:"decimal",placeholder:"a raw number"})};f.u.setAttribute("list","units");f.u.maxLength=16;
@@ -111,20 +111,28 @@ function edit(v){const m=JSON.parse(JSON.stringify(v.meaning)),E={way:m.raw||(!v
   o.unit=f.u.value.trim();if(E.way==="range"){o.raw=[numb(f.a.value),numb(f.b.value)];o.real=[numb(f.c.value),numb(f.d.value)]}else{o.times=numb(f.t.value);o.add=numb(f.o.value)}
   if(o.unit!==E.unit&&E.unit!==undefined)delete o.show;return o}
  let t=0,n=0;function later(){n++;clearTimeout(t);save.disabled=true;t=setTimeout(look,200)}
- async function look(){const k=++n,o=read();if(E.way==="range"&&num&&[f.a,f.b,f.c,f.d].some(x=>x.value.trim()==="")){ex.hidden=true;bad.replaceChildren(el("p",{className:"s"},"Fill in both ranges; the manual of the sensor or device has them."));return}
+ async function look(){const k=++n,o=read();if(E.way==="range"&&num&&[f.a,f.b,f.c,f.d].some(x=>x.value.trim()==="")){ex.hidden=true;const K=S.reminder.find(k=>k.units.some(u=>u.unit===o.unit)),was=f.s.value;f.s.replaceChildren(...(K?K.units.map(u=>el("option",{value:u.unit,selected:u.unit===(K.units.some(x=>x.unit===was)&&was||o.unit)},u.unit)):[el("option",{value:""},"as it is")]));bad.replaceChildren(el("p",{className:"s"},"Fill in both ranges; the manual of the sensor or device has them."));return}
   const q={name:v.name,meaning:o},x=f.x.value.trim();if(x!==""&&!isNaN(numb(x)))q.try=numb(x);let r;try{r=await ask("/api/check",q)}catch(e){r={ok:false,problem:e.message}}if(k!==n)return;
   ex.hidden=!r.ok||v.text;if(!r.ok){bad.replaceChildren(box("bad",[r.problem]));return}
   E.unit=o.unit;save.disabled=false;bad.replaceChildren(...(r.say.length?[box("warn",r.say)]:[]));if(v.text)return;
   f.s.replaceChildren(...r.units.map(u=>el("option",{value:u,selected:u===r.meaning.show},u||"as it is")));auto.textContent=`by itself: ${r.places}`;
   ex.replaceChildren(...[r.examples[0],r.tried,r.examples[1]].map((t,i)=>el("p",{},i===1?el("b",{},t):t)),el("p",{className:"s"},r.sum))}
  async function store(){save.disabled=true;try{const r=await ask("/api/save",{name:v.name,meaning:read()});v.meaning=r.meaning;v.set=true;S.names=r.names;say(v);shut(v);live1()}catch(e){bad.replaceChildren(box("bad",[e.message]));save.disabled=false}}
- const body=[];if(num)body.push(el("div",{className:"row"},lab("The manual gives",way),lab("Unit",f.u)),el("div",{style:"margin-top:.8rem"},R,K));
+ const slot=el("div",{}),body=[];if(num)body.push(el("div",{className:"row"},lab("The manual gives",way),lab("Unit",f.u)),slot,el("div",{style:"margin-top:.8rem"},R,K));
  body.push(el("div",{className:"row",style:""},...(v.text?[]:[lab("Show it in",f.s),lab("Decimal places",f.p)]),lab("Label on pages",f.l)));
  if(!v.text)body.push(el("div",{className:"row",style:"align-items:start"},el("div",{style:"flex:0 1 12rem"},...lab("Try a raw number",f.x).childNodes),el("div",{style:"flex:3 1 16rem"},ex)));
  body.push(bad,el("p",{style:"margin-top:.9rem"},save," ",el("button",{onclick:()=>shut(v)},"Leave it")));
- open.set(v.name,1);const r=row[v.name];r.b.textContent="Close";r.b.setAttribute("aria-expanded","true");r.ed.replaceChildren(el("div",{className:"ed"},...body));shape();if(num)seen();look();(num?way:f.l).focus()}
+ open.set(v.name,1);const r=row[v.name];r.b.textContent="Close";r.b.setAttribute("aria-expanded","true");r.ed.replaceChildren(el("div",{className:"ed"},...body));shape();if(num){seen();const mine=units(v.name,()=>f.u.value.trim(),u=>{f.u.value=u;later()});f.u.addEventListener("input",mine.draw);r.ed.addEventListener("focusin",()=>{if(panel?.slot!==slot&&open.has(v.name)){const old=panel?.slot;panel={name:v.name,slot,box:mine.box};old?.replaceChildren();place()}})}look();(num?way:f.l).focus()}
 async function page1(n){try{const r=await ask("/api/page1",{});location.href=r.url+"/"+(n?"?open="+encodeURIComponent(n):"")}catch(e){$("state").textContent=e.message;$("state").className="state no"}}
 $("real").onclick=async()=>{try{await ask("/api/play",{play:false});live1()}catch(e){$("state").textContent=e.message}};$("to1").onclick=()=>page1(S&&S.name);
+// ---- the units, as a reminder beside the box that is open
+const wide=matchMedia("(min-width:62.01rem)");let panel=null;
+function units(name,now,take){const q=el("input",{type:"search",placeholder:"pressure, kilo, gallon",autocomplete:"off"}),L=el("div",{}),box=el("div",{className:"un"},el("h3",{},"Units it knows"),el("p",{className:"s"},`For ${name}. Press one to put it in. Any other word can be typed too; it is shown as it is, and not turned into others.`),lab("Find",q),L);
+ function draw(){const w=q.value.trim().toLowerCase(),cur=now();L.replaceChildren(...S.reminder.map(k=>{const hit=k.units.filter(u=>!w||k.kind.includes(w)||u.unit.toLowerCase().includes(w)||u.name.toLowerCase().includes(w));if(!hit.length)return null;
+  return el("details",{open:!!w||hit.some(u=>u.unit===cur)},el("summary",{},k.kind[0].toUpperCase()+k.kind.slice(1)+" ",el("span",{},k.units.map(u=>u.unit).join(", "))),el("ul",{},...hit.map(u=>el("li",{},el("button",{type:"button","aria-pressed":String(u.unit===cur),onclick:()=>{take(u.unit);draw()}},el("b",{},u.unit),el("span",{},u.name),u.makes?el("small",{},`1 ${u.unit} = ${u.makes}`):null)))))}).filter(Boolean));if(!L.children.length)L.replaceChildren(el("p",{className:"s"},"None of that name. Type it as the unit; it is shown as it is."))}
+ q.oninput=draw;draw();return{box,draw}}
+function place(){if(!panel)return;if(!row[panel.name]?.ed.contains(panel.slot)){$("side").replaceChildren();panel=null;return}if(wide.matches)$("side").replaceChildren(panel.box);else panel.slot.replaceChildren(panel.box)}
+wide.onchange=place;
 // ---- live
 function status(s){$("state").textContent=s.state[0].toUpperCase()+s.state.slice(1);$("state").className="state "+(s.play?"":s.good?"ok":"no");$("played").hidden=!s.play;
  $("counts").textContent=s.lines.map(l=>`${l.name}: ${l.good} good, ${l.refused} refused${l.none?`, ${l.none} silent`:""}`).join("; ");const W=$("wrong");W.hidden=!s.trouble;if(s.trouble&&W.dataset.n!==String(s.trouble)){W.dataset.n=s.trouble;W.firstChild.textContent=`${s.trouble} not right since it began to listen`;W.lastChild.replaceChildren(...s.wrong.map(x=>el("li",{},`${x.at} ${x.text}`)))}

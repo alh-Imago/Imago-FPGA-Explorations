@@ -129,3 +129,16 @@ Alan gave `unit_1` a made-up range on the real card (0 to 10 is 0 to 5000 atm): 
 
 - **Seen so far:** lowest and highest raw number of each reading, kept in `seen.json`, with the count and since when; not for made-up values nor the GPS. The editor can put it in, offers ranges often used that hold it, and can forget it and begin anew.
 - **"10 not right"** stood in his picture, where the test had 0. Not explained. A replay of the simulated design through the program gave 0 in 28 s, and starting at any report gave 0. One fault found: that count was never set back when the program began to listen anew, while the counts beside it were; so the 10 may be from an earlier moment, such as plugging in the ESP32. Now both begin together, and page 2 lists what was not right, with its time.
+
+### front-13 (1 Jan 2027): "not right": old bytes at the start of listening, not the card
+
+Alan's list on page 2: 8 things, all at 12:17:15, in the second in which it began to listen (679 questions asked at 10 a second, seen at about 12:18:20). `unit_1` after `unit_2`, GPS words without their text: a piece of the stream is missing. The card did not say that it had lost reports.
+
+- **Likely cause:** while nobody listens, the USB chip on the card keeps the last bytes and hands them out first when the port is opened. What follows does not join on to them. Played on the simulated stream this gives the same kinds of complaint, mostly 1 to 7. Now everything from the first 0.8 s is thrown away. To be confirmed on the card.
+- **Found on the way:** if bytes were missing in the middle of a request, the checker never found its place again and called everything after it wrong (over 120 in 14 s of stream). Now it says so once and looks for the next whole request.
+
+Alan, before this had reached him: leaving page 2 and coming back gives the error, each time at the start ("unit_3 asked after unit_4", 12:28:35). That fits the cause above; the cure is still to be seen on the card.
+
+### front-14 (1 Jan 2027): the units beside the box
+
+Alan: one has to know what the units are; a reminder panel next to the box where the range is filled in. Made: 15 kinds, each unit with its name and what it is in the first of its kind, a search, and pressing one puts it in. On a narrow screen it is inside the box.

@@ -17,6 +17,7 @@
 1 lb = 453.592 g                                                                                                 right
 1 d = 24 h                                                                                                       right
 180 ° = 3.14159 rad                                                                                              right
+every unit has its name in the reminder                                                                          right
 every unit there and back again is the same, exactly                                                             right
 0 to 256 for 0 to 100 bar, in atmospheres: raw 128 = 50 bar = 49.3 atm; raw 256 = 100 bar = 98.7 atm             right
 it asks whether the range does not end at 255, and speaks of gauge and absolute                                  right
@@ -35,6 +36,7 @@ refused: worth nothing                                                          
 refused: an unknown thing                                                                                        right
 refused: one end missing                                                                                         right
 an ESP32 with the sketch of another design is named as the likely cause                                          right
+what the card's USB chip kept from before is thrown away                                                         right
 numbers come from the card, bare: 128, -5.5, 60000                                                               right
 the GPS: 18.5 km/h, 65.5 m, 12:00:00, 2027-01-01, 9 satellites                                                   right
 the position stays hidden until it is asked for                                                                  right
@@ -47,7 +49,7 @@ kept: the same raw 128 is now 49.3 atm                                          
 /names gives label, unit, places and range                                                                       right
 the plain page has a box for each, labels can not break it                                                       right
 above the range: still shown, and marked                                                                         right
-one reading falls silent: no value any more, the last one apart: nothing new for 2 s; the last was 115.7 atm at 12:14:29 right
+one reading falls silent: no value any more, the last one apart: nothing new for 2 s; the last was 115.7 atm at 12:39:54 right
 the card holds another design: nothing of it is taken for ours                                                   right
 a second program on the same port is told so (not seen here: root may always open)                               right
 the log has the values, and the gap where it was silent                                                          right
@@ -59,18 +61,21 @@ others are refused: no secret, another website, another name                    
 nothing can be set in a design that sends nothing out                                                            right
 a page to start from, my_page.html; the next is another file, my_page_2.html                                     right
 only pages/, only kinds a page needs                                                                             right
-unplugged: the card was unplugged; the last was 60000 h at 12:14:38                                              right
+unplugged: the card was unplugged; the last was 60000 h at 12:40:03                                              right
 what was seen is kept for the next time                                                                          right
 made again: meaning, log and pages are still there                                                               right
 renamed: the meaning goes along, and it is said: pressure is now called boiler. Its meaning came along; pages of yours that ask for pressure must be changed. right
 without the card: made-up values inside the range, each marked as such, none logged                              right
 a broken meaning.json is put aside, not lost                                                                     right
 --open: others read values, names and pages, and can change nothing, even with the secret                        right
+browser: the units are beside the box; pressing one puts it in                                                   right
 browser: the example is worked out as it is typed: raw 128 = 50 bar = 49.3 atm                                   right
 browser: kept, and live                                                                                          right
+browser: closed, the units are gone                                                                              right
+browser: on a narrow screen they are in the box itself, open at the kind in use                                  right
 browser: on a narrow screen nothing sticks out                                                                   right
 browser: a page of one's own, by name only: 49.3 atm; a name that is none: presure?                              right
-browser: fallen silent: --, nothing new for 2 s; the last was 49.3 atm at 12:14:44                               right
+browser: fallen silent: --, nothing new for 2 s; the last was 49.3 atm at 12:40:11                               right
 browser: no errors                                                                                               right
 browser: the program ended: every box says --                                                                    right
 FRONT, PAGE 2 PASS
