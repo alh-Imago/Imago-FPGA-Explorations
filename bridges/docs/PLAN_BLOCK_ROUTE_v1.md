@@ -45,8 +45,10 @@ They join easily because almost all of them already speak the same way: a 32-bit
 4. The page: a list first. A drawing with boxes and wires later, on the same description.
 5. Kintex: wirefab, S-Core and memory, over the builder that is there (`bridges/picker/builder_v1.py`, `wfstk4`).
 
-## Questions for Alan
+## Decided (Alan, 1 Jan 2027)
 
-1. Is an 8x2 S-Core 8 blocks of 2 slices? Built so far: 2 to 8 blocks of 8 to 32 slices, none so narrow.
-2. Order: small blocks on the Tang first (proposed, since it has real wires), or wirefab and S-Core on the Kintex first?
-3. S-Core: does the user choose from jobs that are there, or write his own? Proposed: choose first.
+1. **S-Core sizes** are blocks x slices; "8x2" was a slip for **2x8**: 2 blocks of 8 slices. That one has been built (Kintex, 24,704 logic cells, 8 % of the card).
+2. **The Tang first.** A design that does not fit it has to be switched to the Kintex. Then other things are needed, and the page must lead there:
+   - the user says once where his build tools are (Vivado, compilers); it is **stored** and used from then on. The search for Vivado that exists (`add_v1.tool_at`) proposes a path;
+   - **testing is another one:** no ESP32 and no wires; the PC plays the lines over JTAG, as `wfstk2` to `wfstk4` do.
+3. **S-Core: ready-made versions to choose from**, those already built and measured (`man/costs/s-core.json`), with the jobs that are there.
