@@ -198,6 +198,7 @@ def holders(dev):
         except OSError: pass
     return sorted(o)
 class Watch:
+    boots = 0; brown = False                                                               # how often the ESP32 said that it starts, and whether it named low voltage as the reason
     mute = None                                                                           # (port, characters that came, who else has it open) when the ESP32's port was opened and nothing of the sketch was heard
     def __init__(s, D):
         s.D = D; s.J = []; s.odd = []; s.at = None; s.heard = None; s.lost0 = None; s.esp = {}
@@ -228,6 +229,7 @@ class Watch:
             elif k in "BX": s.J[i].line(k + t[2:])
             elif k == "C": s.J[i].line("C" + t[2:10] + t[14:18] + "0000")
     def esp32(s, t):
+        s.boots += len(re.findall(r"rst:0x[0-9a-fA-F]+", t)); s.brown = s.brown or "rownout" in t
         s.heardesp = s.heardesp or "ESP32 " in t; [o.text(t) for _, o in s.outs + s.servos]
         m = re.search(r"(?:line (\d): )?heard (\d+) requests; answered (\d+), damaged (\d+), kept silent (\d+)", t); q = None
         if m: i = int(m[1]) if m[1] else next((i for i in range(len(s.J)) if i != s.gps), None); q = tuple(map(int, m.groups()[1:]))
@@ -253,6 +255,7 @@ class Watch:
         if s.other(): return ["the board holds another design (%s, this one is %s): build and load this one" % (s.heard, s.D["id"])]
         if s.heard is None: return ["the board did not say which design it holds"]
         r = list(s.odd)
+        if s.boots: r.append("the ESP32 started anew %s%s. While it starts nobody answers: that explains missing answers" % ("once" if s.boots == 1 else "%d times" % s.boots, ", and says itself that its voltage fell too low (brownout). Does a servo or motor take its supply from it? Give that a 5 V supply of its own, grounds joined" if s.brown else ". If a servo or motor takes its supply from it, that is the likely reason: give it a 5 V supply of its own, grounds joined"))
         if s.mute and not s.heardesp:
             dev, n, who = s.mute; r.append("the ESP32's port %s is open, but %s. %s" % (dev, "nothing came from it" if not n else "what came is no text of our sketch (%d characters)" % n, "It is also open in: %s. Close that (the Serial Monitor of the Arduino IDE, for instance), because it takes the text away" % ", ".join(who) if who else "Close the Serial Monitor of the Arduino IDE if it is open, press the button EN or RST of the ESP32, and try again"))
             r.append("so its side was not compared. (The sketch leaves one answer in ten out and damages one in ten on purpose: that is no fault)")
