@@ -287,3 +287,9 @@ Alan, 01:02, with the kit's servo plugged in: it follows the joystick and goes b
 Alan, same card, the servo on the ESP32's 5 V pin, no wire removed, 30 s: 601 asked, 290 good, 32 refused, **279 without an answer** (60 are meant), 38 stray bytes; pulse 193 times right, 0 wrong. So a motor beside it does not spoil the pulse, nor the measuring.
 
 What the numbers say: the sketch damages its 10th, 20th ... answer since it started. 32 damaged ones in 30 s, 64 % of the pulse reports and about 60 % of the good answers fit an ESP32 that starts anew about once a second and is away for a third of the time. Likely reason: the servo pulls its 5 V down. Not proved: the test did not look for it. Now it does: `watch_v2.py` counts the ESP32's start messages and says so, with its own word for low voltage if it gives one. The Tang held the servo through the gaps, because they are shorter than `quiet_ms`.
+
+### front-29 (2 Jan 2027): joystick, Tang and a real servo with its own 5 V: PASS
+
+Alan, 10:23, `servo_joystick` (BA2EC7AF), the servo now fed from a second ESP32 board (Freenove WROVER) used only as a 5 V socket, all grounds joined. 30 s: 601 asked, 480 good, 60 refused, 60 silent, 0 stray bytes; pulse 300 times right, 609 to 2,390 us, 0 wrong; the ESP32 did not start anew. With the servo on the ESP32's own 5 V (front-28) it was 290 good and 279 silent. So the supply was the reason, as supposed there.
+
+The stray edges are gone too: 5,010 in front-25, now no more than 20, or the test would say so. What changed is the supply with its ground wire, and wires put in anew; which of them did it is not known. Still open: the safe place on the board (line pulled).
