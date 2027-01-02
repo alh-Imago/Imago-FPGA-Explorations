@@ -142,7 +142,7 @@ class Out:
         return r
     def say(s, esp):
         if not s.spec["heard"]: return "not listened to: the ESP32 has no port left for it in this design"
-        if not esp: return "not listened to: no ESP32 on this PC"
+        if not esp: return "not listened to: nothing was heard of an ESP32"
         return "%d sentences heard by the ESP32 with the right value, %d wrong, %d damaged" % (s.n["right"], s.n["wrong"], s.n["sums"])
 class Servo:
     """a servo's pulse, measured by the ESP32 ten times a second, against what came in on the line. NEAR: edges are seen a few us late; 11 us are one degree"""
@@ -185,9 +185,18 @@ class Servo:
         if not s.n["right"] and not s.n["safe"] and s.n["loose"]: return ["the ESP32 measures no pulse. The wire goes from board pin %s to its %s" % (pin, s.pin)]
         return s.bad[:3] + (["%d more like that" % (len(s.bad) - 3)] if len(s.bad) > 3 else [])
     def say(s, esp):
-        if not esp: return "its pulse was not measured: no ESP32 on this PC"
+        if not esp: return "its pulse was not compared: nothing was heard of an ESP32"
         return "pulse measured %d times as it should be%s, %d wrong%s" % (s.n["right"], ", %d to %d us" % (s.lo, s.hi) if s.lo else "", s.n["wrong"], "; %d times at its safe place, because no value came" % s.n["safe"] if s.n["safe"] else "")
+def holders(dev):
+    """names of other programs of this user that have a port open: two readers take the text away from each other"""
+    import glob; o = set(); dev = os.path.realpath(dev)
+    for f in glob.glob("/proc/[0-9]*/fd/*"):
+        try:
+            if os.readlink(f) == dev and f.split("/")[2] != str(os.getpid()): o.add(open("/proc/%s/comm" % f.split("/")[2]).read().strip())
+        except OSError: pass
+    return sorted(o)
 class Watch:
+    mute = None                                                                           # (port, characters that came, who else has it open) when the ESP32's port was opened and nothing of the sketch was heard
     def __init__(s, D):
         s.D = D; s.J = []; s.odd = []; s.at = None; s.heard = None; s.lost0 = None; s.esp = {}
         for l in D["lines"]: s.J.append(Modbus(l) if l["protocol"] == "modbus" else GP.Watch())
@@ -242,6 +251,10 @@ class Watch:
         if s.other(): return ["the board holds another design (%s, this one is %s): build and load this one" % (s.heard, s.D["id"])]
         if s.heard is None: return ["the board did not say which design it holds"]
         r = list(s.odd)
+        if s.mute and not s.heardesp:
+            dev, n, who = s.mute; r.append("the ESP32's port %s is open, but %s. %s" % (dev, "nothing came from it" if not n else "what came is no text of our sketch (%d characters)" % n, "It is also open in: %s. Close that (the Serial Monitor of the Arduino IDE, for instance), because it takes the text away" % ", ".join(who) if who else "Close the Serial Monitor of the Arduino IDE if it is open, press the button EN or RST of the ESP32, and try again"))
+            r.append("so its side was not compared. (The sketch leaves one answer in ten out and damages one in ten on purpose: that is no fault)")
+            return r + [x for l, j in zip(s.D["lines"], s.J) for x in ["%s: %s" % (l["name"], y) for y in j.bad]]
         for i, (l, j) in enumerate(zip(s.D["lines"], s.J)): e = s.esp.get(i); still = e and e[1] == e[0] and i != s.gps and not j.n["good"]; e = e if e and e[1] != e[0] else None; r += ["%s: %s" % (l["name"], x.replace("Tang pin 72", "pin %s" % l["pins"]["in"])) for x in j.verdict(e)] + (["%s: the ESP32 is there, but hears nothing of what is asked. Does it hold the sketch of this design, %s_player? Each design has its own. If it does, look at the wires" % (l["name"], s.D["name"])] if still else [])
         for n, o in s.outs + s.servos: r += ["%s: %s" % (n, x) for x in o.verdict(s.heardesp)]
         return r
@@ -263,6 +276,10 @@ def mine(D, P):
         o.append((d, t, "card" if c else "esp" if k == "esp" else ""))
     if not n and sum(k == "card" for *_, k in o) > 1: o = [(d, t, "" if k == "card" else k) for d, t, k in o]
     return o
+class Counted(Port):
+    came = 0
+    def lines(s):
+        n = len(s.buf); L = super().lines(); s.came += sum(len(x) + 1 for x in L) + len(s.buf) - n; return L
 def main(a):
     opt = {}; show = "--show" in a; a = [x for x in a if x != "--show"]
     for k in ("--port", "--esp"):
@@ -278,7 +295,7 @@ def main(a):
     except OSError as e: print("%s can not be opened: %s" % (dev, e.strerror)); return 2
     E = None
     if esp:
-        try: E = Port(esp)
+        try: E = Counted(esp)
         except OSError as e: print("%s can not be opened (%s); going on without it" % (esp, e.strerror))
         else:                                                                       # on many boards opening the port starts the ESP32 again: time for that
             t = time.monotonic() + 2.5
@@ -294,6 +311,7 @@ def main(a):
                 elif what == "test": print("  %2d s: %s" % (told, "; ".join("%s %d good, %d refused" % (l["name"], j.n["good"], j.n["refused"]) for l, j in zip(D["lines"], w.J)) + "".join("; %s %d sentences" % (n, o.n["right"]) for n, o in w.outs) + "".join("; %s %d pulses" % (n, o.n["right"] + o.n["safe"]) for n, o in w.servos) + "; %d not right" % (len(w.odd) + sum(len(j.bad) for j in w.J) + sum(len(o.bad) for _, o in w.outs + w.servos))), flush=True)
                 else: print(w.now(show), flush=True)
     except KeyboardInterrupt: print()
+    if E: w.mute = (esp, E.came, holders(esp))
     L, bad = w.report(time.monotonic() - t0); print("\n".join(L))
     if what == "test": open(H + "/result.txt", "w").write("\n".join(L) + "\n")
     return bad

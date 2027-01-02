@@ -253,3 +253,9 @@ The answers left out and damaged on purpose, one in five together, do not distur
 Found by the page's test and mended: page 1 stumbled over a servo's `of`, which is one name and not a list as in a scale.
 
 **Limits:** there is no speed limit yet: the servo jumps as fast as it can. No loop is closed: the card does not know whether the servo really went there.
+
+### front-22 (2 Jan 2027): `servo_joystick` on the real card, first run: the stick comes in; the pulse was not compared
+
+Alan, Tang Nano 20K, id BA2EC7AF, 30 s: 601 asked, 481 good answers, 60 refused, 60 silent, as the sketch means it; no stray bytes. So the sketch with the real joystick runs, and the card reads it 20 times a second. **The servo's pulse is not confirmed:** the PC heard no text at all from the ESP32, though its port was open. The cause is not known; another program reading the same port (the Serial Monitor of the Arduino IDE) would do that. The test said FAIL for the sketch's own damaged and missing answers, which misled.
+
+Mended in `watch_v2.py`: if the ESP32's port is open and silent, it says so first, names the programs that also have the port open, and does not count the intended faults against the line. Tried with two made-up ports, one silent, one talking.
