@@ -297,3 +297,17 @@ The stray edges are gone too: 5,010 in front-25, now no more than 20, or the tes
 ### front-30 (2 Jan 2027): correction to front-29: the servo did not move
 
 Alan, 10:26: no movement of the servo at all with the new supply. I had written "a real servo running" from the test alone; the test sees the pulse on the wire to the ESP32, not the servo. So front-29 shows: the signal is right and the ESP32 stays up with the servo off its supply. It does **not** show that the servo runs on its own 5 V, nor that the supply cures it under load: a servo that draws nothing would give the same good figures. Open.
+
+### front-31 (2 Jan 2027): the servo runs on its own 5 V and follows the stick, all is steady
+
+Alan, 10:29 to 10:32: the Freenove board, the servo's 5 V, was not pushed right into the breadboard, so in front-29 the servo had no supply. Put right, it works. Side-by-side view, 10 s, his note of what the stick did beside it:
+
+| stick | came in | should be | measured |
+|---|---|---|---|
+| untouched | 1841 to 1843 | 1,399 to 1,400 us | 1,399 to 1,402 |
+| left | 0 | 611 | 610 to 612 |
+| middle | 1843, 1844 | 1,400 | 1,395 to 1,401 |
+| right | 4095 | 2,388 | 2,387 to 2,389 |
+| up and down | 1826 to 2761 | 1,391 to 1,848 | 1,390 to 1,849 |
+
+Two stray edges, and no more came in the 10 s, with the motor running. The count would begin again at 0 if the ESP32 started anew; it stayed, so it did not. This closes front-30: with its own supply the servo runs and the ESP32 stays up. Up and down is not wired; what moved there is the stick going a little sideways. Open: the 30 s test with the servo moving, and the safe place.
