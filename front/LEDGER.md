@@ -263,3 +263,9 @@ Mended in `watch_v2.py`: if the ESP32's port is open and silent, it says so firs
 ### front-23 (2 Jan 2027): `servo_joystick`, two more runs: the ESP32 is heard, the pulse it measures is mostly wrong; open
 
 Alan, same card and design. The stick is read as before (480 and 481 good). Run 2: 12 pulses right, 287 wrong, about 5,100 to 5,300 us where 1,360 to 1,384 belong; he had doubts about the slot of IO27. Run 3, after that was looked at: 12 right, 284 wrong, 5,147 to 5,516 where 1,406 belong; but ten of the right ones in a row at 2,387 to 2,392, which is the upper stop. The card's block can not make more than 2,389 us by its design. Cause not known. New: `watch_v2.py servo`, which shows what came in, what the pulse should be and what is measured, side by side.
+
+### front-24 (2 Jan 2027): the long pulses were most likely noise counted by my sketch, not the card's pulse
+
+Alan's side-by-side view: pulses always 20.00 ms apart, as the card makes them, but 4,780 to 5,410 us wide at rest where 1,421 belong; with the stick held at its end 2,388 to 2,390 us, exactly right, for two seconds, then about 5,070 again. So the start of each pulse was seen rightly and its end not.
+
+Sketch version 3 took a width at **every** edge at which the line was low, not only at the first after a rise. Whatever shakes the line up to 5 ms after the start then makes the width about 5 ms, whatever the true one is. Played in simulation (edges on the line until 5 ms after the start), the old sketch gives 4,670 to 5,030 us, 20,000 apart: his picture. Sketch version 4 takes one width for each rise, a new rise only 8 ms after the last pulse, and nothing under 300 us; with the same noise it measures 36 of 36 right and counts the stray edges. **Likely source of the noise: a servo's motor, which runs after each pulse; whether a servo was connected is not confirmed.** Not yet run on the board.

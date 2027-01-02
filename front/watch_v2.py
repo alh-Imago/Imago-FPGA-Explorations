@@ -147,7 +147,7 @@ class Out:
         return "%d sentences heard by the ESP32 with the right value, %d wrong, %d damaged" % (s.n["right"], s.n["wrong"], s.n["sums"])
 class Servo:
     """a servo's pulse, measured by the ESP32 ten times a second, against what came in on the line. NEAR: edges are seen a few us late; 11 us are one degree"""
-    NEAR = 12
+    NEAR = 12; stray = None
     def __init__(s, spec, i, D):
         s.spec = spec; s.m = spec["moves"]; s.pin = "IO%d" % (27, 26)[i]; s.of = tuple(s.m["of"]); s.count = 0; s.L = []; s.todo = []; s.n = dict(right=0, wrong=0, safe=0, loose=0, early=0); s.bad = []; s.live = False; s.lo = s.hi = None; s.age = None
         s.line = next((i for i, l in enumerate(D["lines"]) if s.of[0] == 4 and any(r["channel"] == s.of[1] for r in l.get("readings", []))), None); s.step = D["lines"][s.line]["every_ms"] if s.line is not None else 0
@@ -175,6 +175,7 @@ class Servo:
     def text(s, t):
         m = re.search(r"ESP32 measures %s: (?:(\d+) us wide, (\d+) us apart|no pulse)" % s.pin, t)
         if not m: return
+        z = re.search(r"(\d+) stray edges", t); s.stray = (s.stray[0] if s.stray else int(z[1]), int(z[1])) if z else s.stray
         s.live = True; p = int(m[1]) if m[1] else None; s.todo.append((p, s.count, s.age)); s.n["loose"] += p is None
         if p and s.n["right"] > 5 and s.age is not None and not 19900 < int(m[2]) < 20100: s.bad.append("pulses %s us apart, not 20000" % m[2])
         s.settle(); del s.todo[:-50]
@@ -183,11 +184,11 @@ class Servo:
         if not esp: return []
         if not s.live: return ["the ESP32 says nothing of the servo's pulse. Does it hold the sketch of this design? Each design has its own"]
         if not s.count: return []                                                      # the line says what is wrong
-        if not s.n["right"] and not s.n["safe"] and s.n["loose"]: return ["the ESP32 measures no pulse. The wire goes from board pin %s to its %s" % (pin, s.pin)]
+        if not s.n["right"] and not s.n["safe"] and not s.n["wrong"] and s.n["loose"]: return ["the ESP32 measures no pulse. The wire goes from board pin %s to its %s" % (pin, s.pin)]
         return s.bad[:3] + (["%d more like that" % (len(s.bad) - 3)] if len(s.bad) > 3 else [])
     def say(s, esp):
         if not esp: return "its pulse was not compared: nothing was heard of an ESP32"
-        return "pulse measured %d times as it should be%s, %d wrong%s" % (s.n["right"], ", %d to %d us" % (s.lo, s.hi) if s.lo else "", s.n["wrong"], "; %d times at its safe place, because no value came" % s.n["safe"] if s.n["safe"] else "")
+        return "pulse measured %d times as it should be%s, %d wrong%s" % (s.n["right"], ", %d to %d us" % (s.lo, s.hi) if s.lo else "", s.n["wrong"], "; %d times at its safe place, because no value came" % s.n["safe"] if s.n["safe"] else "") + ("; noise on its wire: %d stray edges, left out" % (s.stray[1] - s.stray[0]) if s.stray and s.stray[1] - s.stray[0] > 20 else "")
 def holders(dev):
     """names of other programs of this user that have a port open: two readers take the text away from each other"""
     import glob; o = set(); dev = os.path.realpath(dev)

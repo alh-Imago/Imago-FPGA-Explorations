@@ -1,0 +1,131 @@
+// %NAME%_player.ino: an ESP32 plays the devices of the design %NAME%. Written by front/gen_lines_v2.py. Version 4: as 3, but the noise of a servo's motor on the wire is told apart from its pulse. Version 3: a reading can also be a real voltage on a pin (a joystick, a potentiometer), and the pulses the card makes for a servo are measured and told to the PC, which compares them.
+// Board: "ESP32 Dev Module", Arduino IDE. Wires (3.3 V, straight, no modules):
+%WIRES%
+// Of every ten requests on a line the 5th gets no answer, the 10th a damaged one; every 10th second one GPS sentence is damaged.
+#include <Arduino.h>
+struct Reading { uint8_t line, unit, fn; uint16_t first; uint8_t many; int8_t pin; };      // pin: where its voltage is read, 0 to 4095 for 0 to about 3.1 V; -1: made-up numbers
+static const Reading R[] = {
+%READINGS%
+};
+struct Line { uint32_t baud; int rx, tx, de; uint32_t lead_ms; };
+static const Line LN[] = {
+%LINES%
+};
+static const int NREAD = %NREAD%, NLINE = %NLINE%, HAS_GPS = %GPS%, GPS_PIN = %GPSPIN%; static const uint32_t GPS_BAUD = %GPSBAUD%;
+static const int HEAR_PIN = %HEARPIN%; static const uint32_t HEAR_BAUD = %HEARBAUD%;
+static const int NSERVO = %NSERVO%, SERVO_PIN[2] = {%SERVOPINS%};
+// ---- the Modbus units
+static const uint32_t TURN_MS = 2;                   // rest before we take the line; then it is held still for lead_ms, so that the other side can throw away what it heard while nobody talked
+static decltype(Serial2) *port[2] = {&Serial2, &Serial1};
+static uint8_t w[2][8];                              // the last 8 bytes heard on each line: noise before a request does no harm
+static uint32_t asked[2], good[2], damaged[2], silent[2], turn[16];
+static uint16_t crc16(const uint8_t *p, size_t n) {
+  uint16_t c = 0xFFFF;
+  for (size_t i = 0; i < n; i++) { c ^= p[i]; for (int k = 0; k < 8; k++) c = (c & 1) ? (uint16_t)((c >> 1) ^ 0xA001) : (uint16_t)(c >> 1); }
+  return c;
+}
+// an answer waits in here until its time: nothing may stand still for it, the other line goes on
+struct Out { uint8_t f[16]; size_t len; int phase; uint32_t at; };
+static Out o[2];
+static void answer(int l, int r) {
+  uint32_t n = asked[l]++, t = turn[r]++; uint8_t *f = o[l].f; size_t len = 0;
+  if (n % 10 == 4) { silent[l]++; return; }
+  int32_t v = (int32_t)((t * 37u + r * 1111u) % 4001u) - 2000;
+  if (R[r].pin >= 0) { v = 0; for (int i = 0; i < 8; i++) v += analogRead(R[r].pin); v /= 8; }
+  f[len++] = R[r].unit; f[len++] = R[r].fn; f[len++] = 2 * R[r].many;
+  for (int s = 16 * R[r].many - 8; s >= 0; s -= 8) f[len++] = (uint8_t)((uint32_t)v >> s);
+  uint16_t c = crc16(f, len); bool bad = n % 10 == 9; if (bad) c ^= 0x0001;
+  f[len++] = c & 0xFF; f[len++] = c >> 8;
+  o[l].len = len; o[l].phase = 1; o[l].at = millis() + TURN_MS;
+  if (bad) damaged[l]++; else good[l]++;
+}
+static void go(int l) {
+  if (!o[l].phase || (int32_t)(millis() - o[l].at) < 0) return;
+  if (o[l].phase == 1) { digitalWrite(LN[l].de, HIGH); o[l].phase = 2; o[l].at = millis() + LN[l].lead_ms; }
+  else if (o[l].phase == 2) { port[l]->write(o[l].f, o[l].len); o[l].phase = 3; o[l].at = millis() + o[l].len * 10000 / LN[l].baud + 2; }   // 10 bits a byte, and a little more
+  else { digitalWrite(LN[l].de, LOW); o[l].phase = 0; }
+}
+static void take(int l, uint8_t b) {
+  uint8_t *q = w[l]; memmove(q, q + 1, 7); q[7] = b;
+  if (crc16(q, 6) != (uint16_t)(q[6] | q[7] << 8)) return;
+  for (int r = 0; r < NREAD; r++)
+    if (R[r].line == l && q[0] == R[r].unit && q[1] == R[r].fn && (q[2] << 8 | q[3]) == R[r].first && !q[4] && q[5] == R[r].many) { memset(q, 0, 8); answer(l, r); return; }
+}
+// ---- the GPS: as in build rw3
+static uint32_t sec = 0, sentences = 0, spoiled = 0, nextAt = 0;
+static char s[100];
+static void send(bool hurt) {                          // s holds what stands between $ and *
+  uint8_t x = 0; for (char *p = s; *p; p++) x ^= (uint8_t)*p;
+  if (hurt) { s[20] ^= 1; spoiled++; }
+  char e[8]; snprintf(e, sizeof e, "*%02X\r\n", x);
+  Serial1.write((const uint8_t *)"$", 1); Serial1.write((const uint8_t *)s, strlen(s)); Serial1.write((const uint8_t *)e, strlen(e)); sentences++;
+}
+static void minutes(char *o, size_t n, int w, long e5) { // 1e-5 degree -> [d]ddmm.mmmmm
+  long a = e5 < 0 ? -e5 : e5, d = a / 100000, m = (a % 100000) * 60; snprintf(o, n, "%0*ld%02ld.%05ld", w, d, m / 100000, m % 100000);
+}
+static void second_() {
+  uint32_t t = sec++; bool fix = t >= 5; uint32_t day = 36000 + t; char hms[12], la[16], lo[16];
+  snprintf(hms, sizeof hms, "%02lu%02lu%02lu.00", (unsigned long)(day / 3600 % 24), (unsigned long)(day / 60 % 60), (unsigned long)(day % 60));
+  long k = t % 40, east = (k < 20 ? k : 40 - k) * 9 - 90; minutes(la, sizeof la, 2, 5147790 + (long)(t % 7)); minutes(lo, sizeof lo, 3, east); char ew = east < 0 ? 'W' : 'E';
+  if (fix) {
+    snprintf(s, sizeof s, "GPRMC,%s,A,%s,N,%s,%c,12.150,%s,311226,,,A", hms, la, lo, ew, k < 20 ? "90.00" : "270.00"); send(false);
+    snprintf(s, sizeof s, "GPVTG,%s,T,,M,12.150,N,22.502,K,A", k < 20 ? "90.00" : "270.00"); send(false);
+    snprintf(s, sizeof s, "GPGGA,%s,%s,N,%s,%c,1,%02lu,1.24,%ld.%lu,M,45.4,M,,", hms, la, lo, ew, (unsigned long)(6 + t % 4), (long)46, (unsigned long)(t % 10)); send(t % 10 == 9);
+    snprintf(s, sizeof s, "GPGSA,A,3,05,07,13,15,20,28,30,,,,,,2.31,1.24,1.95"); send(false);
+  } else {
+    snprintf(s, sizeof s, "GPRMC,%s,V,,,,,,,,,,N", hms); send(false);
+    snprintf(s, sizeof s, "GPVTG,,,,,,,,,N"); send(false);
+    snprintf(s, sizeof s, "GPGGA,%s,,,,,0,00,99.99,,,,,,", hms); send(false);
+    snprintf(s, sizeof s, "GPGSA,A,1,,,,,,,,,,,,,99.99,99.99,99.99"); send(false);
+  }
+  snprintf(s, sizeof s, "GPGSV,3,1,09,05,45,211,31,07,62,284,35,08,12,325,22,13,55,130,38"); send(false);
+  snprintf(s, sizeof s, "GPGSV,3,2,09,15,28,176,33,20,17,058,27,28,38,094,34,30,71,265,36"); send(false);
+  snprintf(s, sizeof s, "GPGSV,3,3,09,14,08,021,"); send(false);
+  if (fix) snprintf(s, sizeof s, "GPGLL,%s,N,%s,%c,%s,A,A", la, lo, ew, hms); else snprintf(s, sizeof s, "GPGLL,,,,,%s,V,N", hms);
+  send(false);
+  Serial.printf("ESP32 plays GPS: second %lu, %lu sentences, %lu damaged\n", (unsigned long)sec, (unsigned long)sentences, (unsigned long)spoiled);
+}
+// ---- the card's line out: every sentence goes to the PC as it came. Serial1 has two sides: the GPS text goes out on one, this comes in on the other
+static char heard[100]; static size_t many = 0; static uint32_t came = 0;
+static void hear(uint8_t c) {
+  came++;
+  if (c == '$') many = 0;
+  if (c == '\n') { heard[many] = 0; if (many) Serial.printf("ESP32 hears: %s\n", heard); many = 0; }
+  else if (c != '\r' && many < sizeof heard - 1) heard[many++] = (c > 32 && c < 127) ? (char)c : '?';
+}
+// ---- the card's servo pulses, measured at both edges. Told ten times a second: the middle one of the last five, so that one edge noticed late does not count
+// A servo's motor runs for some ms after each pulse and shakes the wire: edges that are none. So: one width for each rise; a rise counts only when the last pulse is over for 8 ms; what is shorter than 300 us is no pulse
+static volatile uint32_t rise[2], fall[2], wide[2][5], apart[2], seen[2], stray[2]; static volatile bool up[2]; static uint32_t before[2], tellAt = 0;
+static void IRAM_ATTR edge(int i) {
+  uint32_t t = micros(); bool high = digitalRead(SERVO_PIN[i]);
+  if (high && !up[i] && t - fall[i] > 8000) { apart[i] = t - rise[i]; rise[i] = t; up[i] = true; }
+  else if (!high && up[i] && t - rise[i] >= 300) { wide[i][seen[i] % 5] = t - rise[i]; seen[i]++; fall[i] = t; up[i] = false; }
+  else stray[i]++;
+}
+static void IRAM_ATTR edge0() { edge(0); }
+static void IRAM_ATTR edge1() { edge(1); }
+static void measure(int i) {
+  uint32_t n = seen[i], a[5]; if (n == before[i]) { Serial.printf("ESP32 measures IO%d: no pulse\n", SERVO_PIN[i]); return; }
+  before[i] = n; if (n < 5) return;
+  for (int k = 0; k < 5; k++) { uint32_t x = wide[i][k]; int j = k; while (j > 0 && a[j - 1] > x) { a[j] = a[j - 1]; j--; } a[j] = x; }
+  Serial.printf("ESP32 measures IO%d: %lu us wide, %lu us apart, %lu stray edges\n", SERVO_PIN[i], (unsigned long)a[2], (unsigned long)apart[i], (unsigned long)stray[i]);
+}
+// ---- all
+void setup() {
+  Serial.begin(115200);
+  for (int l = 0; l < NLINE; l++) { digitalWrite(LN[l].de, LOW); pinMode(LN[l].de, OUTPUT); digitalWrite(LN[l].de, LOW); port[l]->begin(LN[l].baud, SERIAL_8N1, LN[l].rx, LN[l].tx); }
+  if (HAS_GPS) Serial1.setTxBufferSize(1024);
+  if (HAS_GPS || HEAR_PIN >= 0) Serial1.begin(HEAR_PIN >= 0 ? HEAR_BAUD : GPS_BAUD, SERIAL_8N1, HEAR_PIN, HAS_GPS ? GPS_PIN : -1);
+  for (int i = 0; i < NSERVO; i++) { pinMode(SERVO_PIN[i], INPUT_PULLDOWN); attachInterrupt(digitalPinToInterrupt(SERVO_PIN[i]), i ? edge1 : edge0, CHANGE); }   // the room for a whole second of sentences: writing must not hold up the Modbus answers
+  delay(200); nextAt = millis();
+}
+void loop() {
+  for (int l = 0; l < NLINE; l++) { while (port[l]->available()) take(l, (uint8_t)port[l]->read()); go(l); }
+  if (HEAR_PIN >= 0) while (Serial1.available()) hear((uint8_t)Serial1.read());
+  if (NSERVO && (int32_t)(millis() - tellAt) >= 0) { tellAt = millis() + 100; for (int i = 0; i < NSERVO; i++) measure(i); }
+  if ((int32_t)(millis() - nextAt) >= 0) {
+    nextAt += 1000; if (HAS_GPS) second_();
+    if (HEAR_PIN >= 0) Serial.printf("ESP32 listens on IO%d: %lu characters\n", HEAR_PIN, (unsigned long)came);
+    for (int l = 0; l < NLINE; l++) Serial.printf("ESP32 line %d: heard %lu requests; answered %lu, damaged %lu, kept silent %lu\n", l, (unsigned long)asked[l], (unsigned long)good[l], (unsigned long)damaged[l], (unsigned long)silent[l]);
+  }
+}

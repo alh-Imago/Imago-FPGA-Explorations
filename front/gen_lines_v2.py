@@ -177,7 +177,7 @@ def verilog(d, b, hz):
     return "\n".join(o)
 def sketch(d):
     """the ESP32 plays the devices: after rw4_units_and_gps_v1.ino, with the units and pins of this design"""
-    h = listens(d); n = servos(d); v3 = bool(n or sensed(d)); t = open(H + "/player_v%d.ino.txt" % (3 if v3 else 2 if h else 1)).read(); L = d["lines"]; M = [(i, l) for i, l in enumerate(L) if l["protocol"] == "modbus"]; g = next((l for l in L if l["protocol"] == "gps"), None)
+    h = listens(d); n = servos(d); v3 = bool(n or sensed(d)); t = open(H + "/player_v%d.ino.txt" % (4 if v3 else 2 if h else 1)).read(); L = d["lines"]; M = [(i, l) for i, l in enumerate(L) if l["protocol"] == "modbus"]; g = next((l for l in L if l["protocol"] == "gps"), None)
     rd = ["  {%d, %d, %d, %d, %d%s}," % (i, r["address"], r["function"], r["register"], r["registers"], ", " + r.get("esp", "IO-1")[2:] if v3 else "") for i, l in M for r in l["readings"]]
     ln = ["  {%d, %s, %s, %s, %d}," % ((l["baud"],) + tuple(PLAY[i][k][2:] for k in ("rx", "tx", "talk")) + (max(3, math.ceil(lead_ms(l["baud"]))),)) for i, l in M]
     for a, v in (("%NAME%", d["name"]), ("%READINGS%", "\n".join(rd) or "  {9, 0, 0, 0, 0%s}," % (", -1" if v3 else "")), ("%NREAD%", str(len(rd))), ("%LINES%", "\n".join(ln) or "  {9600, -1, -1, -1, 3},"), ("%NLINE%", str(len(M))), ("%GPS%", "1" if g else "0"), ("%GPSBAUD%", str(g["baud"] if g else 9600)), ("%GPSPIN%", PLAY_GPS[2:]), ("%HEARPIN%", PLAY_HEAR[2:] if h else "-1"), ("%NSERVO%", str(len(n))), ("%SERVOPINS%", ", ".join([p[2:] for p in PLAY_SERVO][:len(n)] + ["-1"] * (2 - len(n)))), ("%HEARBAUD%", str(outs(d)[0]["baud"] if h else 9600)), ("%WIRES%", "\n".join("//   " + x for x in wires_text(d)))): t = t.replace(a, v)
