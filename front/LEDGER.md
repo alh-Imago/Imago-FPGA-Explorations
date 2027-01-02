@@ -277,3 +277,7 @@ Alan, Tang Nano 20K, `servo_joystick` (id BA2EC7AF, the same build as in front-2
 ### front-26 (2 Jan 2027): correction: no servo was connected; the noise is not a motor's
 
 Alan: the servo has not been plugged in yet. So the supposition of front-24, that a servo's motor makes the stray edges, is wrong; they were there without one, about three for each pulse. The measuring fault and its cure stand (300 of 300 right in front-25), and the picture could be played in simulation, but **where the edges come from is not known**. Not examined: the signal wires beside it, the ground between the boards, a slow or ringing edge. To look at again with the servo on, which may add noise of its own. What has passed is the signal for a servo, not a servo that moves.
+
+### front-27 (2 Jan 2027): a real servo follows the joystick through the Tang
+
+Alan, 01:02, with the kit's servo plugged in: it follows the joystick and goes back when the stick is let go (the stick springs to its middle, and the servo with it). Seen by eye; no test run with the servo on was sent, so nothing is known yet of noise with the motor running, and the safe place (line pulled) has not been tried. First time a design of this front end has moved something.
