@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%NAME%: wanted and actual</title>
+<!-- made with the design %DESIGN%. It is yours: change it as you like, it is never overwritten. -->
+<script src="/imago.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:#f3f4f1;--card:#fff;--ink:#1d2421;--soft:#5a645f;--line:#d3d8d3;--want:#2a6fdb;--is:#c05a00;--ok:#1b6b34;--bad:#a32a1c;--badtint:#fbe9e5;--oktint:#e2f0e6}
+@media (prefers-color-scheme:dark){:root{--bg:#151a18;--card:#1e2522;--ink:#e6ebe8;--soft:#a2ada8;--line:#38423d;--want:#7fb0ff;--is:#ffa45c;--ok:#7dd195;--bad:#ff9c8c;--badtint:#3c2320;--oktint:#1d3526}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}main{max-width:60rem;margin:0 auto;padding:1.25rem}
+h1{font-size:1.35rem;margin:0 0 1rem}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1.1rem}
+#alarm{font-size:1.4rem;font-weight:600;background:var(--oktint);color:var(--ok)}#alarm[data-bad="1"]{background:var(--badtint);color:var(--bad)}#alarm[data-bad=""]{background:var(--card);color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.1rem}.two section{margin:0}.n{font-size:2.2rem;font-variant-numeric:tabular-nums;line-height:1.2}.w .n{color:var(--want)}.i .n{color:var(--is)}
+svg{display:block;width:100%;height:auto}#arm{max-width:26rem;margin:0 auto}text{fill:var(--soft);font:13px system-ui,sans-serif}.g{stroke:var(--line)}.pw{stroke:var(--want)}.pi{stroke:var(--is);stroke-dasharray:7 4}.pw,.pi{fill:none;stroke-width:2.5;stroke-linejoin:round}.a{stroke-width:7;stroke-linecap:round}.a.w{stroke:var(--want)}.a.i{stroke:var(--is);stroke-width:4}
+p{margin:.3rem 0}.s{color:var(--soft);font-size:.92rem}
+</style></head><body><main>
+<h1>%NAME%: where it shall be, and where it is</h1>
+<section id="alarm" data-bad="" role="status"><span data-imago="%ALARM%"></span></section>
+<div class="two"><section class="w"><p>Wanted</p><p class="n"><span data-imago="%WANT%"></span> <small data-imago="%WANT%.unit"></small></p></section><section class="i"><p>Actual</p><p class="n"><span data-imago="%IS%"></span> <small data-imago="%IS%.unit"></small></p></section></div>
+<section style="margin-top:1.1rem"><svg id="arm" viewBox="0 0 400 215" role="img" aria-label="The arm: wanted and actual"><path class="g" d="M40 190A160 160 0 0 1 360 190" fill="none"/><line id="lw" class="a w" x1="200" y1="190" x2="200" y2="50"/><line id="li" class="a i" x1="200" y1="190" x2="200" y2="50"/><circle cx="200" cy="190" r="9" fill="var(--soft)"/><text x="22" y="208">%LO%</text><text x="352" y="208">%HI%</text></svg></section>
+<section><svg id="run" viewBox="0 0 800 260" role="img" aria-label="The last 30 seconds: wanted and actual"></svg><p class="s">The last 30 seconds. Full line: wanted. Broken line: actual. The servo glides, so for a moment the two may differ; it turns only from %STOPLO% to %STOPHI%. More than %WITHIN% off for too long is the alarm.</p></section>
+</main>
+<script>
+const LO=%LO%,HI=%HI%,W="%WANT%",I="%IS%",A="%ALARM%",q=[],$=i=>document.getElementById(i);
+const base="/d/"+(location.pathname.match(/^\/(?:pages|d)\/([^/]+)\//)||[])[1],SPAN=30000;
+function arm(e,v){e.style.display=v==null?"none":"";if(v==null)return;const a=Math.PI*(1-(Math.min(HI,Math.max(LO,v))-LO)/(HI-LO));e.setAttribute("x2",200+145*Math.cos(a));e.setAttribute("y2",190-145*Math.sin(a))}
+function draw(now){const x=t=>50+740*(1-(now-t)/SPAN),y=v=>235-220*(v-LO)/(HI-LO);let s="";for(let i=0;i<=4;i++){const v=LO+(HI-LO)*i/4;s+=`<line class="g" x1="50" x2="790" y1="${y(v)}" y2="${y(v)}"/><text x="42" y="${y(v)+4}" text-anchor="end">${+v.toFixed(1)}</text>`}
+ for(const[k,c]of[[1,"pw"],[2,"pi"]]){let d="",on=false;for(const p of q){if(p[k]==null){on=false;continue}d+=(on?"L":"M")+x(p[0]).toFixed(1)+" "+y(Math.min(HI,Math.max(LO,p[k]))).toFixed(1);on=true}s+=`<path class="${c}" d="${d}"/>`}$("run").innerHTML=s}
+async function go(){if(!document.hidden){const now=Date.now();let v={};try{v=await(await fetch(base+"/values",{cache:"no-store"})).json()}catch(e){}
+  const g=n=>v[n]&&v[n].ok?v[n].value:null,w=g(W),i=g(I),a=v[A];arm($("lw"),w);arm($("li"),i);q.push([now,w,i]);while(q.length&&now-q[0][0]>SPAN)q.shift();draw(now);$("alarm").dataset.bad=a&&a.ok?(a.outside?"1":"0"):"";
+  for(const[n,x]of Object.entries(v))for(const e of document.querySelectorAll(`[data-imago="${n}"]`))e.textContent=x.text}
+ setTimeout(go,150)}go();
+</script></body></html>

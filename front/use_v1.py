@@ -117,6 +117,7 @@ class Design:
         if v.get("what") == "time": t = "%02d:%02d:%02d" % (raw // 36000, raw // 600 % 60, raw // 10 % 60); return t, t, False
         if v.get("what") == "date": t = "20%02d-%02d-%02d" % (raw % 100, raw // 100 % 100, raw // 10000); return t, t, False
         if v.get("what") == "satellites": raw %= 100
+        if v.get("what") == "joint": t = ("in place", "NOT WHERE IT SHOULD BE", "ITS PLACE IS NOT KNOWN")[raw] if 0 <= raw < 3 else str(raw); return t, t, raw > 0
         return U.shown(s.meaning(v), raw)
     # ---- what is asked for
     def values(s):
@@ -128,7 +129,7 @@ class Design:
                 if x is None: e["why"] = s.why(v) or ("nothing came yet" if s.good else s.state); continue
                 raw, t, wall = x; val, txt, out = s.show(v, raw); e.update(at=time.strftime("%H:%M:%S", time.localtime(wall)), age=round(now - t, 1), raw=raw)
                 if now - t > v["late"] or not s.good: e["last"] = dict(value=val, text=txt); e["raw"] = None; e["why"] = "%s; the last was %s %s at %s" % (s.why(v) or ("nothing new for %d s" % (now - t) if s.good else s.state), txt, e["unit"], e["at"]); continue
-                e.update(value=val, text=txt, ok=True, outside=out, why="outside the range given for the sensor" if out else "")
+                e.update(value=val, text=txt, ok=True, outside=out, why="" if not out or v.get("what") == "joint" else "outside the range given for the sensor")
         return o
     def why(s, v):
         if s.w is None or v["q"] is None: return ""
@@ -226,7 +227,7 @@ class Design:
     def made_up(s):
         t = time.monotonic()
         for i, v in enumerate(s.V):
-            m = s.meaning(v); a, b = m["raw"] if "raw" in m else {"latitude": (5295000, 5295400), "longitude": (-115000, -114600), "speed": (0, 30000), "height": (600, 900), "satellites": (108, 112), "hdop": (80, 120)}.get(v.get("what"), (0, 1000)); x = time.gmtime()
+            m = s.meaning(v); a, b = m["raw"] if "raw" in m else {"latitude": (5295000, 5295400), "longitude": (-115000, -114600), "speed": (0, 30000), "height": (600, 900), "satellites": (108, 112), "hdop": (80, 120), "joint": (0, 0)}.get(v.get("what"), (0, 1000)); x = time.gmtime()
             r = (x.tm_hour * 3600 + x.tm_min * 60 + x.tm_sec) * 10 if v.get("what") == "time" else (x.tm_mday * 100 + x.tm_mon) * 100 + x.tm_year % 100 if v.get("what") == "date" else round(a + (b - a) * (0.5 + 0.45 * math.sin(t / (7 + 3 * i) + i)))
             s.val[v["name"]] = (r, t, time.time())
     def set(s, t, good=False): s.state, s.good = t, good

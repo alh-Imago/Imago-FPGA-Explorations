@@ -66,7 +66,7 @@ The report to the PC and the frame of the design know **two lines in and one lin
 
 ## What it is for: a robot, or the idea of one (Alan, 1 January)
 
-Sensors in, signals out to control; at first the ESP32 is the robot. Steps: 1. a servo moved by a joystick through the Tang (PASS on the Tang, 2 January, front-25). 2. The loop closed: a potentiometer on the shaft says where it is; a control block, and the safe place. 3. Two joints with the PCA9685; the angles for a point worked out with CORDIC. 4. The arm drawn on a page. This goes before number 2 and 3 of the order below.
+Sensors in, signals out to control; at first the ESP32 is the robot. Steps: 1. a servo moved by a joystick through the Tang (PASS on the Tang, 2 January, front-25). 2. The loop closed: a potentiometer on the shaft says where it is; an alarm, and the safe place (made, front-33, waits for the board; the potentiometer turned by hand at first). 3. Two joints with the PCA9685; the angles for a point worked out with CORDIC. 4. The arm drawn on a page. This goes before number 2 and 3 of the order below.
 
 ## Order, as I would do it
 

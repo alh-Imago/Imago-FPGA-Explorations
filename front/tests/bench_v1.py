@@ -4,7 +4,7 @@ H = os.path.dirname(os.path.abspath(__file__)); import gen_lines_v2 as G, watch_
 def clean(): shutil.rmtree(T, ignore_errors=True)
 def sim(d, out, change=None, ino=None):
     """builds the simulation of a made folder; ino: another sketch than its own"""
-    o = tempfile.mkdtemp(prefix="s_", dir=T); n = d["name"]; [shutil.copy(out + "/rtl/" + f, o) for f in os.listdir(out + "/rtl")]; shutil.copy(out + "/%s_top.v" % n, o); v3 = bool(G.servos(d) or G.sensed(d)); shutil.copy(H + "/lines_main_v%d.cpp" % (3 if v3 else 2), o); shutil.copy(H + "/stub/Arduino.h", o); shutil.copy(ino or out + "/esp32/%s_player/%s_player.ino" % (n, n), o + "/sketch.cpp")
+    o = tempfile.mkdtemp(prefix="s_", dir=T); n = d["name"]; [shutil.copy(out + "/rtl/" + f, o) for f in os.listdir(out + "/rtl")]; shutil.copy(out + "/%s_top.v" % n, o); v3 = bool(G.servos(d) or G.sensed(d)); shutil.copy(H + "/lines_main_v%d.cpp" % (4 if any(b["block"] == "joint" for b in G.servos(d)) else 3 if v3 else 2), o); shutil.copy(H + "/stub/Arduino.h", o); shutil.copy(ino or out + "/esp32/%s_player/%s_player.ino" % (n, n), o + "/sketch.cpp")
     for f, a, b in [change] if change else []: s = open(o + "/" + f).read(); assert s.count(a) == 1, (f, a, s.count(a)); open(o + "/" + f, "w").write(s.replace(a, b))
     L = d["lines"]; w = ["0,0,0", "0,0,0"]
     for i, l in enumerate(L): w[i] = "%d,%s,%s" % (l["baud"], G.PLAY[i]["rx"][2:], G.PLAY[i]["tx"][2:]) if l["protocol"] == "modbus" else "%d,-1,4" % l["baud"]

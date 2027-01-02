@@ -197,21 +197,76 @@ def holders(dev):
             if os.readlink(f) == dev and f.split("/")[2] != str(os.getpid()): o.add(open("/proc/%s/comm" % f.split("/")[2]).read().strip())
         except OSError: pass
     return sorted(o)
+class Joint(Servo):
+    """a servo whose real place comes back. Worked out again here from what came in on the line: does it start where the arm is, glide no faster than it may, go towards what is wanted, stay within its stops, and is the alarm there when, and only when, the arm is not where the pulse says? The reports of the ESP32, ten a second, are the clock"""
+    def __init__(s, spec, i, D):
+        super().__init__(spec, i, D); s.p2 = spec["place"]; s.of2 = tuple(s.p2["of"]); s.A = []; s.age2 = None; s.state = None; s.last = None; s.run = 0; s.far = 0; s.near = 0; s.mis = 0; s.alarms = {1: 0, 2: 0}; s.most = 0; s.w = s.p2["within"]; s.step = s.step or 100; s.old = 0; s.a0 = None; s.gone = 0
+    def at(s, r): r += 65536 if r < 0 and not s.p2["signed"] else 0; return float(r * Fraction(s.p2["k"]) + Fraction(s.p2["o"]))
+    def asked(s, v=None):
+        k = None if v is None else (v >> 24 & 15, v >> 28)
+        if k == s.of: s.L = (s.L + [s.want(signed(v))])[-10:]; s.age = 0; s.count += 1
+        elif s.age is not None: s.age += s.step
+        if k == s.of2: s.A = (s.A + [s.at(signed(v))])[-10:]; s.age2 = 0
+        elif s.age2 is not None: s.age2 += s.step
+    word = asked
+    def alarm(s, v):
+        n = v & 3
+        if n == 1 and s.state == 0 and s.near * 100 >= s.spec["after_ms"]: s.wrong("an alarm, though the arm was where it should be")
+        if n != s.state and n in s.alarms and s.state is not None: s.alarms[n] += 1
+        s.state = n
+    def wrong(s, t): s.n["wrong"] += 1; s.bad.append(t)
+    def text(s, t):
+        m = re.search(r"ESP32 measures %s: (?:(\d+) us wide, (\d+) us apart|no pulse)" % s.pin, t)
+        if not m: return
+        z = re.search(r"(\d+) stray edges", t); s.stray = (s.stray[0] if s.stray else int(z[1]), int(z[1])) if z else s.stray; s.live = True; p = float(m[1]) if m[1] else None; q = s.spec["quiet_ms"]; loose = s.spec["then"] == "loose"; was, s.last = s.last, p
+        s.old = s.old + 1 if s.state not in (None, 2) and s.age2 is not None and s.age2 > 1.2 * q + 300 else 0
+        if s.old == 6: s.wrong("no place has come for %.1f s, and no alarm that says so" % (s.age2 / 1000))
+        if p is None:
+            s.a0 = s.A[-1] if s.A and s.age2 < 300 else None; s.run = 0; s.gone = 1; s.n["loose"] += 1; s.far = s.near = 0; s.mis = s.mis + 1 if s.state == 0 and s.age is not None and s.age < 0.5 * q and s.age2 is not None and s.age2 < 0.5 * q and not s.spec["quiet"] == "loose" else 0
+            if s.mis == 6: s.wrong("no pulse, and no alarm that explains it")
+            return
+        s.run += 1
+        if s.run < 4 or not s.L or not s.A or s.age is None: return                              # the middle of five pulses: after a pause the first reports still hold old ones
+        NEAR, st = s.NEAR, s.p2["step"]; full = 7 * st + NEAR; T = list(s.L[-6:]) if s.age < 1.5 * q + 400 or s.m["safe"] is None else []; T += [s.m["safe"]] if s.m["safe"] is not None and s.age > 0.6 * q else []; ok = True
+        if not s.m["lo"] - NEAR <= p <= s.m["hi"] + NEAR: ok = False; s.wrong("a pulse of %d us, beyond its stops" % p)
+        elif was is not None and abs(p - was) > full: ok = False; s.wrong("it went %d us in a tenth of a second; %d is the most it may" % (abs(p - was), 5 * st))
+        elif s.run == 4 and s.gone and s.a0 is not None and abs(p - min(s.m["hi"], max(s.m["lo"], s.a0))) > 25 * st + 4 * NEAR: ok = False; s.wrong("it began near %d us, and the arm was at %d" % (p, s.a0))
+        elif not any(abs(p - x) <= NEAR for x in T) and was is not None and s.run > 5 and not any((p - was) * (x - was) > 0 and abs(p - was) >= min(2 * st, abs(x - was)) - NEAR for x in T): ok = False; s.wrong("a pulse of %d us, not at %s us and not on its way there" % (p, " or ".join(sorted({"%d" % x for x in T[-3:]}))))
+        s.gone = 0 if s.run == 4 else s.gone
+        if ok: s.n["right"] += 1; s.lo = p if s.lo is None else min(s.lo, p); s.hi = p if s.hi is None else max(s.hi, p)
+        off = abs(p - s.A[-1]); s.most = max(s.most, off); room = full + 2 * NEAR; after = s.spec["after_ms"]
+        s.far = s.far + 1 if off > s.w + room else 0; s.near = 0 if off > s.w - room else s.near + 1
+        if s.state is None: return                                                       # nobody watches the alarm
+        if loose and s.state: s.mis += 1
+        else: s.mis = 0
+        if s.mis == 8: s.wrong("the alarm is on, and it still gets pulses")
+        if s.far * 100 == after // 100 * 100 + 800 and not s.state: s.wrong("the arm is %d us away from where it should be for %.1f s, and no alarm" % (off, s.far / 10))
+    def verdict(s, esp):
+        r = []; pin = s.spec["pins"]["out"]
+        if not esp: return r
+        if not s.live: return ["the ESP32 says nothing of the servo's pulse. Does it hold the sketch of this design? Each design has its own"]
+        if not s.count: return r
+        if not s.n["right"] and not s.n["wrong"] and s.n["loose"] and not s.state: r.append("the ESP32 measures no pulse. The wire goes from board pin %s to its %s" % (pin, s.pin))
+        return r + s.bad[:3] + (["%d more like that" % (len(s.bad) - 3)] if len(s.bad) > 3 else [])
+    def say(s, esp):
+        if not esp: return "its pulse was not compared: nothing was heard of an ESP32"
+        k = abs(float(Fraction(s.spec["pulse_us"][1]) - Fraction(s.spec["pulse_us"][0])) / (s.spec["range"][1] - s.spec["range"][0]))
+        return "pulse measured %d times as it should be%s, %d wrong; the arm was at most %.0f away from it; alarm: %s" % (s.n["right"], ", %d to %d us" % (s.lo, s.hi) if s.lo else "", s.n["wrong"], s.most / k, "nobody watches it" if s.state is None else "%d times not where it should be, %d times its place not known%s" % (s.alarms[1], s.alarms[2], "; it lets go then" if s.spec["then"] == "loose" else "")) + ("; noise on its wire: %d stray edges, left out" % (s.stray[1] - s.stray[0]) if s.stray and s.stray[1] - s.stray[0] > 20 else "")
 class Watch:
     boots = 0; brown = False                                                               # how often the ESP32 said that it starts, and whether it named low voltage as the reason
     mute = None                                                                           # (port, characters that came, who else has it open) when the ESP32's port was opened and nothing of the sketch was heard
     def __init__(s, D):
         s.D = D; s.J = []; s.odd = []; s.at = None; s.heard = None; s.lost0 = None; s.esp = {}
         for l in D["lines"]: s.J.append(Modbus(l) if l["protocol"] == "modbus" else GP.Watch())
-        s.own = {r["channel"]: i for i, l in enumerate(D["lines"]) if l["protocol"] == "modbus" for r in l["readings"]}; s.gps = next((i for i, l in enumerate(D["lines"]) if l["protocol"] == "gps"), None); s.outs = [(b["name"], Out(b)) for b in D.get("blocks", []) if b.get("sends")]; s.servos = [(b["name"], Servo(b, i, D)) for i, b in enumerate(b for b in D.get("blocks", []) if b.get("moves"))]; s.heardesp = False
+        s.own = {r["channel"]: i for i, l in enumerate(D["lines"]) if l["protocol"] == "modbus" for r in l["readings"]}; s.gps = next((i for i, l in enumerate(D["lines"]) if l["protocol"] == "gps"), None); s.outs = [(b["name"], Out(b)) for b in D.get("blocks", []) if b.get("sends")]; s.servos = [(b["name"], (Joint if b.get("place") else Servo)(b, i, D)) for i, b in enumerate(b for b in D.get("blocks", []) if b.get("moves"))]; s.heardesp = False
     def line(s, t):
         t = t.strip()
         if not re.fullmatch(r"[BT][01][0-9A-F]{2}|[XN][01][0-9A-F]|D[01][0-9A-F]{4}|C[01][0-9A-F]{16}|V[0-9A-F]{9}|W[0-9A-F]{8}|S[0-9A-F]{16}", t): return
         k = t[0]; s.at = time.monotonic()
         if k == "V":                                                                       # the block route: a word at a watch, [watch, word] counted here, looked at on page 2
-            s.seen = getattr(s, "seen", 0) + 1
+            s.seen = getattr(s, "seen", 0) + 1; v = int(t[2:], 16); [o.alarm(v) for _, o in s.servos if o.spec.get("alarm") == [int(t[1], 16), v >> 24 & 15, v >> 28]]
         elif k == "W":
-            v = int(t[1:], 16); kind = v >> 25 & 7; [o.word(v) for _, o in s.outs]; [o.asked(v) if o.line is not None and s.own.get(v >> 28) == o.line and kind == 2 else o.word(v) for _, o in s.servos]
+            v = int(t[1:], 16); kind = v >> 25 & 7; [o.word(v) for _, o in s.outs]; [o.asked(v) if isinstance(o, Joint) or o.line is not None and s.own.get(v >> 28) == o.line and kind == 2 else o.word(v) for _, o in s.servos]
             if kind == 2 and v >> 28 in s.own: s.J[s.own[v >> 28]].line("W", v)
             elif kind == 3 and s.gps is not None: s.J[s.gps].line(t)
             else: s.odd.append("a reading of no line: %08X" % v)

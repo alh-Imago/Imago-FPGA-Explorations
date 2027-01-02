@@ -317,3 +317,27 @@ Two stray edges, and no more came in the 10 s, with the motor running. The count
 Alan, 10:40, by eye: the stick's line pulled out of Tang 72 while the stick is held over: the servo goes to its middle by itself. Before that he had pulled three other wires: the servo's signal (at the servo, and at Tang 76): it stays where it is until the wire is back; the measuring wire at the ESP32: it goes on following, as it should.
 
 With that `servo_joystick` has shown on the board all it was made for. **What the other wires show:** a break between the card and the servo is not noticed by the card, and no safe place helps, because the order does not arrive. It needs the real position coming back (potentiometer).
+
+### front-33 (2 Jan 2027): a servo whose real place comes back; not on a board yet
+
+New block `joint` (`wf_servo_v2`), for the second step of the robot idea. One value says where to, a second where the arm is: here a potentiometer on the ESP32's IO35, turned by hand for now, as Alan wished. The servo
+
+- **starts from where the arm is**, and glides, here 45 degrees a second at most, also on its way to the safe place;
+- **raises an alarm** if the arm is more than 20 degrees from where it should be for 2 s, or if no place comes at all; then it lets go (or only says so);
+- **takes hold again** when the place asked for and the arm meet, from there on.
+
+The alarm is a value with a name. A page comes with the design, `pages/arm.html`: wanted, actual, the alarm, a picture of the arm and the last 30 seconds; it is the user's from then on and never overwritten. Page 1: a servo gets "Its real place comes back as".
+
+The test works all of it out again from the bytes on the line and the pulses the ESP32 measures. Simulated, 15 s each, with a servo that turns its potentiometer (`lines_main_v4.cpp`):
+
+| | pulses right | wrong | alarm |
+|---|---|---|---|
+| all well | 142 | 0 | none |
+| the arm held fast for 6 s | 99 | 0 | once, and it let go |
+| the potentiometer's wire off | 120 | 0 | once |
+| nobody turns the potentiometer | 67 | 0 | twice |
+| the whole line off for 3.1 s | 118 | 0 | its place not known, once |
+
+Placed for the Tang: 4,711 LUT4 (22 %), 128 MHz. The chips that passed before are unchanged. **The first version of the check missed 4 of 7 planted faults** (an alarm that never comes, a place worked out wrongly, a jump at the start, an old place taken for new), though the design itself was right; it was made stricter and now notices all seven.
+
+**Limits:** nobody corrects anything: a servo with its own control inside goes where the pulse says, and this block only watches it. After a broken line the order matters: with no place known it lets go rather than glide blind to the safe place.

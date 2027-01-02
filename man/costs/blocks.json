@@ -314,6 +314,12 @@
    "tang": { "logic": 693, "registers": 306, "block_ram": 0, "multipliers": 0.0, "seconds": 2 },
    "xc7": { "logic": 321, "registers": 306, "block_ram": 0.0, "multipliers": 0, "seconds": 8 }
   },
+  "joint": {
+   "what": "a servo whose real place comes back (block route)",
+   "group": "out",
+   "tang": { "logic": 1434, "registers": 480, "block_ram": 0, "multipliers": 0.0, "seconds": 4 },
+   "xc7": { "logic": 752, "registers": 480, "block_ram": 0.0, "multipliers": 0, "seconds": 9 }
+  },
   "newest_2": {
    "what": "in front of a line out: keeps the newest of 2 names (block route)",
    "group": "out",

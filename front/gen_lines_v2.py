@@ -120,7 +120,7 @@ def complete(d):
 def outs(d):
     """the lines out (block route only)"""
     return [b for b in d.get("blocks", []) if b["block"] == "nmea_out"]
-def servos(d): return [b for b in d.get("blocks", []) if b["block"] == "servo"]
+def servos(d): return [b for b in d.get("blocks", []) if b["block"] in ("servo", "joint")]
 def sensed(d): return [(l, r) for l in d["lines"] for r in l.get("readings", []) if "esp" in r]
 def listens(d):
     """whether the ESP32 that plays the devices has a serial port left to hear the line out: two Modbus lines take both, and the GPS shares its port and so its speed"""
@@ -204,6 +204,7 @@ def plans(d, T=None, B0=None):
     for i, x in enumerate(servos(d)):
         A["wires"].append({"id": x["name"] + " pulse", "from": "T:" + x["pins"]["out"], "to": "E:" + PLAY_SERVO[i]})
         say.append("'%s' is a servo on board pin %s. Its signal wire (orange) to that pin, beside the wire to the ESP32; red to 5 V of a supply of its own (not the ESP32's 5V pin: a servo there made the ESP32 start anew again and again), never to 3.3 V or a signal pin; brown to GND, joined with the GND of both boards. Test without the servo first. It turns only between %g and %g of %s." % (x["name"], x["pins"]["out"], x["stops"][0], x["stops"][1], x["of"]))
+        if x["block"] == "joint": say.append("Where the arm of '%s' really is comes as '%s'. A potentiometer on its shaft gives it, or one that is turned by hand for a trial. If the two are more than %g apart for %g s, that is an alarm%s." % (x["name"], x["sees"], x["within"], x["after_ms"] / 1000, ", and the servo lets go until the place asked for and the arm meet again" if x["then"] == "loose" else ""))
     for l, r in sensed(d): say.append("'%s', with the ESP32 as the device, is the voltage on its %s: of a joystick, VRx to %s, + to 3V3 of the ESP32 (NOT 5 V: the pin takes no more than 3.3), GND to GND." % (r["name"], r["esp"], r["esp"]))
     A["wires"].append({"id": "ground", "from": "E:GND", "to": "T:GND"})
     if len(B["boards"]) > 2: say.append("Both modules need 3.3 V and ground: join them on a breadboard, or take a second pair of the board.")
@@ -281,6 +282,10 @@ def make(desc, out=None, check=False):
     L = "load.sh" in X["files"]
     readme = "# %s\n\n%s\n\nFor %s. Made by `front/gen_lines_v2.py`; the description with all its values is `design.json`. Size: %s.\n\n    bash build.sh        builds it; stops if it does not fit or misses its timing\n%s    python3 watch_v2.py  live view\n    python3 use_v1.py    page 2 in the browser: what the values mean, the log, pages of your own\n\nWiring: `WIRING.txt`. **Order with an ESP32:** its sketch first, with no wire to the card; unplug both and wire; plug in the card alone and load it; then plug in the ESP32 and test. Sketch that plays the devices: `esp32/%s/%s.ino` (Arduino IDE, \"ESP32 Dev Module\").\n" % (d["name"], d["what"], b["name"], size, "    bash run.sh          loads it and tests for 30 seconds\n" if L else "    load %s with the maker's tool, then:  python3 watch_v2.py test\n" % X["made"], ino, ino)
     for f, t in dict(X["files"], **{"WIRING.txt": X["wiring"], "README.md": readme, "esp32/%s/%s.ino" % (ino, ino): sketch(d), "design.json": json.dumps(d, indent=1) + "\n"}).items(): open(out + "/" + f, "w").write(t)
+    if any(b["block"] == "joint" for b in d.get("blocks", [])):                            # a page that goes with it; one that is there is the user's and stays
+        import gen_blocks_v1 as K; os.makedirs(out + "/pages", exist_ok=True)
+        for f, t in K.pages(d).items():
+            if not os.path.exists(out + "/pages/" + f): open(out + "/pages/" + f, "w").write(t)
     return d, size, out
 def main(a):
     out = None; check = "--check" in a; a = [x for x in a if x != "--check"]
