@@ -259,3 +259,7 @@ Found by the page's test and mended: page 1 stumbled over a servo's `of`, which 
 Alan, Tang Nano 20K, id BA2EC7AF, 30 s: 601 asked, 481 good answers, 60 refused, 60 silent, as the sketch means it; no stray bytes. So the sketch with the real joystick runs, and the card reads it 20 times a second. **The servo's pulse is not confirmed:** the PC heard no text at all from the ESP32, though its port was open. The cause is not known; another program reading the same port (the Serial Monitor of the Arduino IDE) would do that. The test said FAIL for the sketch's own damaged and missing answers, which misled.
 
 Mended in `watch_v2.py`: if the ESP32's port is open and silent, it says so first, names the programs that also have the port open, and does not count the intended faults against the line. Tried with two made-up ports, one silent, one talking.
+
+### front-23 (2 Jan 2027): `servo_joystick`, two more runs: the ESP32 is heard, the pulse it measures is mostly wrong; open
+
+Alan, same card and design. The stick is read as before (480 and 481 good). Run 2: 12 pulses right, 287 wrong, about 5,100 to 5,300 us where 1,360 to 1,384 belong; he had doubts about the slot of IO27. Run 3, after that was looked at: 12 right, 284 wrong, 5,147 to 5,516 where 1,406 belong; but ten of the right ones in a row at 2,387 to 2,392, which is the upper stop. The card's block can not make more than 2,389 us by its design. Cause not known. New: `watch_v2.py servo`, which shows what came in, what the pulse should be and what is measured, side by side.

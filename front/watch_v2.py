@@ -3,6 +3,7 @@
     python3 watch_v2.py                live view until Ctrl-C: every reading by its name, once a second
     python3 watch_v2.py test [SECONDS] watches (30 s if not given), says PASS or FAIL and writes result.txt
     python3 watch_v2.py ports          which serial port is what
+    python3 watch_v2.py servo [SECONDS] the servo's pulse side by side: what came in, what it should be, what the ESP32 measures (10 s); writes servo.txt
   --show                shows WHERE YOU ARE (GPS). Without it only the distance from the first fix. result.txt never has the position
   --port /dev/ttyUSBx   the board's port      --esp /dev/ttyUSBy   the port of the ESP32 that plays the devices (not needed)
 What the board says is compared with the bytes on the lines, worked out here again on its own."""
@@ -276,6 +277,20 @@ def mine(D, P):
         o.append((d, t, "card" if c else "esp" if k == "esp" else ""))
     if not n and sum(k == "card" for *_, k in o) > 1: o = [(d, t, "" if k == "card" else k) for d, t, k in o]
     return o
+def side(D, T, E, secs):
+    """the servo's pulse as it is, without judging: for finding out where it goes wrong"""
+    w = Watch(D); t0 = time.monotonic(); L = []; last = 0
+    if not w.servos or not E: print("no servo in this design" if not w.servos else "the ESP32 is not there"); return 2
+    n, s = w.servos[0]; L.append("%s, %s: came in | should be | measured, and how far apart" % (D["name"], n)); print(L[0])
+    while time.monotonic() - t0 < secs:
+        select.select([T.fd, E.fd], [], [], 0.2); [w.line(x) for x in T.lines()]
+        for x in E.lines():
+            m = re.search(r"measures %s: (.*)" % s.pin, x.strip())
+            if not m: continue
+            L.append("%5.1f s  %6s | %4s us | %s" % (time.monotonic() - t0, s.L[-1] if s.L else "-", "%d" % s.want(s.L[-1]) if s.L else "-", m[1]))
+            if time.monotonic() - last > 0.5: last = time.monotonic(); print(L[-1], flush=True)
+    if len(L) == 1: L.append("the ESP32 said nothing of a pulse"); print(L[-1])
+    open(H + "/servo.txt", "w").write("\n".join(L) + "\n"); return 0
 class Counted(Port):
     came = 0
     def lines(s):
@@ -285,7 +300,7 @@ def main(a):
     for k in ("--port", "--esp"):
         if k in a: i = a.index(k); opt[k] = a[i + 1]; del a[i:i + 2]
     what = a[0] if a else "live"
-    if what not in ("live", "test", "ports"): print(__doc__); return 2
+    if what not in ("live", "test", "ports", "servo"): print(__doc__); return 2
     if what == "ports": return GP.main(["ports"])
     D = json.load(open(H + "/design.json")); P = mine(D, ports())
     dev = opt.get("--port") or next((d for d, t, k in reversed(P) if k == "card"), None); esp = opt.get("--esp") or next((d for d, t, k in P if k == "esp"), None)
@@ -300,6 +315,7 @@ def main(a):
         else:                                                                       # on many boards opening the port starts the ESP32 again: time for that
             t = time.monotonic() + 2.5
             while time.monotonic() < t: E.lines(); T.lines(); time.sleep(0.05)
+    if what == "servo": return side(D, T, E, float(a[1]) if len(a) > 1 else 10)
     w = Watch(D); t0 = time.monotonic(); told = 0; step = 5 if what == "test" else 1
     try:
         while what != "test" or time.monotonic() - t0 < secs:
