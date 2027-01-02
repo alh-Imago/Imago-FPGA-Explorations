@@ -311,3 +311,9 @@ Alan, 10:29 to 10:32: the Freenove board, the servo's 5 V, was not pushed right 
 | up and down | 1826 to 2761 | 1,391 to 1,848 | 1,390 to 1,849 |
 
 Two stray edges, and no more came in the 10 s, with the motor running. The count would begin again at 0 if the ESP32 started anew; it stayed, so it did not. This closes front-30: with its own supply the servo runs and the ESP32 stays up. Up and down is not wired; what moved there is the stick going a little sideways. Open: the 30 s test with the servo moving, and the safe place.
+
+### front-32 (2 Jan 2027): the safe place works on the real card
+
+Alan, 10:40, by eye: the stick's line pulled out of Tang 72 while the stick is held over: the servo goes to its middle by itself. Before that he had pulled three other wires: the servo's signal (at the servo, and at Tang 76): it stays where it is until the wire is back; the measuring wire at the ESP32: it goes on following, as it should.
+
+With that `servo_joystick` has shown on the board all it was made for. **What the other wires show:** a break between the card and the servo is not noticed by the card, and no safe place helps, because the order does not arrive. It needs the real position coming back (potentiometer).
