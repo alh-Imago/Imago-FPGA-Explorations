@@ -273,3 +273,7 @@ Sketch version 3 took a width at **every** edge at which the line was low, not o
 ### front-25 (2 Jan 2027): a joystick moves the servo signal through the Tang, on the real card: PASS
 
 Alan, Tang Nano 20K, `servo_joystick` (id BA2EC7AF, the same build as in front-22 to 24), sketch version 4, 30 s: stick 480 good, 60 refused, 61 silent of 602 asked; **pulse measured 300 times, 300 right, 609 to 2,390 us** (the stops are 611 and 2,389), 0 wrong. 5,010 stray edges were left out, about three for each pulse: so there is noise on the wire, as supposed in front-24, and the card's pulse was right all along. Corrects the open question of front-23. First signal out of a design that is meant to move something. Whether the servo was on the wire and followed the stick, Alan has not said yet. The safe place (pull the line) has not been tried on the board.
+
+### front-26 (2 Jan 2027): correction: no servo was connected; the noise is not a motor's
+
+Alan: the servo has not been plugged in yet. So the supposition of front-24, that a servo's motor makes the stray edges, is wrong; they were there without one, about three for each pulse. The measuring fault and its cure stand (300 of 300 right in front-25), and the picture could be played in simulation, but **where the edges come from is not known**. Not examined: the signal wires beside it, the ground between the boards, a slow or ringing edge. To look at again with the servo on, which may add noise of its own. What has passed is the signal for a servo, not a servo that moves.
